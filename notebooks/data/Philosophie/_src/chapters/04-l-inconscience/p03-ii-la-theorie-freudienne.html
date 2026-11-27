@@ -1,0 +1,443 @@
+<section class="section-hero hero-emerald">
+  <div class="nb-shader-bg" data-preset="blobs" data-palette="emerald" data-intensity="0.45"></div>
+  <div class="hero-head">
+    <div class="icon-hero"><i class="fas fa-brain"></i></div>
+    <div>
+      <span class="hero-eyebrow">II. a–b — Psychanalyse (Jeanne Hersch pp. 310–327)</span>
+      <h2>La théorie freudienne : de l'hypnose à la 1<sup>re</sup> topique (1900)</h2>
+    </div>
+  </div>
+  <p class="subtitle">Comment l'exploration clinique des troubles hystériques mène Sigmund Freud à cartographier l'appareil psychique.</p>
+</section>
+
+<div class="tint-teal" style="margin-bottom: 1.75rem;">
+  <div class="ico-badge"><i class="fas fa-eye"></i></div>
+  <h4 class="ink">II. a. Découverte de l'inconscient dynamique par l'hypnose</h4>
+  <p>À la fin du XIX<sup>e</sup> siècle, les médecins <strong>Josef Breuer</strong> et <strong>Jean-Martin Charcot</strong> utilisent l'<strong>hypnose</strong> (cf. <em>A Dangerous Method</em>) et observent un phénomène surprenant : des malades atteints de symptômes graves et très invalidants (parfois des paralysies), <strong>sans aucune lésion physique correspondante</strong>, perdent leurs symptômes lorsqu'ils sont plongés dans un état hypnotique.</p>
+  <p style="margin-top:0.6rem;"><strong>Conséquence décisive :</strong> le problème n'est pas physiologique mais <strong>psychologique</strong>. On peut accéder sous hypnose à des phénomènes cachés à la conscience : la notion d'un <span class="def-term" data-term="inconscient-dynamique" data-def="Conception freudienne d'un inconscient actif qui agit constamment sur nos pensées, nos désirs et nos symptômes.">inconscient dynamique et actif</span> apparaît.</p>
+</div>
+
+<div class="nb-box theoreme" style="margin-bottom: 1.75rem;">
+  <span class="nb-box-title"><i class="fas fa-layer-group c-emerald"></i> II. b. La 1<sup>re</sup> topique (<em>L'Interprétation des rêves</em>, 1900) et les 2 sortes d'oublis</span>
+  <p>Pour Freud, le psychisme est la <strong>totalité des phénomènes de l'esprit conscients et inconscients</strong> qui agissent sur nos pensées et nos comportements. En étudiant les patients hystériques, il découvre deux mécanismes essentiels : le <strong>refoulement</strong> des expériences traumatiques et la <strong>résistance</strong> qui empêche la prise de conscience.</p>
+  <div class="nb-grid" style="margin-top: 1rem;">
+    <div class="tint-sky">
+      <h4 class="ink">1<sup>er</sup> type d'oubli : le Préconscient (Pcs)</h4>
+      <p>Des réalités qui ne sont pas immédiatement présentes à l'esprit, mais qui restent <strong>disponibles</strong> dans un stockage à long terme dès que la situation ou la conscience en a besoin.</p>
+    </div>
+    <div class="tint-rose">
+      <h4 class="ink">2<sup>e</sup> type d'oubli : l'Inconscient (Ics)</h4>
+      <p>Des informations qui rencontrent une <strong>barrière de résistance (censure)</strong> empêchant l'accès à la conscience : ce sont les souvenirs et désirs entravés ou <strong>refoulés</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<h3 style="margin: 2rem 0 0.75rem;"><i class="fas fa-door-open c-emerald" style="margin-right: 0.45rem;"></i> La métaphore architecturale de Freud</h3>
+<p>Dans ses <em>Cinq leçons</em> et son <em>Introduction à la psychanalyse</em>, Freud illustre la 1<sup>re</sup> topique par l'image célèbre d'un appartement à deux pièces reliées par un seuil gardé :</p>
+
+<div class="nb-grid" style="margin-bottom: 1.5rem;">
+  <div class="tint-violet">
+    <div class="ico-badge"><i class="fas fa-users"></i></div>
+    <h4 class="ink">La grande antichambre = L'Inconscient (Ics)</h4>
+    <p>Espace vaste et agité où se pressent les tendances et désirs <span class="def-term" data-term="refoulement" data-def="Phénomène par lequel des pensées ou pulsions inacceptables pour la censure sont maintenues ou renvoyées dans l'inconscient.">refoulés</span>. Ils ne sont pas détruits et cherchent sans cesse à entrer dans la pièce suivante.</p>
+  </div>
+  <div class="tint-rose">
+    <div class="ico-badge"><i class="fas fa-user-shield"></i></div>
+    <h4 class="ink">Le gardien sur le seuil = La Censure</h4>
+    <p>Barrière active qui surveille la porte entre les deux pièces : elle examine chaque tendance et <strong>refoule</strong> hors du salon ce qui heurte les exigences morales ou psychiques.</p>
+  </div>
+  <div class="tint-sky">
+    <div class="ico-badge"><i class="fas fa-couch"></i></div>
+    <h4 class="ink">La deuxième pièce (le salon) = Le Préconscient (Pcs)</h4>
+    <p>Pièce de stockage à long terme où séjournent les souvenirs et représentations admissibles, oubliés momentanément mais prêts à être rappelés.</p>
+  </div>
+  <div class="tint-amber">
+    <div class="ico-badge"><i class="fas fa-eye"></i></div>
+    <h4 class="ink">Le regard de l'hôte = Le Conscient (Cs)</h4>
+    <p>Dans le salon se tient l'hôte (la conscience) : tout ce qui se trouve dans le salon n'est pas vu à chaque instant, mais devient <span class="def-term" data-term="conscient" data-def="Instance psychique par laquelle le sujet reconnaît, perçoit et prend en charge ses pensées, désirs et volontés actuels.">conscient</span> dès que le regard s'y pose.</p>
+  </div>
+</div>
+
+<!-- ANIMATION 3D THREE.JS : METAPHORE ANTICHAMBRE / GARDIEN / SALON / REGARD -->
+<figure class="nb-fig" style="padding:0;overflow:hidden;border-radius:1.1rem;" data-testid="scene-3d-antichambre">
+  <div style="position:relative;width:100%;height:450px;overflow:hidden;" id="nb3d-freud1-wrap">
+    <div id="nb3d-freud1-mount" style="position:absolute;inset:0;width:100%;height:100%;"></div>
+    <div style="position:absolute;top:12px;left:12px;z-index:5;max-width:min(360px,calc(100% - 24px));padding:9px 12px;border-radius:12px;background:rgba(15,23,42,0.84);color:#f8fafc;border:1px solid rgba(56,189,248,0.4);pointer-events:none;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#38bdf8;">Animation 3D · 1re Topique (1900)</div>
+      <div id="nb3d-f1-title" style="font-size:13.5px;font-weight:800;margin-top:2px;">L'Antichambre (Ics), le Gardien et le Salon (Pcs / Cs)</div>
+      <div id="nb3d-f1-desc" style="font-size:11.5px;color:#cbd5e1;margin-top:4px;line-height:1.4;">Choisissez un scénario ci-dessous pour voir agir la censure, le refoulement, le déguisement ou l'hypnose.</div>
+    </div>
+    <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:7px 10px;border-radius:14px;background:rgba(15,23,42,0.88);border:1px solid rgba(255,255,255,0.14);width:max-content;max-width:calc(100% - 24px);">
+      <button type="button" class="f1-btn active" data-sc="refoulement" style="padding:6px 11px;border-radius:999px;border:1px solid #ef4444;background:#ef4444;color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">1. Refoulement (Censure)</button>
+      <button type="button" class="f1-btn" data-sc="oubli" style="padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">2. Oubli simple (Pcs → Cs)</button>
+      <button type="button" class="f1-btn" data-sc="deguise" style="padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">3. Passage déguisé</button>
+      <button type="button" class="f1-btn" data-sc="hypnose" style="padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">4. Hypnose (Breuer &amp; Charcot)</button>
+    </div>
+  </div>
+  <figcaption style="padding:0.75rem 1rem;">Maquette 3D de la métaphore freudienne : à gauche, la grande antichambre agitée (Ics) ; au milieu, le gardien sur le seuil (Censure) ; à droite, le salon (Pcs) éclairé par le regard de l'hôte (Cs).</figcaption>
+</figure>
+
+<script type="module">
+(async function () {
+  const wrap = document.getElementById("nb3d-freud1-wrap");
+  const mount = document.getElementById("nb3d-freud1-mount");
+  if (!wrap || !mount || wrap.dataset.ready) return;
+  wrap.dataset.ready = "1";
+
+  const loadThree = async () => {
+    if (window.__NB_THREE__) return window.__NB_THREE__;
+    if (window.parent && window.parent !== window && window.parent.__NB_THREE__) return window.parent.__NB_THREE__;
+    const [THREE, { OrbitControls }, { RoomEnvironment }] = await Promise.all([
+      import("https://esm.sh/three@0.170.0"),
+      import("https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js"),
+      import("https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js"),
+    ]);
+    return { THREE, OrbitControls, RoomEnvironment };
+  };
+
+  let lib;
+  try { lib = await loadThree(); } catch (e) { return; }
+  const { THREE, OrbitControls, RoomEnvironment } = lib;
+
+  const isSoftwareGl = (() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+  })();
+
+  const w = Math.max(300, mount.clientWidth || 720), h = Math.max(280, mount.clientHeight || 450);
+  const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: "high-performance" });
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h);
+  renderer.shadowMap.enabled = !isSoftwareGl;
+  mount.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+
+  const isDark = () => document.documentElement.classList.contains("dark");
+  const updateBg = () => {
+    const c = isDark() ? 0x0f172a : 0xe2e8f0;
+    scene.background = new THREE.Color(c);
+    scene.fog = new THREE.FogExp2(c, 0.024);
+  };
+  updateBg();
+
+  const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+  camera.position.set(0.5, 5.2, 8.6);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = !isSoftwareGl;
+  controls.minDistance = 5;
+  controls.maxDistance = 15;
+  controls.maxPolarAngle = Math.PI * 0.48;
+  controls.target.set(0, 0.5, 0);
+  controls.update();
+
+  scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x1e1b4b, 0.85));
+  const key = new THREE.DirectionalLight(0xfffbeb, 1.5);
+  key.position.set(5, 9, 6);
+  key.castShadow = !isSoftwareGl;
+  scene.add(key);
+
+  // Sol gauche : Grande Antichambre (Ics)
+  const icsFloor = new THREE.Mesh(
+    new THREE.BoxGeometry(4.6, 0.2, 4.4),
+    new THREE.MeshStandardMaterial({ color: 0x2e1065, roughness: 0.75, metalness: 0.1 })
+  );
+  icsFloor.position.set(-2.35, -0.1, 0);
+  icsFloor.receiveShadow = true;
+  scene.add(icsFloor);
+
+  // Sol droite : Salon (Pcs)
+  const pcsFloor = new THREE.Mesh(
+    new THREE.BoxGeometry(4.6, 0.2, 4.4),
+    new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.45, metalness: 0.15 })
+  );
+  pcsFloor.position.set(2.35, -0.1, 0);
+  pcsFloor.receiveShadow = true;
+  scene.add(pcsFloor);
+
+  // Murs bas en coupe + seuil central avec encadrement de porte
+  const wallMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6, metalness: 0.2 });
+  const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.2, 1.55), wallMat);
+  jambL.position.set(0, 1.1, -1.42);
+  scene.add(jambL);
+  const jambR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.2, 1.55), wallMat);
+  jambR.position.set(0, 1.1, 1.42);
+  scene.add(jambR);
+  const lintel = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.35, 4.4), wallMat);
+  lintel.position.set(0, 2.2, 0);
+  scene.add(lintel);
+
+  // Barrière de Censure (seuil lumineux rouge-corail)
+  const barrierMat = new THREE.MeshPhysicalMaterial({
+    color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.6,
+    transparent: true, opacity: 0.52, roughness: 0.2, depthWrite: false,
+  });
+  const barrier = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.95, 1.25), barrierMat);
+  barrier.position.set(0, 1.0, 0);
+  scene.add(barrier);
+
+  // Le Gardien sur le seuil (groupe multi-parties)
+  const guardian = new THREE.Group();
+  const gPed = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.16, 16), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 }));
+  gPed.position.y = 0.08;
+  guardian.add(gPed);
+  const gBody = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 0.85, 14), new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.5, metalness: 0.2 }));
+  gBody.position.y = 0.58;
+  guardian.add(gBody);
+  const gHead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 14), new THREE.MeshStandardMaterial({ color: 0xfecaca, roughness: 0.45 }));
+  gHead.position.y = 1.16;
+  guardian.add(gHead);
+  const gShield = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.62, 0.48), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.25, metalness: 0.8 }));
+  gShield.position.set(-0.24, 0.72, 0.12);
+  guardian.add(gShield);
+  guardian.position.set(-0.18, 0, 0.78);
+  scene.add(guardian);
+
+  // L'Hôte dans le salon + Cône du Regard (Conscient Cs)
+  const hostGroup = new THREE.Group();
+  const hBody = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.26, 0.9, 14), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 }));
+  hBody.position.y = 0.45;
+  hostGroup.add(hBody);
+  const hHead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 14), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.4, emissive: 0xf59e0b, emissiveIntensity: 0.25 }));
+  hHead.position.y = 1.08;
+  hostGroup.add(hHead);
+  const gazeGeo = new THREE.ConeGeometry(0.95, 2.7, 20, 1, true);
+  gazeGeo.translate(0, -1.35, 0);
+  gazeGeo.rotateZ(-Math.PI / 2);
+  const gazeMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false });
+  const gazeCone = new THREE.Mesh(gazeGeo, gazeMat);
+  gazeCone.position.set(0, 1.05, 0);
+  hostGroup.add(gazeCone);
+  hostGroup.position.set(3.85, 0, 0);
+  hostGroup.rotation.y = 0; // local -X pointe directement vers l'intérieur du salon (Pcs)
+  scene.add(hostGroup);
+
+  // Foule de tendances dans l'antichambre (InstancedMesh)
+  const CROWD = 28;
+  const cGeo = new THREE.SphereGeometry(0.15, 12, 12);
+  const cMat = new THREE.MeshStandardMaterial({ color: 0xa78bfa, emissive: 0x7c3aed, emissiveIntensity: 0.35, roughness: 0.3 });
+  const crowd = new THREE.InstancedMesh(cGeo, cMat, CROWD);
+  crowd.frustumCulled = false;
+  const crowdPts = [];
+  for (let i = 0; i < CROWD; i++) {
+    crowdPts.push({
+      x: -4.1 + ((i * 29) % 100) / 100 * 3.1,
+      z: -1.7 + ((i * 47) % 100) / 100 * 3.4,
+      ph: i * 0.7,
+    });
+  }
+  scene.add(crowd);
+
+  // Souvenir disponible dans le salon (Pcs)
+  const pcsMem = new THREE.Group();
+  const pcsCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.4, roughness: 0.2, metalness: 0.5 }));
+  pcsMem.add(pcsCore);
+  pcsMem.position.set(1.9, 0.72, -0.75);
+  scene.add(pcsMem);
+
+  // Représentation héroïque active (voyage entre antichambre et salon)
+  const heroRep = new THREE.Group();
+  const repOrb = new THREE.Mesh(new THREE.SphereGeometry(0.23, 16, 16), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.55, roughness: 0.25 }));
+  heroRep.add(repOrb);
+  const maskRing = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.045, 10, 24), new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.2, metalness: 0.8 }));
+  maskRing.visible = false;
+  heroRep.add(maskRing);
+  scene.add(heroRep);
+
+  const scenarios = {
+    refoulement: {
+      title: "1. Refoulement : le gardien barre le seuil",
+      desc: "Une tendance refoulée de la grande antichambre (Ics) s'approche de la porte, mais le gardien (Censure) la repousse violemment.",
+      col: "#ef4444",
+    },
+    oubli: {
+      title: "2. Oubli simple : le regard éclaire le salon (Pcs → Cs)",
+      desc: "Un souvenir stocké calmement dans le salon (Pcs) n'est pas encore conscient ; il suffit que le regard de l'hôte (Cs) se tourne vers lui.",
+      col: "#0ea5e9",
+    },
+    deguise: {
+      title: "3. Passage déguisé : compromis avec la censure",
+      desc: "La pulsion enfile un déguisement symbolique (rêve, lapsus ou symptôme) pour franchir le seuil sans alerter le gardien.",
+      col: "#f59e0b",
+    },
+    hypnose: {
+      title: "4. Sous hypnose (Breuer & Charcot)",
+      desc: "Le gardien abaisse sa vigilance : une représentation refoulée peut accéder au salon et être prise en charge, libérant le patient du symptôme.",
+      col: "#10b981",
+    },
+  };
+  let scMode = "refoulement";
+
+  wrap.querySelectorAll(".f1-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      scMode = b.dataset.sc;
+      const cfg = scenarios[scMode];
+      document.getElementById("nb3d-f1-title").textContent = cfg.title;
+      document.getElementById("nb3d-f1-desc").textContent = cfg.desc;
+      wrap.querySelectorAll(".f1-btn").forEach((x) => {
+        const on = x === b;
+        x.style.background = on ? cfg.col : "transparent";
+        x.style.borderColor = on ? cfg.col : "rgba(255,255,255,0.25)";
+        x.style.color = on ? "#fff" : "#e2e8f0";
+      });
+    });
+  });
+
+  new MutationObserver(updateBg).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  const ro = new ResizeObserver(() => {
+    const nw = mount.clientWidth, nh = mount.clientHeight;
+    if (nw > 20 && nh > 20) {
+      camera.aspect = nw / nh;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh);
+    }
+  });
+  ro.observe(mount);
+
+  let vis = true, frameId = 0, disposed = false;
+  new IntersectionObserver((es) => {
+    vis = es[0].isIntersecting;
+    if (vis && !frameId && !disposed) scheduleNext();
+  }, { threshold: 0.05 }).observe(wrap);
+
+  function afterDraw(cb) {
+    const gl = renderer.getContext();
+    const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+    gl.flush();
+    if (!sync) { frameId = window.setTimeout(cb, 80); return; }
+    const poll = () => {
+      if (disposed) { gl.deleteSync(sync); return; }
+      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+      else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 80); }
+    };
+    frameId = window.setTimeout(poll, 5);
+  }
+  function scheduleNext() {
+    if (disposed || !vis) return;
+    if (isSoftwareGl) afterDraw(tick); else frameId = requestAnimationFrame(tick);
+  }
+
+  const clock = new THREE.Clock();
+  const _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _q = new THREE.Quaternion();
+
+  function tick() {
+    frameId = 0;
+    if (disposed || !vis) return;
+    clock.getDelta();
+    const t = clock.elapsedTime;
+    controls.update();
+
+    for (let i = 0; i < CROWD; i++) {
+      const p = crowdPts[i];
+      _v.set(p.x + Math.sin(t * 1.4 + p.ph) * 0.25, 0.25 + Math.abs(Math.sin(t * 2 + p.ph)) * 0.22, p.z + Math.cos(t * 1.1 + p.ph) * 0.18);
+      _m.compose(_v, _q, _s);
+      crowd.setMatrixAt(i, _m);
+    }
+    crowd.instanceMatrix.needsUpdate = true;
+
+    const cycle = (t * 0.42) % 1;
+    pcsCore.rotation.y = t * 1.2;
+
+    if (scMode === "refoulement") {
+      maskRing.visible = false;
+      repOrb.material.color.setHex(0xf43f5e);
+      barrierMat.opacity = 0.65;
+      barrierMat.color.setHex(0xef4444);
+      guardian.position.z = THREE.MathUtils.lerp(guardian.position.z, 0.15, 0.1);
+      // avance jusqu'au seuil puis rebondit en arrière
+      const x = cycle < 0.45 ? -2.6 + (cycle / 0.45) * 2.25 : -0.35 - ((cycle - 0.45) / 0.55) * 2.25;
+      heroRep.position.set(x, 0.72 + Math.sin(cycle * Math.PI * 2) * 0.12, 0);
+      hostGroup.rotation.y = Math.sin(t) * 0.18;
+    } else if (scMode === "oubli") {
+      maskRing.visible = false;
+      barrierMat.opacity = 0.4;
+      guardian.position.z = THREE.MathUtils.lerp(guardian.position.z, 0.78, 0.1);
+      heroRep.position.set(-2.4, 0.55, 0.3);
+      // L'hôte oriente son regard vers pcsMem (1.9, -0.75) dans le salon
+      hostGroup.rotation.y = -0.37 + Math.sin(t * 1.8) * 0.06;
+      pcsCore.scale.setScalar(1.25 + Math.sin(t * 4) * 0.12);
+    } else if (scMode === "deguise") {
+      maskRing.visible = true;
+      maskRing.rotation.x = t * 2.2;
+      maskRing.rotation.y = t * 1.7;
+      repOrb.material.color.setHex(0xf59e0b);
+      barrierMat.opacity = 0.35;
+      guardian.position.z = THREE.MathUtils.lerp(guardian.position.z, 0.72, 0.1);
+      heroRep.position.set(-2.6 + cycle * 5.2, 0.75 + Math.sin(cycle * Math.PI * 3) * 0.18, 0);
+      hostGroup.rotation.y = 0;
+    } else {
+      maskRing.visible = false;
+      repOrb.material.color.setHex(0x10b981);
+      barrierMat.opacity = 0.12;
+      barrierMat.color.setHex(0x10b981);
+      guardian.position.z = THREE.MathUtils.lerp(guardian.position.z, 1.15, 0.1);
+      heroRep.position.set(-2.6 + cycle * 5.3, 0.72, 0);
+      hostGroup.rotation.y = Math.sin(t * 0.9) * 0.12;
+    }
+
+    renderer.render(scene, camera);
+    scheduleNext();
+  }
+  tick();
+})();
+</script>
+
+<!-- SCHEMA 2D TOUJOURS VISIBLE -->
+<figure class="nb-fig" style="margin:1.5rem 0;">
+  <div class="nb-fig-title">Schéma de la 1<sup>re</sup> topique freudienne : Monde, ICS, Censure / Refoulement, PCS et Cs</div>
+  <div class="nb-fig-scroll">
+    <svg role="img" style="display:block;width:100%;min-width:560px;max-width:760px;height:auto;margin:0 auto;color:var(--nb-text);font-family:inherit" viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="f1-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+        <marker id="f1-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#ef4444"/></marker>
+        <marker id="f1-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#0284c7"/></marker>
+        <marker id="f1-blue-r" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,1 L0,5 L10,9 z" fill="#0284c7"/></marker>
+      </defs>
+      <rect x="16" y="54" width="76" height="156" rx="14" fill="#64748b" fill-opacity=".14" stroke="#64748b" stroke-width="2.5"/>
+      <text x="54" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">Monde</text>
+      <text x="54" y="145" text-anchor="middle" font-size="11" fill="currentColor" opacity=".8">extérieur</text>
+      <line x1="96" y1="132" x2="134" y2="132" stroke="currentColor" stroke-width="2.5" marker-end="url(#f1-ar)"/>
+
+      <rect x="142" y="44" width="220" height="176" rx="18" fill="#8b5cf6" fill-opacity=".13" stroke="#8b5cf6" stroke-width="3"/>
+      <text x="252" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">ICS (Inconscient)</text>
+      <text x="252" y="90" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".82">« La grande antichambre »</text>
+      <circle cx="178" cy="126" r="5" fill="#8b5cf6"/><circle cx="212" cy="148" r="5" fill="#8b5cf6"/>
+      <circle cx="182" cy="176" r="5" fill="#8b5cf6"/><circle cx="246" cy="130" r="5" fill="#8b5cf6"/>
+      <circle cx="240" cy="182" r="5" fill="#8b5cf6"/><circle cx="288" cy="166" r="5" fill="#8b5cf6"/>
+
+      <path d="M 304,108 C 344,108 358,116 358,128 C 358,140 334,144 294,144" fill="none" stroke="#ef4444" stroke-width="2.5" marker-end="url(#f1-red)"/>
+      <text x="312" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ef4444">Refoulement</text>
+
+      <line x1="376" y1="40" x2="376" y2="224" stroke="#ef4444" stroke-width="4" stroke-dasharray="6,4"/>
+      <rect x="312" y="232" width="128" height="32" rx="8" fill="#ef4444" fill-opacity=".15" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="376" y="247" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ef4444">CENSURE</text>
+      <text x="376" y="259" text-anchor="middle" font-size="10" fill="currentColor" opacity=".8">Gardien sur le seuil</text>
+
+      <rect x="390" y="44" width="354" height="176" rx="18" fill="#3b82f6" fill-opacity=".13" stroke="#3b82f6" stroke-width="3"/>
+      <text x="476" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">PCS (Préconscient)</text>
+      <text x="476" y="90" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".82">« Le salon » (stockage)</text>
+      <circle cx="430" cy="132" r="5" fill="#3b82f6"/><circle cx="468" cy="164" r="5" fill="#3b82f6"/><circle cx="496" cy="124" r="5" fill="#3b82f6"/>
+
+      <line x1="524" y1="142" x2="572" y2="142" stroke="#0284c7" stroke-width="2.5" marker-start="url(#f1-blue-r)" marker-end="url(#f1-blue)"/>
+      <text x="548" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">accès</text>
+
+      <rect x="584" y="60" width="148" height="144" rx="22" fill="#f59e0b" fill-opacity=".16" stroke="#f59e0b" stroke-width="2.5"/>
+      <text x="658" y="102" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">Cs (Conscient)</text>
+      <text x="658" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">« Le regard de l'hôte »</text>
+      <text x="658" y="154" text-anchor="middle" font-size="11" fill="currentColor" opacity=".82">Perception directe</text>
+      <text x="658" y="170" text-anchor="middle" font-size="11" fill="currentColor" opacity=".82">&amp; pensée actuelle</text>
+    </svg>
+  </div>
+  <figcaption>Correspondance complète entre le schéma du cours et la métaphore de Freud : Antichambre (Ics) → Gardien (Censure/Refoulement) → Salon (Pcs) → Regard de l'hôte (Cs).</figcaption>
+</figure>

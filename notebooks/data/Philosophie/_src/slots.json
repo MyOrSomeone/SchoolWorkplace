@@ -1,0 +1,58 @@
+{
+  "schopenhauer-ocean-vent-3d": {
+    "id": "schopenhauer-ocean-vent-3d",
+    "chapter": "04-l-inconscience",
+    "part": "p01-i-les-origines-philosoph",
+    "kind": "interactive-3d",
+    "title": "Animation 3D : Le vent, la surface claire et les profondeurs (Leibniz & Schopenhauer)",
+    "status": "done"
+  },
+  "wedekind-tshirt-vouloir-vivre": {
+    "id": "wedekind-tshirt-vouloir-vivre",
+    "chapter": "04-l-inconscience",
+    "part": "p02-i-b-la-volonte-le-vouloi",
+    "kind": "interactive",
+    "title": "Simulateur 2D : l'expérience du T-shirt (3 jours) de Wedekind et le vouloir-vivre",
+    "status": "done"
+  },
+  "freud-antichambre-salon-3d": {
+    "id": "freud-antichambre-salon-3d",
+    "chapter": "04-l-inconscience",
+    "part": "p03-ii-la-theorie-freudienne",
+    "kind": "interactive-3d",
+    "title": "Animation 3D : La métaphore de Freud (Antichambre, Gardien, Salon et Regard de l'hôte)",
+    "status": "done"
+  },
+  "freud-actes-manques-reves-nevroses": {
+    "id": "freud-actes-manques-reves-nevroses",
+    "chapter": "04-l-inconscience",
+    "part": "p04-ii-c-les-manifestations",
+    "kind": "interactive",
+    "title": "Laboratoires 2D : Actes manqués, Atelier du rêve et Escalade de la névrose obsessionnelle",
+    "status": "done"
+  },
+  "freud-deuxieme-topique-conflit": {
+    "id": "freud-deuxieme-topique-conflit",
+    "chapter": "04-l-inconscience",
+    "part": "p05-ii-d-deuxieme-topique-oedipe",
+    "kind": "interactive-3d",
+    "title": "Animation 3D : Le champ de forces Ça, Moi, Surmoi & Réalité (1920)",
+    "status": "done"
+  },
+  "freud-oedipe-triangle-stades": {
+    "id": "freud-oedipe-triangle-stades",
+    "chapter": "04-l-inconscience",
+    "part": "p05-ii-d-deuxieme-topique-oedipe",
+    "kind": "interactive",
+    "title": "Frise des 5 stades & Animation 2D du triangle œdipien",
+    "status": "done"
+  },
+  "freud-cure-analytique-divan": {
+    "id": "freud-cure-analytique-divan",
+    "chapter": "04-l-inconscience",
+    "part": "p06-ii-e-la-cure-analytique",
+    "kind": "interactive",
+    "title": "Simulateur pas-à-pas : Sur le divan — Résistance, Transfert & Prise de conscience",
+    "status": "done"
+  }
+}

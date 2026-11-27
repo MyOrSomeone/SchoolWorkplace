@@ -1,0 +1,276 @@
+<section class="section-hero hero-blue">
+  <div class="nb-shader-bg" data-preset="aurora" data-palette="blue"></div>
+  <div class="hero-head">
+    <div class="icon-hero"><i class="fas fa-compass"></i></div>
+    <div>
+      <span class="hero-eyebrow">III — La Sagesse et les Désirs</span>
+      <h2>III. La typologie des désirs et la voie de la sagesse (Épicure & Russell)</h2>
+    </div>
+  </div>
+  <p class="subtitle">Comment classer nos aspirations pour échapper à la souffrance et atteindre la tranquillité de l'âme ?</p>
+</section>
+
+<div class="nb-tabs" style="margin: 2rem 0;">
+  <div class="nb-tab-buttons">
+    <button class="nb-tab-btn active" onclick="switchTab(event, 'tab-epicure')">
+      <i class="fas fa-leaf c-emerald" style="margin-right: 0.3rem;"></i> La typologie d'Épicure
+    </button>
+    <button class="nb-tab-btn" onclick="switchTab(event, 'tab-limites')">
+      <i class="fas fa-balance-scale c-blue" style="margin-right: 0.3rem;"></i> Le paradoxe de la vie solitaire
+    </button>
+  </div>
+
+  <div id="tab-epicure" class="nb-tab-panel active">
+    <h3 style="color: var(--nb-text); margin-top: 0;">Les trois types de désirs selon Épicure</h3>
+    <p>Pour mener une vie heureuse, le philosophe grec <span class="def-term" data-term="epicure" data-def="Philosophe grec (IVe-IIIe s. av. J.-C.) fondateur de l'épicurisme, qui prône une vie simple guidée par le calcul des plaisirs et l'ataraxie.">Épicure</span> propose de trier rigoureusement nos désirs :</p>
+    
+    <div class="nb-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+      <div class="tint-emerald">
+        <div class="ico-badge"><i class="fas fa-seedling"></i></div>
+        <h4 class="ink">1. Les désirs naturels et nécessaires</h4>
+        <p>Indispensables à la vie, au bien-être et au salut. Ils se divisent en trois branches :</p>
+        <ul style="margin: 0.5rem 0 0 1.2rem; padding: 0; font-size: 0.95rem;">
+          <li><strong>Le corps :</strong> manger, boire, dormir...</li>
+          <li><strong>L'esprit :</strong> la philosophie et la compréhension.</li>
+          <li><strong>La sociabilité :</strong> les véritables amis.</li>
+        </ul>
+      </div>
+
+      <div class="tint-amber">
+        <div class="ico-badge"><i class="fas fa-gem"></i></div>
+        <h4 class="ink">2. Les désirs naturels mais non nécessaires</h4>
+        <p>Variations superflues des désirs naturels. Ils exigent une <strong>satisfaction parsimonieuse</strong> et sans excès pour ne pas devenir source de dépendance (ex: le luxe, les mets raffinés comme manger cinq étoiles, grignoter...).</p>
+      </div>
+
+      <div class="tint-rose">
+        <div class="ico-badge"><i class="fas fa-fire"></i></div>
+        <h4 class="ink">3. Les désirs non naturels et non nécessaires</h4>
+        <p>Produits par les opinions vaines et les conventions sociales. <strong>Il ne faut pas chercher à les satisfaire :</strong></p>
+        <ul style="margin: 0.5rem 0 0 1.2rem; padding: 0; font-size: 0.95rem;">
+          <li>Le pouvoir</li>
+          <li>La richesse</li>
+          <li>La célébrité</li>
+        </ul>
+        <p style="margin-top: 0.5rem; font-style: italic; font-size: 0.9rem;">Ces désirs sont non maîtrisables et impossibles à atteindre définitivement.</p>
+      </div>
+    </div>
+
+    <div class="nb-box formule" style="margin-top: 1.5rem;">
+      <span class="nb-box-title">La recette de la joie parfaite</span>
+      <p style="margin: 0;">La <strong>frugalité</strong>, la limitation et le discernement entre nos désirs, combinés au calcul rationnel entre les plaisirs et les peines, constituent la voie royale pour atteindre l'<span class="def-term" data-term="ataraxie" data-def="Tranquillité de l'âme, absence de trouble, idéal suprême de l'épicurisme.">ataraxie</span> (la tranquillité de l'âme et du corps).</p>
+    </div>
+  </div>
+
+  <div id="tab-limites" class="nb-tab-panel">
+    <h3 style="color: var(--nb-text); margin-top: 0;">Le paradoxe de la vie solitaire et de la société</h3>
+    <p>On peut légitimement se poser la question : <em>Passer une vie à satisfaire uniquement ses besoins de base est-il une vie pleinement heureuse ?</em></p>
+    
+    <div class="list-item-fun" style="border-left-color: #3b82f6; margin: 1rem 0;">
+      <i class="fas fa-user-slash list-item-icon c-blue"></i>
+      <div>
+        <strong style="color: var(--nb-text);">L'isolement du sage :</strong>
+        <p style="margin: 0.3rem 0 0; color: var(--nb-text-muted);">Le sage peut se suffire à lui-même, mais s'il vit tout à fait en retrait de la société, si chaque homme agissait ainsi, la société ne pourrait subsister.</p>
+      </div>
+    </div>
+
+    <div class="list-item-fun" style="border-left-color: #10b981; margin: 1rem 0;">
+      <i class="fas fa-hands-helping list-item-icon c-emerald"></i>
+      <div>
+        <strong style="color: var(--nb-text);">La nécessité de la sociabilité :</strong>
+        <p style="margin: 0.3rem 0 0; color: var(--nb-text-muted);">La vie d'un homme accompli ne pourra peut-être jamais atteindre une paix stérile et absolue, mais elle permettra à chacun d'éprouver dans ses relations avec les autres une part importante de la société : la sociabilité humaine.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!--nb-slot:epicure-pyramide-desirs--><div class="nb-slot-filled" data-slot="epicure-pyramide-desirs" data-kind="visual" data-status="done">
+<figure class="nb-fig nb-interactive-static" style="margin:1.4rem 0;padding:1rem;border:1px solid var(--nb-border);border-radius:1rem;background:var(--nb-bg-card);max-width:100%;overflow:hidden"><div class="ink" style="font-weight:800;margin-bottom:.4rem">La classification épicurienne des désirs</div><div style="max-width:100%;overflow-x:auto"><svg role="img" style="display:block;width:100%;min-width:560px;max-width:760px;height:auto;margin:0 auto;color:var(--nb-text);font-family:inherit" viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <!-- Titre -->
+  <text x="280" y="22" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">La classification épicurienne des désirs</text>
+
+  <!-- ═══ NIVEAU 3 — SOMMET (Rose) : désirs vains ═══ -->
+  <polygon points="200,35 360,35 420,130 140,130" fill="#e11d48" fill-opacity=".14" stroke="#e11d48" stroke-width="3"/>
+  <text x="280" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Désirs non naturels et non nécessaires (vains)</text>
+  <text x="280" y="74" text-anchor="middle" font-size="12" fill="currentColor">Pouvoir · Richesse · Célébrité</text>
+  <text x="280" y="91" text-anchor="middle" font-size="12" fill="currentColor">Opinions vaines et conventions sociales</text>
+  <text x="280" y="108" text-anchor="middle" font-size="12" fill="currentColor">Non maîtrisables → source de trouble</text>
+  <text x="280" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#e11d48">✗ Ne pas chercher à les satisfaire</text>
+
+  <!-- ═══ NIVEAU 2 — MILIEU (Ambre) : naturels non nécessaires ═══ -->
+  <polygon points="140,135 420,135 480,230 80,230" fill="#d97706" fill-opacity=".14" stroke="#d97706" stroke-width="3"/>
+  <text x="280" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Désirs naturels mais non nécessaires</text>
+  <text x="280" y="174" text-anchor="middle" font-size="12" fill="currentColor">Luxe · Mets raffinés · Cinq étoiles · Grignoter</text>
+  <text x="280" y="192" text-anchor="middle" font-size="12" fill="currentColor">Satisfaction parsimonieuse et sans excès</text>
+  <text x="280" y="210" text-anchor="middle" font-size="12" fill="currentColor">Éviter la dépendance</text>
+  <text x="280" y="225" text-anchor="middle" font-size="12" font-weight="600" fill="#d97706">Variations superflues</text>
+
+  <!-- ═══ NIVEAU 1 — SOCLE (Émeraude) : naturels et nécessaires ═══ -->
+  <polygon points="80,235 480,235 540,330 20,330" fill="#10b981" fill-opacity=".14" stroke="#10b981" stroke-width="3"/>
+  <text x="280" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Désirs naturels et nécessaires</text>
+  <text x="280" y="275" text-anchor="middle" font-size="12" fill="currentColor">Corps : manger, boire, dormir</text>
+  <text x="280" y="293" text-anchor="middle" font-size="12" fill="currentColor">Esprit : philosophie, compréhension</text>
+  <text x="280" y="311" text-anchor="middle" font-size="12" fill="currentColor">Sociabilité : véritables amis</text>
+  <text x="280" y="327" text-anchor="middle" font-size="12" font-weight="600" fill="#10b981">✓ Faciles à satisfaire → Ataraxie</text>
+
+  <!-- ═══ LÉGENDE LATÉRALE (bleu) ═══ -->
+  <line x1="610" y1="50" x2="610" y2="305" stroke="#3b82f6" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="632" y="72" text-anchor="start" font-size="12" font-weight="700" fill="currentColor">Frugalité</text>
+  <text x="632" y="92" text-anchor="start" font-size="12" fill="currentColor">+ Calcul rationnel</text>
+  <text x="632" y="110" text-anchor="start" font-size="12" fill="currentColor">des plaisirs</text>
+  <text x="632" y="128" text-anchor="start" font-size="12" fill="currentColor">et des peines</text>
+  <text x="632" y="162" text-anchor="start" font-size="14" font-weight="700" fill="#3b82f6">→ Ataraxie</text>
+  <text x="632" y="182" text-anchor="start" font-size="12" fill="currentColor">(tranquillité de</text>
+  <text x="632" y="200" text-anchor="start" font-size="12" fill="currentColor">l'âme et du corps)</text>
+
+  <!-- Étiquettes de niveau -->
+  <text x="20" y="88" text-anchor="start" font-size="12" font-weight="600" fill="#e11d48">Sommet</text>
+  <text x="12" y="185" text-anchor="start" font-size="12" font-weight="600" fill="#d97706">Milieu</text>
+  <text x="8" y="285" text-anchor="start" font-size="12" font-weight="600" fill="#10b981">Socle</text>
+</svg></div><figcaption style="font-size:.82rem;color:var(--nb-text-muted);margin-top:.5rem;line-height:1.5">Faire visualiser d'un seul coup d'œil la hiérarchie des trois types de désirs selon Épicure, leurs exemples concrets et leur conséquence sur la paix de l'âme (ataraxie).</figcaption></figure>
+
+</div><!--/nb-slot:epicure-pyramide-desirs-->
+<!--nb-slot:epicure-paradoxe-solitaire--><div class="nb-slot-filled" data-slot="epicure-paradoxe-solitaire" data-kind="visual" data-status="done">
+<figure class="nb-fig nb-interactive-static" style="margin:1.4rem 0;padding:1rem;border:1px solid var(--nb-border);border-radius:1rem;background:var(--nb-bg-card);max-width:100%;overflow:hidden"><div class="ink" style="font-weight:800;margin-bottom:.4rem">Le paradoxe du sage solitaire et de la société</div><div style="max-width:100%;overflow-x:auto"><svg role="img" style="display:block;width:100%;min-width:560px;max-width:760px;height:auto;margin:0 auto;color:var(--nb-text);font-family:inherit" viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <!-- Question centrale -->
+  <rect x="60" y="8" width="640" height="52" rx="14" fill="#d97706" fill-opacity=".14" stroke="#d97706" stroke-width="2.5"/>
+  <text x="380" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Question centrale : « Vivre uniquement de ses besoins de base en retrait</text>
+  <text x="380" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">suffit-il pour être heureux ? »</text>
+
+  <!-- Pivot central -->
+  <line x1="380" y1="60" x2="380" y2="158" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="380" cy="190" r="24" fill="#d97706" fill-opacity=".14" stroke="#d97706" stroke-width="2.5"/>
+  <text x="380" y="197" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">?</text>
+  <text x="380" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Paradoxe</text>
+  <line x1="356" y1="190" x2="340" y2="190" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="404" y1="190" x2="420" y2="190" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- Pôle gauche (Bleu) : L'isolement du sage -->
+  <rect x="15" y="76" width="320" height="290" rx="16" fill="#3b82f6" fill-opacity=".14" stroke="#3b82f6" stroke-width="3"/>
+  <text x="175" y="101" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">L'isolement du sage</text>
+
+  <!-- Illustration gauche : individu isolé dans un cercle fermé -->
+  <circle cx="175" cy="150" r="32" fill="#3b82f6" fill-opacity=".14" stroke="#3b82f6" stroke-width="3"/>
+  <circle cx="175" cy="141" r="7" fill="#3b82f6"/>
+  <path d="M162,165 C162,153 188,153 188,165" fill="#3b82f6"/>
+  <text x="175" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Individu isolé (cercle fermé)</text>
+
+  <text x="175" y="220" text-anchor="middle" font-size="12" fill="currentColor">Le sage se suffit à lui-même et vit</text>
+  <text x="175" y="236" text-anchor="middle" font-size="12" fill="currentColor">tout à fait en retrait de la société.</text>
+
+  <rect x="28" y="254" width="294" height="96" rx="10" fill="#3b82f6" fill-opacity=".14" stroke="#3b82f6" stroke-width="2"/>
+  <text x="175" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Conséquence : paix stérile</text>
+  <text x="175" y="303" text-anchor="middle" font-size="12" fill="currentColor">Si chaque homme agissait ainsi,</text>
+  <text x="175" y="322" text-anchor="middle" font-size="12" fill="currentColor">la société ne pourrait pas subsister.</text>
+
+  <!-- Pôle droit (Émeraude) : La vie en société et la sociabilité -->
+  <rect x="425" y="76" width="320" height="290" rx="16" fill="#10b981" fill-opacity=".14" stroke="#10b981" stroke-width="3"/>
+  <text x="585" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">La vie en société et la sociabilité</text>
+
+  <!-- Illustration droite : réseau de personnes reliées entre elles -->
+  <g stroke="#10b981" stroke-width="2.5">
+    <line x1="585" y1="126" x2="538" y2="150"/>
+    <line x1="585" y1="126" x2="632" y2="150"/>
+    <line x1="538" y1="150" x2="585" y2="174"/>
+    <line x1="632" y1="150" x2="585" y2="174"/>
+    <line x1="538" y1="150" x2="632" y2="150"/>
+    <line x1="585" y1="126" x2="585" y2="174"/>
+  </g>
+  <g fill="#10b981">
+    <circle cx="585" cy="126" r="9"/>
+    <circle cx="538" cy="150" r="9"/>
+    <circle cx="632" cy="150" r="9"/>
+    <circle cx="585" cy="174" r="9"/>
+  </g>
+  <text x="585" y="198" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Réseau de personnes reliées entre elles</text>
+
+  <text x="585" y="220" text-anchor="middle" font-size="12" fill="currentColor">L'homme accompli n'atteint peut-être pas</text>
+  <text x="585" y="236" text-anchor="middle" font-size="12" fill="currentColor">une paix stérile et absolue, mais il éprouve</text>
+  <text x="585" y="252" text-anchor="middle" font-size="12" fill="currentColor">dans ses relations avec les autres</text>
+  <text x="585" y="268" text-anchor="middle" font-size="12" fill="currentColor">une part essentielle de l'existence :</text>
+
+  <rect x="438" y="284" width="294" height="66" rx="10" fill="#10b981" fill-opacity=".14" stroke="#10b981" stroke-width="2"/>
+  <text x="585" y="311" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">La sociabilité humaine</text>
+  <text x="585" y="332" text-anchor="middle" font-size="12" fill="currentColor">(amitié, lien social)</text>
+</svg></div><figcaption style="font-size:.82rem;color:var(--nb-text-muted);margin-top:.5rem;line-height:1.5">Montrer le paradoxe de la vie solitaire face à la nécessité de la sociabilité humaine.</figcaption></figure>
+
+</div><!--/nb-slot:epicure-paradoxe-solitaire-->
+<!--nb-slot:epicure-tri-desirs-simulateur--><div class="nb-slot-filled" data-slot="epicure-tri-desirs-simulateur" data-kind="interactive" data-status="done">
+<div class="nbx nb-interactive" id="nbx-epicure-tri-desirs-simulateur"><div class="nbx-head"><i class="fas fa-wand-magic-sparkles"></i><span>Calculateur épicurien : trier ses désirs</span><span class="nbx-tag">Interactif</span></div><p class="nbx-sub">Faire expérimenter à l'élève le calcul épicurien des désirs en observant comment ses choix font varier sa tranquillité d'âme (ataraxie) et sa dépendance.</p><h3 style="margin:0 0 10px">Calculateur épicurien : trier ses désirs</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start" id="grid">
+  <div id="cards" style="display:flex;flex-direction:column;gap:7px"></div>
+  <div>
+    <canvas id="c"></canvas>
+    <div id="r" class="nbx-read" style="margin-top:10px"></div>
+  </div>
+</div>
+<button id="rst" style="margin-top:12px;padding:8px 18px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;font-size:14px">Réinitialiser</button></div>
+<script>(function(){var root=document.getElementById("nbx-epicure-tri-desirs-simulateur");if(!root||root.dataset.on)return;root.dataset.on="1";
+var _id='nbx-css-v1';if(!document.getElementById(_id)){var _s=document.createElement('style');_s.id=_id;_s.textContent=".nbx{--nbx-bg:var(--nb-bg-card,#fff);--nbx-bd:var(--nb-border,#d3c9b8);--nbx-tx:var(--nb-text,#222);--nbx-mu:var(--nb-text-muted,#777);--nbx-gold:var(--nb-gold-ink,#6f5118);\n --nbx-a:var(--nb-accent-blue,#2563eb);--nbx-b:var(--nb-accent-emerald,#059669);--nbx-c:var(--nb-accent-purple,#7c3aed);--nbx-d:var(--nb-accent-amber,#d97706);\n margin:1.5rem 0;padding:1rem 1.1rem 1.1rem;border:1px solid var(--nbx-bd);border-radius:18px;background:var(--nbx-bg);color:var(--nbx-tx);\n box-shadow:0 6px 22px -14px rgba(0,0,0,.45);font-size:14px;line-height:1.45;position:relative;overflow:hidden}\n.nbx *{box-sizing:border-box}\n.nbx-head{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--nbx-gold);font-size:.95rem;margin-bottom:.25rem}\n.nbx-head .nbx-tag{margin-left:auto;font-size:.65rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--nbx-gold);border-radius:99px;padding:.1rem .55rem;opacity:.85}\n.nbx-sub{color:var(--nbx-mu);font-size:.8rem;margin:0 0 .7rem}\n.nbx-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.5rem 0}\n.nbx-ctl{display:flex;flex-direction:column;gap:.15rem;min-width:150px;flex:1 1 170px}\n.nbx-ctl label{font-size:.72rem;font-weight:700;color:var(--nbx-mu);display:flex;justify-content:space-between;gap:.5rem}\n.nbx-ctl label b{color:var(--nbx-tx);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}\n.nbx input[type=range]{width:100%;accent-color:var(--nbx-gold);cursor:pointer}\n.nbx select,.nbx input[type=number],.nbx input[type=text]{background:transparent;color:var(--nbx-tx);border:1px solid var(--nbx-bd);border-radius:10px;padding:.3rem .5rem;font:inherit;max-width:100%}\n.nbx select option{color:#222}\n.nbx button{cursor:pointer;border:1px solid var(--nbx-gold);color:var(--nbx-gold);background:transparent;border-radius:99px;padding:.3rem .8rem;font:inherit;font-weight:700;font-size:.78rem;transition:background .15s,transform .1s}\n.nbx button:hover{background:rgba(197,160,89,.16)} .nbx button:active{transform:scale(.96)}\n.nbx button.on{background:var(--nbx-gold);color:var(--nbx-bg)}\n.nbx canvas,.nbx svg.nbx-svg{display:block;max-width:100%;border-radius:12px;background:rgba(127,127,127,.07);touch-action:none}\n.nbx-grid>*{min-width:0}.nbx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;align-items:start}\n.nbx-box{border:1px dashed var(--nbx-bd);border-radius:12px;padding:.55rem .8rem}\n.nbx-read{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin:.5rem 0}\n.nbx-chip{border:1px solid var(--nbx-bd);border-radius:10px;padding:.2rem .6rem;font-size:.78rem;background:rgba(127,127,127,.06)}\n.nbx-chip b{font-family:ui-monospace,Menlo,Consolas,monospace}\n.nbx-ok{color:var(--nbx-b);font-weight:800}.nbx-no{color:#dc2626;font-weight:800}\n.nbx-note{font-size:.76rem;color:var(--nbx-mu);margin:.4rem 0 0}\n.nbx-verdict{font-weight:800;padding:.35rem .7rem;border-radius:10px;display:inline-block;border:1px solid var(--nbx-bd)}\n.nbx sub,.nbx sup{line-height:0}\n.nbx .nbx-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .6rem}\n@media (max-width:520px){.nbx{padding:.8rem}.nbx-ctl{min-width:130px}}";document.head.appendChild(_s)}
+var Q=function(s,r){return (r||root).querySelector(s)},QA=function(s,r){return Array.prototype.slice.call((r||root).querySelectorAll(s))};
+var V=function(n,d){var v=getComputedStyle(root).getPropertyValue(n).trim();return v||d};
+var COL=function(){return {tx:V('--nb-text','#222'),mu:V('--nb-text-muted','#777'),card:V('--nb-bg-card','#fff'),bd:V('--nb-border','#ccc'),gold:V('--nb-gold-ink','#6f5118'),
+ blue:V('--nb-accent-blue','#2563eb'),em:V('--nb-accent-emerald','#059669'),pu:V('--nb-accent-purple','#7c3aed'),am:V('--nb-accent-amber','#d97706'),
+ dark:document.documentElement.classList.contains('dark')}};
+function setup(cv,h){var d=Math.min(window.devicePixelRatio||1,2),w=Math.max(260,Math.round(cv.parentElement.clientWidth||cv.clientWidth||600));
+ cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';cv.style.width=w+'px';var g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);return {g:g,w:w,h:h}}
+var vis=true;if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(root)}
+function loop(fn){var last=null;(function f(t){if(vis){var dt=last==null?0:Math.min(.05,(t-last)/1000);last=t;fn(dt,t/1000)}else last=null;requestAnimationFrame(f)})(0)}
+var redrawers=[];function onRedraw(f){redrawers.push(f)}
+function redrawAll(){redrawers.forEach(function(f){try{f()}catch(e){console.error(e)}})}
+new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+if(window.ResizeObserver){var _ro=new ResizeObserver(function(){clearTimeout(_ro._t);_ro._t=setTimeout(redrawAll,80)});_ro.observe(root)}
+function fmt(x,n){n=n==null?3:n;if(x===0)return '0';var a=Math.abs(x);if(a>=1e4||a<1e-2){var e=Math.floor(Math.log10(a)),m=x/Math.pow(10,e);return m.toFixed(n-1).replace('.',',')+'×10<sup>'+e+'</sup>'}return (+x.toPrecision(n)).toString().replace('.',',')}
+function fmtT(x,n){return fmt(x,n).replace(/<sup>(-?\d+)<\/sup>/,function(_,e){return '^'+e}).replace(/<[^>]+>/g,'')}
+function lamRGB(nm){var r=0,g=0,b=0;if(nm>=380&&nm<440){r=-(nm-440)/60;b=1}else if(nm<490){g=(nm-440)/50;b=1}else if(nm<510){g=1;b=-(nm-510)/20}else if(nm<580){r=(nm-510)/70;g=1}else if(nm<645){r=1;g=-(nm-645)/65}else if(nm<=780){r=1}
+ var f=nm<420?.3+.7*(nm-380)/40:nm>700?.3+.7*(780-nm)/80:1;return [Math.round(255*Math.pow(r*f,.8)),Math.round(255*Math.pow(g*f,.8)),Math.round(255*Math.pow(b*f,.8))]}
+var D=[
+{t:"Boire de l'eau et dormir (Corps)",cat:"Naturel et nécessaire",a:20,d:0,ex:"Indispensable au corps, facile à satisfaire, procure une paix durable."},
+{t:"Philosopher avec de vrais amis (Esprit & Sociabilité)",cat:"Naturel et nécessaire",a:25,d:0,ex:"Nourrit l'esprit et la sociabilité sans créer de manque artificiel."},
+{t:"Déguster un repas cinq étoiles avec modération",cat:"Naturel mais non nécessaire",a:5,d:10,ex:"Variation superflue : acceptable uniquement avec parsimonie, sans excès."},
+{t:"Grignoter sans faim par habitude",cat:"Naturel mais non nécessaire",a:-5,d:20,ex:"L'excès transforme un besoin naturel en petite dépendance inutile."},
+{t:"Accumuler richesse et luxe",cat:"Non naturel et non nécessaire",a:-25,d:35,ex:"Opinion vaine : désir illimité, impossible à atteindre définitivement."},
+{t:"Courir après le pouvoir et la célébrité",cat:"Non naturel et non nécessaire",a:-30,d:40,ex:"Désir non maîtrisable qui détruit la tranquillité de l'âme."}
+];
+var sel=[0,0,0,0,0,0],lastC=-1,atar=50,dep=10,c=Q('#c');
+function calc(){var a=50,d=10;for(var i=0;i<6;i++){if(sel[i]){a+=D[i].a;d+=D[i].d}}atar=Math.max(0,Math.min(100,a));dep=Math.max(0,Math.min(100,d))}
+function draw(){var S=setup(c,150),g=S.g,w=S.w,h=S.h,C=COL();g.clearRect(0,0,w,h);
+var L=95,bw=w-L-55,bh=26,y1=28,y2=78;
+g.font='13px system-ui';g.textBaseline='middle';
+g.fillStyle=C.mu;g.textAlign='right';g.fillText('Ataraxie',L-8,y1+bh/2);
+g.fillStyle=C.bd;g.globalAlpha=.25;g.fillRect(L,y1,bw,bh);g.globalAlpha=1;
+g.fillStyle=C.em;g.fillRect(L,y1,bw*atar/100,bh);
+g.fillStyle=C.tx;g.textAlign='left';g.fillText(atar+' %',L+bw+8,y1+bh/2);
+g.fillStyle=C.mu;g.textAlign='right';g.fillText('Dépendance',L-8,y2+bh/2);
+g.fillStyle=C.bd;g.globalAlpha=.25;g.fillRect(L,y2,bw,bh);g.globalAlpha=1;
+g.fillStyle=C.pu;g.fillRect(L,y2,bw*dep/100,bh);
+g.fillStyle=C.tx;g.textAlign='left';g.fillText(dep+' %',L+bw+8,y2+bh/2);
+g.font='11px system-ui';g.fillStyle=C.mu;g.textAlign='center';
+g.fillText('0 %',L,y1+bh+12);g.fillText('100 %',L+bw,y1+bh+12)}
+function verdict(){if(atar>=75&&dep<=20)return'<span class="nbx-verdict nbx-ok">Ataraxie atteinte : la frugalité et le discernement procurent la tranquillité de l\u2019âme.</span>';
+if(dep>=50)return'<span class="nbx-verdict nbx-no">Âme troublée : les désirs vains ou excessifs engendrent dépendance et souffrance.</span>';
+return'<span class="nbx-verdict">Équilibre instable : poursuivez le tri rationnel entre plaisirs et peines.</span>'}
+function upd(){calc();draw();
+var ex=lastC>=0?'<div class="nbx-note" style="margin-top:6px"><b>'+D[lastC].t+'</b> — '+D[lastC].ex+'</div>':'';
+Q('#r').innerHTML='<span class="nbx-chip">Ataraxie : <b>'+atar+' %</b></span><span class="nbx-chip">Dépendance : <b>'+dep+' %</b></span>'+ex+verdict();
+QA('.dcard').forEach(function(el,i){el.style.borderColor=sel[i]?COL().blue:'transparent';el.style.background=sel[i]?'rgba(37,99,235,.12)':'transparent'})}
+function buildCards(){var box=Q('#cards');box.innerHTML='';
+D.forEach(function(d,i){var el=document.createElement('div');el.className='dcard';
+el.style.cssText='padding:10px 12px;border-radius:10px;border:2px solid transparent;cursor:pointer;transition:border-color .2s,background .2s';
+el.innerHTML='<b style="font-size:13px">'+d.t+'</b><div style="font-size:11px;opacity:.75;margin-top:3px">'+d.cat+' · Ataraxie '+d.a+' / Dépendance +'+d.d+'</div>';
+el.addEventListener('click',function(){sel[i]=sel[i]?0:1;lastC=i;upd()});box.appendChild(el)})}
+Q('#rst').addEventListener('click',function(){sel=[0,0,0,0,0,0];lastC=-1;upd()});
+buildCards();onRedraw(function(){draw();upd()});upd();
+})();</script>
+
+</div><!--/nb-slot:epicure-tri-desirs-simulateur-->

@@ -1,7 +1,13 @@
 {
-  "resume_position": "Introduction terminée ; à suivre : I. Qu'est-ce qu'une vie heureuse ? (Kant).",
-  "regles_specifiques": [],
-  "points_importants": [],
+  "resume_position": "Chapitre 4 « L'Inconscience » complet (parties I.A, I.B et II.a à II.e intégrant cours manuscrit + PDF sur la théorie freudienne).",
+  "regles_specifiques": [
+    "Utiliser la métaphore freudienne de l'antichambre (Ics), du gardien sur le seuil (censure/refoulement), du salon (Pcs) et du regard de l'hôte (Cs).",
+    "Inclure le cas clinique de névrose obsessionnelle de lavage (agressions refoulées -> lavage mains -> enfants -> eau de Javel)."
+  ],
+  "points_importants": [
+    "Correction manuscrite dans I.A : c'est la conscience (et non l'inconscient) qui apparaît comme le résultat de nos mouvements inconscients.",
+    "Distinction claire entre psychoses, pathologies intermédiaires (perversions, états limites) et névroses avec exemples."
+  ],
   "definitions": {},
-  "updated_at": "2026-10-18T11:29:12"
+  "updated_at": "2026-11-27T20:00:00"
 }

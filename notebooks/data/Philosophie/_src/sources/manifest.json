@@ -111,5 +111,59 @@
     "processed": true,
     "added_at": "2026-11-12T18:34:58",
     "page_label": "3"
+  },
+  {
+    "id": "src012",
+    "type": "image",
+    "filename": "23.jpg",
+    "comment": "",
+    "chapter": "03-le-bonheur",
+    "ordre": 12,
+    "processed": true,
+    "added_at": "2026-11-18T21:06:31",
+    "page_label": "4"
+  },
+  {
+    "id": "src013",
+    "type": "image",
+    "filename": "24.jpg",
+    "comment": "",
+    "chapter": "03-le-bonheur",
+    "ordre": 13,
+    "processed": true,
+    "added_at": "2026-11-18T21:06:31",
+    "page_label": "5"
+  },
+  {
+    "id": "src014",
+    "type": "image",
+    "filename": "25.jpg",
+    "comment": "",
+    "chapter": "03-le-bonheur",
+    "ordre": 14,
+    "processed": true,
+    "added_at": "2026-11-27T18:48:13",
+    "page_label": "cahier-inconscience-1"
+  },
+  {
+    "id": "src015",
+    "type": "image",
+    "filename": "26.jpg",
+    "comment": "",
+    "chapter": "03-le-bonheur",
+    "ordre": 15,
+    "processed": true,
+    "added_at": "2026-11-27T18:48:13",
+    "page_label": "cahier-inconscience-2"
+  },
+  {
+    "id": "src016",
+    "type": "image",
+    "filename": "27.jpg",
+    "comment": "",
+    "chapter": "03-le-bonheur",
+    "ordre": 16,
+    "processed": true,
+    "added_at": "2026-11-27T18:48:13"
   }
 ]

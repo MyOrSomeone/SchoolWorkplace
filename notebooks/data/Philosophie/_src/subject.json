@@ -4,9 +4,15 @@
   "chapters": [
     "01-introduction",
     "02-chapitre-1-la-conscience",
-    "03-le-bonheur"
+    "03-le-bonheur",
+    "04-l-inconscience"
   ],
   "widgets": [
     "methode-explication-texte"
-  ]
+  ],
+  "settings": {
+    "creativity": 2,
+    "film": false,
+    "auto_jobs": false
+  }
 }

@@ -1,0 +1,47 @@
+{
+  "slug": "04-l-inconscience",
+  "title": "L'Inconscience",
+  "group": "",
+  "parent": "",
+  "status": "complete",
+  "summary": "Des origines philosophiques (Leibniz, Schopenhauer) à la théorie freudienne complète : hypnose, 1re topique (antichambre et salon), actes manqués, rêves, névroses, 2e topique (1920), stades, complexe d'Œdipe et cure analytique.",
+  "parts": [
+    {
+      "id": "p01-i-les-origines-philosoph",
+      "title": "I. A. Les origines philosophiques : la métaphore du vent et des profondeurs",
+      "level": 1,
+      "summary": "Limites de la conscience classique, petites perceptions de Leibniz, métaphore du vent et des profondeurs chez Schopenhauer et renversement de Descartes."
+    },
+    {
+      "id": "p02-i-b-la-volonte-le-vouloi",
+      "title": "I. B. La Volonté, le vouloir-vivre et la Nature",
+      "level": 1,
+      "summary": "La Volonté aveugle vers la perpétuation de l'espèce, l'illusion du libre arbitre et l'expérience des T-shirts de Claus Wedekind."
+    },
+    {
+      "id": "p03-ii-la-theorie-freudienne",
+      "title": "II. a-b. La théorie freudienne : hypnose et 1re topique (1900)",
+      "level": 1,
+      "summary": "Découverte par l'hypnose (Breuer & Charcot) et première topique : métaphore de l'antichambre (Ics), du gardien sur le seuil (censure/refoulement), du salon (Pcs) et du regard de l'hôte (Cs)."
+    },
+    {
+      "id": "p04-ii-c-les-manifestations",
+      "title": "II. c. Actes manqués, rêves et névroses",
+      "level": 1,
+      "summary": "Lapsus et actes manqués, travail du rêve (déplacement, condensation, symbolisation), distinction psychoses / pathologies intermédiaires / névroses et cas clinique du lavage compulsif."
+    },
+    {
+      "id": "p05-ii-d-deuxieme-topique-oedipe",
+      "title": "II. d. La 2e topique (1920), les pulsions, les stades et le complexe d'Œdipe",
+      "level": 1,
+      "summary": "De la talking cure (Anna O.) aux trois instances (Ça, Surmoi / Idéal du Moi, Moi), anatomie de la pulsion, cinq stades psychosexuels et relation triangulaire d'Œdipe."
+    },
+    {
+      "id": "p06-ii-e-la-cure-analytique",
+      "title": "II. e. La cure analytique : prise de conscience et transfert",
+      "level": 1,
+      "summary": "Libre association, déterminisme psychique, écoute flottante, résistance, transfert positif/négatif, contre-transfert et neutralité bienveillante."
+    }
+  ],
+  "created_at": "2026-11-27T18:51:04"
+}

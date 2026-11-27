@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-12T18:45:50",
+  "generated_at": "2026-11-27T19:33:47",
   "matieres": [
     {
       "matiere": "Anglais",
@@ -104,6 +104,15 @@
         {
           "slug": "03-le-bonheur",
           "title": "Le Bonheur",
+          "group": "",
+          "status": "in_progress",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 6
+        },
+        {
+          "slug": "04-l-inconscience",
+          "title": "L'Inconscience",
           "group": "",
           "status": "in_progress",
           "parent": "",

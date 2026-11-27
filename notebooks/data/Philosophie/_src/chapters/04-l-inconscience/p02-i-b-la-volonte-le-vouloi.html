@@ -1,0 +1,208 @@
+<section class="section-hero hero-emerald">
+  <div class="nb-shader-bg" data-preset="ripples" data-palette="emerald" data-intensity="0.42"></div>
+  <div class="hero-head">
+    <div class="icon-hero"><i class="fas fa-dna"></i></div>
+    <div>
+      <span class="hero-eyebrow">I. B — Schopenhauer &amp; Nature</span>
+      <h2>La Volonté, le vouloir-vivre et la Nature</h2>
+    </div>
+  </div>
+  <p class="subtitle">Sommes-nous vraiment libres dans nos désirs, ou sommes-nous les jouets aveugles d'une force naturelle qui vise la perpétuation de l'espèce ?</p>
+</section>
+
+<div class="tint-emerald" style="margin-bottom: 1.75rem;">
+  <div class="ico-badge"><i class="fas fa-dna"></i></div>
+  <h4 class="ink">Le noyau de chaque vivant : la Volonté</h4>
+  <p>Chez Schopenhauer, le cœur de tout être vivant est animé par la <strong>Volonté</strong> en lui : une <strong>puissance aveugle</strong> qui a pour seul et unique objectif la <strong>perpétuation de l'espèce</strong>.</p>
+</div>
+
+<div class="nb-grid" style="margin-bottom: 1.75rem;">
+  <div class="tint-amber">
+    <div class="ico-badge"><i class="fas fa-gears"></i></div>
+    <h4 class="ink">Un <span class="def-term" data-term="vouloir-vivre" data-def="Chez Schopenhauer, puissance dynamique et aveugle présente en chaque vivant, orientée vers la seule perpétuation de l'espèce.">vouloir-vivre</span> dynamique</h4>
+    <p>Ce vouloir-vivre agit en permanence dans l'ombre : il <strong>dirige toutes nos actions et nos désirs</strong> sans que nous en ayons conscience.</p>
+  </div>
+  <div class="tint-rose">
+    <div class="ico-badge"><i class="fas fa-masks-theater"></i></div>
+    <h4 class="ink">L'illusion de la liberté</h4>
+    <p>Nous sommes les <strong>jouets aveugles</strong> de cette force naturelle. Si nous croyons être libres dans nos actes ou nos désirs, c'est toujours une <strong>illusion</strong>.</p>
+  </div>
+</div>
+
+<div class="nb-box exemple" style="margin: 1.75rem 0;">
+  <span class="nb-box-title"><i class="fas fa-shirt" style="margin-right: 0.4rem;"></i> L'expérience de Claus Wedekind : les T-shirts portés 3 jours</span>
+  <p>Certaines expériences de psychologie semblent confirmer cette puissance naturelle à l'œuvre en nous, jusque dans nos choix sentimentaux.</p>
+  <div class="nb-grid" style="margin-top: 1rem;">
+    <div class="list-item-fun">
+      <i class="fas fa-shirt list-item-icon c-emerald"></i>
+      <div>
+        <strong>1. Le protocole des 3 jours</strong>
+        <p>Un échange de T-shirts est organisé : des hommes portent un même T-shirt pendant <strong>3 jours</strong> afin qu'il s'imprègne de leur odeur corporelle naturelle.</p>
+      </div>
+    </div>
+    <div class="list-item-fun">
+      <i class="fas fa-shield-virus list-item-icon c-teal"></i>
+      <div>
+        <strong>2. Odeur et système immunitaire</strong>
+        <p>Les femmes préfèrent spontanément l'odeur corporelle des individus dont le <strong>système immunitaire est opposé</strong> au leur (favorisant la diversité biologique et la résistance de la descendance).</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top: 1rem;"><strong>Portée philosophique :</strong> nos choix amoureux ne sont pas purement libres ni purement spirituels ; ils sont avant tout poussés par la <strong>nature</strong> et l'expression en nous du <strong>vouloir-vivre naturel</strong>.</p>
+</div>
+
+<!-- SIMULATEUR 2D DIRECTEMENT VISIBLE (sorti du details) -->
+<div class="nbx nb-interactive" id="nbx-wedekind-tshirt-vouloir-vivre" style="margin:1.75rem 0;padding:1.15rem;border:1px solid var(--nb-border);border-radius:1rem;background:var(--nb-bg-card);color:var(--nb-text);">
+  <div style="display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--nb-gold-ink);font-size:1rem;margin-bottom:.35rem;">
+    <i class="fas fa-flask"></i>
+    <span>Laboratoire 2D : l'expérience des T-shirts (3 jours) de Claus Wedekind</span>
+  </div>
+  <p style="color:var(--nb-text-muted);font-size:.86rem;margin:0 0 .85rem;">Comparez trois profils immunitaires pour observer comment le vouloir-vivre oriente l'attirance olfactive à l'insu de la conscience.</p>
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.85rem;" id="wed-tabs">
+    <button type="button" class="nbx-tab on" data-p="0">Système immunitaire opposé</button>
+    <button type="button" class="nbx-tab" data-p="1">Système immunitaire proche</button>
+    <button type="button" class="nbx-tab" data-p="2">Système immunitaire quasi identique</button>
+  </div>
+  <canvas id="wed-cv" style="width:100%;height:260px;display:block;border-radius:12px;background:rgba(127,127,127,0.07);"></canvas>
+  <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0;" id="wed-read"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;margin-top:.6rem;">
+    <div style="border:1px solid var(--nb-border);border-radius:.75rem;padding:.75rem 1rem;background:var(--nb-gold-soft);">
+      <strong>Ce que la conscience croit (Illusion)</strong>
+      <p id="wed-ill" style="margin:.35rem 0 0;font-size:.88rem;color:var(--nb-text-muted);"></p>
+    </div>
+    <div style="border:1px solid #10b981;border-radius:.75rem;padding:.75rem 1rem;background:rgba(16,185,129,0.09);">
+      <strong>Ce qui agit en profondeur (Schopenhauer)</strong>
+      <p id="wed-real" style="margin:.35rem 0 0;font-size:.88rem;"></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  #nbx-wedekind-tshirt-vouloir-vivre .nbx-tab {
+    cursor:pointer; border:1px solid var(--nb-border); color:var(--nb-text); background:transparent;
+    border-radius:999px; padding:.45rem .9rem; font:inherit; font-weight:700; font-size:.82rem; transition:all .15s;
+  }
+  #nbx-wedekind-tshirt-vouloir-vivre .nbx-tab.on {
+    background:#10b981; border-color:#10b981; color:#fff;
+  }
+</style>
+
+<script>
+(function(){
+  var root = document.getElementById("nbx-wedekind-tshirt-vouloir-vivre");
+  if (!root || root.dataset.on) return;
+  root.dataset.on = "1";
+  var P = [
+    {
+      lbl: "Système immunitaire opposé",
+      att: 90, col: "#10b981", odeur: "Très agréable / attirante",
+      bio: "Diversité génétique maximale pour la descendance",
+      ill: "« J'aime spontanément cette personne, c'est un choix libre, pur et spirituel. »",
+      real: "Le vouloir-vivre naturel oriente inconsciemment votre désir vers une complémentarité immunitaire pour perpétuer une espèce plus résistante."
+    },
+    {
+      lbl: "Système immunitaire proche",
+      att: 40, col: "#d97706", odeur: "Neutre ou peu marquée",
+      bio: "Faible intérêt biologique pour la variété immunitaire",
+      ill: "« Je ne ressens pas d'affinité particulière, c'est simplement une question de goût personnel. »",
+      real: "Le vouloir-vivre n'y trouve pas d'avantage reproductif net : l'attirance reste faible."
+    },
+    {
+      lbl: "Système immunitaire quasi identique",
+      att: 15, col: "#e11d48", odeur: "Désagréable / repoussante",
+      bio: "Évitement naturel de la proximité génétique (consanguinité)",
+      ill: "« Cette odeur me déplaît sans raison, c'est mon jugement esthétique conscient. »",
+      real: "Le vouloir-vivre déclenche un rejet instinctif pour protéger la vitalité biologique de la descendance."
+    }
+  ];
+  var sel = 0, cv = root.querySelector("#wed-cv"), vis = true;
+  root.querySelectorAll("#wed-tabs button").forEach(function(b){
+    b.addEventListener("click", function(){
+      sel = +b.dataset.p;
+      root.querySelectorAll("#wed-tabs button").forEach(function(x){ x.classList.toggle("on", x === b); });
+      updateText();
+    });
+  });
+  function updateText(){
+    var p = P[sel];
+    root.querySelector("#wed-read").innerHTML =
+      '<span style="border:1px solid var(--nb-border);border-radius:10px;padding:.25rem .65rem;font-size:.82rem;">Odeur perçue : <b>' + p.odeur + '</b></span>' +
+      '<span style="border:1px solid var(--nb-border);border-radius:10px;padding:.25rem .65rem;font-size:.82rem;">Attirance mesurée : <b>' + p.att + ' %</b></span>' +
+      '<span style="border:1px solid var(--nb-border);border-radius:10px;padding:.25rem .65rem;font-size:.82rem;">Enjeu biologique : <b>' + p.bio + '</b></span>';
+    root.querySelector("#wed-ill").textContent = p.ill;
+    root.querySelector("#wed-real").textContent = p.real;
+  }
+  function draw(t){
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(280, cv.clientWidth || 620), h = 260;
+    if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) {
+      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+    }
+    var g = cv.getContext("2d");
+    g.setTransform(d, 0, 0, d, 0, 0);
+    g.clearRect(0, 0, w, h);
+    var cs = getComputedStyle(root);
+    var txCol = cs.getPropertyValue("--nb-text").trim() || "#222";
+    var muCol = cs.getPropertyValue("--nb-text-muted").trim() || "#666";
+    var cardCol = cs.getPropertyValue("--nb-bg-card").trim() || "#fff";
+    var bdCol = cs.getPropertyValue("--nb-border").trim() || "#ccc";
+    var p = P[sel];
+
+    // T-shirt
+    var tx = w * 0.2, ty = h * 0.48, sc = Math.min(w, h) * 0.27;
+    g.save(); g.translate(tx, ty);
+    g.beginPath();
+    g.moveTo(-sc * 0.5, -sc * 0.7); g.lineTo(-sc * 0.85, -sc * 0.28); g.lineTo(-sc * 0.62, sc * 0.12); g.lineTo(-sc * 0.42, sc * 0.12);
+    g.lineTo(-sc * 0.42, sc * 0.72); g.lineTo(sc * 0.42, sc * 0.72); g.lineTo(sc * 0.42, sc * 0.12); g.lineTo(sc * 0.62, sc * 0.12);
+    g.lineTo(sc * 0.85, -sc * 0.28); g.lineTo(sc * 0.5, -sc * 0.7); g.closePath();
+    g.fillStyle = cardCol; g.fill(); g.strokeStyle = p.col; g.lineWidth = 2.5; g.stroke();
+    g.beginPath(); g.arc(0, 0, sc * 0.24, 0, Math.PI * 2); g.fillStyle = p.col; g.fill();
+    g.fillStyle = "#fff"; g.font = "bold " + Math.round(sc * 0.24) + "px sans-serif";
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("3j", 0, 1);
+    g.restore();
+    g.fillStyle = muCol; g.font = "12px sans-serif"; g.textAlign = "center";
+    g.fillText("T-shirt porté 3 jours", tx, h - 14);
+
+    // Molécules & ondes olfactives
+    var wx = tx + sc * 0.75;
+    for (var i = 0; i < 5; i++) {
+      var r = sc * 0.45 + ((t * 46 + i * 24) % 120);
+      var alpha = Math.max(0, 0.8 - r / 145);
+      if (alpha < 0.04) continue;
+      g.beginPath(); g.arc(wx, ty, r, -0.52, 0.52);
+      g.strokeStyle = p.col; g.globalAlpha = alpha; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1;
+    }
+
+    // Jauge d'attirance
+    var gx = w * 0.74, gy = h * 0.16, gh = h * 0.64, gw = 32;
+    g.fillStyle = cardCol; g.strokeStyle = bdCol; g.lineWidth = 2;
+    g.beginPath(); g.roundRect(gx, gy, gw, gh, 14); g.fill(); g.stroke();
+    var fillH = (gh - 6) * (p.att / 100);
+    g.beginPath(); g.roundRect(gx + 3, gy + gh - 3 - fillH, gw - 6, fillH, 11); g.fillStyle = p.col; g.fill();
+    g.fillStyle = txCol; g.font = "bold 13px sans-serif"; g.textAlign = "center";
+    g.fillText("Attirance", gx + gw / 2, gy - 10);
+    g.fillStyle = p.col; g.font = "bold 16px sans-serif";
+    g.fillText(p.att + " %", gx + gw / 2, gy + gh + 22);
+    g.fillStyle = muCol; g.font = "11px sans-serif"; g.textAlign = "left";
+    g.fillText("100 %", gx + gw + 8, gy + 10);
+    g.fillText("50 %", gx + gw + 8, gy + gh / 2 + 4);
+    g.fillText("0 %", gx + gw + 8, gy + gh);
+  }
+  updateText();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(root);
+  }
+  var last = performance.now();
+  (function loop(now){
+    if (vis) draw((now - last) / 1000);
+    requestAnimationFrame(loop);
+  })(last);
+})();
+</script>
+
+<details class="nb-details" style="margin-top: 1.5rem;">
+  <summary><i class="fas fa-magnifying-glass c-amber" style="margin-right: 0.45rem;"></i> Pourquoi Schopenhauer parle-t-il de « jouets aveugles » ?</summary>
+  <div class="nb-details-content">
+    <p>Parce que l'individu croit choisir par goût personnel, affinité spirituelle ou libre arbitre, alors qu'il obéit inconsciemment aux intérêts biologiques de l'espèce. La conscience croit décider, mais elle ne fait que rationaliser après coup une impulsion dictée par le vouloir-vivre.</p>
+  </div>
+</details>

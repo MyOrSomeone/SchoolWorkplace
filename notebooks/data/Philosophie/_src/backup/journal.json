@@ -1,0 +1,19 @@
+{
+  "notes": [
+    {
+      "id": "nda3afb",
+      "text": "Chapitre 04-l-inconscience (« L'Inconscience ») : palette principale emerald, shaders utilisés aurora et blobs. Parties créées : p01-i-les-origines-philosoph (niv1, visuel schopenhauer-surface-profondeurs), p02-i-b-la-volonte-le-vouloi (niv2, interactif wedekind-tshirt-vouloir-vivre), p03-ii-la-theorie-freudienne (niv1, visuel freud-premiere-topique). La suite logique portera sur le développement de la théorie freudienne (II).",
+      "by": "ia",
+      "chapter": "04-l-inconscience",
+      "at": "2026-11-27T18:51:21"
+    },
+    {
+      "id": "n0418b4",
+      "text": "Chapitre 04-l-inconscience : ajout de p04 (II. B. De la talking cure à la 2e topique freudienne (1920)) couvrant src016 (Anna O. / talking cure, 1920 deuxième topique, Ça inné ICS [Libido, Éros, Thanatos] -> principe du plaisir vs Surmoi acquis CS & ICS [interdits -> frustration] + Idéal du Moi). Schéma SVG inline ajouté + interactif freud-deuxieme-topique-conflit demandé.",
+      "by": "ia",
+      "chapter": "04-l-inconscience",
+      "at": "2026-11-27T18:52:54"
+    }
+  ],
+  "todo": []
+}

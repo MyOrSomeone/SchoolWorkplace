@@ -1,0 +1,123 @@
+<section class="section-hero hero-sky">
+  <div class="nb-shader-bg" data-preset="sunrise" data-palette="sky" data-intensity="0.4"></div>
+  <div class="hero-head">
+    <div class="icon-hero"><i class="fas fa-couch"></i></div>
+    <div>
+      <span class="hero-eyebrow">II. e — Cinquième leçon sur la psychanalyse</span>
+      <h2>La cure analytique : prise de conscience et transfert</h2>
+    </div>
+  </div>
+  <p class="subtitle">Comment le travail thérapeutique surmonte les résistances, mobilise le transfert et renforce le Moi pour guérir le symptôme névrotique.</p>
+</section>
+
+<div class="nb-box theoreme" style="margin-bottom: 1.75rem;">
+  <span class="nb-box-title"><i class="fas fa-bullseye c-blue"></i> Le double objectif de la cure analytique</span>
+  <p>Un symptôme névrotique disparaît lorsque son origine refoulée (désir, traumatisme) devient consciente en perçant le barrage de la censure. La cure poursuit donc deux tâches complémentaires : <strong>surmonter les résistances</strong> pour amener le refoulé à la conscience, et <strong>renforcer le Moi</strong> pour qu'il puisse supporter cette nouvelle lucidité.</p>
+</div>
+
+<div class="nb-grid" style="margin-bottom: 1.75rem;">
+  <div class="tint-sky">
+    <div class="ico-badge"><i class="fas fa-comment-medical"></i></div>
+    <h4 class="ink">1. La prise de conscience &amp; le déterminisme psychique</h4>
+    <p>Dans des séances régulières et fréquentes (45 minutes), le patient suit deux consignes :</p>
+    <ul style="margin:0.5rem 0 0 1.1rem;">
+      <li><strong>La <span class="def-term" data-term="libre-association" data-def="Règle fondamentale de la cure : laisser son esprit vagabonder librement en disant tout ce qui vient à l'esprit, sans aucune censure volontaire.">libre association</span> :</strong> laisser son esprit vagabonder librement.</li>
+      <li><strong>L'absence de censure volontaire :</strong> tout dire, surtout ce qu'on serait tenté de taire.</li>
+    </ul>
+    <p style="margin-top:0.6rem;">Cette méthode repose sur le <span class="def-term" data-term="determinisme-psychique" data-def="Postulat psychanalytique selon lequel aucune idée ne surgit par hasard : nos associations expriment des liens profonds et inconscients.">déterminisme psychique</span> : les idées sont liées de façon non-arbitraire. L'analyste adopte une <strong>écoute flottante</strong> et repère les récurrences, associations et dissimulations, car l'essentiel du décryptage vient du patient lui-même.</p>
+  </div>
+
+  <div class="tint-amber">
+    <div class="ico-badge"><i class="fas fa-shield"></i></div>
+    <h4 class="ink">2. La résistance, le transfert et le contre-transfert</h4>
+    <p>En approchant du noyau traumatique, la <strong>résistance</strong> redouble (déni de progrès, oubli de rendez-vous). Parallèlement apparaît le <span class="def-term" data-term="transfert" data-def="Concentration de l'affectivité du patient (amour ou haine) sur la personne du thérapeute, rejouant les situations infantiles au cœur de la cure.">transfert</span> : le patient concentre son affectivité sur le thérapeute (transfert <strong>positif</strong> d'attachement, suivi souvent d'un transfert <strong>négatif</strong> de haine).</p>
+    <p style="margin-top:0.6rem;">Cette <strong>névrose de transfert</strong> permet de revivre les conflits infantiles sans être désarmé comme un enfant. Le thérapeute doit garder une <strong>neutralité et une distance bienveillante</strong> (éviter le piège de devenir un « gourou »), maîtriser son <strong>contre-transfert</strong> grâce à sa propre <em>analyse didactique</em> et à la <em>supervision</em>.</p>
+  </div>
+</div>
+
+<!-- SIMULATEUR INTERACTIF 2D : SUR LE DIVAN -->
+<div id="nbx-cure-divan" style="margin:1.75rem 0;padding:1.2rem;border:1px solid var(--nb-border);border-radius:1rem;background:var(--nb-bg-card);color:var(--nb-text);">
+  <div style="font-weight:800;color:var(--nb-gold-ink);margin-bottom:.35rem;"><i class="fas fa-couch"></i> Parcours interactif 2D : « Sur le divan », les 5 étapes de la cure</div>
+  <p style="font-size:.85rem;color:var(--nb-text-muted);margin:0 0 .9rem;">Suivez l'évolution de la résistance, du transfert et de la force du Moi du premier rendez-vous jusqu'à la guérison du symptôme.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem;" id="cu-btns">
+    <button type="button" class="cu-b on" data-i="0">1. Libre association</button>
+    <button type="button" class="cu-b" data-i="1">2. Montée de la résistance</button>
+    <button type="button" class="cu-b" data-i="2">3. Transfert &amp; Neutralité</button>
+    <button type="button" class="cu-b" data-i="3">4. Prise de conscience</button>
+    <button type="button" class="cu-b" data-i="4">5. Renforcement du Moi</button>
+  </div>
+  <canvas id="cu-cv" style="width:100%;height:220px;display:block;border-radius:12px;background:rgba(127,127,127,0.07);"></canvas>
+  <div id="cu-info" style="margin-top:.8rem;padding:.9rem 1rem;border-radius:.85rem;border:1px solid var(--nb-border);background:var(--nb-gold-soft);"></div>
+</div>
+
+<style>
+  #nbx-cure-divan .cu-b { cursor:pointer; padding:.42rem .82rem; border-radius:999px; border:1px solid var(--nb-border); background:transparent; color:var(--nb-text); font:inherit; font-size:.8rem; font-weight:700; }
+  #nbx-cure-divan .cu-b.on { background:#0284c7; border-color:#0284c7; color:#fff; }
+</style>
+<script>
+(function(){
+  var r = document.getElementById("nbx-cure-divan");
+  if (!r || r.dataset.on) return;
+  r.dataset.on = "1";
+  var idx = 0, cv = r.querySelector("#cu-cv"), vis = true;
+  var steps = [
+    { res: 40, tr: 15, moi: 35, t: "1. Cadre régulier & Libre association", d: "Séances de 45 min. Le patient dit tout sans censure volontaire ; l'analyste pratique une écoute flottante guidée par le déterminisme psychique." },
+    { res: 90, tr: 35, moi: 40, t: "2. La résistance au plus près de l'essentiel", d: "Plus la parole approche du traumatisme refoulé, plus la résistance se raidit (oublis de rendez-vous, silences, déni de progression)." },
+    { res: 65, tr: 92, moi: 55, t: "3. Névrose de transfert & neutralité bienveillante", d: "Le patient projette son affectivité (amour ou haine) sur l'analyste comme sur un parent. L'analyste reste neutre et contrôle son contre-transfert." },
+    { res: 25, tr: 55, moi: 80, t: "4. Percée de la censure & prise de conscience", d: "Le patient décrypte lui-même le lien profond entre son symptôme et son histoire refoulée : le symptôme perd sa raison d'être." },
+    { res: 10, tr: 20, moi: 95, t: "5. Moi renforcé & dissolution du symptôme", d: "Le Moi supporte la lucidité nouvelle sans devoir recourir au refoulement névrotique répétitif." }
+  ];
+  function upd(){
+    var s = steps[idx];
+    r.querySelector("#cu-info").innerHTML = '<strong>' + s.t + '</strong><p style="margin:.35rem 0 0;font-size:.9rem;">' + s.d + '</p>';
+  }
+  r.querySelectorAll(".cu-b").forEach(function(b){
+    b.addEventListener("click", function(){
+      idx = +b.dataset.i;
+      r.querySelectorAll(".cu-b").forEach(function(x){ x.classList.toggle("on", x === b); });
+      upd();
+    });
+  });
+  function draw(t){
+    var d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, cv.clientWidth || 620), h = 220;
+    if (cv.width !== Math.round(w*d) || cv.height !== Math.round(h*d)) { cv.width = Math.round(w*d); cv.height = Math.round(h*d); }
+    var g = cv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
+    var cs = getComputedStyle(r), tx = cs.getPropertyValue("--nb-text").trim() || "#222", bd = cs.getPropertyValue("--nb-border").trim() || "#ccc";
+    var s = steps[idx];
+
+    // Patient (gauche) & Analyste (droite)
+    var px = w * 0.22, ax = w * 0.78, cy = 85;
+    g.beginPath(); g.arc(px, cy, 26, 0, Math.PI * 2); g.fillStyle = "#0ea5e9"; g.fill();
+    g.fillStyle = "#fff"; g.font = "bold 12px sans-serif"; g.textAlign = "center"; g.fillText("Patient", px, cy + 4);
+
+    g.beginPath(); g.arc(ax, cy, 26, 0, Math.PI * 2); g.fillStyle = "#8b5cf6"; g.fill();
+    g.fillStyle = "#fff"; g.fillText("Analyste", ax, cy + 4);
+
+    // Arc de transfert / parole
+    g.strokeStyle = idx === 2 ? "#f59e0b" : "#10b981";
+    g.lineWidth = 2 + (s.tr / 25);
+    g.beginPath(); g.moveTo(px + 28, cy - 10); g.quadraticCurveTo(w * 0.5, 18 + Math.sin(t * 2) * 5, ax - 28, cy - 10); g.stroke();
+    g.fillStyle = tx; g.font = "11px sans-serif";
+    g.fillText(idx === 2 ? "Projection du transfert" : "Parole & écoute flottante", w * 0.5, 36);
+
+    // 3 jauges en bas
+    var bars = [
+      { lbl: "Résistance", v: s.res, col: "#ef4444" },
+      { lbl: "Transfert", v: s.tr, col: "#f59e0b" },
+      { lbl: "Lucidité du Moi", v: s.moi, col: "#10b981" }
+    ];
+    var bw = Math.min(180, (w - 80) / 3);
+    bars.forEach(function(b, k){
+      var bx = 24 + k * (bw + 16), by = 158;
+      g.fillStyle = tx; g.font = "bold 11.5px sans-serif"; g.textAlign = "left";
+      g.fillText(b.lbl + " (" + b.v + "%)", bx, by - 6);
+      g.strokeStyle = bd; g.lineWidth = 1.5; g.beginPath(); g.roundRect(bx, by, bw, 14, 7); g.stroke();
+      g.fillStyle = b.col; g.beginPath(); g.roundRect(bx + 2, by + 2, (bw - 4) * (b.v / 100), 10, 5); g.fill();
+    });
+  }
+  upd();
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(r);
+  var t0 = performance.now();
+  (function loop(now){ if (vis) draw((now - t0)/1000); requestAnimationFrame(loop); })(t0);
+})();
+</script>
