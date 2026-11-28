@@ -1,208 +1,355 @@
-<section class="section-hero hero-emerald">
-  <div class="nb-shader-bg" data-preset="ripples" data-palette="emerald" data-intensity="0.42"></div>
-  <div class="hero-head">
-    <div class="icon-hero"><i class="fas fa-dna"></i></div>
-    <div>
-      <span class="hero-eyebrow">I. B — Schopenhauer &amp; Nature</span>
-      <h2>La Volonté, le vouloir-vivre et la Nature</h2>
-    </div>
+<header class="inc-part-header">
+  <div>
+    <span class="inc-kicker"><i class="fas fa-dna"></i> I. B — Schopenhauer &amp; Nature</span>
+    <h2>La Volonté, le vouloir-vivre et la Nature</h2>
   </div>
-  <p class="subtitle">Sommes-nous vraiment libres dans nos désirs, ou sommes-nous les jouets aveugles d'une force naturelle qui vise la perpétuation de l'espèce ?</p>
-</section>
+  <p>L'expérience des T-shirts (3 jours) de Claus Wedekind : comment le vouloir-vivre oriente nos désirs à l'insu de notre conscience.</p>
+</header>
 
-<div class="tint-emerald" style="margin-bottom: 1.75rem;">
-  <div class="ico-badge"><i class="fas fa-dna"></i></div>
-  <h4 class="ink">Le noyau de chaque vivant : la Volonté</h4>
-  <p>Chez Schopenhauer, le cœur de tout être vivant est animé par la <strong>Volonté</strong> en lui : une <strong>puissance aveugle</strong> qui a pour seul et unique objectif la <strong>perpétuation de l'espèce</strong>.</p>
-</div>
-
-<div class="nb-grid" style="margin-bottom: 1.75rem;">
-  <div class="tint-amber">
-    <div class="ico-badge"><i class="fas fa-gears"></i></div>
-    <h4 class="ink">Un <span class="def-term" data-term="vouloir-vivre" data-def="Chez Schopenhauer, puissance dynamique et aveugle présente en chaque vivant, orientée vers la seule perpétuation de l'espèce.">vouloir-vivre</span> dynamique</h4>
-    <p>Ce vouloir-vivre agit en permanence dans l'ombre : il <strong>dirige toutes nos actions et nos désirs</strong> sans que nous en ayons conscience.</p>
-  </div>
-  <div class="tint-rose">
-    <div class="ico-badge"><i class="fas fa-masks-theater"></i></div>
-    <h4 class="ink">L'illusion de la liberté</h4>
-    <p>Nous sommes les <strong>jouets aveugles</strong> de cette force naturelle. Si nous croyons être libres dans nos actes ou nos désirs, c'est toujours une <strong>illusion</strong>.</p>
-  </div>
-</div>
-
-<div class="nb-box exemple" style="margin: 1.75rem 0;">
-  <span class="nb-box-title"><i class="fas fa-shirt" style="margin-right: 0.4rem;"></i> L'expérience de Claus Wedekind : les T-shirts portés 3 jours</span>
-  <p>Certaines expériences de psychologie semblent confirmer cette puissance naturelle à l'œuvre en nous, jusque dans nos choix sentimentaux.</p>
-  <div class="nb-grid" style="margin-top: 1rem;">
-    <div class="list-item-fun">
-      <i class="fas fa-shirt list-item-icon c-emerald"></i>
+<div class="inc-split" id="nbx-wedekind-tshirt-vouloir-vivre">
+  <!-- SCENE 2D ANIMEE HAUTE DEFINITION -->
+  <div class="inc-stage-box" style="background: radial-gradient(circle at 22% 20%, #102a2e 0%, #07111e 80%);">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(5,12,22,0.7);">
       <div>
-        <strong>1. Le protocole des 3 jours</strong>
-        <p>Un échange de T-shirts est organisé : des hommes portent un même T-shirt pendant <strong>3 jours</strong> afin qu'il s'imprègne de leur odeur corporelle naturelle.</p>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#34d399;">Expérience animée · Claus Wedekind (1995)</div>
+        <div id="wed-stage-title" style="font-size:14px;font-weight:800;color:#f8fafc;">Phase 1 : Le protocole des 3 jours</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="wed-tabs">
+        <button type="button" class="nbx-tab on" data-p="0">Opposé (90 %)</button>
+        <button type="button" class="nbx-tab" data-p="1">Proche (40 %)</button>
+        <button type="button" class="nbx-tab" data-p="2">Identique (15 %)</button>
       </div>
     </div>
-    <div class="list-item-fun">
-      <i class="fas fa-shield-virus list-item-icon c-teal"></i>
-      <div>
-        <strong>2. Odeur et système immunitaire</strong>
-        <p>Les femmes préfèrent spontanément l'odeur corporelle des individus dont le <strong>système immunitaire est opposé</strong> au leur (favorisant la diversité biologique et la résistance de la descendance).</p>
-      </div>
-    </div>
-  </div>
-  <p style="margin-top: 1rem;"><strong>Portée philosophique :</strong> nos choix amoureux ne sont pas purement libres ni purement spirituels ; ils sont avant tout poussés par la <strong>nature</strong> et l'expression en nous du <strong>vouloir-vivre naturel</strong>.</p>
-</div>
 
-<!-- SIMULATEUR 2D DIRECTEMENT VISIBLE (sorti du details) -->
-<div class="nbx nb-interactive" id="nbx-wedekind-tshirt-vouloir-vivre" style="margin:1.75rem 0;padding:1.15rem;border:1px solid var(--nb-border);border-radius:1rem;background:var(--nb-bg-card);color:var(--nb-text);">
-  <div style="display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--nb-gold-ink);font-size:1rem;margin-bottom:.35rem;">
-    <i class="fas fa-flask"></i>
-    <span>Laboratoire 2D : l'expérience des T-shirts (3 jours) de Claus Wedekind</span>
-  </div>
-  <p style="color:var(--nb-text-muted);font-size:.86rem;margin:0 0 .85rem;">Comparez trois profils immunitaires pour observer comment le vouloir-vivre oriente l'attirance olfactive à l'insu de la conscience.</p>
-  <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.85rem;" id="wed-tabs">
-    <button type="button" class="nbx-tab on" data-p="0">Système immunitaire opposé</button>
-    <button type="button" class="nbx-tab" data-p="1">Système immunitaire proche</button>
-    <button type="button" class="nbx-tab" data-p="2">Système immunitaire quasi identique</button>
-  </div>
-  <canvas id="wed-cv" style="width:100%;height:260px;display:block;border-radius:12px;background:rgba(127,127,127,0.07);"></canvas>
-  <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.85rem 0;" id="wed-read"></div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;margin-top:.6rem;">
-    <div style="border:1px solid var(--nb-border);border-radius:.75rem;padding:.75rem 1rem;background:var(--nb-gold-soft);">
-      <strong>Ce que la conscience croit (Illusion)</strong>
-      <p id="wed-ill" style="margin:.35rem 0 0;font-size:.88rem;color:var(--nb-text-muted);"></p>
+    <canvas id="wed-cv" style="width:100%;height:440px;display:block;"></canvas>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:rgba(5,12,22,0.8);" id="wed-phases">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button type="button" class="wed-ph on" data-ph="0">1. Port 3 jours</button>
+        <button type="button" class="wed-ph" data-ph="1">2. Odeur &amp; Instinct</button>
+        <button type="button" class="wed-ph" data-ph="2">3. Diversité immunitaire</button>
+        <button type="button" class="wed-ph" data-ph="3">4. Illusion de liberté</button>
+      </div>
+      <button type="button" id="wed-auto" style="cursor:pointer;padding:5px 11px;border-radius:999px;border:1px solid #10b981;background:#10b981;color:#052e22;font:inherit;font-size:12px;font-weight:800;">
+        <i class="fas fa-pause" style="margin-right:4px;"></i> Lecture auto
+      </button>
     </div>
-    <div style="border:1px solid #10b981;border-radius:.75rem;padding:.75rem 1rem;background:rgba(16,185,129,0.09);">
-      <strong>Ce qui agit en profondeur (Schopenhauer)</strong>
-      <p id="wed-real" style="margin:.35rem 0 0;font-size:.88rem;"></p>
+  </div>
+
+  <!-- EXPLICATION OUVERTE SYNCHRONISEE SUR LE COTE -->
+  <div class="inc-side-notes">
+    <div class="inc-note highlight">
+      <h4><i class="fas fa-dna c-emerald"></i> Le cœur de tout vivant : la Volonté</h4>
+      <p>Chez Schopenhauer, la <strong>Volonté</strong> (<span class="def-term" data-term="vouloir-vivre" data-def="Chez Schopenhauer, puissance dynamique et aveugle présente en chaque vivant, orientée vers la seule perpétuation de l'espèce.">vouloir-vivre</span>) est une <strong>puissance aveugle</strong> dont l'unique but est la <strong>perpétuation de l'espèce</strong>. Elle dirige nos actes et nos désirs dans l'ombre.</p>
+    </div>
+
+    <div class="inc-note" id="wed-phase-box" style="border-left-color: #10b981;">
+      <h4 id="wed-ph-h"><i class="fas fa-shirt c-emerald"></i> 1. Des hommes portent un T-shirt 3 jours</h4>
+      <p id="wed-ph-p"></p>
+    </div>
+
+    <div class="inc-note">
+      <h4><i class="fas fa-flask c-blue"></i> Profil sélectionné : <span id="wed-prof-lbl" style="color:var(--nb-gold);">Opposé</span></h4>
+      <p id="wed-real"></p>
+      <p style="margin-top:0.5rem;padding-top:0.45rem;border-top:1px dashed var(--inc-divider);font-style:italic;" id="wed-ill"></p>
+    </div>
+
+    <div class="inc-note">
+      <h4><i class="fas fa-masks-theater c-rose"></i> Conclusion : des « jouets aveugles »</h4>
+      <p>Nos choix sentimentaux ne sont ni purement libres ni purement spirituels : croire décider librement est une <strong>illusion</strong> qui rationalise l'impulsion biologique du vouloir-vivre.</p>
     </div>
   </div>
 </div>
 
 <style>
-  #nbx-wedekind-tshirt-vouloir-vivre .nbx-tab {
-    cursor:pointer; border:1px solid var(--nb-border); color:var(--nb-text); background:transparent;
-    border-radius:999px; padding:.45rem .9rem; font:inherit; font-weight:700; font-size:.82rem; transition:all .15s;
+  #nbx-wedekind-tshirt-vouloir-vivre .nbx-tab,
+  #nbx-wedekind-tshirt-vouloir-vivre .wed-ph {
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #e2e8f0;
+    background: transparent;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 11.5px;
+    transition: all 0.16s ease;
+    white-space: nowrap;
   }
   #nbx-wedekind-tshirt-vouloir-vivre .nbx-tab.on {
-    background:#10b981; border-color:#10b981; color:#fff;
+    background: #10b981;
+    border-color: #10b981;
+    color: #052e22;
+  }
+  #nbx-wedekind-tshirt-vouloir-vivre .wed-ph.on {
+    background: #38bdf8;
+    border-color: #38bdf8;
+    color: #082f49;
   }
 </style>
 
 <script>
-(function(){
+(function () {
   var root = document.getElementById("nbx-wedekind-tshirt-vouloir-vivre");
   if (!root || root.dataset.on) return;
   root.dataset.on = "1";
-  var P = [
+
+  var PROFILES = [
     {
-      lbl: "Système immunitaire opposé",
-      att: 90, col: "#10b981", odeur: "Très agréable / attirante",
-      bio: "Diversité génétique maximale pour la descendance",
-      ill: "« J'aime spontanément cette personne, c'est un choix libre, pur et spirituel. »",
-      real: "Le vouloir-vivre naturel oriente inconsciemment votre désir vers une complémentarité immunitaire pour perpétuer une espèce plus résistante."
+      lbl: "Système immunitaire opposé (90 %)",
+      short: "Opposé",
+      att: 90,
+      col: "#10b981",
+      glow: "rgba(16, 185, 129, 0.36)",
+      ill: "Illusion consciente : « J'aime cette odeur spontanément, c'est une affinité libre et spirituelle. »",
+      real: "Les molécules signalent une forte complémentarité immunitaire (HLA opposés) : le vouloir-vivre maximise la résistance biologique de la descendance."
     },
     {
-      lbl: "Système immunitaire proche",
-      att: 40, col: "#d97706", odeur: "Neutre ou peu marquée",
-      bio: "Faible intérêt biologique pour la variété immunitaire",
-      ill: "« Je ne ressens pas d'affinité particulière, c'est simplement une question de goût personnel. »",
-      real: "Le vouloir-vivre n'y trouve pas d'avantage reproductif net : l'attirance reste faible."
+      lbl: "Système immunitaire proche (40 %)",
+      short: "Proche",
+      att: 40,
+      col: "#f59e0b",
+      glow: "rgba(245, 158, 11, 0.3)",
+      ill: "Illusion consciente : « Je ne ressens rien de particulier, c'est juste une affaire de goût personnel. »",
+      real: "Complémentarité génétique faible : le vouloir-vivre ne déclenche qu'une attirance tiède, sans avantage fort pour l'espèce."
     },
     {
-      lbl: "Système immunitaire quasi identique",
-      att: 15, col: "#e11d48", odeur: "Désagréable / repoussante",
-      bio: "Évitement naturel de la proximité génétique (consanguinité)",
-      ill: "« Cette odeur me déplaît sans raison, c'est mon jugement esthétique conscient. »",
-      real: "Le vouloir-vivre déclenche un rejet instinctif pour protéger la vitalité biologique de la descendance."
+      lbl: "Système immunitaire quasi identique (15 %)",
+      short: "Identique",
+      att: 15,
+      col: "#f43f5e",
+      glow: "rgba(244, 63, 94, 0.34)",
+      ill: "Illusion consciente : « Cette odeur m'indispose par simple préférence personnelle. »",
+      real: "Proximité immunitaire élevée : le vouloir-vivre déclenche un rejet instinctif pour éviter l'appauvrissement génétique."
     }
   ];
-  var sel = 0, cv = root.querySelector("#wed-cv"), vis = true;
-  root.querySelectorAll("#wed-tabs button").forEach(function(b){
-    b.addEventListener("click", function(){
-      sel = +b.dataset.p;
-      root.querySelectorAll("#wed-tabs button").forEach(function(x){ x.classList.toggle("on", x === b); });
-      updateText();
-    });
-  });
-  function updateText(){
-    var p = P[sel];
-    root.querySelector("#wed-read").innerHTML =
-      '<span style="border:1px solid var(--nb-border);border-radius:10px;padding:.25rem .65rem;font-size:.82rem;">Odeur perçue : <b>' + p.odeur + '</b></span>' +
-      '<span style="border:1px solid var(--nb-border);border-radius:10px;padding:.25rem .65rem;font-size:.82rem;">Attirance mesurée : <b>' + p.att + ' %</b></span>' +
-      '<span style="border:1px solid var(--nb-border);border-radius:10px;padding:.25rem .65rem;font-size:.82rem;">Enjeu biologique : <b>' + p.bio + '</b></span>';
-    root.querySelector("#wed-ill").textContent = p.ill;
-    root.querySelector("#wed-real").textContent = p.real;
+
+  var PHASES = [
+    { h: "1. Des hommes portent un T-shirt 3 jours", p: "Pendant 72 h, chaque T-shirt s'imprègne de l'odeur corporelle naturelle de son porteur — porteuse d'informations sur son système immunitaire." },
+    { h: "2. Des femmes sentent les T-shirts à l'aveugle", p: "Sans voir les hommes ni connaître les profils, elles choisissent l'odeur la plus attirante : l'instinct olfactif agit avant toute réflexion consciente." },
+    { h: "3. L'inconscient sélectionne la complémentarité", p: "Statistiquement, c'est presque toujours le profil immunitaire le plus opposé qui est choisi — optimisant la santé de l'espèce." },
+    { h: "4. L'illusion de la conscience libre", p: "La conscience arrive après coup et rationalise cette impulsion biologique en croyant à un choix purement libre ou spirituel." }
+  ];
+
+  var profIdx = 0, phIdx = 0, autoPlay = true, autoTimer = 0, vis = true;
+  var cv = document.getElementById("wed-cv");
+  var phBtns = root.querySelectorAll(".wed-ph");
+  var tabBtns = root.querySelectorAll(".nbx-tab");
+  var autoBtn = document.getElementById("wed-auto");
+
+  function syncUI() {
+    var pr = PROFILES[profIdx], ph = PHASES[phIdx];
+    document.getElementById("wed-stage-title").textContent = "Phase " + (phIdx + 1) + " : " + ph.h.replace(/^\d+\.\s*/, "");
+    document.getElementById("wed-ph-h").innerHTML = '<i class="fas fa-shirt c-emerald"></i> ' + ph.h;
+    document.getElementById("wed-ph-p").textContent = ph.p;
+    document.getElementById("wed-prof-lbl").textContent = pr.lbl;
+    document.getElementById("wed-prof-lbl").style.color = pr.col;
+    document.getElementById("wed-real").textContent = pr.real;
+    document.getElementById("wed-ill").textContent = pr.ill;
+    phBtns.forEach(function (b, i) { b.classList.toggle("on", i === phIdx); });
+    tabBtns.forEach(function (b, i) { b.classList.toggle("on", i === profIdx); });
   }
-  function draw(t){
-    var d = Math.min(window.devicePixelRatio || 1, 2);
-    var w = Math.max(280, cv.clientWidth || 620), h = 260;
-    if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) {
-      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
-    }
-    var g = cv.getContext("2d");
-    g.setTransform(d, 0, 0, d, 0, 0);
-    g.clearRect(0, 0, w, h);
-    var cs = getComputedStyle(root);
-    var txCol = cs.getPropertyValue("--nb-text").trim() || "#222";
-    var muCol = cs.getPropertyValue("--nb-text-muted").trim() || "#666";
-    var cardCol = cs.getPropertyValue("--nb-bg-card").trim() || "#fff";
-    var bdCol = cs.getPropertyValue("--nb-border").trim() || "#ccc";
-    var p = P[sel];
 
-    // T-shirt
-    var tx = w * 0.2, ty = h * 0.48, sc = Math.min(w, h) * 0.27;
-    g.save(); g.translate(tx, ty);
-    g.beginPath();
-    g.moveTo(-sc * 0.5, -sc * 0.7); g.lineTo(-sc * 0.85, -sc * 0.28); g.lineTo(-sc * 0.62, sc * 0.12); g.lineTo(-sc * 0.42, sc * 0.12);
-    g.lineTo(-sc * 0.42, sc * 0.72); g.lineTo(sc * 0.42, sc * 0.72); g.lineTo(sc * 0.42, sc * 0.12); g.lineTo(sc * 0.62, sc * 0.12);
-    g.lineTo(sc * 0.85, -sc * 0.28); g.lineTo(sc * 0.5, -sc * 0.7); g.closePath();
-    g.fillStyle = cardCol; g.fill(); g.strokeStyle = p.col; g.lineWidth = 2.5; g.stroke();
-    g.beginPath(); g.arc(0, 0, sc * 0.24, 0, Math.PI * 2); g.fillStyle = p.col; g.fill();
-    g.fillStyle = "#fff"; g.font = "bold " + Math.round(sc * 0.24) + "px sans-serif";
-    g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("3j", 0, 1);
-    g.restore();
-    g.fillStyle = muCol; g.font = "12px sans-serif"; g.textAlign = "center";
-    g.fillText("T-shirt porté 3 jours", tx, h - 14);
+  tabBtns.forEach(function (b) { b.addEventListener("click", function () { profIdx = +b.dataset.p; syncUI(); }); });
+  phBtns.forEach(function (b) { b.addEventListener("click", function () { autoPlay = false; updateAutoBtn(); phIdx = +b.dataset.ph; syncUI(); }); });
 
-    // Molécules & ondes olfactives
-    var wx = tx + sc * 0.75;
-    for (var i = 0; i < 5; i++) {
-      var r = sc * 0.45 + ((t * 46 + i * 24) % 120);
-      var alpha = Math.max(0, 0.8 - r / 145);
-      if (alpha < 0.04) continue;
-      g.beginPath(); g.arc(wx, ty, r, -0.52, 0.52);
-      g.strokeStyle = p.col; g.globalAlpha = alpha; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1;
-    }
-
-    // Jauge d'attirance
-    var gx = w * 0.74, gy = h * 0.16, gh = h * 0.64, gw = 32;
-    g.fillStyle = cardCol; g.strokeStyle = bdCol; g.lineWidth = 2;
-    g.beginPath(); g.roundRect(gx, gy, gw, gh, 14); g.fill(); g.stroke();
-    var fillH = (gh - 6) * (p.att / 100);
-    g.beginPath(); g.roundRect(gx + 3, gy + gh - 3 - fillH, gw - 6, fillH, 11); g.fillStyle = p.col; g.fill();
-    g.fillStyle = txCol; g.font = "bold 13px sans-serif"; g.textAlign = "center";
-    g.fillText("Attirance", gx + gw / 2, gy - 10);
-    g.fillStyle = p.col; g.font = "bold 16px sans-serif";
-    g.fillText(p.att + " %", gx + gw / 2, gy + gh + 22);
-    g.fillStyle = muCol; g.font = "11px sans-serif"; g.textAlign = "left";
-    g.fillText("100 %", gx + gw + 8, gy + 10);
-    g.fillText("50 %", gx + gw + 8, gy + gh / 2 + 4);
-    g.fillText("0 %", gx + gw + 8, gy + gh);
+  function updateAutoBtn() {
+    autoBtn.style.background = autoPlay ? "#10b981" : "transparent";
+    autoBtn.style.color = autoPlay ? "#052e22" : "#6ee7b7";
+    autoBtn.innerHTML = autoPlay ? '<i class="fas fa-pause" style="margin-right:4px;"></i> Lecture auto' : '<i class="fas fa-play" style="margin-right:4px;"></i> Lecture auto';
   }
-  updateText();
+  autoBtn.addEventListener("click", function () { autoPlay = !autoPlay; autoTimer = 0; updateAutoBtn(); });
+  syncUI();
+
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(root);
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.05 }).observe(root);
   }
-  var last = performance.now();
-  (function loop(now){
-    if (vis) draw((now - last) / 1000);
-    requestAnimationFrame(loop);
-  })(last);
+
+  var particles = [];
+  for (var i = 0; i < 84; i++) particles.push({ p: (i * 0.0119) % 1, lane: (i % 7) - 3, sz: 2 + (i % 3) * 1.1, sp: 0.22 + (i % 5) * 0.045 });
+
+  function drawTShirt(g, cx, cy, sway, scale, col, active, tag, sub) {
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(sway);
+    g.scale(scale, scale);
+
+    // Cintre métallique fin
+    g.strokeStyle = active ? "#e2e8f0" : "rgba(148,163,184,0.45)";
+    g.lineWidth = 2;
+    g.beginPath(); g.arc(0, -48, 5, Math.PI, 0); g.stroke();
+    g.beginPath(); g.moveTo(0, -43); g.lineTo(-22, -31); g.lineTo(22, -31); g.closePath(); g.stroke();
+
+    if (active) {
+      var halo = g.createRadialGradient(0, 0, 8, 0, 0, 58);
+      halo.addColorStop(0, col + "44");
+      halo.addColorStop(1, "transparent");
+      g.fillStyle = halo;
+      g.beginPath(); g.arc(0, 0, 58, 0, Math.PI * 2); g.fill();
+    }
+
+    // Silhouette de T-shirt sculptée
+    g.beginPath();
+    g.moveTo(-14, -30);
+    g.quadraticCurveTo(0, -22, 14, -30);
+    g.lineTo(36, -18);
+    g.lineTo(44, 4);
+    g.lineTo(26, 10);
+    g.lineTo(24, 38);
+    g.lineTo(-24, 38);
+    g.lineTo(-26, 10);
+    g.lineTo(-44, 4);
+    g.lineTo(-36, -18);
+    g.closePath();
+
+    var grad = g.createLinearGradient(-24, -30, 24, 38);
+    grad.addColorStop(0, active ? "rgba(30, 41, 59, 0.96)" : "rgba(15, 23, 42, 0.84)");
+    grad.addColorStop(1, active ? "rgba(15, 23, 42, 0.96)" : "rgba(9, 15, 28, 0.84)");
+    g.fillStyle = grad;
+    g.fill();
+    g.strokeStyle = active ? col : "rgba(148, 163, 184, 0.35)";
+    g.lineWidth = active ? 2.4 : 1.3;
+    g.stroke();
+
+    // Plis de tissu subtils
+    g.strokeStyle = active ? col + "55" : "rgba(148,163,184,0.14)";
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(-10, -14); g.quadraticCurveTo(-6, 8, -11, 32); g.stroke();
+    g.beginPath(); g.moveTo(10, -14); g.quadraticCurveTo(6, 8, 11, 32); g.stroke();
+
+    g.fillStyle = active ? "#f8fafc" : "#94a3b8";
+    g.font = "800 10.5px sans-serif";
+    g.textAlign = "center";
+    g.fillText(tag, 0, 5);
+    g.restore();
+
+    g.fillStyle = active ? "#f8fafc" : "#64748b";
+    g.font = (active ? "800 " : "600 ") + "11px sans-serif";
+    g.textAlign = "center";
+    g.fillText(sub, cx, cy + 54);
+  }
+
+  function fitText(g, txt, cx, y, maxW) {
+    g.fillText(txt, cx, y, maxW);
+  }
+
+  var lastMs = performance.now();
+  function draw(now) {
+    var dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+    lastMs = now;
+    if (autoPlay && vis) {
+      autoTimer += dt;
+      if (autoTimer > 4.2) { autoTimer = 0; phIdx = (phIdx + 1) % PHASES.length; syncUI(); }
+    }
+    if (vis) {
+      var t = now * 0.001;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.max(320, cv.clientWidth || 680), h = 440;
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      }
+      var g = cv.getContext("2d");
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, w, h);
+
+      var pr = PROFILES[profIdx];
+      var col1X = Math.max(76, w * 0.16);
+      var col2X = Math.min(w - 132, w * 0.75);
+      var boxW = Math.min(230, Math.max(180, w * 0.34));
+      var ys = [92, 224, 356];
+
+      // 3 T-shirts suspendus à gauche
+      PROFILES.forEach(function (p, idx) {
+        var on = idx === profIdx;
+        var sway = Math.sin(t * (1.2 + idx * 0.25) + idx) * (on ? 0.05 : 0.025);
+        var tag = on && phIdx === 0 ? "Jour " + (1 + Math.floor((t * 0.7) % 3)) + "/3" : "HLA-" + (idx + 1);
+        drawTShirt(g, col1X, ys[idx], sway, on ? 1.06 : 0.85, p.col, on, tag, p.short);
+      });
+
+      var srcY = ys[profIdx];
+      var unconsciousY = 318;
+      var consciousY = 122;
+
+      // Flux de molécules vers le Vouloir-vivre (en bas à droite)
+      var flowBoost = phIdx >= 1 ? 1.0 : 0.45;
+      var streamAlpha = (pr.att / 100) * 0.82 * flowBoost;
+      g.strokeStyle = pr.col;
+      g.globalAlpha = 0.2 + streamAlpha * 0.35;
+      g.lineWidth = 1.6 + (pr.att / 100) * 2.2;
+      g.beginPath();
+      g.moveTo(col1X + 46, srcY);
+      g.bezierCurveTo(w * 0.42, srcY - 14, w * 0.48, unconsciousY + 12, col2X - boxW * 0.5, unconsciousY);
+      g.stroke();
+      g.globalAlpha = 1;
+
+      particles.forEach(function (pt) {
+        var prog = (pt.p + t * pt.sp * (0.65 + pr.att / 140) * flowBoost) % 1;
+        var u = 1 - prog;
+        var sx = col1X + 46, sy = srcY;
+        var c1x = w * 0.42, c1y = srcY - 14 + pt.lane * 8;
+        var c2x = w * 0.48, c2y = unconsciousY + 14 + pt.lane * 6;
+        var ex = col2X - boxW * 0.5, ey = unconsciousY + pt.lane * 4;
+        var px = u*u*u*sx + 3*u*u*prog*c1x + 3*u*prog*prog*c2x + prog*prog*prog*ex;
+        var py = u*u*u*sy + 3*u*u*prog*c1y + 3*u*prog*prog*c2y + prog*prog*prog*ey;
+        g.beginPath();
+        g.arc(px, py, pt.sz * (0.55 + (pr.att / 100) * 0.7), 0, Math.PI * 2);
+        g.fillStyle = pr.col;
+        g.globalAlpha = Math.sin(prog * Math.PI) * (0.25 + streamAlpha * 0.8);
+        g.fill();
+      });
+      g.globalAlpha = 1;
+
+      // Liaisons montantes : l'inconscient pilote l'illusion consciente
+      for (var k = -1; k <= 1; k++) {
+        g.beginPath();
+        g.moveTo(col2X + k * 28, unconsciousY - 54);
+        g.quadraticCurveTo(col2X + k * 42 + Math.sin(t * 2 + k) * 9, (unconsciousY + consciousY) * 0.5, col2X + k * 22, consciousY + 50);
+        g.strokeStyle = phIdx === 3 ? "#fbbf24" : "rgba(125, 211, 252, 0.48)";
+        g.lineWidth = phIdx === 3 ? 2.4 : 1.5;
+        g.stroke();
+      }
+
+      // Zone Conscience (en haut à droite)
+      g.fillStyle = phIdx === 3 ? "rgba(245, 158, 11, 0.14)" : "rgba(15, 23, 42, 0.78)";
+      g.strokeStyle = phIdx === 3 ? "#fbbf24" : "rgba(148, 163, 184, 0.35)";
+      g.lineWidth = phIdx === 3 ? 2.2 : 1.3;
+      g.beginPath(); g.roundRect(col2X - boxW * 0.5, consciousY - 48, boxW, 96, 14); g.fill(); g.stroke();
+      g.fillStyle = "#fde68a"; g.font = "800 10.5px sans-serif"; g.textAlign = "center";
+      fitText(g, "CONSCIENCE (ILLUSION)", col2X, consciousY - 22, boxW - 22);
+      g.fillStyle = "#f8fafc"; g.font = "700 12.5px sans-serif";
+      fitText(g, "« C'est mon choix libre ! »", col2X, consciousY + 2, boxW - 22);
+      g.fillStyle = "#94a3b8"; g.font = "italic 11px sans-serif";
+      fitText(g, "Rationalisation après coup", col2X, consciousY + 24, boxW - 22);
+
+      // Zone Vouloir-vivre (en bas à droite)
+      var pulse = 1 + Math.sin(t * 2.8) * 0.02;
+      var rw = boxW * pulse, rh = 104 * pulse;
+      g.fillStyle = "rgba(8, 22, 34, 0.88)";
+      g.strokeStyle = pr.col;
+      g.lineWidth = 2.4;
+      g.beginPath(); g.roundRect(col2X - rw * 0.5, unconsciousY - rh * 0.5, rw, rh, 16); g.fill(); g.stroke();
+      g.fillStyle = pr.col; g.font = "800 10.5px sans-serif";
+      fitText(g, "VOULOIR-VIVRE (INCONSCIENT)", col2X, unconsciousY - 28, boxW - 22);
+      g.fillStyle = "#ffffff"; g.font = "800 28px sans-serif";
+      g.fillText(pr.att + " %", col2X, unconsciousY + 8);
+      g.fillStyle = "#cbd5e1"; g.font = "600 11px sans-serif";
+      var verdict = profIdx === 0 ? "Attirance maximale (diversité)" : profIdx === 1 ? "Attirance tiède" : "Rejet instinctif";
+      fitText(g, verdict, col2X, unconsciousY + 32, boxW - 22);
+
+      // Badge protocole en haut au centre
+      var bw = Math.min(200, w * 0.32), bx = w * 0.45 - bw * 0.5;
+      g.fillStyle = "rgba(8, 20, 38, 0.85)";
+      g.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      g.lineWidth = 1.4;
+      g.beginPath(); g.roundRect(bx, 22, bw, 46, 11); g.fill(); g.stroke();
+      g.fillStyle = "#7dd3fc"; g.font = "800 10px sans-serif";
+      fitText(g, "IMPRÉGNATION OLFACTIVE", w * 0.45, 40, bw - 16);
+      g.fillStyle = "#f8fafc"; g.font = "700 11.5px sans-serif";
+      var stTxt = phIdx === 0 ? "Jour " + (1 + Math.floor((t * 0.7) % 3)) + " / 3 · T-shirt porté" : phIdx === 1 ? "Test à l'aveugle" : phIdx === 2 ? "Signal HLA capté" : "Impulsion rationalisée";
+      fitText(g, stTxt, w * 0.45, 57, bw - 16);
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
 })();
 </script>
-
-<details class="nb-details" style="margin-top: 1.5rem;">
-  <summary><i class="fas fa-magnifying-glass c-amber" style="margin-right: 0.45rem;"></i> Pourquoi Schopenhauer parle-t-il de « jouets aveugles » ?</summary>
-  <div class="nb-details-content">
-    <p>Parce que l'individu croit choisir par goût personnel, affinité spirituelle ou libre arbitre, alors qu'il obéit inconsciemment aux intérêts biologiques de l'espèce. La conscience croit décider, mais elle ne fait que rationaliser après coup une impulsion dictée par le vouloir-vivre.</p>
-  </div>
-</details>

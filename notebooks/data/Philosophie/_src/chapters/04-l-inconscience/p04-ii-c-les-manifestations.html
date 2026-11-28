@@ -1,250 +1,537 @@
-<section class="section-hero hero-amber">
-  <div class="nb-shader-bg" data-preset="waves" data-palette="amber" data-intensity="0.4"></div>
-  <div class="hero-head">
-    <div class="icon-hero"><i class="fas fa-masks-theater"></i></div>
-    <div>
-      <span class="hero-eyebrow">II. c — Manifestations de l'inconscient</span>
-      <h2>Actes manqués, rêves dévoilés et névroses</h2>
+<header class="inc-part-header">
+  <div>
+    <span class="inc-kicker"><i class="fas fa-masks-theater"></i> II. c — Manifestations de l'inconscient</span>
+    <h2>Actes manqués, rêves dévoilés et névroses</h2>
+  </div>
+  <p>Comment ce qui est refoulé contourne la censure dans la vie quotidienne, les rêves nocturnes et les symptômes névrotiques.</p>
+</header>
+
+<style id="inc-p04-styles">
+  .inc-spectrum {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 1.6rem;
+    margin: 0.9rem 0 2rem;
+    border-bottom: 1px solid var(--inc-divider);
+  }
+  .inc-spec-col {
+    padding: 1rem 0.2rem 1.25rem;
+    position: relative;
+    border-top: 2px solid var(--spec-col, var(--inc-divider));
+  }
+  .inc-spec-col + .inc-spec-col::before {
+    content: "";
+    position: absolute;
+    left: -0.8rem;
+    top: 0.95rem;
+    bottom: 1.15rem;
+    width: 1px;
+    background: var(--inc-divider);
+  }
+  .inc-spec-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--spec-col, var(--nb-gold));
+    margin-bottom: 0.25rem;
+  }
+  .inc-spec-col h4 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--nb-text);
+  }
+  .inc-spec-col p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.54;
+    color: var(--nb-text-muted);
+  }
+  .inc-spec-col p + p {
+    margin-top: 0.42rem;
+  }
+  .inc-spec-col strong {
+    color: var(--nb-text);
+  }
+  @media (max-width: 1023px) {
+    .inc-spectrum {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1.2rem;
+    }
+    .inc-spec-col:nth-child(odd)::before {
+      display: none;
+    }
+  }
+  @media (max-width: 639px) {
+    .inc-spectrum {
+      grid-template-columns: 1fr;
+    }
+    .inc-spec-col + .inc-spec-col::before {
+      display: none;
+    }
+  }
+
+  #nbx-actes-manques .am-b, #nbx-reve-atelier .rv-b, #nbx-nevrose-lavage .nv-b {
+    cursor: pointer; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.22); background: transparent;
+    color: #e2e8f0; font: inherit; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  #nbx-actes-manques .am-b.on { background: #f59e0b; border-color: #f59e0b; color: #1c1002; }
+  #nbx-reve-atelier .rv-b.on { background: #8b5cf6; border-color: #8b5cf6; color: #fff; }
+  #nbx-nevrose-lavage .nv-b.on { background: #e11d48; border-color: #e11d48; color: #fff; }
+</style>
+
+<!-- 1. ACTES MANQUES : COLLISION ANIMEE + EXPLICATION OUVERTE -->
+<div class="inc-split" id="nbx-actes-manques">
+  <div class="inc-stage-box" style="background:radial-gradient(circle at 25% 25%, #231910 0%, #0b101b 82%);">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(10,12,18,0.68);">
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#fbbf24;">1) Actes manqués · Collision de deux intentions</div>
+        <div id="am-stage-lbl" style="font-size:14px;font-weight:800;color:#f8fafc;">Lapsus du professeur : « Versuchungen »</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;" id="am-btns">
+        <button type="button" class="am-b on" data-i="0">Lapsus (Versuchungen)</button>
+        <button type="button" class="am-b" data-i="1">Oubli d'un RDV</button>
+        <button type="button" class="am-b" data-i="2">Maladresse / Perte</button>
+      </div>
+    </div>
+    <canvas id="am-cv" style="width:100%;height:310px;display:block;"></canvas>
+  </div>
+
+  <div class="inc-side-notes">
+    <div class="inc-note highlight">
+      <h4><i class="fas fa-comment-dots c-amber"></i> « Tout acte manqué est en fait réussi »</h4>
+      <p>Loin d'être un hasard sans valeur, l'<span class="def-term" data-term="acte-manque" data-def="Acte de la vie quotidienne (lapsus, oubli, maladresse, perte) qui manque son but conscient mais réussit à exprimer un désir inconscient refoulé.">acte manqué</span> échoue vis-à-vis de la <strong>volonté consciente</strong>, mais <strong>réussit</strong> à exprimer un <strong>désir inconscient refoulé</strong>.</p>
+      <p style="font-size:0.84rem;"><em>Nuance :</em> un oubli peut aussi résulter du simple télescopage de deux intentions conscientes.</p>
+    </div>
+    <div class="inc-note" id="am-card"></div>
+  </div>
+</div>
+
+<!-- 2. ATELIER DU REVE : TEXTE OUVERT A GAUCHE, THEATRE NOCTURNE A DROITE -->
+<div class="inc-split rev" id="nbx-reve-atelier">
+  <div class="inc-side-notes">
+    <div class="inc-note highlight">
+      <h4><i class="fas fa-moon c-violet"></i> 2) Le rêve : « gardien du sommeil »</h4>
+      <p>Contre Descartes (qui y voyait une folie absurde), Freud voit dans le rêve la <strong>voie royale vers l'inconscient</strong>. Il protège le sommeil en offrant aux désirs refoulés une <strong>satisfaction symbolique</strong>.</p>
+    </div>
+    <div class="inc-note">
+      <h4><i class="fas fa-wand-magic-sparkles c-violet"></i> Contenu latent → <span class="def-term" data-term="contenu-manifeste" data-def="Récit apparent du rêve (images, scénario, émotions éprouvées consciemment), produit par le déguisement du contenu latent.">Contenu manifeste</span></h4>
+      <p id="rv-desc">Sous sa forme brute, le désir choque la censure et réveillerait le dormeur.</p>
+    </div>
+    <div class="inc-note">
+      <h4><i class="fas fa-layer-group c-blue"></i> Les 3 procédés du travail du rêve</h4>
+      <p><strong>Déplacement :</strong> déporter l'importance sur un détail ou projeter sur autrui.</p>
+      <p><strong>Condensation :</strong> fusionner plusieurs désirs en une seule figure hybride.</p>
+      <p><strong>Symbolisation :</strong> traduire par des symboles collectifs (contes, mythes) ou personnels.</p>
     </div>
   </div>
-  <p class="subtitle">Comment ce qui est refoulé dans l'inconscient contourne la censure et se manifeste dans la vie éveillée, la nuit et la souffrance psychique.</p>
-</section>
 
-<!-- 1. ACTES MANQUES -->
-<h3 style="margin: 1.5rem 0 0.85rem;"><i class="fas fa-comment-dots c-amber" style="margin-right: 0.45rem;"></i> 1) Les « actes manqués » : lapsus, oublis, maladresses et pertes</h3>
-
-<div class="nb-box theoreme">
-  <span class="nb-box-title">« Tout acte manqué est en fait réussi »</span>
-  <p>Avant la psychanalyse, les scientifiques et philosophes jugeaient les lapsus, oublis momentanés, maladresses ou pertes d'objets comme des résidus involontaires sans valeur. Freud montre qu'ils ont <strong>un sens</strong> et n'arrivent pas par hasard : un <span class="def-term" data-term="acte-manque" data-def="Acte de la vie quotidienne (lapsus, oubli, maladresse, perte) qui manque son but conscient mais réussit à exprimer un désir inconscient refoulé.">acte manqué</span> est manqué au regard de la <strong>volonté consciente</strong>, mais réussi au regard du <strong>désir caché</strong> qu'il exprime.</p>
-  <p style="margin-top:0.5rem;"><em>Nuance importante :</em> parfois, un oubli peut aussi résulter du simple télescopage de deux intentions conscientes.</p>
-</div>
-
-<div id="nbx-actes-manques" style="margin:1.5rem 0;padding:1.15rem;border:1px solid var(--nb-border);border-radius:1rem;background:var(--nb-bg-card);color:var(--nb-text);">
-  <div style="font-weight:800;color:var(--nb-gold-ink);margin-bottom:.35rem;"><i class="fas fa-magnifying-glass"></i> Décodeur 2D : Intention consciente vs Désir inconscient</div>
-  <p style="font-size:.85rem;color:var(--nb-text-muted);margin:0 0 .85rem;">Cliquez sur un cas du cours pour révéler le conflit entre l'intention consciente (manquée) et le désir refoulé (réussi).</p>
-  <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem;" id="am-btns">
-    <button type="button" class="am-b on" data-i="0">Lapsus du professeur (Versuchungen)</button>
-    <button type="button" class="am-b" data-i="1">Oubli d'un rendez-vous</button>
-    <button type="button" class="am-b" data-i="2">Maladresse / Perte d'objet</button>
+  <div class="inc-stage-box" style="background:radial-gradient(circle at 75% 20%, #1e1640 0%, #090d1b 82%);">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(8,10,20,0.72);">
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#c4b5fd;">Théâtre nocturne · Le travail du rêve</div>
+        <div id="rv-stage-lbl" style="font-size:14px;font-weight:800;color:#f8fafc;">Désir latent brut (bloqué par la censure)</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button type="button" class="rv-b on" data-s="0">État brut</button>
+        <button type="button" class="rv-b" data-s="1">1. Déplacement</button>
+        <button type="button" class="rv-b" data-s="2">2. Condensation</button>
+        <button type="button" class="rv-b" data-s="3">3. Symbolisation</button>
+      </div>
+    </div>
+    <canvas id="rv-cv" style="width:100%;height:360px;display:block;"></canvas>
   </div>
-  <div id="am-card" style="border:1px solid var(--nb-border);border-radius:.85rem;padding:1rem;background:var(--nb-gold-soft);"></div>
 </div>
 
-<style>
-  #nbx-actes-manques .am-b { cursor:pointer; padding:.45rem .85rem; border-radius:999px; border:1px solid var(--nb-border); background:transparent; color:var(--nb-text); font:inherit; font-size:.82rem; font-weight:700; }
-  #nbx-actes-manques .am-b.on { background:#d97706; border-color:#d97706; color:#fff; }
-</style>
+<!-- 3. CONTINUUM CLINIQUE OUVERT (SANS BOITES) + SPIRALE ANIMEE DE LA NEVROSE DE LAVAGE -->
+<div class="inc-wrap" style="margin-top:2.2rem;">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
+    <h3 style="margin:0;font-size:1.25rem;font-weight:800;"><i class="fas fa-notes-medical c-rose" style="margin-right:0.45rem;"></i> 3) Psychoses, pathologies intermédiaires et névroses</h3>
+    <span style="font-size:0.84rem;color:var(--nb-text-muted);font-style:italic;">La cure freudienne traite les névroses (conscientes de leur excès), non les psychoses.</span>
+  </div>
+  <div class="inc-spectrum">
+    <div class="inc-spec-col" style="--spec-col:#e11d48;">
+      <div class="inc-spec-tag">Hors champ analytique</div>
+      <h4>Psychoses</h4>
+      <p>Trouble grave : le sujet ignore le plus souvent qu'il est malade (délire, perte du réel).</p>
+      <p><strong>Exemples :</strong> autisme, schizophrénie, paranoïa.</p>
+    </div>
+    <div class="inc-spec-col" style="--spec-col:#d97706;">
+      <div class="inc-spec-tag">Pathologie intermédiaire</div>
+      <h4>Perversions</h4>
+      <p>Déni de la loi et réduction d'autrui au statut d'objet manipulable.</p>
+      <p><strong>Exemples :</strong> manipulation, torture / sadisme.</p>
+    </div>
+    <div class="inc-spec-col" style="--spec-col:#8b5cf6;">
+      <div class="inc-spec-tag">Pathologie intermédiaire</div>
+      <h4>États limites</h4>
+      <p>À la frontière entre névrose et psychose ; forte instabilité et passages à l'acte.</p>
+      <p><strong>Exemples :</strong> boulimies, addictions, dépression.</p>
+    </div>
+    <div class="inc-spec-col" style="--spec-col:#10b981;">
+      <div class="inc-spec-tag">Domaine de la cure</div>
+      <h4>Névroses</h4>
+      <p><strong>Le névrosé sait</strong> que ses actes sont excessifs, mais reste impuissant (« soupape » après traumatisme refoulé).</p>
+      <p><strong>3 formes :</strong> phobies, névroses obsessionnelles, hystéries.</p>
+    </div>
+  </div>
+</div>
+
+<div class="inc-split" id="nbx-nevrose-lavage">
+  <div class="inc-stage-box" style="background:radial-gradient(circle at 30% 30%, #2a121c 0%, #0d1018 84%);">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(10,10,16,0.72);">
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#fb7185;">Cas clinique du cours · Escalade obsessionnelle</div>
+        <div id="nv-stage-lbl" style="font-size:14px;font-weight:800;color:#f8fafc;">Origine : traumatisme refoulé</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;" id="nv-steps">
+        <button type="button" class="nv-b on" data-k="0">0. Origine</button>
+        <button type="button" class="nv-b" data-k="1">1. Mains</button>
+        <button type="button" class="nv-b" data-k="2">2. Chaussures</button>
+        <button type="button" class="nv-b" data-k="3">3. Déshabillage</button>
+        <button type="button" class="nv-b" data-k="4">4. Eau de Javel</button>
+      </div>
+    </div>
+    <canvas id="nv-cv" style="width:100%;height:350px;display:block;"></canvas>
+  </div>
+
+  <div class="inc-side-notes">
+    <div class="inc-note highlight">
+      <h4><i class="fas fa-hands-bubbles c-rose"></i> Mécanisme de la névrose</h4>
+      <p>Un <strong>traumatisme</strong> subi plus jeune est violemment <strong>refoulé</strong>, puis déplacé vers un rituel de protection qui se sclérose. Comme le conflit profond reste irrésolu, la compulsion se répète et s'aggrave.</p>
+    </div>
+    <div class="inc-note" id="nv-box"></div>
+    <div class="inc-note" style="border-left-color:#e11d48;">
+      <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:800;margin-bottom:0.45rem;">
+        <span style="color:var(--nb-text);">Envahissement du symptôme</span>
+        <span id="nv-pct" style="color:#e11d48;">20 %</span>
+      </div>
+      <div style="height:8px;border-radius:999px;background:rgba(127,127,127,0.18);overflow:hidden;">
+        <div id="nv-bar" style="height:100%;width:20%;background:#8b5cf6;transition:width .3s ease,background-color .3s ease;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
-(function(){
-  var r = document.getElementById("nbx-actes-manques");
-  if (!r || r.dataset.on) return;
-  r.dataset.on = "1";
-  var data = [
-    {
-      quote: "« En ce qui concerne l'appareil génital de la femme, malgré les nombreuses tentations (Versuchungen)… Pardon, malgré les nombreuses tentatives (Versuche)… »",
-      conscious: "Intention consciente : tenir un cours médical neutre avec le mot « tentatives » (Versuche).",
-      unconscious: "Désir refoulé (réussi) : le mot « tentations » (Versuchungen) laisse transparaître un désir caché malgré la censure."
-    },
-    {
-      quote: "Oublier à répétition l'heure d'un rendez-vous chez le thérapeute ou d'une obligation importante.",
-      conscious: "Intention consciente : croire sincèrement vouloir se rendre au rendez-vous.",
-      unconscious: "Désir refoulé (réussi) : résistance inconsciente ou refus caché d'affronter une vérité douloureuse."
-    },
-    {
-      quote: "Casser « maladroitement » un cadeau reçu d'une personne ou perdre ses clés devant un lieu redouté.",
-      conscious: "Intention consciente : manipuler l'objet avec soin ou vouloir entrer.",
-      unconscious: "Désir refoulé (réussi) : expression détournée d'une hostilité ou d'un rejet refoulé."
+(function () {
+  function fitText(g, text, x, y, maxW, align) {
+    g.textAlign = align || "left";
+    g.fillText(text, x, y, Math.max(24, maxW));
+  }
+
+  // 1) ACTES MANQUES ANIMES
+  var am = document.getElementById("nbx-actes-manques");
+  if (am && !am.dataset.on) {
+    am.dataset.on = "1";
+    var amIdx = 0, amCv = am.querySelector("#am-cv"), amVis = true;
+    var amData = [
+      {
+        title: "Lapsus du professeur : « Versuchungen »",
+        topWord: "Versuche (tentatives)",
+        botWord: "Versuchungen (tentations)",
+        outWord: "« …malgré les TENTATIONS ! »",
+        quote: "« En ce qui concerne l'appareil génital de la femme, malgré les nombreuses tentations (Versuchungen)… Pardon, tentatives (Versuche)… »",
+        c: "Tenir un discours académique neutre.",
+        u: "Le désir refoulé détourne le mot au moment de parler."
+      },
+      {
+        title: "Oubli répété d'un rendez-vous",
+        topWord: "Aller au rendez-vous",
+        botWord: "Éviter une vérité pénible",
+        outWord: "OUBLI DE L'HEURE DU RDV",
+        quote: "Oublier systématiquement l'heure d'une séance ou d'un devoir redouté.",
+        c: "Croire sincèrement vouloir s'y rendre.",
+        u: "Résistance inconsciente contre une souffrance cachée."
+      },
+      {
+        title: "Maladresse / Perte d'objet",
+        topWord: "Prendre soin de l'objet",
+        botWord: "Rejet / Hostilité refoulée",
+        outWord: "OBJET CASSÉ OU CLÉS PERDUES",
+        quote: "Casser « maladroitement » un cadeau ou perdre ses clés devant un lieu craint.",
+        c: "Manipuler l'objet avec précaution.",
+        u: "Acte réussi au regard de l'hostilité ou de l'évitement refoulé."
+      }
+    ];
+    function showAm(i) {
+      amIdx = i;
+      var d = amData[i];
+      am.querySelector("#am-stage-lbl").textContent = d.title;
+      am.querySelector("#am-card").innerHTML =
+        '<h4 style="margin-bottom:0.4rem;"><i class="fas fa-quote-left c-amber"></i> Cas du cours</h4>' +
+        '<p style="font-style:italic;color:var(--nb-text);">' + d.quote + '</p>' +
+        '<p style="margin-top:0.5rem;"><strong>Volonté consciente (manquée) :</strong> ' + d.c + '</p>' +
+        '<p><strong>Désir inconscient (réussi) :</strong> ' + d.u + '</p>';
     }
-  ];
-  function show(i){
-    var d = data[i];
-    r.querySelector("#am-card").innerHTML =
-      '<div style="font-style:italic;font-weight:600;margin-bottom:.75rem;">' + d.quote + '</div>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.75rem;">' +
-        '<div style="padding:.7rem;border-radius:.65rem;background:var(--nb-bg-card);border:1px solid var(--nb-border);"><strong>Volonté consciente (manquée)</strong><p style="margin:.3rem 0 0;font-size:.86rem;color:var(--nb-text-muted);">' + d.conscious + '</p></div>' +
-        '<div style="padding:.7rem;border-radius:.65rem;background:rgba(217,119,6,0.12);border:1px solid #d97706;"><strong>Désir inconscient (réussi)</strong><p style="margin:.3rem 0 0;font-size:.86rem;">' + d.unconscious + '</p></div>' +
-      '</div>';
-  }
-  r.querySelectorAll(".am-b").forEach(function(b){
-    b.addEventListener("click", function(){
-      r.querySelectorAll(".am-b").forEach(function(x){ x.classList.toggle("on", x === b); });
-      show(+b.dataset.i);
+    am.querySelectorAll(".am-b").forEach(function (b) {
+      b.addEventListener("click", function () {
+        am.querySelectorAll(".am-b").forEach(function (x) { x.classList.toggle("on", x === b); });
+        showAm(+b.dataset.i);
+      });
     });
-  });
-  show(0);
-})();
-</script>
+    showAm(0);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { amVis = es[0].isIntersecting; }).observe(am);
+    (function loopAm(now) {
+      if (amVis) {
+        var t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, amCv.clientWidth || 640), h = 310;
+        if (amCv.width !== Math.round(w*d) || amCv.height !== Math.round(h*d)) { amCv.width = Math.round(w*d); amCv.height = Math.round(h*d); }
+        var g = amCv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
+        var cur = amData[amIdx], prog = (t * 0.34) % 1;
 
-<!-- 2. LES REVES DEVOILES -->
-<h3 style="margin: 2.2rem 0 0.85rem;"><i class="fas fa-moon c-violet" style="margin-right: 0.45rem;"></i> 2) Les rêves dévoilés : la « voie royale vers l'inconscient »</h3>
+        var leftW = Math.min(205, Math.max(130, w * 0.31));
+        var rightX = Math.max(leftW + 76, w * 0.62);
+        var midX = (leftW + 20 + rightX) * 0.5;
+        var midY = h * 0.5;
 
-<div class="nb-grid" style="margin-bottom: 1.5rem;">
-  <div class="tint-violet">
-    <h4 class="ink">Rupture avec Descartes</h4>
-    <p>Pour Descartes, les rêves n'étaient qu'une sorte de folie nocturne, un résidu absurde de la conscience diurne. Pour Freud, l'expression de l'inconscient y est systématique : le rêve est le <strong>gardien du sommeil</strong>, protégeant le dormeur contre les perturbations extérieures et les conflits intérieurs en offrant aux désirs refoulés une <strong>satisfaction symbolique</strong>.</p>
-  </div>
-  <div class="tint-sky">
-    <h4 class="ink">Contenu latent vs Contenu manifeste</h4>
-    <p>Le <strong>contenu latent</strong> (pensée du rêve) est le désir inconscient inacceptable pour la censure. Le <strong>travail du rêve</strong> le déguise pour produire le <span class="def-term" data-term="contenu-manifeste" data-def="Récit apparent du rêve (images, scénario, émotions éprouvées consciemment), produit par le déguisement du contenu latent.">contenu manifeste</span> (les images et le scénario que l'on raconte au réveil).</p>
-  </div>
-</div>
+        // Grille neurale très subtile
+        g.strokeStyle = "rgba(148,163,184,0.06)";
+        g.lineWidth = 1;
+        for (var gx = 32; gx < w; gx += 48) {
+          g.beginPath(); g.moveTo(gx, 12); g.lineTo(gx, h - 12); g.stroke();
+        }
 
-<!-- ATELIER 2D ANIME : LA FABRIQUE DU REVE -->
-<div id="nbx-reve-atelier" style="margin:1.5rem 0;padding:1.15rem;border:1px solid var(--nb-border);border-radius:1rem;background:var(--nb-bg-card);color:var(--nb-text);">
-  <div style="font-weight:800;color:var(--nb-gold-ink);margin-bottom:.35rem;"><i class="fas fa-wand-magic-sparkles"></i> Atelier 2D : Les 3 déguisements du « travail du rêve »</div>
-  <p style="font-size:.85rem;color:var(--nb-text-muted);margin:0 0 .85rem;">Activez chaque mécanisme de déguisement pour voir comment le désir latent franchit la censure nocturne sans réveiller le dormeur.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.85rem;">
-    <button type="button" class="rv-b on" data-s="0">État brut (Latent bloqué)</button>
-    <button type="button" class="rv-b" data-s="1">1. Déplacement</button>
-    <button type="button" class="rv-b" data-s="2">2. Condensation</button>
-    <button type="button" class="rv-b" data-s="3">3. Symbolisation</button>
-  </div>
-  <canvas id="rv-cv" style="width:100%;height:210px;display:block;border-radius:12px;background:rgba(127,127,127,0.07);"></canvas>
-  <p id="rv-desc" style="margin:.75rem 0 0;font-size:.9rem;"></p>
-</div>
+        // Faisceaux lumineux convergents
+        g.lineCap = "round";
+        g.strokeStyle = "rgba(56,189,248,0.35)"; g.lineWidth = 7;
+        g.beginPath(); g.moveTo(18 + leftW, 66); g.bezierCurveTo(midX - 24, 66, midX - 22, midY - 8, midX, midY); g.stroke();
+        g.strokeStyle = "#38bdf8"; g.lineWidth = 2.5; g.stroke();
 
-<style>
-  #nbx-reve-atelier .rv-b { cursor:pointer; padding:.45rem .85rem; border-radius:999px; border:1px solid var(--nb-border); background:transparent; color:var(--nb-text); font:inherit; font-size:.82rem; font-weight:700; }
-  #nbx-reve-atelier .rv-b.on { background:#8b5cf6; border-color:#8b5cf6; color:#fff; }
-</style>
-<script>
-(function(){
-  var r = document.getElementById("nbx-reve-atelier");
-  if (!r || r.dataset.on) return;
-  r.dataset.on = "1";
-  var st = 0, cv = r.querySelector("#rv-cv"), vis = true;
-  var info = [
-    { lbl: "Désir latent brut", col: "#ef4444", pass: false, txt: "Sous sa forme brute, le désir inconscient choque la censure nocturne : sans déguisement, il provoquerait un réveil d'angoisse." },
-    { lbl: "Déplacement", col: "#f59e0b", pass: true, txt: "Le déplacement déporte l'importance vers un détail mineur, projette le désir sur quelqu'un d'autre, ou l'exprime par son contraire." },
-    { lbl: "Condensation", col: "#3b82f6", pass: true, txt: "La condensation fusionne en un seul objet, lieu ou personnage plusieurs désirs et ressentis séparés dans la vie diurne." },
-    { lbl: "Symbolisation", col: "#8b5cf6", pass: true, txt: "La symbolisation (collective via contes/mythes, et individuelle selon l'histoire du sujet) traduit le désir en images acceptables : le contenu manifeste protège le sommeil." }
-  ];
-  function upd(){ r.querySelector("#rv-desc").textContent = info[st].txt; }
-  r.querySelectorAll(".rv-b").forEach(function(b){
-    b.addEventListener("click", function(){
-      st = +b.dataset.s;
-      r.querySelectorAll(".rv-b").forEach(function(x){ x.classList.toggle("on", x === b); });
-      upd();
-    });
-  });
-  function draw(t){
-    var d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, cv.clientWidth || 620), h = 210;
-    if (cv.width !== Math.round(w*d) || cv.height !== Math.round(h*d)) { cv.width = Math.round(w*d); cv.height = Math.round(h*d); }
-    var g = cv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
-    var cs = getComputedStyle(r), tx = cs.getPropertyValue("--nb-text").trim() || "#222", bd = cs.getPropertyValue("--nb-border").trim() || "#ccc";
-    var cur = info[st];
+        g.strokeStyle = "rgba(245,158,11,0.35)"; g.lineWidth = 7;
+        g.beginPath(); g.moveTo(18 + leftW, h - 66); g.bezierCurveTo(midX - 24, h - 66, midX - 22, midY + 8, midX, midY); g.stroke();
+        g.strokeStyle = "#f59e0b"; g.lineWidth = 2.5; g.stroke();
 
-    // Boîte Latent (gauche)
-    g.fillStyle = "rgba(239,68,68,0.14)"; g.strokeStyle = "#ef4444"; g.lineWidth = 2;
-    g.beginPath(); g.roundRect(18, 45, 145, 115, 14); g.fill(); g.stroke();
-    g.fillStyle = tx; g.font = "bold 13px sans-serif"; g.textAlign = "center";
-    g.fillText("Contenu latent", 90, 96); g.font = "11px sans-serif"; g.fillText("(Désir inconscient)", 90, 116);
+        // Faisceau résultant
+        var outGrad = g.createLinearGradient(midX, midY, rightX, midY);
+        outGrad.addColorStop(0, "#fb7185");
+        outGrad.addColorStop(1, "#f43f5e");
+        g.strokeStyle = outGrad; g.lineWidth = 4;
+        g.beginPath(); g.moveTo(midX, midY); g.lineTo(rightX, midY); g.stroke();
 
-    // Censure (milieu)
-    g.strokeStyle = "#ef4444"; g.lineWidth = 4; g.setLineDash([6,5]);
-    g.beginPath(); g.moveTo(w*0.5, 22); g.lineTo(w*0.5, 185); g.stroke(); g.setLineDash([]);
-    g.fillStyle = "#ef4444"; g.font = "bold 12px sans-serif"; g.fillText("CENSURE", w*0.5, 198);
+        // Capsules source gauche (avec marge sûre et fitText)
+        g.fillStyle = "rgba(12, 22, 42, 0.92)"; g.strokeStyle = "rgba(56,189,248,0.65)"; g.lineWidth = 1.4;
+        g.beginPath(); g.roundRect(18, 36, leftW, 54, 12); g.fill(); g.stroke();
+        g.fillStyle = "#7dd3fc"; g.font = "800 9.5px sans-serif";
+        fitText(g, "INTENTION CONSCIENTE", 30, 56, leftW - 22, "left");
+        g.fillStyle = "#f8fafc"; g.font = "700 12px sans-serif";
+        fitText(g, cur.topWord, 30, 76, leftW - 22, "left");
 
-    // Boîte Manifeste (droite)
-    g.fillStyle = cur.pass ? "rgba(139,92,246,0.16)" : "rgba(127,127,127,0.08)";
-    g.strokeStyle = cur.pass ? cur.col : bd; g.lineWidth = 2;
-    g.beginPath(); g.roundRect(w - 175, 45, 155, 115, 14); g.fill(); g.stroke();
-    g.fillStyle = tx; g.font = "bold 13px sans-serif";
-    g.fillText("Contenu manifeste", w - 97, 96);
-    g.font = "11px sans-serif";
-    g.fillText(cur.pass ? "Sommeil préservé" : "Bloqué / Réveil", w - 97, 116);
+        g.fillStyle = "rgba(28, 18, 10, 0.92)"; g.strokeStyle = "rgba(245,158,11,0.7)";
+        g.beginPath(); g.roundRect(18, h - 90, leftW, 54, 12); g.fill(); g.stroke();
+        g.fillStyle = "#fbbf24"; g.font = "800 9.5px sans-serif";
+        fitText(g, "DÉSIR REFOULÉ (ICS)", 30, h - 70, leftW - 22, "left");
+        g.fillStyle = "#f8fafc"; g.font = "700 12px sans-serif";
+        fitText(g, cur.botWord, 30, h - 50, leftW - 22, "left");
 
-    // Particule animée
-    var prog = (t * 0.45) % 1;
-    var px = cur.pass ? 165 + prog * (w - 345) : (prog < 0.5 ? 165 + prog * 2 * (w*0.5 - 180) : w*0.5 - 15 - (prog - 0.5) * 2 * (w*0.5 - 180));
-    g.beginPath(); g.arc(px, 102, 16, 0, Math.PI * 2); g.fillStyle = cur.col; g.fill();
-    g.fillStyle = "#fff"; g.font = "bold 10px sans-serif";
-    g.fillText(st === 0 ? "Brut" : st === 1 ? "Détail" : st === 2 ? "Fusion" : "Symb.", px, 106);
+        // Impulsions animées le long des courbes
+        var easeP = Math.min(1, prog * 1.45);
+        var sx = 18 + leftW, ix = sx + easeP * (midX - sx);
+        var iyTop = 66 + (midY - 66) * Math.pow(easeP, 1.25);
+        var iyBot = (h - 66) + (midY - (h - 66)) * Math.pow(easeP, 1.25);
+
+        g.beginPath(); g.arc(ix, iyTop, 6, 0, Math.PI * 2); g.fillStyle = "#38bdf8"; g.fill();
+        g.beginPath(); g.arc(ix, iyBot, 7.5, 0, Math.PI * 2); g.fillStyle = "#f59e0b"; g.fill();
+
+        // Point focal + Onde de collision
+        g.beginPath(); g.arc(midX, midY, 7 + Math.sin(t * 5) * 1.5, 0, Math.PI * 2);
+        g.fillStyle = "#fb7185"; g.fill();
+        if (prog > 0.65) {
+          var rad = (prog - 0.65) * 135;
+          g.beginPath(); g.arc(midX, midY, rad, 0, Math.PI * 2);
+          g.strokeStyle = "rgba(251, 113, 133, " + Math.max(0, 1 - (prog - 0.65) * 2.9) + ")";
+          g.lineWidth = 2.5; g.stroke();
+        }
+
+        // Résultat à droite (avec clamping)
+        var rw = Math.max(105, w - rightX - 18);
+        var rcx = rightX + rw * 0.5;
+        g.fillStyle = "rgba(32, 14, 26, 0.94)"; g.strokeStyle = "#fb7185"; g.lineWidth = 1.8;
+        g.beginPath(); g.roundRect(rightX, midY - 40, rw, 80, 14); g.fill(); g.stroke();
+        g.fillStyle = "#fda4af"; g.font = "800 9.5px sans-serif";
+        fitText(g, "ACTE MANQUÉ = DÉSIR RÉUSSI", rcx, midY - 14, rw - 18, "center");
+        g.fillStyle = "#ffffff"; g.font = "800 12.5px sans-serif";
+        fitText(g, cur.outWord, rcx, midY + 13, rw - 18, "center");
+      }
+      requestAnimationFrame(loopAm);
+    })(performance.now());
   }
-  upd();
-  if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(r);
-  var t0 = performance.now();
-  (function loop(now){ if (vis) draw((now - t0)/1000); requestAnimationFrame(loop); })(t0);
-})();
-</script>
 
-<!-- 3. PATHOLOGIES & NEVROSES -->
-<h3 style="margin: 2.2rem 0 0.85rem;"><i class="fas fa-notes-medical c-rose" style="margin-right: 0.45rem;"></i> 3) Psychoses, pathologies intermédiaires et névroses</h3>
-<p>La psychanalyse freudienne est d'abord une <strong>thérapeutique</strong> construite à partir des névroses (Freud considérait que les psychoses ne pouvaient pas être soignées par la cure analytique classique). Il est essentiel de distinguer clairement ces grandes catégories :</p>
-
-<div class="nb-grid" style="margin: 1.25rem 0;">
-  <div class="tint-rose">
-    <h4 class="ink">1. Psychoses</h4>
-    <p>Les pathologies les plus graves : le sujet ignore le plus souvent qu'il est malade et souffre d'accès de délire altérant son rapport à la réalité.</p>
-    <p style="margin-top:.4rem;font-size:.88rem;"><strong>Exemples :</strong> autisme (repli dès l'enfance), schizophrénie (éclatement de la personnalité), paranoïa (délire de persécution).</p>
-  </div>
-  <div class="tint-amber">
-    <h4 class="ink">2. Pathologies intermédiaires : Perversions</h4>
-    <p>Production de dénis et altération profonde du rapport à autrui : l'autre n'est plus reconnu comme un sujet mais réduit à un objet.</p>
-    <p style="margin-top:.4rem;font-size:.88rem;"><strong>Exemples :</strong> manipulation systématique, sadisme / torture.</p>
-  </div>
-  <div class="tint-violet">
-    <h4 class="ink">3. Pathologies intermédiaires : États limites</h4>
-    <p>Troubles à la frontière entre névrose et psychose, marqués par une grande instabilité affective et des passages à l'acte sur soi.</p>
-    <p style="margin-top:.4rem;font-size:.88rem;"><strong>Exemples :</strong> boulimies, conduites addictives, certaines formes de dépression.</p>
-  </div>
-  <div class="tint-emerald">
-    <h4 class="ink">4. Névroses</h4>
-    <p>Troubles moins sévères mais parfois très invalidants : <strong>le névrosé reste conscient</strong> que ses comportements sont excessifs et irrationnels, mais se sent impuissant.</p>
-    <p style="margin-top:.4rem;font-size:.88rem;"><strong>3 grandes névroses :</strong> phobies (peur panique), névroses obsessionnelles (manies, rituels), hystéries (paralysies ou cécités somatiques sans lésion).</p>
-  </div>
-</div>
-
-<div class="nb-box attention">
-  <span class="nb-box-title"><i class="fas fa-triangle-exclamation c-rose"></i> D'où vient la névrose ? Conflit intrapsychique et « soupape »</span>
-  <p>La névrose naît généralement d'un <strong>traumatisme</strong> (effraction d'un désir ou d'un vécu insupportable) suivi d'un <strong>refoulement violent</strong> et d'un <strong>déplacement qui se sclérose</strong>. Le symptôme névrotique est à la fois un <strong>substitut de satisfaction</strong> (une soupape pour éviter des pathologies plus graves) et l'expression d'une <strong>censure</strong>. Mais comme le véritable conflit n'est pas résolu, le symptôme est <strong>répétitif</strong> et tend à s'aggraver.</p>
-</div>
-
-<!-- CAS CLINIQUE PROGRESSIF : NEVROSE OBSESSIONNELLE DE LAVAGE -->
-<div id="nbx-nevrose-lavage" style="margin:1.75rem 0;padding:1.2rem;border:1px solid var(--nb-border);border-radius:1rem;background:var(--nb-bg-card);color:var(--nb-text);">
-  <div style="font-weight:800;color:var(--nb-gold-ink);margin-bottom:.35rem;"><i class="fas fa-hands-bubbles"></i> Exemple clinique du cours : l'escalade d'une névrose obsessionnelle</div>
-  <p style="font-size:.86rem;color:var(--nb-text-muted);margin:0 0 .9rem;">Une femme ayant subi des agressions dans sa jeunesse (refoulées dans son inconscient) déplace inconsciemment sa blessure sur une obsession de pureté et de lavage. Parcourez les 4 stades progressifs avant sa prise en charge thérapeutique :</p>
-  <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem;" id="nv-steps">
-    <button type="button" class="nv-b on" data-k="0">Origine refoulée</button>
-    <button type="button" class="nv-b" data-k="1">Stade 1 : Mains</button>
-    <button type="button" class="nv-b" data-k="2">Stade 2 : Chaussures &amp; Lavage</button>
-    <button type="button" class="nv-b" data-k="3">Stade 3 : Déshabillage complet</button>
-    <button type="button" class="nv-b" data-k="4">Stade 4 : Eau de Javel</button>
-  </div>
-  <div style="height:10px;border-radius:999px;background:rgba(127,127,127,0.15);overflow:hidden;margin-bottom:.85rem;">
-    <div id="nv-bar" style="height:100%;width:20%;background:#10b981;transition:width .25s ease,background-color .25s ease;"></div>
-  </div>
-  <div id="nv-box" style="padding:1rem;border-radius:.85rem;border:1px solid var(--nb-border);background:var(--nb-gold-soft);"></div>
-</div>
-
-<style>
-  #nbx-nevrose-lavage .nv-b { cursor:pointer; padding:.42rem .8rem; border-radius:999px; border:1px solid var(--nb-border); background:transparent; color:var(--nb-text); font:inherit; font-size:.8rem; font-weight:700; }
-  #nbx-nevrose-lavage .nv-b.on { background:#e11d48; border-color:#e11d48; color:#fff; }
-</style>
-<script>
-(function(){
-  var r = document.getElementById("nbx-nevrose-lavage");
-  if (!r || r.dataset.on) return;
-  r.dataset.on = "1";
-  var stages = [
-    { w: "18%", col: "#8b5cf6", t: "Origine inconsciente : traumatisme refoulé", d: "Des agressions subies plus jeune sont enfouies dans l'inconscient. Le souvenir est trop douloureux pour rester conscient, mais la tension demeure active sous la surface." },
-    { w: "38%", col: "#0ea5e9", t: "Stade 1 : lavage excessif de ses propres mains", d: "Le conflit psychique se déplace sur un rituel physique : se laver les mains de manière excessive procure un soulagement symbolique momentané — mais la blessure réelle reste intacte." },
-    { w: "58%", col: "#d97706", t: "Stade 2 : extension aux enfants (chaussures & mains)", d: "La compensation ne suffit plus. Dès l'entrée à la maison, ses enfants doivent retirer leurs chaussures et se laver les mains selon un protocole strict." },
-    { w: "80%", col: "#ea580c", t: "Stade 3 : lavage intégral et déshabillage complet", d: "Le rituel se durcit : les enfants doivent se laver entièrement, puis se déshabiller complètement avant d'aller se laver pour éliminer toute trace symbolique de souillure." },
-    { w: "100%", col: "#e11d48", t: "Stade 4 : laver les enfants à l'eau de Javel (avant le soin)", d: "La répétition devient destructrice et invivable : elle en vient à laver ses enfants à l'eau de Javel, illustrant pourquoi la névrose, bien que consciente d'être excessive, nécessite une cure thérapeutique." }
-  ];
-  function show(k){
-    var s = stages[k];
-    var bar = r.querySelector("#nv-bar");
-    bar.style.width = s.w; bar.style.background = s.col;
-    r.querySelector("#nv-box").innerHTML = '<strong style="font-size:1rem;">' + s.t + '</strong><p style="margin:.4rem 0 0;font-size:.9rem;">' + s.d + '</p>';
-  }
-  r.querySelectorAll(".nv-b").forEach(function(b){
-    b.addEventListener("click", function(){
-      r.querySelectorAll(".nv-b").forEach(function(x){ x.classList.toggle("on", x === b); });
-      show(+b.dataset.k);
+  // 2) ATELIER DU REVE
+  var rv = document.getElementById("nbx-reve-atelier");
+  if (rv && !rv.dataset.on) {
+    rv.dataset.on = "1";
+    var st = 0, rvCv = rv.querySelector("#rv-cv"), rvVis = true;
+    var rvInfo = [
+      { lbl: "Désir latent brut (bloqué par la censure)", col: "#ef4444", pass: false, txt: "Sous sa forme brute, le désir inconscient choque la censure nocturne : il provoquerait un réveil d'angoisse." },
+      { lbl: "1. Déplacement : l'accent glisse vers un détail", col: "#f59e0b", pass: true, txt: "Le désir se déporte vers un détail anodin ou un autre personnage pour tromper la censure." },
+      { lbl: "2. Condensation : fusion en une image composite", col: "#38bdf8", pass: true, txt: "Plusieurs désirs et souvenirs fusionnent en un unique personnage ou objet chimérique." },
+      { lbl: "3. Symbolisation : mise en images poétiques", col: "#a78bfa", pass: true, txt: "Le désir s'habille de symboles (mythes, contes, métaphores) : le contenu manifeste protège le sommeil !" }
+    ];
+    function updRv() {
+      rv.querySelector("#rv-stage-lbl").textContent = rvInfo[st].lbl;
+      rv.querySelector("#rv-desc").textContent = rvInfo[st].txt;
+    }
+    rv.querySelectorAll(".rv-b").forEach(function (b) {
+      b.addEventListener("click", function () {
+        st = +b.dataset.s;
+        rv.querySelectorAll(".rv-b").forEach(function (x) { x.classList.toggle("on", x === b); });
+        updRv();
+      });
     });
-  });
-  show(0);
+    updRv();
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { rvVis = es[0].isIntersecting; }).observe(rv);
+    (function loopRv(now) {
+      if (rvVis) {
+        var t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, rvCv.clientWidth || 640), h = 360;
+        if (rvCv.width !== Math.round(w*d) || rvCv.height !== Math.round(h*d)) { rvCv.width = Math.round(w*d); rvCv.height = Math.round(h*d); }
+        var g = rvCv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
+        var cur = rvInfo[st], cx = w * 0.5;
+
+        // Ciel nocturne & croissant lunaire subtil
+        for (var e = 0; e < 26; e++) {
+          g.fillStyle = "rgba(226, 232, 240, " + (0.2 + 0.25 * Math.sin(t * 2 + e)) + ")";
+          g.beginPath(); g.arc(((e * 83) % (w - 20)) + 10, 14 + (e * 37) % 150, (e % 2) + 0.9, 0, Math.PI * 2); g.fill();
+        }
+        var moonX = w - 42, moonY = 40;
+        g.beginPath(); g.arc(moonX, moonY, 15, 0, Math.PI * 2); g.fillStyle = "rgba(253, 230, 138, 0.25)"; g.fill();
+        g.beginPath(); g.arc(moonX + 5, moonY - 3, 13, 0, Math.PI * 2); g.fillStyle = "#14102b"; g.fill();
+
+        // Seuil de censure nocturne
+        var gateY = h * 0.57;
+        g.strokeStyle = cur.pass ? "rgba(167,139,250,0.45)" : "#ef4444";
+        g.lineWidth = 2.5; g.setLineDash([8, 6]); g.lineDashOffset = -t * 16;
+        g.beginPath(); g.moveTo(22, gateY); g.lineTo(w - 22, gateY); g.stroke(); g.setLineDash([]);
+        g.fillStyle = cur.pass ? "#c4b5fd" : "#fca5a5"; g.font = "800 10.5px sans-serif";
+        fitText(g, "SEUIL DE CENSURE NOCTURNE", w - 24, gateY - 8, w - 48, "right");
+
+        // Bas : Bassin du contenu latent
+        var botW = Math.min(310, w - 44);
+        g.fillStyle = "rgba(127, 29, 29, 0.34)"; g.strokeStyle = "rgba(248, 113, 113, 0.72)"; g.lineWidth = 1.6;
+        g.beginPath(); g.roundRect(cx - botW * 0.5, h - 98, botW, 70, 16); g.fill(); g.stroke();
+        g.fillStyle = "#fca5a5"; g.font = "800 10.5px sans-serif";
+        fitText(g, "CONTENU LATENT (INCONSCIENT)", cx, h - 72, botW - 24, "center");
+        g.fillStyle = "#f8fafc"; g.font = "600 12px sans-serif";
+        fitText(g, "Désir refoulé cherchant satisfaction", cx, h - 49, botW - 24, "center");
+
+        // Haut : Nuage du rêve (Contenu manifeste) + Onde de sommeil EEG
+        var topW = Math.min(410, w - 40);
+        g.fillStyle = cur.pass ? "rgba(76, 29, 149, 0.32)" : "rgba(127, 29, 29, 0.24)";
+        g.strokeStyle = cur.col; g.lineWidth = 2;
+        g.beginPath(); g.roundRect(cx - topW * 0.5, 24, topW, 126, 22); g.fill(); g.stroke();
+        g.fillStyle = "#e9d5ff"; g.font = "800 10.5px sans-serif";
+        fitText(g, "CONTENU MANIFESTE (SCÉNARIO DU RÊVE)", cx, 48, topW - 26, "center");
+        g.fillStyle = "#f8fafc"; g.font = "700 13px sans-serif";
+        fitText(g, cur.pass ? "Sommeil préservé (gardien du sommeil)" : "ALERTE : angoisse et réveil du dormeur !", cx, 72, topW - 26, "center");
+
+        var waveHalf = Math.min(155, topW * 0.42);
+        g.beginPath();
+        for (var x = cx - waveHalf; x <= cx + waveHalf; x += 5) {
+          var amp = cur.pass ? 9 : 20;
+          var freq = cur.pass ? 0.035 : 0.14;
+          var y = 114 + Math.sin(x * freq + t * (cur.pass ? 3 : 10)) * amp;
+          if (x === cx - waveHalf) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.strokeStyle = cur.pass ? "#34d399" : "#f43f5e"; g.lineWidth = 2.5; g.stroke();
+
+        // Particules en métamorphose
+        for (var k = 0; k < 5; k++) {
+          var prog = ((t * 0.34) + k * 0.2) % 1;
+          var py = cur.pass
+            ? (h - 102) - prog * (h - 252)
+            : (prog < 0.5 ? (h - 102) - prog * 2 * (h - 102 - gateY - 14) : (gateY + 14) + (prog - 0.5) * 2 * (h - 102 - gateY - 14));
+          var span = Math.min(36, (w - 80) * 0.09);
+          var px = cx + (k - 2) * span + (st === 1 ? Math.sin(prog * 6.2) * 30 : 0);
+          if (st === 2 && py < gateY) px = cx + (px - cx) * 0.16;
+
+          g.save();
+          g.translate(px, py);
+          g.fillStyle = py < gateY ? cur.col : "#ef4444";
+          if (st === 3 && py < gateY) {
+            // Symbole losange poétique
+            g.rotate(t + k);
+            g.fillRect(-7, -7, 14, 14);
+          } else {
+            g.beginPath();
+            g.arc(0, 0, st === 2 && py < gateY ? 12 : 8.5, 0, Math.PI * 2);
+            g.fill();
+          }
+          g.restore();
+        }
+      }
+      requestAnimationFrame(loopRv);
+    })(performance.now());
+  }
+
+  // 3) SPIRALE CLINIQUE DE LA NEVROSE DE LAVAGE
+  var nv = document.getElementById("nbx-nevrose-lavage");
+  if (nv && !nv.dataset.on) {
+    nv.dataset.on = "1";
+    var nvIdx = 0, nvCv = nv.querySelector("#nv-cv"), nvVis = true;
+    var nvStages = [
+      { pct: 20, col: "#8b5cf6", lbl: "Origine : traumatisme refoulé", t: "Agressions subies dans la jeunesse", d: "Des agressions subies plus jeune sont enfouies dans l'inconscient. Le traumatisme n'est plus conscient, mais la tension reste active." },
+      { pct: 40, col: "#38bdf8", lbl: "Stade 1 : lavage excessif des mains", t: "Stade 1 : se laver les mains excessivement", d: "Le traumatisme se déplace sur un rituel de purification : elle commence par se laver les mains de manière compulsive." },
+      { pct: 62, col: "#f59e0b", lbl: "Stade 2 : enfants (chaussures & mains)", t: "Stade 2 : protocole imposé aux enfants", d: "Le symptôme s'étend à sa famille : ses enfants doivent retirer leurs chaussures et se laver les mains dès l'entrée." },
+      { pct: 84, col: "#f97316", lbl: "Stade 3 : déshabillage complet avant lavage", t: "Stade 3 : se laver et se déshabiller entièrement", d: "Le rituel se rigidifie : les enfants doivent se laver puis se déshabiller entièrement avant d'aller se laver." },
+      { pct: 100, col: "#e11d48", lbl: "Stade 4 : lavage des enfants à l'eau de Javel", t: "Stade 4 : lavage à l'eau de Javel (avant soin)", d: "Dernier stade avant prise en charge : elle lave ses enfants à l'eau de Javel. Consciente de l'excès mais impuissante, elle relève pleinement de la névrose obsessionnelle." }
+    ];
+    function showNv(k) {
+      nvIdx = k;
+      var s = nvStages[k];
+      nv.querySelector("#nv-stage-lbl").textContent = s.lbl;
+      nv.querySelector("#nv-bar").style.width = s.pct + "%";
+      nv.querySelector("#nv-bar").style.background = s.col;
+      nv.querySelector("#nv-pct").textContent = s.pct + " %";
+      nv.querySelector("#nv-pct").style.color = s.col;
+      nv.querySelector("#nv-box").innerHTML = '<h4>' + s.t + '</h4><p style="margin-top:0.35rem;">' + s.d + '</p>';
+    }
+    nv.querySelectorAll(".nv-b").forEach(function (b) {
+      b.addEventListener("click", function () {
+        nv.querySelectorAll(".nv-b").forEach(function (x) { x.classList.toggle("on", x === b); });
+        showNv(+b.dataset.k);
+      });
+    });
+    showNv(0);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { nvVis = es[0].isIntersecting; }).observe(nv);
+    (function loopNv(now) {
+      if (nvVis) {
+        var t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, nvCv.clientWidth || 640), h = 350;
+        if (nvCv.width !== Math.round(w*d) || nvCv.height !== Math.round(h*d)) { nvCv.width = Math.round(w*d); nvCv.height = Math.round(h*d); }
+        var g = nvCv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
+        var s = nvStages[nvIdx], cx = w * 0.5, cy = h * 0.47;
+        var maxRingR = Math.min(138, Math.min(w, h) * 0.42);
+        var stepR = (maxRingR - 34) / 4;
+
+        for (var r = 0; r <= 4; r++) {
+          var rad = 34 + r * stepR;
+          var active = r <= nvIdx;
+          g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2);
+          g.strokeStyle = active ? nvStages[r].col : "rgba(148,163,184,0.16)";
+          g.lineWidth = r === nvIdx ? 3.8 : 1.6;
+          g.stroke();
+        }
+        var pulse = 1 + Math.sin(t * 4) * 0.08;
+        g.beginPath(); g.arc(cx, cy, 24 * pulse, 0, Math.PI * 2);
+        g.fillStyle = "#8b5cf6"; g.fill();
+        g.fillStyle = "#fff"; g.font = "800 9.5px sans-serif";
+        fitText(g, "TRAUMA", cx, cy - 2, 42, "center");
+        fitText(g, "REFOULÉ", cx, cy + 10, 42, "center");
+
+        var orbitR = 34 + nvIdx * stepR;
+        var count = 3 + nvIdx * 2;
+        for (var j = 0; j < count; j++) {
+          var ang = t * (1.2 + nvIdx * 0.35) + (j / count) * Math.PI * 2;
+          g.beginPath();
+          g.arc(cx + Math.cos(ang) * orbitR, cy + Math.sin(ang) * orbitR, 6.5, 0, Math.PI * 2);
+          g.fillStyle = s.col; g.fill();
+        }
+        g.fillStyle = "#e2e8f0"; g.font = "700 12px sans-serif";
+        fitText(g, "Boucle de répétition (stade " + nvIdx + "/4) — conflit non résolu", cx, h - 18, w - 36, "center");
+      }
+      requestAnimationFrame(loopNv);
+    })(performance.now());
+  }
 })();
 </script>

@@ -1,109 +1,649 @@
-<section class="section-hero hero-emerald">
-  <div class="nb-shader-bg" data-preset="aurora" data-palette="emerald" data-intensity="0.45"></div>
-  <div class="hero-head">
-    <div class="icon-hero"><i class="fas fa-wind"></i></div>
-    <div>
-      <span class="hero-eyebrow">I — Origines philosophiques</span>
-      <h2>Les limites de la conscience et la découverte de l'inconscient</h2>
-    </div>
-  </div>
-  <p class="subtitle">Pourquoi la théorie classique de la conscience ne suffit-elle plus à expliquer l'ensemble de notre vie psychique ?</p>
-</section>
+<style id="inc-chapter-layout">
+  /* Architecture éditoriale grand écran pour 04-l-inconscience : zéro empilement monotone de boîtes */
+  #notebook-content.notebook-content {
+    --inc-stroke: rgba(184, 144, 90, 0.28);
+    --inc-divider: rgba(120, 113, 108, 0.22);
+    overflow-x: clip;
+  }
 
-<div class="tint-emerald" style="margin-bottom: 1.75rem;">
-  <div class="ico-badge"><i class="fas fa-circle-question"></i></div>
-  <h4 class="ink">Le constat de départ : des phénomènes inexplicables</h4>
-  <p>Selon la <strong>théorie classique de la <span class="def-term" data-term="conscience" data-def="Faculté qu'a le sujet de se représenter ses propres pensées, états et actes de manière claire et réfléchie.">conscience</span></strong>, tout ce qui se passe dans notre esprit devrait être transparent pour nous. Pourtant, un certain nombre de phénomènes semblent échapper à toute maîtrise consciente :</p>
-  <div class="nb-grid" style="margin-top: 1rem;">
-    <div class="list-item-fun">
-      <i class="fas fa-moon list-item-icon c-emerald"></i>
-      <div><strong>Le rêve</strong><p>Des images et scénarios nocturnes qui s'imposent à nous sans notre accord volontaire.</p></div>
-    </div>
-    <div class="list-item-fun">
-      <i class="fas fa-bolt list-item-icon c-amber"></i>
-      <div><strong>Les délires des fous</strong><p>Des constructions mentales qui brisent la logique consciente habituelle.</p></div>
-    </div>
-    <div class="list-item-fun">
-      <i class="fas fa-brain list-item-icon c-rose"></i>
-      <div><strong>Les névroses</strong><p>Des souffrances et symptômes psychiques dont l'origine demeure cachée au sujet.</p></div>
-    </div>
+  @media (min-width: 1024px) {
+    #notebook-content.notebook-content {
+      max-width: none !important;
+      width: 100% !important;
+      padding: 0 !important;
+    }
+    #notebook-content > .nb-chapter-title,
+    .nbn-pager {
+      max-width: 1440px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(1.25rem, 3.2vw, 3rem);
+      padding-right: clamp(1.25rem, 3.2vw, 3rem);
+    }
+  }
+
+  .nb-part,
+  .inc-part-header,
+  .inc-split,
+  .inc-scrolly,
+  .inc-wrap {
+    scroll-margin-top: 72px;
+  }
+
+  .inc-wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 3vw, 2.75rem);
+  }
+
+  .inc-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--nb-gold);
+    margin-bottom: 0.35rem;
+  }
+
+  .inc-part-header {
+    max-width: 1440px;
+    margin: 2.5rem auto 1.35rem;
+    padding: 0 clamp(1rem, 3vw, 2.75rem) 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.65rem 2rem;
+    border-bottom: 1px solid var(--inc-divider);
+  }
+
+  .inc-part-header h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+    font-weight: 800;
+    color: var(--nb-text);
+    line-height: 1.18;
+  }
+
+  .inc-part-header p {
+    margin: 0;
+    max-width: 520px;
+    font-size: 0.94rem;
+    color: var(--nb-text-muted);
+    font-style: italic;
+  }
+
+  /* Triptyque éditorial ouvert (Étape 0 séparée de l'eau) */
+  .inc-triptych {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 2rem;
+    margin: 1.1rem 0 1.4rem;
+    border-top: 1px solid var(--inc-divider);
+    border-bottom: 1px solid var(--inc-divider);
+  }
+
+  .inc-trip-col {
+    padding: 1.25rem 0.25rem;
+    position: relative;
+  }
+
+  .inc-trip-col + .inc-trip-col::before {
+    content: "";
+    position: absolute;
+    left: -1rem;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 1px;
+    background: var(--inc-divider);
+  }
+
+  .inc-trip-num {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nb-gold);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .inc-trip-col h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--nb-text);
+  }
+
+  .inc-trip-col p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--nb-text-muted);
+  }
+
+  .inc-lead-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 0.5rem 0 1.5rem;
+    font-size: 0.98rem;
+    color: var(--nb-text);
+  }
+
+  @media (max-width: 900px) {
+    .inc-triptych {
+      grid-template-columns: 1fr;
+    }
+    .inc-trip-col + .inc-trip-col {
+      border-top: 1px solid var(--inc-divider);
+    }
+    .inc-trip-col + .inc-trip-col::before {
+      display: none;
+    }
+  }
+
+  /* Transition atmosphérique SANS bordure dure ni bande grise vers l'Océan */
+  .inc-ocean-band {
+    position: relative;
+    width: 100%;
+    background: transparent;
+    color: #f1f5f9;
+  }
+
+  .inc-ocean-fade-top {
+    position: relative;
+    padding: 3.2rem clamp(1rem, 3vw, 2.75rem) 1.8rem;
+    background: linear-gradient(180deg, rgba(6, 24, 44, 0) 0%, rgba(6, 24, 44, 0.65) 45%, #06182c 100%);
+  }
+
+  .inc-ocean-fade-top-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+  }
+
+  .inc-ocean-fade-top h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.8vw, 2.2rem);
+    font-weight: 800;
+    color: #f8fafc;
+    text-shadow: 0 2px 16px rgba(2, 12, 27, 0.55);
+  }
+
+  .inc-ocean-fade-top p {
+    margin: 0;
+    max-width: 520px;
+    font-size: 0.93rem;
+    color: #bae6fd;
+    font-style: italic;
+  }
+
+  .inc-ocean-fade-bottom {
+    height: 92px;
+    width: 100%;
+    background: linear-gradient(180deg, #06182c 0%, rgba(4, 19, 34, 0.74) 32%, rgba(4, 19, 34, 0.22) 70%, rgba(4, 19, 34, 0) 100%);
+    pointer-events: none;
+  }
+
+  /* Scrollytelling Océan pleine largeur SANS cartes encadrées à gauche */
+  .inc-scrolly {
+    position: relative;
+    width: 100%;
+    background: #06182c;
+    color: #f1f5f9;
+  }
+
+  .inc-scrolly-stage {
+    position: sticky;
+    top: 46px;
+    width: 100%;
+    height: calc(100vh - 50px);
+    min-height: 540px;
+    max-height: 860px;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  #nb3d-schop-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Doux dégradé latéral sur l'eau calme à gauche pour lire la typographie ouverte sans boîte */
+  .inc-scrolly-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(4, 15, 29, 0.74) 0%, rgba(4, 15, 29, 0.42) 32%, rgba(4, 15, 29, 0.0) 56%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .inc-scrolly-rail {
+    position: relative;
+    z-index: 4;
+    pointer-events: none;
+    margin-top: calc(-1 * clamp(520px, 84vh, 800px));
+    padding: 2rem clamp(1rem, 3vw, 2.75rem) 4rem;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Texte ouvert directement posé sur l'eau le long d'une jauge de profondeur */
+  .inc-beat {
+    pointer-events: auto;
+    width: min(390px, 34vw);
+    min-width: 280px;
+    margin-bottom: 36vh;
+    padding: 0.35rem 0 0.35rem 1.25rem;
+    border-left: 2px solid rgba(125, 211, 252, 0.28);
+    background: transparent;
+    color: #e2e8f0;
+    transition: border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+    opacity: 0.72;
+    cursor: pointer;
+  }
+
+  .inc-beat:last-child {
+    margin-bottom: 11vh;
+  }
+
+  .inc-beat.is-active {
+    border-left-color: #38bdf8;
+    border-left-width: 3px;
+    opacity: 1;
+    transform: translateX(4px);
+  }
+
+  .inc-beat-step {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    margin-bottom: 0.3rem;
+  }
+
+  .inc-beat h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.24rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(2, 6, 23, 0.65);
+  }
+
+  .inc-beat p,
+  .inc-beat li {
+    margin: 0 0 0.45rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    text-shadow: 0 1px 8px rgba(2, 6, 23, 0.7);
+  }
+
+  .inc-beat ul {
+    margin: 0.35rem 0 0.4rem 1.05rem;
+    padding: 0;
+  }
+
+  .inc-beat .def-term {
+    color: #7dd3fc;
+    border-bottom-color: #7dd3fc;
+  }
+
+  .inc-ocean-hud {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    z-index: 6;
+    max-width: 340px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    background: rgba(5, 16, 30, 0.64);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(125, 211, 252, 0.24);
+    color: #f8fafc;
+    pointer-events: none;
+  }
+
+  .inc-ocean-dock {
+    position: absolute;
+    bottom: 14px;
+    right: 18px;
+    z-index: 7;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(5, 16, 30, 0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    max-width: calc(100% - 28px);
+  }
+
+  .inc-ocean-dock button {
+    cursor: pointer;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #e2e8f0;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .inc-ocean-dock button.active {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+    color: #ffffff;
+  }
+
+  .inc-ocean-dock button.play-btn {
+    border-color: #10b981;
+    color: #6ee7b7;
+  }
+
+  .inc-ocean-dock button.play-btn.playing {
+    background: #10b981;
+    color: #06281e;
+  }
+
+  @media (max-width: 1023px) {
+    .inc-part-header {
+      margin: 1rem auto 0.75rem;
+    }
+    .inc-ocean-fade-top {
+      padding: 1.6rem 1rem 1rem;
+    }
+    .inc-scrolly-stage {
+      position: relative;
+      top: 0;
+      height: 400px;
+      min-height: 360px;
+    }
+    .inc-scrolly-scrim {
+      display: none;
+    }
+    .inc-scrolly-rail {
+      margin-top: 0;
+      padding: 1rem 1rem 1.4rem;
+    }
+    .inc-beat {
+      width: 100%;
+      min-width: 0;
+      margin-bottom: 1.15rem;
+      opacity: 1;
+    }
+    .inc-beat:last-child {
+      margin-bottom: 0;
+    }
+    .inc-ocean-hud {
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      max-width: none;
+      padding: 6px 10px;
+    }
+    #nb3d-schop-desc {
+      display: none;
+    }
+    .inc-ocean-dock {
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      transform: none;
+      width: auto;
+      max-width: none;
+      border-radius: 14px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 5px 8px;
+    }
+    .inc-ocean-dock::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Split-screen visuel réutilisable SANS empilement monotone de boîtes */
+  .inc-split {
+    max-width: 1440px;
+    margin: 1.5rem auto 2.8rem;
+    padding: 0 clamp(1rem, 3vw, 2.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.58fr) minmax(300px, 1fr);
+    gap: 2.2rem;
+    align-items: start;
+  }
+
+  .inc-split.rev {
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 1.58fr);
+  }
+
+  /* Scène visuelle fluide, sans cadre épais ni bordure monotone */
+  .inc-stage-box {
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #08111f;
+    color: #f8fafc;
+    box-shadow: 0 22px 48px rgba(2, 6, 23, 0.22);
+  }
+
+  /* Colonne éditoriale ouverte (filets discrets au lieu de cartes répétitives) */
+  .inc-side-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .inc-note {
+    padding: 0.2rem 0 0.85rem 1rem;
+    border-left: 2px solid var(--inc-divider);
+    border-bottom: 1px solid rgba(120, 113, 108, 0.14);
+    background: transparent;
+    color: var(--nb-text);
+  }
+
+  .inc-note:last-child {
+    border-bottom: none;
+    padding-bottom: 0.2rem;
+  }
+
+  .inc-note.highlight {
+    border-left: 3px solid var(--nb-gold);
+    background: linear-gradient(90deg, rgba(184, 144, 90, 0.08) 0%, transparent 100%);
+    padding-top: 0.55rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .inc-note h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--nb-text);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .inc-note p,
+  .inc-note li {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--nb-text-muted);
+  }
+
+  .inc-note p + p {
+    margin-top: 0.45rem;
+  }
+
+  .inc-note strong {
+    color: var(--nb-text);
+  }
+
+  @media (max-width: 1023px) {
+    .inc-split,
+    .inc-split.rev {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+  }
+</style>
+
+<!-- SECTION SEPAREE DE L'EAU : CONSTAT PHILOSOPHIQUE INITIAL -->
+<header class="inc-part-header" style="margin-top: 0.65rem;">
+  <div>
+    <span class="inc-kicker"><i class="fas fa-circle-question"></i> I. A — Origines philosophiques · Constat initial</span>
+    <h2>Les limites de la théorie classique de la conscience</h2>
   </div>
-  <p style="margin-top: 1rem;">Comment comprendre l'apparition de pensées ou certaines réactions que les individus sont incapables d'expliquer ? Il faut bien accepter qu'une part de notre psychisme est <span class="def-term" data-term="inconscient" data-def="Part du psychisme qui échappe à la conscience claire mais continue d'agir activement sur nos pensées, nos désirs et nos comportements.">inconsciente</span>.</p>
+  <p>Avant même toute métaphore océanique, trois phénomènes quotidiens ou cliniques prouvent que l'esprit déborde la conscience.</p>
+</header>
+
+<div class="inc-wrap">
+  <div class="inc-triptych">
+    <article class="inc-trip-col">
+      <div class="inc-trip-num"><i class="fas fa-moon"></i> Phénomène 01</div>
+      <h3>Le rêve nocturne</h3>
+      <p>Des scénarios cohérents ou étranges s'imposent durant la nuit sans aucune décision volontaire du sujet éveillé.</p>
+    </article>
+    <article class="inc-trip-col">
+      <div class="inc-trip-num"><i class="fas fa-bolt"></i> Phénomène 02</div>
+      <h3>Les délires des fous</h3>
+      <p>Une logique implacable mais étrangère au moi conscient gouverne les représentations et les discours.</p>
+    </article>
+    <article class="inc-trip-col">
+      <div class="inc-trip-num"><i class="fas fa-repeat"></i> Phénomène 03</div>
+      <h3>Les névroses</h3>
+      <p>Des symptômes et rituels compulsifs résistent à la raison alors même que leur cause profonde demeure cachée.</p>
+    </article>
+  </div>
+
+  <div class="inc-lead-bar">
+    <p style="margin:0;">La théorie classique de la <span class="def-term" data-term="conscience" data-def="Faculté qu'a le sujet de se représenter ses propres pensées, états et actes de manière claire et réfléchie.">conscience</span> suppose que tout en nous est transparent — pourtant ces trois réalités résistent. Il faut donc admettre qu'une part majeure de notre psychisme est <span class="def-term" data-term="inconscient" data-def="Part du psychisme qui échappe à la conscience claire mais continue d'agir activement sur nos pensées, nos désirs et nos comportements.">inconsciente</span>.</p>
+  </div>
 </div>
 
-<h3 style="margin: 2rem 0 1rem;"><i class="fas fa-seedling c-emerald" style="margin-right: 0.45rem;"></i> Les précurseurs philosophiques</h3>
-
-<div class="nb-grid" style="margin-bottom: 1.75rem;">
-  <div class="tint-teal">
-    <div class="ico-badge"><i class="fas fa-feather-pointed"></i></div>
-    <h4 class="ink"><span class="def-term" data-term="leibniz" data-def="Gottfried Wilhelm Leibniz (1646-1716), philosophe et mathématicien allemand, pionnier de l'idée de « petites perceptions » inconscientes.">Leibniz</span> : les petites perceptions</h4>
-    <p><strong>Référence :</strong> p. 193 §2</p>
-    <p>Bien avant la psychanalyse, Leibniz montre que notre esprit est traversé par des <span class="def-term" data-term="petites-perceptions" data-def="Perceptions trop fines ou trop mêlées pour atteindre la conscience claire, mais dont l'accumulation forme notre vie psychique (Leibniz).">petites perceptions</span> :</p>
-    <ul style="margin: 0.5rem 0 0 1.2rem;">
-      <li>Elles sont trop <strong>fines</strong> pour être isolées par la conscience claire.</li>
-      <li>Elles sont <strong>mêlées</strong> les unes aux autres, formant un bruit de fond permanent qui prépare nos états conscients.</li>
-    </ul>
-  </div>
-
-  <div class="tint-emerald">
-    <div class="ico-badge"><i class="fas fa-fire"></i></div>
-    <h4 class="ink"><span class="def-term" data-term="schopenhauer" data-def="Arthur Schopenhauer (1788-1860), philosophe allemand pour qui le monde et l'être humain sont mus par une force aveugle : la Volonté (ou vouloir-vivre).">Schopenhauer</span> : l'inconscient dynamique</h4>
-    <p><strong>Œuvre :</strong> <em>Le monde comme volonté et comme représentation</em></p>
-    <p>Avec Schopenhauer, l'inconscient n'est plus un simple manque de clarté : c'est une <strong>force active et dynamique</strong> qui travaille en profondeur sous la surface de notre esprit.</p>
-  </div>
-</div>
-
-<h3 style="margin: 2rem 0 1rem;"><i class="fas fa-wind c-teal" style="margin-right: 0.45rem;"></i> A. La structure de notre esprit : la métaphore du vent et des profondeurs</h3>
-
-<div class="nb-box theoreme" style="margin-bottom: 1.5rem;">
-  <span class="nb-box-title">Image du vent, de la surface et des profondeurs</span>
-  <p>Cette métaphore nous fait comprendre que notre <strong>conscience</strong> ne représente qu'une <strong>infime partie</strong> de notre psychisme : elle n'est que la <strong>surface claire et transparente</strong>. Mais les <strong>profondeurs</strong> sont bien plus vastes, obscures et mystérieuses, parcourues de <strong>courants puissants et tumultueux</strong> qui agitent et soulèvent cette surface comme le vent sur les flots.</p>
-</div>
-
-<div class="nb-grid" style="margin-bottom: 1.75rem;">
-  <div class="tint-sky">
-    <div class="ico-badge"><i class="fas fa-sun"></i></div>
-    <h4 class="ink">La surface (Conscience · 10–15 %)</h4>
-    <ul style="margin: 0.4rem 0 0 1.1rem;">
-      <li>Infime partie du psychisme</li>
-      <li>Claire et transparente</li>
-      <li>Apparaît comme le résultat de nos mouvements inconscients</li>
-    </ul>
-  </div>
-  <div class="tint-violet">
-    <div class="ico-badge"><i class="fas fa-tornado"></i></div>
-    <h4 class="ink">Les profondeurs (Inconscient · 85–90 %)</h4>
-    <ul style="margin: 0.4rem 0 0 1.1rem;">
-      <li>Vastes, obscures et mystérieuses</li>
-      <li>Parcourues de courants puissants et tumultueux</li>
-      <li>Composées de <strong>pensées complexes</strong>, de <strong>pulsions</strong>, de <strong>sentiments</strong> et d'<strong>intuitions</strong> que nous ne maîtrisons pas</li>
-    </ul>
-  </div>
-</div>
-
-<!-- ANIMATION 3D THREE.JS : METAPHORE DU VENT & DES PROFONDEURS -->
-<figure class="nb-fig" style="padding:0;overflow:hidden;border-radius:1.1rem;" data-testid="scene-3d-schopenhauer">
-  <div style="position:relative;width:100%;height:430px;overflow:hidden;" id="nb3d-schop-wrap">
-    <div id="nb3d-schop-mount" style="position:absolute;inset:0;width:100%;height:100%;"></div>
-    <div style="position:absolute;top:12px;left:12px;z-index:5;max-width:min(340px,calc(100% - 24px));padding:9px 12px;border-radius:12px;background:rgba(15,23,42,0.82);color:#f8fafc;border:1px solid rgba(16,185,129,0.4);pointer-events:none;">
-      <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#34d399;">Animation 3D · Leibniz &amp; Schopenhauer</div>
-      <div id="nb3d-schop-title" style="font-size:13.5px;font-weight:800;margin-top:2px;">Surface claire vs Profondeurs tumultueuses</div>
-      <div id="nb3d-schop-desc" style="font-size:11.5px;color:#cbd5e1;margin-top:4px;line-height:1.4;">Faites pivoter la coupe 3D : les courants profonds et le vent soulèvent la fine surface consciente.</div>
-    </div>
-    <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:7px 10px;border-radius:14px;background:rgba(15,23,42,0.86);border:1px solid rgba(255,255,255,0.14);width:max-content;max-width:calc(100% - 24px);">
-      <button type="button" class="nb3d-btn active" data-mode="depths" style="padding:6px 12px;border-radius:999px;border:1px solid #10b981;background:#10b981;color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">1. Surface &amp; Profondeurs</button>
-      <button type="button" class="nb3d-btn" data-mode="leibniz" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">2. Petites perceptions (Leibniz)</button>
-      <button type="button" class="nb3d-btn" data-mode="descartes" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">3. Renversement de Descartes</button>
+<!-- TRANSITION SANS BORDURE VERS L'OCEAN ET LES PROFONDEURS -->
+<div class="inc-ocean-band" data-nb-no-tg="1">
+  <div class="inc-ocean-fade-top">
+    <div class="inc-ocean-fade-top-inner">
+      <div>
+        <span class="inc-kicker" style="color:#7dd3fc;"><i class="fas fa-wind"></i> Métaphore du vent et des profondeurs</span>
+        <h2>La structure de notre esprit selon Leibniz &amp; Schopenhauer</h2>
+      </div>
+      <p>Faites défiler la plongée à gauche — ou lancez la visite vidéo — pour explorer l'océan de la surface aux abysses.</p>
     </div>
   </div>
-  <figcaption style="padding:0.75rem 1rem;">Scène 3D interactive : observez comment la fine pellicule consciente (voilier / surface lumineuse) dépend entièrement des courants abyssaux de l'inconscient et du souffle du vent. Glissez pour tourner, molette pour zoomer.</figcaption>
-</figure>
+
+  <section class="inc-scrolly" data-testid="scene-3d-schopenhauer" id="inc-ocean-scrolly">
+    <div class="inc-scrolly-stage" id="nb3d-schop-wrap">
+      <div id="nb3d-schop-mount"></div>
+      <div class="inc-scrolly-scrim"></div>
+
+      <div class="inc-ocean-hud">
+        <div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#7dd3fc;">Plongée interactive · 3D &amp; Shaders</div>
+        <div id="nb3d-schop-title" style="font-size:13.5px;font-weight:800;margin-top:2px;">1. La surface claire : Conscience (10–15 %)</div>
+        <div id="nb3d-schop-desc" style="font-size:11.5px;color:#cbd5e1;margin-top:3px;line-height:1.42;">Le bateau glisse sur une mince pellicule lumineuse, porté par le vent et les vagues venus du dessous.</div>
+      </div>
+
+      <div class="inc-ocean-dock" id="nb3d-schop-dock">
+        <button type="button" class="play-btn" id="nb3d-schop-play"><i class="fas fa-play" style="margin-right:4px;"></i> Visite vidéo</button>
+        <button type="button" class="nb3d-btn active" data-step="0">1. Surface (10–15 %)</button>
+        <button type="button" class="nb3d-btn" data-step="1">2. Leibniz (seuil)</button>
+        <button type="button" class="nb3d-btn" data-step="2">3. Profondeurs (85–90 %)</button>
+        <button type="button" class="nb3d-btn" data-step="3">4. Descartes renversé</button>
+      </div>
+    </div>
+
+    <div class="inc-scrolly-rail" id="inc-ocean-rail">
+      <article class="inc-beat is-active" data-step="0">
+        <div class="inc-beat-step">0 m · Au niveau de l'eau (10–15 %)</div>
+        <h3>La surface : claire, transparente et infime</h3>
+        <p>Observez le navire à fleur d'eau : notre <strong>conscience</strong> ne représente qu'une <strong>infime pellicule</strong> de notre vie psychique.</p>
+        <p>Elle paraît lumineuse et autonome, mais chaque vague qui la soulève et chaque souffle de vent qui la pousse naissent en réalité sous la surface.</p>
+      </article>
+
+      <article class="inc-beat" data-step="1">
+        <div class="inc-beat-step">-15 m · Juste sous la surface (Leibniz, p. 193 §2)</div>
+        <h3>Les « petites perceptions »</h3>
+        <p>Bien avant la psychanalyse, <span class="def-term" data-term="leibniz" data-def="Gottfried Wilhelm Leibniz (1646-1716), philosophe et mathématicien allemand, pionnier de l'idée de « petites perceptions » inconscientes.">Leibniz</span> décrit une nuée de <span class="def-term" data-term="petites-perceptions" data-def="Perceptions trop fines ou trop mêlées pour atteindre la conscience claire, mais dont l'accumulation forme notre vie psychique (Leibniz).">petites perceptions</span> juste sous le seuil conscient :</p>
+        <ul>
+          <li><strong>Trop fines</strong> pour être isolées une par une ;</li>
+          <li><strong>Trop mêlées</strong> entre elles, composant le bruit de fond continu de notre esprit.</li>
+        </ul>
+      </article>
+
+      <article class="inc-beat" data-step="2">
+        <div class="inc-beat-step">-80 m · Dans les abysses (85–90 %)</div>
+        <h3>Schopenhauer : l'inconscient dynamique</h3>
+        <p>Dans <em>Le monde comme volonté et comme représentation</em>, <span class="def-term" data-term="schopenhauer" data-def="Arthur Schopenhauer (1788-1860), philosophe allemand pour qui le monde et l'être humain sont mus par une force aveugle : la Volonté (ou vouloir-vivre).">Schopenhauer</span> explore des <strong>profondeurs vastes, obscures et mystérieuses</strong>.</p>
+        <p>Parcourues de <strong>courants puissants et tumultueux</strong>, elles renferment les <strong>pensées complexes</strong>, les <strong>pulsions</strong>, les <strong>sentiments</strong> et les <strong>intuitions</strong> hors de notre maîtrise.</p>
+      </article>
+
+      <article class="inc-beat" data-step="3">
+        <div class="inc-beat-step">Vue d'ensemble · Le renversement de Descartes</div>
+        <h3>La conscience n'est PAS notre essence</h3>
+        <p>Suivez la chaîne d'ancre du fond jusqu'au navire : la <strong>conscience</strong> apparaît comme le <strong>résultat de nos mouvements inconscients</strong>.</p>
+        <p>Elle n'est donc <strong>absolument pas ce qui définit l'être humain (l'essence)</strong> — un renversement radical face à la philosophie classique de Descartes.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="inc-ocean-fade-bottom"></div>
+</div>
+
+<!-- COUPE ANIMEE DE SYNTHESE : DESCARTES VS SCHOPENHAUER (REMPLACE L'ANCIEN SCHEMA SVG) -->
+<div class="inc-split" id="nbx-descartes-schop" style="margin-top:1.75rem;">
+  <div class="inc-stage-box" style="background:radial-gradient(circle at 30% 15%, #0e2d4f 0%, #051221 82%);">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(4,12,24,0.65);">
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#38bdf8;">Coupe dynamique · Modèle Leibniz &amp; Schopenhauer</div>
+        <div style="font-size:14px;font-weight:800;color:#f8fafc;">Surface consciente (10–15 %) portée par les profondeurs (85–90 %)</div>
+      </div>
+    </div>
+    <canvas id="ia-depth-cv" style="width:100%;height:300px;display:block;"></canvas>
+  </div>
+
+  <div class="inc-side-notes">
+    <div class="inc-note">
+      <h4><i class="fas fa-compass c-blue"></i> Tradition classique : Descartes</h4>
+      <p>Pour Descartes (<em>res cogitans</em>), l'esprit s'identifie à la pensée consciente : tout ce qui constitue le sujet est transparent et accessible par la réflexion.</p>
+    </div>
+    <div class="inc-note highlight">
+      <h4><i class="fas fa-water c-amber"></i> Renversement : Schopenhauer</h4>
+      <p>La <strong>conscience</strong> apparaît comme le <strong>résultat de nos mouvements inconscients</strong>. Loin d'être notre essence, cette fine pellicule (10–15 %) est animée en permanence par les courants des profondeurs (85–90 %).</p>
+    </div>
+  </div>
+</div>
 
 <script type="module">
 (async function () {
+  const scrolly = document.getElementById("inc-ocean-scrolly");
   const wrap = document.getElementById("nb3d-schop-wrap");
   const mount = document.getElementById("nb3d-schop-mount");
-  if (!wrap || !mount || wrap.dataset.ready) return;
+  if (!scrolly || !wrap || !mount || wrap.dataset.ready) return;
   wrap.dataset.ready = "1";
 
   const loadThree = async () => {
@@ -119,7 +659,7 @@
 
   let lib;
   try { lib = await loadThree(); } catch (e) {
-    mount.innerHTML = '<div style="display:grid;place-items:center;height:100%;padding:1rem;text-align:center;">Illustration 3D indisponible hors ligne.</div>';
+    mount.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:#e2e8f0;padding:1.5rem;">Scène 3D indisponible hors ligne.</div>';
     return;
   }
   const { THREE, OrbitControls, RoomEnvironment } = lib;
@@ -135,12 +675,12 @@
     return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
   })();
 
-  const w = Math.max(300, mount.clientWidth || 720);
-  const h = Math.max(280, mount.clientHeight || 430);
-  const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: "high-performance" });
+  const w = Math.max(320, mount.clientWidth || 1200);
+  const h = Math.max(360, mount.clientHeight || 640);
+  const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: "high-performance", preserveDrawingBuffer: true });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.08;
   renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h);
   renderer.shadowMap.enabled = !isSoftwareGl;
@@ -152,394 +692,806 @@
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   pmrem.dispose();
 
-  const isDark = () => document.documentElement.classList.contains("dark");
-  const updateBg = () => {
-    const c = isDark() ? 0x0b1220 : 0xdbeafe;
-    scene.background = new THREE.Color(c);
-    scene.fog = new THREE.FogExp2(c, 0.032);
-  };
-  updateBg();
+  const surfaceSkyColor = new THREE.Color(0x06182c);
+  const deepAbyssColor = new THREE.Color(0x041322);
+  const currentBgColor = surfaceSkyColor.clone();
+  scene.background = currentBgColor;
+  const fog = new THREE.FogExp2(0x06182c, 0.022);
+  scene.fog = fog;
 
-  const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-  camera.position.set(6.4, 3.3, 7.6);
+  const camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 140);
+  camera.position.set(4.7, 2.35, 5.8);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = !isSoftwareGl;
-  controls.dampingFactor = 0.06;
-  controls.minDistance = 4.5;
-  controls.maxDistance = 14;
-  controls.maxPolarAngle = Math.PI * 0.62;
-  controls.target.set(0, -0.4, 0);
+  controls.dampingFactor = 0.055;
+  controls.enableZoom = false;
+  controls.minDistance = 4;
+  controls.maxDistance = 24;
+  controls.target.set(1.1, 0.35, 0);
   controls.update();
 
-  const hemi = new THREE.HemisphereLight(0xbae6fd, 0x1e1b4b, 0.9);
+  const hemi = new THREE.HemisphereLight(0x93c5fd, 0x041322, 1.05);
   scene.add(hemi);
-  const key = new THREE.DirectionalLight(0xfffbeb, 1.8);
-  key.position.set(6, 9, 5);
-  key.castShadow = !isSoftwareGl;
-  key.shadow.bias = -0.0005;
-  scene.add(key);
-  const abyssLight = new THREE.PointLight(0x8b5cf6, 2.2, 12);
-  abyssLight.position.set(0, -2.5, 0);
-  scene.add(abyssLight);
+  const sunKey = new THREE.DirectionalLight(0xfff7ed, 2.2);
+  sunKey.position.set(10, 18, 8);
+  sunKey.castShadow = !isSoftwareGl;
+  sunKey.shadow.bias = -0.0005;
+  scene.add(sunKey);
+  const abyssPoint = new THREE.PointLight(0x22d3ee, 2.8, 24);
+  abyssPoint.position.set(2.2, -5.2, 1.0);
+  scene.add(abyssPoint);
+  const impulsePoint = new THREE.PointLight(0xa78bfa, 2.2, 18);
+  impulsePoint.position.set(0.8, -7.2, -1.5);
+  scene.add(impulsePoint);
 
-  // Coupe de l'océan : bloc abyssal + grille vitrée de coupe
-  const abyssGeo = new THREE.BoxGeometry(5.8, 3.6, 4.2);
-  const abyssMat = new THREE.MeshPhysicalMaterial({
-    color: 0x0f766e,
-    roughness: 0.25,
-    metalness: 0.05,
+  function makeWoodTexture() {
+    const cv = document.createElement("canvas");
+    cv.width = 256; cv.height = 256;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#8b5a2b";
+    ctx.fillRect(0, 0, 256, 256);
+    for (let y = 0; y < 256; y += 16) {
+      ctx.fillStyle = y % 32 === 0 ? "rgba(60,30,10,0.28)" : "rgba(255,215,170,0.08)";
+      ctx.fillRect(0, y, 256, 2);
+      for (let i = 0; i < 16; i++) {
+        ctx.fillStyle = "rgba(40,20,5,0.12)";
+        ctx.fillRect((i * 47 + y) % 256, y + 3, 28, 1);
+      }
+    }
+    const tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return tex;
+  }
+
+  // Offset X vers la droite sur PC pour laisser une eau calme sous le texte de gauche
+  const heroX = 2.25;
+
+  // 1. SURFACE D'EAU GLSL TRANSLUCIDE BLEUE + CAUSTIQUES + SILLAGE
+  const waterUniforms = {
+    uTime: { value: 0 },
+    uWindBoost: { value: 1.0 },
+    uBoatPos: { value: new THREE.Vector3(heroX, 0, 0) },
+    uFogColor: { value: currentBgColor },
+    uFogDensity: { value: 0.022 },
+  };
+
+  const waterSeg = isSoftwareGl ? 48 : 96;
+  const waterGeo = new THREE.PlaneGeometry(58, 58, waterSeg, waterSeg);
+  waterGeo.rotateX(-Math.PI / 2);
+  const waterMat = new THREE.ShaderMaterial({
+    uniforms: waterUniforms,
     transparent: true,
-    opacity: 0.42,
     depthWrite: false,
-  });
-  const abyssBox = new THREE.Mesh(abyssGeo, abyssMat);
-  abyssBox.position.y = -1.85;
-  scene.add(abyssBox);
-
-  const edges = new THREE.LineSegments(
-    new THREE.EdgesGeometry(abyssGeo),
-    new THREE.LineBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.55 })
-  );
-  edges.position.copy(abyssBox.position);
-  scene.add(edges);
-
-  // Fond marin / plancher des pulsions profondes
-  const floorMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(5.84, 0.24, 4.24),
-    new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.85, metalness: 0.1 })
-  );
-  floorMesh.position.y = -3.72;
-  floorMesh.receiveShadow = true;
-  scene.add(floorMesh);
-
-  // Surface ondulante (la Conscience, 10-15%)
-  const surfGeo = new THREE.PlaneGeometry(5.8, 4.2, 32, 24);
-  surfGeo.rotateX(-Math.PI / 2);
-  const baseSurfPos = surfGeo.attributes.position.array.slice();
-  const surfMat = new THREE.MeshPhysicalMaterial({
-    color: 0x38bdf8,
-    roughness: 0.12,
-    metalness: 0.15,
-    clearcoat: 1.0,
-    transparent: true,
-    opacity: 0.78,
     side: THREE.DoubleSide,
+    vertexShader: `
+      uniform float uTime;
+      uniform float uWindBoost;
+      varying vec3 vWorldPos;
+      varying vec3 vNormal;
+      varying float vWaveH;
+
+      float waveHeight(vec2 p, float t) {
+        float w1 = sin(p.x * 0.55 + t * 1.45 + p.y * 0.18) * 0.22;
+        float w2 = cos(p.y * 0.72 - t * 1.15 + p.x * 0.28) * 0.16;
+        float w3 = sin((p.x + p.y) * 1.25 + t * 2.3) * 0.07;
+        return (w1 + w2 + w3) * uWindBoost;
+      }
+
+      void main() {
+        vec3 pos = position;
+        float h = waveHeight(pos.xz, uTime);
+        pos.y += h;
+        float eps = 0.18;
+        float hx = waveHeight(pos.xz + vec2(eps, 0.0), uTime);
+        float hz = waveHeight(pos.xz + vec2(0.0, eps), uTime);
+        vec3 n = normalize(vec3(h - hx, eps, h - hz));
+        vNormal = normalize(normalMatrix * n);
+        vec4 wp = modelMatrix * vec4(pos, 1.0);
+        vWorldPos = wp.xyz;
+        vWaveH = h;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uBoatPos;
+      uniform vec3 uFogColor;
+      uniform float uFogDensity;
+      varying vec3 vWorldPos;
+      varying vec3 vNormal;
+      varying float vWaveH;
+
+      float causticPattern(vec2 uv, float t) {
+        vec2 p = uv * 0.42;
+        float c1 = sin(p.x * 2.1 + t * 1.1 + sin(p.y * 1.7 - t * 0.8));
+        float c2 = cos(p.y * 2.4 - t * 0.95 + cos(p.x * 1.9 + t * 1.2));
+        float c3 = sin((p.x - p.y) * 1.85 + t * 1.45);
+        float ridge = 1.0 - abs(c1 + c2 * 0.7 + c3 * 0.45) * 0.42;
+        return pow(clamp(ridge, 0.0, 1.0), 5.0);
+      }
+
+      void main() {
+        vec3 V = normalize(cameraPosition - vWorldPos);
+        vec3 N = normalize(vNormal);
+        if (!gl_FrontFacing) N = -N;
+
+        float fresnel = pow(1.0 - max(dot(V, N), 0.0), 3.0);
+        vec3 deepCol = vec3(0.04, 0.17, 0.32);
+        vec3 midCol  = vec3(0.09, 0.36, 0.58);
+        vec3 skyCol  = vec3(0.32, 0.68, 0.90);
+
+        float caus = causticPattern(vWorldPos.xz, uTime);
+        float caus2 = causticPattern(vWorldPos.xz * 1.35 + vec2(4.2, -3.1), -uTime * 0.85);
+        float cMix = clamp(caus * 0.65 + caus2 * 0.45, 0.0, 1.0);
+
+        vec3 base = mix(deepCol, midCol, smoothstep(-0.22, 0.28, vWaveH));
+        base += vec3(0.20, 0.66, 0.88) * cMix * 0.44;
+        base = mix(base, skyCol, fresnel * 0.54);
+
+        vec3 L = normalize(vec3(0.55, 0.82, 0.35));
+        vec3 H = normalize(L + V);
+        float spec = pow(max(dot(N, H), 0.0), 72.0);
+        base += vec3(0.88, 0.96, 1.0) * spec * 0.72;
+
+        float dBoat = length(vWorldPos.xz - uBoatPos.xz);
+        float wakeMask = smoothstep(2.4, 0.65, dBoat) * smoothstep(0.35, 0.62, dBoat);
+        float wakeWave = sin(dBoat * 14.0 - uTime * 4.5) * 0.5 + 0.5;
+        float foam = wakeMask * smoothstep(0.42, 0.85, wakeWave) * 0.85;
+        base = mix(base, vec3(0.92, 0.97, 1.0), foam);
+
+        float dist = length(cameraPosition - vWorldPos);
+        float fogFactor = 1.0 - exp(-pow(dist * uFogDensity, 2.0));
+        vec3 finalCol = mix(base, uFogColor, clamp(fogFactor, 0.0, 1.0));
+
+        float alpha = mix(0.40, 0.72, fresnel) + foam * 0.36;
+        if (!gl_FrontFacing) alpha = mix(0.36, 0.66, fresnel);
+        gl_FragColor = vec4(finalCol, clamp(alpha, 0.34, 0.92));
+      }
+    `,
   });
-  const surfMesh = new THREE.Mesh(surfGeo, surfMat);
-  surfMesh.position.y = 0.02;
-  scene.add(surfMesh);
+  const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+  waterMesh.renderOrder = 3;
+  scene.add(waterMesh);
 
-  // Voilier multi-parties (la Conscience portée par les courants et le vent)
+  // 2. FOND MARIN SABLONNEUX AVEC CAUSTIQUES PROJETEES
+  const sbSeg = isSoftwareGl ? 40 : 72;
+  const seabedGeo = new THREE.PlaneGeometry(58, 58, sbSeg, sbSeg);
+  seabedGeo.rotateX(-Math.PI / 2);
+  const sbPos = seabedGeo.attributes.position;
+  for (let i = 0; i < sbPos.count; i++) {
+    const x = sbPos.getX(i);
+    const z = sbPos.getZ(i);
+    const dune = Math.sin(x * 0.38) * Math.cos(z * 0.32) * 0.45 + Math.sin(x * 1.1 + z * 0.8) * 0.14;
+    sbPos.setY(i, -8.8 + dune);
+  }
+  seabedGeo.computeVertexNormals();
+
+  const seabedMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uFogColor: { value: currentBgColor },
+      uFogDensity: { value: 0.030 },
+    },
+    vertexShader: `
+      varying vec3 vWorldPos;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldPos = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uFogColor;
+      uniform float uFogDensity;
+      varying vec3 vWorldPos;
+
+      float caustic(vec2 uv, float t) {
+        vec2 p = uv * 0.55;
+        float a = sin(p.x * 2.2 + t * 1.15 + cos(p.y * 1.9 - t * 0.9));
+        float b = cos(p.y * 2.5 - t * 1.05 + sin(p.x * 1.6 + t * 1.3));
+        float v = 1.0 - abs(a + b) * 0.48;
+        return pow(clamp(v, 0.0, 1.0), 4.5);
+      }
+
+      void main() {
+        vec3 sand = vec3(0.10, 0.23, 0.28);
+        vec3 lightSand = vec3(0.18, 0.40, 0.45);
+        float ripple = 0.5 + 0.5 * sin(vWorldPos.x * 2.5 + vWorldPos.z * 1.2);
+        vec3 col = mix(sand, lightSand, ripple * 0.45);
+
+        float c = caustic(vWorldPos.xz, uTime) * 0.7 + caustic(vWorldPos.xz * 1.4 + 2.7, -uTime * 0.8) * 0.4;
+        float centerFade = smoothstep(22.0, 3.0, length(vWorldPos.xz - vec2(${heroX.toFixed(1)}, 0.0)));
+        col += vec3(0.24, 0.72, 0.82) * c * 0.50 * centerFade;
+
+        float anchorShadow = smoothstep(1.8, 0.3, length(vWorldPos.xz - vec2(${heroX.toFixed(1)}, 0.1)));
+        col *= 1.0 - anchorShadow * 0.42;
+
+        float dist = length(cameraPosition - vWorldPos);
+        float fogFactor = 1.0 - exp(-pow(dist * uFogDensity, 2.0));
+        gl_FragColor = vec4(mix(col, uFogColor, clamp(fogFactor, 0.0, 1.0)), 1.0);
+      }
+    `,
+  });
+  scene.add(new THREE.Mesh(seabedGeo, seabedMat));
+
+  // 3. RAYONS DE LUMIERE VOLUMETRIQUES
+  const rayMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 } },
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform float uTime;
+      varying vec2 vUv;
+      void main() {
+        float vFade = smoothstep(0.0, 0.35, vUv.y) * smoothstep(1.0, 0.15, vUv.y);
+        float edge = sin(vUv.x * 3.14159);
+        float shimmer = 0.7 + 0.3 * sin(uTime * 0.9 + vUv.x * 6.0);
+        gl_FragColor = vec4(0.28, 0.78, 0.95, vFade * edge * 0.11 * shimmer);
+      }
+    `,
+  });
+  for (let i = 0; i < 6; i++) {
+    const ray = new THREE.Mesh(new THREE.ConeGeometry(1.6 + (i % 2) * 0.6, 10.5, 16, 1, true), rayMat);
+    ray.position.set(heroX - 3.2 + i * 1.45, -4.4, -2.5 + (i % 3) * 1.8);
+    ray.rotation.z = -0.18;
+    scene.add(ray);
+  }
+
+  // 4. BATEAU STYLISÉ MULTI-PARTIES
   const boat = new THREE.Group();
-  const hullMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.2 });
-  const hull = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.35, 12), hullMat);
-  hull.rotation.z = Math.PI / 2;
-  hull.scale.set(0.55, 1, 0.75);
-  hull.position.y = 0.14;
-  boat.add(hull);
+  const woodTex = makeWoodTexture();
+  const hullOuterMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.42, metalness: 0.08 });
+  const hullKeelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.18 });
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.25 });
+  const cabinMat = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.38, metalness: 0.12 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0x9333ea, roughness: 0.5, metalness: 0.08 });
+  const deckMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.78, metalness: 0.04 });
+  const steelMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.85 });
+  const windowMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.65, roughness: 0.15 });
 
-  const deck = new THREE.Mesh(
-    new THREE.BoxGeometry(1.1, 0.08, 0.44),
-    new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.65, metalness: 0.05 })
-  );
-  deck.position.y = 0.24;
-  boat.add(deck);
+  const hullShape = new THREE.Shape();
+  hullShape.moveTo(-0.85, 0);
+  hullShape.quadraticCurveTo(-0.92, 0.55, -0.45, 0.88);
+  hullShape.quadraticCurveTo(0, 1.05, 0.45, 0.88);
+  hullShape.quadraticCurveTo(0.92, 0.55, 0.85, 0);
+  hullShape.quadraticCurveTo(0.75, -0.78, 0, -0.88);
+  hullShape.quadraticCurveTo(-0.75, -0.78, -0.85, 0);
+  const hullGeo = new THREE.ExtrudeGeometry(hullShape, { depth: 0.52, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 4 });
+  hullGeo.rotateX(Math.PI / 2);
+  const hullMesh = new THREE.Mesh(hullGeo, hullOuterMat);
+  hullMesh.position.y = 0.28;
+  hullMesh.scale.set(0.68, 1, 1.15);
+  boat.add(hullMesh);
 
-  const keel = new THREE.Mesh(
-    new THREE.BoxGeometry(0.42, 0.55, 0.06),
-    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.6 })
-  );
-  keel.position.y = -0.18;
-  boat.add(keel);
+  const keelBand = new THREE.Mesh(hullGeo, hullKeelMat);
+  keelBand.position.y = -0.02;
+  keelBand.scale.set(0.64, 0.45, 1.1);
+  boat.add(keelBand);
 
-  const mast = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.03, 0.04, 1.45, 10),
-    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.85 })
-  );
-  mast.position.set(0.05, 0.96, 0);
+  const rimBand = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.045, 10, 28), trimMat);
+  rimBand.rotation.x = Math.PI / 2;
+  rimBand.scale.set(0.92, 1.55, 1);
+  rimBand.position.y = 0.34;
+  boat.add(rimBand);
+
+  const deckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.54, 0.06, 20), deckMat);
+  deckMesh.scale.set(0.92, 1, 1.55);
+  deckMesh.position.y = 0.31;
+  boat.add(deckMesh);
+
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.48, 0.72), cabinMat);
+  cabin.position.set(0, 0.57, -0.1);
+  boat.add(cabin);
+  const cabinRoof = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.08, 0.82), roofMat);
+  cabinRoof.position.set(0, 0.84, -0.1);
+  boat.add(cabinRoof);
+  const frontWin = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.2, 0.06), windowMat);
+  frontWin.position.set(0, 0.62, 0.25);
+  boat.add(frontWin);
+
+  const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.62, 14), steelMat);
+  funnel.position.set(0.15, 1.12, -0.22);
+  boat.add(funnel);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.035, 1.15, 10), steelMat);
+  mast.position.set(-0.14, 1.38, -0.05);
   boat.add(mast);
 
-  const sailShape = new THREE.Shape();
-  sailShape.moveTo(0, 0);
-  sailShape.quadraticCurveTo(0.42, 0.55, 0.02, 1.15);
-  sailShape.lineTo(0, 0);
-  const sail = new THREE.Mesh(
-    new THREE.ExtrudeGeometry(sailShape, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008 }),
-    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide })
-  );
-  sail.position.set(0.08, 0.36, -0.01);
-  boat.add(sail);
+  const ropeMat = new THREE.MeshBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.72 });
+  for (let targetPt of [new THREE.Vector3(0, 0.42, 0.92), new THREE.Vector3(0.18, 0.86, -0.52), new THREE.Vector3(-0.36, 0.38, -0.35)]) {
+    const rCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.14, 1.9, -0.05), targetPt]);
+    boat.add(new THREE.Mesh(new THREE.TubeGeometry(rCurve, 10, 0.011, 5, false), ropeMat));
+  }
+  for (let side of [-1, 1]) {
+    for (let zOff of [-0.25, 0.25]) {
+      const buoy = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.03, 8, 16), hullKeelMat);
+      buoy.rotation.y = Math.PI / 2;
+      buoy.position.set(side * 0.57, 0.2, zOff);
+      boat.add(buoy);
+    }
+  }
+  boat.position.set(heroX, 0, 0);
+  boat.rotation.y = -0.35;
   scene.add(boat);
 
-  // Filets de vent 3D au-dessus de la surface
+  // 5. CHAÎNE & ANCRE LOURDE DANS LES PROFONDEURS
+  const anchorGroup = new THREE.Group();
+  const ironMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.82 });
+  const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 1.75, 12), ironMat);
+  shank.position.y = 0.88;
+  anchorGroup.add(shank);
+  const stock = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.15, 10), ironMat);
+  stock.rotation.z = Math.PI / 2;
+  stock.position.y = 1.45;
+  anchorGroup.add(stock);
+  const crown = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.095, 10, 24, Math.PI), ironMat);
+  crown.rotation.z = Math.PI;
+  crown.position.y = 0.68;
+  anchorGroup.add(crown);
+  for (let s of [-1, 1]) {
+    const fluke = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.42, 4), ironMat);
+    fluke.position.set(s * 0.65, 0.82, 0);
+    fluke.rotation.z = s * -0.45;
+    anchorGroup.add(fluke);
+  }
+  const topRing = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.045, 8, 18), ironMat);
+  topRing.position.y = 1.82;
+  anchorGroup.add(topRing);
+  anchorGroup.position.set(heroX + 0.1, -8.45, 0.15);
+  anchorGroup.rotation.z = 0.26;
+  anchorGroup.rotation.y = 0.45;
+  scene.add(anchorGroup);
+
+  const LINKS = 24;
+  const chainMesh = new THREE.InstancedMesh(new THREE.TorusGeometry(0.11, 0.032, 8, 14), ironMat, LINKS);
+  chainMesh.frustumCulled = false;
+  scene.add(chainMesh);
+
+  // 6. ALGUES EFFILEES & GALETS
+  const KELP_COUNT = 58;
+  const kelpGeo = new THREE.PlaneGeometry(0.36, 4.2, 2, 10);
+  kelpGeo.translate(0, 2.1, 0);
+  const kelpMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.62, metalness: 0.04, side: THREE.DoubleSide });
+  kelpMat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = waterUniforms.uTime;
+    shader.vertexShader = "uniform float uTime;\n" + shader.vertexShader;
+    shader.vertexShader = shader.vertexShader.replace(
+      "#include <begin_vertex>",
+      `#include <begin_vertex>
+       float hFrac = clamp(position.y / 4.2, 0.0, 1.0);
+       float taper = (1.0 - pow(hFrac, 1.45)) * (0.45 + 0.55 * sin(hFrac * 3.14159));
+       transformed.x *= max(0.14, taper);
+       float sway = pow(hFrac, 1.55);
+       transformed.x += sin(uTime * 1.35 + position.y * 1.45 + float(gl_InstanceID)) * 0.36 * sway;
+       transformed.z += cos(uTime * 1.05 + position.y * 1.15 + float(gl_InstanceID) * 0.7) * 0.24 * sway;`
+    );
+  };
+  const kelpMesh = new THREE.InstancedMesh(kelpGeo, kelpMat, KELP_COUNT);
+  kelpMesh.frustumCulled = false;
+  const _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _c = new THREE.Color();
+  for (let i = 0; i < KELP_COUNT; i++) {
+    const side = i % 2 === 0 ? -1 : 1;
+    const x = heroX + side * (2.8 + ((i * 29) % 100) / 100 * 6.2);
+    const z = -6.5 + ((i * 53) % 100) / 100 * 13.0;
+    const scY = 0.7 + ((i * 37) % 100) / 100 * 0.95;
+    _v.set(x, -8.9, z);
+    _e.set(0, ((i * 41) % 314) / 100, 0);
+    _q.setFromEuler(_e);
+    _s.set(0.75 + (i % 3) * 0.22, scY, 1);
+    _m.compose(_v, _q, _s);
+    kelpMesh.setMatrixAt(i, _m);
+    _c.setHSL(0.37 + (i % 5) * 0.02, 0.52, 0.19 + (i % 4) * 0.045);
+    kelpMesh.setColorAt(i, _c);
+  }
+  kelpMesh.instanceMatrix.needsUpdate = true;
+  if (kelpMesh.instanceColor) kelpMesh.instanceColor.needsUpdate = true;
+  scene.add(kelpMesh);
+
+  const PEBBLE_COUNT = 26;
+  const pebbleMesh = new THREE.InstancedMesh(
+    new THREE.DodecahedronGeometry(0.14, 0),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.82 }),
+    PEBBLE_COUNT
+  );
+  pebbleMesh.frustumCulled = false;
+  for (let i = 0; i < PEBBLE_COUNT; i++) {
+    const px = heroX - 4.8 + ((i * 61) % 100) / 100 * 11.0;
+    const pz = -4.2 + ((i * 73) % 100) / 100 * 8.4;
+    const py = -8.72 + Math.sin(px * 0.38) * Math.cos(pz * 0.32) * 0.45;
+    _v.set(px, py, pz);
+    _e.set(0, i * 0.6, 0);
+    _q.setFromEuler(_e);
+    _s.set(1.1 + (i % 3) * 0.35, 0.42, 0.95 + (i % 2) * 0.3);
+    _m.compose(_v, _q, _s);
+    pebbleMesh.setMatrixAt(i, _m);
+    _c.setHex(i % 6 === 0 ? 0xb45309 : 0x334155);
+    pebbleMesh.setColorAt(i, _c);
+  }
+  pebbleMesh.instanceMatrix.needsUpdate = true;
+  if (pebbleMesh.instanceColor) pebbleMesh.instanceColor.needsUpdate = true;
+  scene.add(pebbleMesh);
+
+  // 7. PARTICULES DE LEIBNIZ & POISSONS
+  const LEIB_COUNT = 110;
+  const leibMesh = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.055, 8, 8),
+    new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.72 }),
+    LEIB_COUNT
+  );
+  leibMesh.frustumCulled = false;
+  const leibData = [];
+  for (let i = 0; i < LEIB_COUNT; i++) {
+    leibData.push({ r: 1.0 + ((i * 37) % 100) / 100 * 5.8, a: (i / LEIB_COUNT) * Math.PI * 8, y: -0.7 - ((i * 43) % 100) / 100 * 3.1, sp: 0.35 + ((i * 17) % 100) / 100 * 0.55 });
+  }
+  scene.add(leibMesh);
+
+  const FISH_COUNT = 20;
+  const fishGeo = new THREE.ConeGeometry(0.08, 0.32, 6);
+  fishGeo.rotateX(Math.PI / 2);
+  const fishMesh = new THREE.InstancedMesh(fishGeo, new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3, metalness: 0.5 }), FISH_COUNT);
+  fishMesh.frustumCulled = false;
+  scene.add(fishMesh);
+
+  // 8. ORBES MONTANTES DE SCHOPENHAUER (densité dosée autour de la chaîne)
+  const ABYSS_COUNT = 26;
+  const abyssOrbs = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.16, 12, 12),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x6d28d9, emissiveIntensity: 0.65, roughness: 0.2 }),
+    ABYSS_COUNT
+  );
+  abyssOrbs.frustumCulled = false;
+  const abyssData = [];
+  for (let i = 0; i < ABYSS_COUNT; i++) {
+    abyssData.push({ r: 0.9 + ((i * 31) % 100) / 100 * 4.2, a: (i / ABYSS_COUNT) * Math.PI * 6, y0: ((i * 47) % 100) / 100 * 5.2, sp: 0.38 + ((i * 23) % 100) / 100 * 0.45, sc: 0.6 + ((i * 19) % 55) / 100 });
+    _c.setHex(i % 4 === 0 ? 0xf59e0b : i % 4 === 1 ? 0x10b981 : i % 4 === 2 ? 0xa78bfa : 0x38bdf8);
+    abyssOrbs.setColorAt(i, _c);
+  }
+  if (abyssOrbs.instanceColor) abyssOrbs.instanceColor.needsUpdate = true;
+  scene.add(abyssOrbs);
+
   const windGroup = new THREE.Group();
   for (let i = 0; i < 4; i++) {
-    const z = -1.3 + i * 0.85;
+    const z = -1.8 + i * 1.1;
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-3.0, 0.8 + (i % 2) * 0.35, z),
-      new THREE.Vector3(-1.0, 1.1 + (i % 2) * 0.25, z + 0.22),
-      new THREE.Vector3(1.1, 0.78 + (i % 2) * 0.3, z - 0.18),
-      new THREE.Vector3(3.0, 1.05 + (i % 2) * 0.2, z + 0.1),
+      new THREE.Vector3(-2.5, 1.35 + (i % 2) * 0.4, z),
+      new THREE.Vector3(0.4, 1.85 + (i % 2) * 0.35, z + 0.35),
+      new THREE.Vector3(3.4, 1.45 + (i % 2) * 0.4, z - 0.25),
+      new THREE.Vector3(6.8, 1.85 + (i % 2) * 0.3, z + 0.15),
     ]);
-    const tube = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 28, 0.024, 8, false),
-      new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0284c7, emissiveIntensity: 0.35, roughness: 0.3, transparent: true, opacity: 0.75 })
-    );
-    windGroup.add(tube);
+    windGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.025, 8, false), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.38 })));
   }
   scene.add(windGroup);
 
-  // Particules abyssales (InstancedMesh : petites perceptions & courants pulsionnels)
-  const COUNT = 72;
-  const pGeo = new THREE.SphereGeometry(0.075, 10, 10);
-  const pMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25, metalness: 0.2, emissive: 0x10b981, emissiveIntensity: 0.45 });
-  const particles = new THREE.InstancedMesh(pGeo, pMat, COUNT);
-  particles.frustumCulled = false;
-  const pData = [];
-  const _m = new THREE.Matrix4();
-  const _v = new THREE.Vector3();
-  const _s = new THREE.Vector3();
-  const _q = new THREE.Quaternion();
-  const _c = new THREE.Color();
-
-  for (let i = 0; i < COUNT; i++) {
-    const angle = (i / COUNT) * Math.PI * 6;
-    const rad = 0.4 + ((i * 37) % 100) / 100 * 2.1;
-    const y0 = -3.4 + ((i * 53) % 100) / 100 * 3.1;
-    const speed = 0.45 + ((i * 19) % 100) / 100 * 0.9;
-    pData.push({ angle, rad, y0, speed, scale: 0.7 + ((i * 29) % 60) / 100 });
-    _c.setHex(i % 3 === 0 ? 0xa78bfa : i % 3 === 1 ? 0x34d399 : 0x38bdf8);
-    particles.setColorAt(i, _c);
-  }
-  particles.instanceColor.needsUpdate = true;
-  scene.add(particles);
-
-  let mode = "depths";
-  const modes = {
-    depths: {
-      title: "Surface claire vs Profondeurs tumultueuses",
-      desc: "85–90 % du psychisme forme des courants obscurs et puissants (pulsions, sentiments) qui agitent la fine surface consciente (10–15 %).",
-      waveAmp: 0.16,
-      swirlSpeed: 1.0,
-      cam: [6.4, 3.3, 7.6],
+  // 9. CHOREGRAPHIE 4 ETAPES DE L'EAU
+  const stepsCfg = [
+    {
+      title: "1. La surface claire : Conscience (10–15 %)",
+      desc: "Le navire flotte sur une fine pellicule lumineuse, animée par le vent et les vagues venues du dessous.",
+      cam: [4.7, 2.35, 5.8],
+      target: [1.1, 0.35, 0.0],
+      bg: 0x06182c,
+      wind: 1.0,
     },
-    leibniz: {
-      title: "Leibniz : les petites perceptions fines et mêlées",
-      desc: "Des milliers de micro-perceptions trop fines pour être isolées s'accumulent en profondeur et produisent le bruit de fond de notre esprit.",
-      waveAmp: 0.09,
-      swirlSpeed: 1.75,
-      cam: [5.4, 1.4, 7.8],
+    {
+      title: "2. Juste sous la surface : Petites perceptions (Leibniz)",
+      desc: "Sous la ligne d'eau tourbillonnent des perceptions trop fines et trop mêlées pour être isolées.",
+      cam: [4.2, -1.75, 6.2],
+      target: [1.2, -2.1, 0.0],
+      bg: 0x061d34,
+      wind: 1.0,
     },
-    descartes: {
-      title: "Renversement de Descartes : le Moi n'est pas maître",
-      desc: "La conscience (le voilier) croit avancer librement, mais elle est portée et orientée par les courants inconscients et le vent des profondeurs.",
-      waveAmp: 0.24,
-      swirlSpeed: 1.35,
-      cam: [4.6, 2.7, 6.2],
+    {
+      title: "3. Les profondeurs abyssales (Schopenhauer · 85–90 %)",
+      desc: "Pulsions, sentiments, pensées complexes et intuitions s'élèvent des abysses et propulsent l'esprit.",
+      cam: [4.6, -5.8, 6.7],
+      target: [1.3, -6.3, 0.0],
+      bg: 0x041322,
+      wind: 1.2,
     },
-  };
+    {
+      title: "4. Renversement de Descartes : le lien abyssal",
+      desc: "Comme le bateau tenu par sa chaîne et son ancre, la conscience apparaît comme le résultat de nos mouvements inconscients.",
+      cam: [7.8, -2.0, 10.6],
+      target: [1.2, -3.4, 0.0],
+      bg: 0x05182d,
+      wind: 1.35,
+    },
+  ];
 
-  let targetCam = new THREE.Vector3(...modes.depths.cam);
-  let camTransition = false;
-  controls.addEventListener("start", () => { camTransition = false; });
+  let curStep = 0;
+  let userOrbiting = false;
+  let autoPlay = false;
+  let autoTimer = 0;
+  let programmaticScrollUntil = 0;
 
-  wrap.querySelectorAll(".nb3d-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      mode = btn.dataset.mode;
-      const m = modes[mode];
-      document.getElementById("nb3d-schop-title").textContent = m.title;
-      document.getElementById("nb3d-schop-desc").textContent = m.desc;
-      targetCam.set(...m.cam);
-      camTransition = true;
-      wrap.querySelectorAll(".nb3d-btn").forEach((b) => {
-        const active = b === btn;
-        b.style.background = active ? "#10b981" : "transparent";
-        b.style.borderColor = active ? "#10b981" : "rgba(255,255,255,0.25)";
-        b.style.color = active ? "#fff" : "#e2e8f0";
-      });
-    });
-  });
+  const targetCam = new THREE.Vector3(...stepsCfg[0].cam);
+  const targetLook = new THREE.Vector3(...stepsCfg[0].target);
+  const targetBg = new THREE.Color(stepsCfg[0].bg);
 
-  const clock = new THREE.Clock();
-  let vis = true;
-  let frameId = 0;
-  let disposed = false;
+  const beats = Array.from(document.querySelectorAll("#inc-ocean-rail .inc-beat"));
+  const dockBtns = Array.from(document.querySelectorAll("#nb3d-schop-dock .nb3d-btn"));
+  const playBtn = document.getElementById("nb3d-schop-play");
 
-  new MutationObserver(updateBg).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  function setStep(idx, scrollBeat) {
+    curStep = Math.max(0, Math.min(stepsCfg.length - 1, idx));
+    const cfg = stepsCfg[curStep];
+    userOrbiting = false;
+    const isMob = window.innerWidth < 1024;
+    targetCam.set(cfg.cam[0] - (isMob ? 1.1 : 0), cfg.cam[1], cfg.cam[2]);
+    targetLook.set(isMob ? heroX : cfg.target[0], cfg.target[1], cfg.target[2]);
+    targetBg.setHex(cfg.bg);
+    waterUniforms.uWindBoost.value = cfg.wind;
 
-  const ro = new ResizeObserver(() => {
-    const nw = mount.clientWidth, nh = mount.clientHeight;
-    if (nw > 20 && nh > 20) {
-      camera.aspect = nw / nh;
-      camera.updateProjectionMatrix();
-      renderer.setSize(nw, nh);
+    document.getElementById("nb3d-schop-title").textContent = cfg.title;
+    document.getElementById("nb3d-schop-desc").textContent = cfg.desc;
+
+    beats.forEach((b, i) => b.classList.toggle("is-active", i === curStep));
+    dockBtns.forEach((b, i) => b.classList.toggle("active", i === curStep));
+
+    if (scrollBeat && beats[curStep]) {
+      programmaticScrollUntil = performance.now() + 950;
+      beats[curStep].scrollIntoView({ behavior: "smooth", block: "center" });
     }
-  });
-  ro.observe(mount);
+  }
 
-  const io = new IntersectionObserver((es) => {
+  controls.addEventListener("start", () => { userOrbiting = true; autoPlay = false; updatePlayUI(); });
+  dockBtns.forEach((b) => b.addEventListener("click", () => { autoPlay = false; updatePlayUI(); setStep(+b.dataset.step, window.innerWidth >= 1024); }));
+  beats.forEach((b) => b.addEventListener("click", () => { autoPlay = false; updatePlayUI(); setStep(+b.dataset.step, false); }));
+
+  function updatePlayUI() {
+    if (!playBtn) return;
+    playBtn.classList.toggle("playing", autoPlay);
+    playBtn.innerHTML = autoPlay ? '<i class="fas fa-pause" style="margin-right:4px;"></i> Pause vidéo' : '<i class="fas fa-play" style="margin-right:4px;"></i> Visite vidéo';
+  }
+  if (playBtn) {
+    playBtn.addEventListener("click", () => {
+      autoPlay = !autoPlay; autoTimer = 0; updatePlayUI();
+      if (autoPlay) setStep((curStep + 1) % stepsCfg.length, false);
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const beatIo = new IntersectionObserver((entries) => {
+      if (autoPlay || performance.now() < programmaticScrollUntil) return;
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio > 0.45) setStep(+entry.target.dataset.step, false);
+      });
+    }, { threshold: [0.45, 0.7] });
+    beats.forEach((b) => beatIo.observe(b));
+  }
+
+  new ResizeObserver(() => {
+    const nw = mount.clientWidth, nh = mount.clientHeight;
+    if (nw > 40 && nh > 40) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); }
+  }).observe(mount);
+
+  let vis = true, frameId = 0, disposed = false;
+  new IntersectionObserver((es) => {
     vis = es[0].isIntersecting;
-    if (vis && !frameId && !disposed) scheduleNext();
-  }, { threshold: 0.05 });
-  io.observe(wrap);
+    if (vis && !disposed) {
+      if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; }
+      tick();
+    }
+  }, { threshold: 0.02 }).observe(scrolly);
 
   function afterDraw(cb) {
     const gl = renderer.getContext();
     const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
     gl.flush();
-    if (!sync) { frameId = window.setTimeout(cb, 80); return; }
+    if (!sync) { frameId = window.setTimeout(cb, 65); return; }
     const poll = () => {
       if (disposed) { gl.deleteSync(sync); return; }
-      const st = gl.getSyncParameter(sync, gl.SYNC_STATUS);
-      if (st === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
-      else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 80); }
+      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+      else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 65); }
     };
     frameId = window.setTimeout(poll, 5);
   }
-
   function scheduleNext() {
     if (disposed || !vis) return;
-    if (isSoftwareGl) afterDraw(tick);
-    else frameId = requestAnimationFrame(tick);
+    if (isSoftwareGl) afterDraw(tick); else frameId = requestAnimationFrame(tick);
+  }
+
+  let lastMs = performance.now(), t = 0;
+  function waveAt(x, z, time, windBoost) {
+    const w1 = Math.sin(x * 0.55 + time * 1.45 + z * 0.18) * 0.22;
+    const w2 = Math.cos(z * 0.72 - time * 1.15 + x * 0.28) * 0.16;
+    const w3 = Math.sin((x + z) * 1.25 + time * 2.3) * 0.07;
+    return (w1 + w2 + w3) * windBoost;
   }
 
   function tick() {
     frameId = 0;
     if (disposed || !vis) return;
-    const dt = Math.min(0.05, clock.getDelta());
-    const t = clock.elapsedTime;
-    const cfg = modes[mode];
+    const nowMs = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastMs) * 0.001));
+    lastMs = nowMs;
+    t += dt;
 
-    if (camTransition) {
-      camera.position.lerp(targetCam, 1 - Math.exp(-4.5 * dt));
-      if (camera.position.distanceTo(targetCam) < 0.04) camTransition = false;
+    if (autoPlay) {
+      autoTimer += dt;
+      if (autoTimer > 5.0) { autoTimer = 0; setStep((curStep + 1) % stepsCfg.length, false); }
+    }
+
+    if (!userOrbiting) {
+      const k = isSoftwareGl ? 0.44 : 1 - Math.exp(-3.6 * dt);
+      camera.position.lerp(targetCam, k);
+      controls.target.lerp(targetLook, k);
+      currentBgColor.lerp(targetBg, k);
+      fog.color.copy(currentBgColor);
+      fog.density = camera.position.y < -0.2 ? 0.033 : 0.021;
     }
     controls.update();
 
-    // Ondulation de la surface
-    const pos = surfGeo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const x = baseSurfPos[i * 3];
-      const z = baseSurfPos[i * 3 + 2];
-      const y = Math.sin(x * 1.4 + t * 2.1) * Math.cos(z * 1.2 + t * 1.6) * cfg.waveAmp;
-      pos.setY(i, y);
-    }
-    pos.needsUpdate = true;
-    surfGeo.computeVertexNormals();
+    waterUniforms.uTime.value = t;
+    seabedMat.uniforms.uTime.value = t;
+    rayMat.uniforms.uTime.value = t;
 
-    // Mouvement du voilier (porté par la surface + vent)
-    boat.position.x = Math.sin(t * 0.7) * 0.85;
-    boat.position.z = Math.cos(t * 0.55) * 0.45;
-    boat.position.y = Math.sin(boat.position.x * 1.4 + t * 2.1) * cfg.waveAmp;
-    boat.rotation.z = Math.cos(t * 1.8) * cfg.waveAmp * 0.75;
-    boat.rotation.x = Math.sin(t * 1.3) * cfg.waveAmp * 0.5;
-    boat.rotation.y = Math.sin(t * 0.4) * 0.25;
+    const wb = waterUniforms.uWindBoost.value;
+    const bx = heroX + Math.sin(t * 0.35) * 0.32;
+    const bz = Math.cos(t * 0.28) * 0.22;
+    const by = waveAt(bx, bz, t, wb);
+    boat.position.set(bx, by - 0.03, bz);
+    boat.rotation.z = (waveAt(bx - 0.4, bz, t, wb) - waveAt(bx + 0.4, bz, t, wb)) * 0.55;
+    boat.rotation.x = (waveAt(bx, bz + 0.5, t, wb) - waveAt(bx, bz - 0.5, t, wb)) * 0.45;
+    waterUniforms.uBoatPos.value.set(bx, by, bz);
 
-    // Mouvement subtil du vent
-    windGroup.position.x = Math.sin(t * 1.6) * 0.25;
-
-    // Courants abyssaux (InstancedMesh)
-    for (let i = 0; i < COUNT; i++) {
-      const p = pData[i];
-      const ang = p.angle + t * p.speed * 0.65 * cfg.swirlSpeed;
-      const yCycle = ((p.y0 + 3.4 + t * p.speed * 0.45 * cfg.swirlSpeed) % 3.15) - 3.35;
-      _v.set(Math.cos(ang) * p.rad, yCycle, Math.sin(ang) * p.rad * 0.72);
-      const sc = p.scale * (mode === "leibniz" ? 0.68 : 1.0);
-      _s.set(sc, sc, sc);
+    for (let i = 0; i < LINKS; i++) {
+      const frac = i / (LINKS - 1);
+      const lx = THREE.MathUtils.lerp(bx, anchorGroup.position.x, frac) + Math.sin(frac * Math.PI) * 0.18;
+      const ly = THREE.MathUtils.lerp(by - 0.1, -6.65, frac);
+      const lz = THREE.MathUtils.lerp(bz + 0.55, anchorGroup.position.z, frac);
+      _v.set(lx, ly, lz);
+      _e.set(0, (i % 2) * (Math.PI / 2), 0);
+      _q.setFromEuler(_e);
+      _s.set(1, 1, 1);
       _m.compose(_v, _q, _s);
-      particles.setMatrixAt(i, _m);
+      chainMesh.setMatrixAt(i, _m);
     }
-    particles.instanceMatrix.needsUpdate = true;
+    chainMesh.instanceMatrix.needsUpdate = true;
+
+    windGroup.position.x = ((t * 1.4) % 4.0) - 2.0;
+
+    for (let i = 0; i < LEIB_COUNT; i++) {
+      const p = leibData[i];
+      const ang = p.a + t * p.sp * 0.35;
+      _v.set(heroX + Math.cos(ang) * p.r, p.y + Math.sin(t * 1.6 + i) * 0.18, Math.sin(ang) * p.r * 0.72);
+      _q.identity(); _s.set(1, 1, 1); _m.compose(_v, _q, _s);
+      leibMesh.setMatrixAt(i, _m);
+    }
+    leibMesh.instanceMatrix.needsUpdate = true;
+
+    for (let i = 0; i < FISH_COUNT; i++) {
+      const fa = t * 0.55 + i * 0.28;
+      const fr = 1.9 + (i % 4) * 0.45;
+      _v.set(heroX - 0.6 + Math.cos(fa) * fr, -3.8 - (i % 5) * 0.45 + Math.sin(t * 2 + i) * 0.12, Math.sin(fa) * fr * 0.7);
+      _e.set(0, -fa, 0); _q.setFromEuler(_e); _s.set(1, 1, 1); _m.compose(_v, _q, _s);
+      fishMesh.setMatrixAt(i, _m);
+    }
+    fishMesh.instanceMatrix.needsUpdate = true;
+
+    for (let i = 0; i < ABYSS_COUNT; i++) {
+      const a = abyssData[i];
+      const ang = a.a + t * a.sp * 0.4;
+      const cy = -8.2 + ((a.y0 + t * a.sp * 0.9) % 7.2);
+      _v.set(heroX + Math.cos(ang) * a.r, cy, Math.sin(ang) * a.r * 0.8);
+      _q.identity(); _s.setScalar(a.sc); _m.compose(_v, _q, _s);
+      abyssOrbs.setMatrixAt(i, _m);
+    }
+    abyssOrbs.instanceMatrix.needsUpdate = true;
 
     renderer.render(scene, camera);
     scheduleNext();
   }
-
   tick();
 })();
 </script>
 
-<figure class="nb-fig" style="margin:1.4rem 0;">
-  <div class="nb-fig-title">Schéma comparatif : la structure de l'esprit selon Schopenhauer</div>
-  <div class="nb-fig-scroll">
-    <svg role="img" style="display:block;width:100%;min-width:560px;max-width:760px;height:auto;margin:0 auto;color:var(--nb-text);font-family:inherit" viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="surf-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#38bdf8" stop-opacity=".28"/>
-          <stop offset="1" stop-color="#10b981" stop-opacity=".18"/>
-        </linearGradient>
-        <linearGradient id="deep-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#10b981" stop-opacity=".16"/>
-          <stop offset=".45" stop-color="#0f766e" stop-opacity=".22"/>
-          <stop offset="1" stop-color="#6d28d9" stop-opacity=".28"/>
-        </linearGradient>
-        <clipPath id="ocean-clip"><rect x="72" y="38" width="330" height="302" rx="14"/></clipPath>
-        <marker id="ar-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
-        <marker id="ar-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker>
-        <marker id="ar-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b5cf6"/></marker>
-      </defs>
-      <text x="380" y="23" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">Surface claire vs Profondeurs obscures (métaphore du vent et des courants)</text>
-      <g fill="currentColor" font-size="12" font-weight="700" text-anchor="end">
-        <line x1="62" y1="40" x2="62" y2="80" stroke="currentColor" stroke-width="1.5"/>
-        <text x="52" y="65">10-15 %</text>
-        <line x1="62" y1="84" x2="62" y2="338" stroke="currentColor" stroke-width="1.5"/>
-        <text x="52" y="216">85-90 %</text>
-      </g>
-      <g clip-path="url(#ocean-clip)">
-        <path d="M72,44 Q127,39 182,44 T292,44 T402,44 L402,82 Q347,85 292,82 T182,82 T72,82 Z" fill="url(#surf-grad)"/>
-        <path d="M72,82 Q127,79 182,82 T292,82 T402,82 L402,340 L72,340 Z" fill="url(#deep-grad)"/>
-        <path d="M72,44 Q127,39 182,44 T292,44 T402,44" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
-        <path d="M72,82 Q127,79 182,82 T292,82 T402,82" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4"/>
-      </g>
-      <rect x="72" y="38" width="330" height="302" rx="14" fill="none" stroke="#10b981" stroke-width="2.5"/>
-      <text x="220" y="67" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">LA SURFACE : LA CONSCIENCE</text>
-      <text x="220" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">LES PROFONDEURS : L'INCONSCIENT</text>
-      <g fill="none" stroke-width="2.2" stroke-linecap="round">
-        <path d="M96,166 C112,130 174,130 190,162" stroke="#10b981" stroke-opacity=".8" marker-end="url(#ar-teal)"/>
-        <path d="M214,152 C254,128 304,146 314,178" stroke="#10b981" stroke-opacity=".8" marker-end="url(#ar-teal)"/>
-        <path d="M174,274 C174,248 128,246 120,270 C112,294 146,312 172,300 C186,292 188,278 178,270" stroke="#8b5cf6" stroke-opacity=".85" marker-end="url(#ar-violet)"/>
-        <path d="M210,294 C246,322 302,312 326,274 C336,258 328,244 312,246" stroke="#8b5cf6" stroke-opacity=".85" marker-end="url(#ar-violet)"/>
-      </g>
-      <rect x="92" y="198" width="256" height="28" rx="14" fill="#10b981" fill-opacity=".16" stroke="#10b981" stroke-width="1.5"/>
-      <text x="220" y="217" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Courants puissants et tumultueux</text>
-      <path d="M374,306 C382,230 366,155 374,56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" marker-end="url(#ar-main)"/>
-      <rect x="420" y="38" width="328" height="118" rx="14" fill="#10b981" fill-opacity=".12" stroke="#10b981" stroke-width="2.5"/>
-      <g fill="currentColor" font-size="12.5" text-anchor="start">
-        <text x="434" y="59">• Infime partie du psychisme</text>
-        <text x="434" y="80">• Surface claire et transparente</text>
-        <text x="434" y="101">• Résultat de nos mouvements inconscients</text>
-        <text x="434" y="122">• N'est <tspan font-weight="700">PAS</tspan> notre essence</text>
-        <text x="444" y="140">(contrairement à Descartes)</text>
-      </g>
-      <rect x="420" y="170" width="328" height="170" rx="14" fill="#8b5cf6" fill-opacity=".12" stroke="#8b5cf6" stroke-width="2.5"/>
-      <text x="434" y="194" text-anchor="start" font-size="13" font-weight="700" fill="currentColor">• Vaste, obscur et mystérieux</text>
-      <rect x="434" y="210" width="154" height="28" rx="10" fill="#10b981" fill-opacity=".14" stroke="#10b981" stroke-width="1.8"/>
-      <text x="511" y="229" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Pensées complexes</text>
-      <rect x="598" y="210" width="90" height="28" rx="10" fill="#d97706" fill-opacity=".14" stroke="#d97706" stroke-width="1.8"/>
-      <text x="643" y="229" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Pulsions</text>
-      <rect x="434" y="248" width="106" height="28" rx="10" fill="#e11d48" fill-opacity=".14" stroke="#e11d48" stroke-width="1.8"/>
-      <text x="487" y="267" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">Sentiments</text>
-      <text x="434" y="306" text-anchor="start" font-size="12.5" fill="currentColor">• Intuitions que nous ne maîtrisons pas</text>
-      <text x="380" y="366" text-anchor="middle" font-size="12" fill="currentColor">Schopenhauer — L'inconscient dynamique (Le monde comme volonté et comme représentation)</text>
-    </svg>
-  </div>
-  <figcaption>La disproportion entre la conscience (surface infime, claire et transparente) et l'inconscient dynamique (profondeurs vastes parcourues de courants puissants).</figcaption>
-</figure>
+<script>
+// COUPE ANIMEE DE SYNTHESE (SURFACE 10-15 % vs PROFONDEURS 85-90 %, zéro flèche sur le texte)
+(function () {
+  var box = document.getElementById("nbx-descartes-schop");
+  var cv = document.getElementById("ia-depth-cv");
+  if (!box || !cv || box.dataset.on) return;
+  box.dataset.on = "1";
+  var vis = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(box);
 
-<div class="nb-tabs" style="margin: 2rem 0;">
-  <div class="nb-tab-buttons">
-    <button class="nb-tab-btn active" onclick="switchTab(event, 'tab-descartes-ess')">
-      <i class="fas fa-compass" style="margin-right: 0.35rem;"></i> Tradition classique (Descartes)
-    </button>
-    <button class="nb-tab-btn" onclick="switchTab(event, 'tab-schop-ess')">
-      <i class="fas fa-water" style="margin-right: 0.35rem;"></i> Renversement (Schopenhauer)
-    </button>
-  </div>
-  <div id="tab-descartes-ess" class="nb-tab-panel active">
-    <p><strong>La conscience comme essence de l'homme :</strong> dans la perspective cartésienne, l'esprit se définit par la pensée consciente (<em>res cogitans</em>). Ce qui est en nous nous est fondamentalement transparent et accessible.</p>
-  </div>
-  <div id="tab-schop-ess" class="nb-tab-panel">
-    <p><strong>La conscience détrônée :</strong> la <strong>conscience</strong> apparaît comme le <strong>résultat de nos mouvements inconscients</strong>. Selon Schopenhauer, la conscience n'est donc <strong>absolument pas ce qui peut nous définir (l'essence)</strong>, contrairement à Descartes.</p>
-  </div>
-</div>
+  function wrapLines(g, txt, maxW) {
+    var words = txt.split(" "), lines = [], line = "";
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + " " + words[i] : words[i];
+      if (g.measureText(test).width > maxW && line) { lines.push(line); line = words[i]; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  (function loop(now) {
+    if (vis) {
+      var t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.max(300, cv.clientWidth || 680), h = 300;
+      if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+      var g = cv.getContext("2d");
+      g.setTransform(d, 0, 0, d, 0, 0);
+      g.clearRect(0, 0, w, h);
+
+      var surfY = 76;
+      // Zone Profondeurs (85-90 %)
+      var bgGrad = g.createLinearGradient(0, surfY, 0, h);
+      bgGrad.addColorStop(0, "rgba(14, 116, 144, 0.34)");
+      bgGrad.addColorStop(0.35, "rgba(30, 58, 138, 0.38)");
+      bgGrad.addColorStop(1, "rgba(15, 23, 42, 0.92)");
+      g.fillStyle = bgGrad;
+      g.fillRect(0, surfY, w, h - surfY);
+
+      // Courants ascendants à gauche uniquement (colonne fluide adaptée au mobile)
+      var colW = w < 460 ? 78 : Math.min(220, w * 0.34);
+      var gapX = (colW - 34) / 3;
+      for (var c = 0; c < 4; c++) {
+        var bx = 18 + c * gapX;
+        g.beginPath();
+        for (var y = h - 18; y >= surfY + 6; y -= 6) {
+          var ox = bx + Math.sin(y * 0.045 - t * 2.2 + c * 1.4) * (w < 460 ? 6 : 12);
+          if (y === h - 18) g.moveTo(ox, y); else g.lineTo(ox, y);
+        }
+        g.strokeStyle = c % 2 === 0 ? "rgba(56, 189, 248, 0.55)" : "rgba(167, 139, 250, 0.55)";
+        g.lineWidth = 2.2;
+        g.stroke();
+        var tipX = bx + Math.sin((surfY + 8) * 0.045 - t * 2.2 + c * 1.4) * (w < 460 ? 6 : 12);
+        g.fillStyle = c % 2 === 0 ? "#38bdf8" : "#a78bfa";
+        g.beginPath();
+        g.moveTo(tipX, surfY + 2); g.lineTo(tipX - 5, surfY + 12); g.lineTo(tipX + 5, surfY + 12);
+        g.closePath(); g.fill();
+      }
+
+      // Ligne d'eau ondulante (Surface 10-15 %)
+      g.beginPath();
+      for (var x = 0; x <= w; x += 8) {
+        var wy = surfY + Math.sin(x * 0.03 + t * 2.2) * 4.5;
+        if (x === 0) g.moveTo(x, wy); else g.lineTo(x, wy);
+      }
+      g.lineTo(w, 0); g.lineTo(0, 0); g.closePath();
+      g.fillStyle = "rgba(56, 189, 248, 0.16)";
+      g.fill();
+
+      g.beginPath();
+      for (var x2 = 0; x2 <= w; x2 += 8) {
+        var wy2 = surfY + Math.sin(x2 * 0.03 + t * 2.2) * 4.5;
+        if (x2 === 0) g.moveTo(x2, wy2); else g.lineTo(x2, wy2);
+      }
+      g.strokeStyle = "#38bdf8"; g.lineWidth = 2.5; g.stroke();
+
+      // Zone texte à droite (colW + 14 .. w - 16) : zéro flèche ne traverse et zéro rognage mobile
+      var tx = colW + 14, maxW = Math.max(120, w - tx - 16);
+      g.textAlign = "left";
+      g.fillStyle = "#7dd3fc"; g.font = w < 460 ? "800 11px sans-serif" : "800 12px sans-serif";
+      g.fillText("SURFACE (10–15 %) · CONSCIENCE", tx, 28, maxW);
+      g.fillStyle = "#e2e8f0"; g.font = w < 460 ? "600 11px sans-serif" : "600 12px sans-serif";
+      wrapLines(g, "Fine pellicule lumineuse, résultat de nos mouvements inconscients (≠ Descartes).", maxW).slice(0, 2).forEach(function (l, idx) {
+        g.fillText(l, tx, 45 + idx * 14, maxW);
+      });
+
+      g.fillStyle = "#34d399"; g.font = w < 460 ? "800 11px sans-serif" : "800 12px sans-serif";
+      g.fillText("SEUIL · LEIBNIZ (p. 193 §2)", tx, 114, maxW);
+      g.fillStyle = "#cbd5e1"; g.font = w < 460 ? "600 11px sans-serif" : "600 12px sans-serif";
+      wrapLines(g, "Petites perceptions trop fines et trop mêlées pour être isolées.", maxW).slice(0, 3).forEach(function (l, idx) {
+        g.fillText(l, tx, 132 + idx * 14, maxW);
+      });
+
+      g.fillStyle = "#c4b5fd"; g.font = w < 460 ? "800 11px sans-serif" : "800 12px sans-serif";
+      g.fillText("PROFONDEURS (85–90 %) · SCHOPENHAUER", tx, 196, maxW);
+      g.fillStyle = "#cbd5e1"; g.font = w < 460 ? "600 11px sans-serif" : "600 12px sans-serif";
+      wrapLines(g, "Courants puissants : pensées complexes, pulsions, sentiments et intuitions hors de notre maîtrise.", maxW).slice(0, 4).forEach(function (l, idx) {
+        g.fillText(l, tx, 214 + idx * 15, maxW);
+      });
+    }
+    requestAnimationFrame(loop);
+  })(performance.now());
+})();
+</script>
