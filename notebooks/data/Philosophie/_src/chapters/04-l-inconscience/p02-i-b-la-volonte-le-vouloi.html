@@ -20,18 +20,24 @@
 
   .wed-stage-col {
     position: sticky;
-    top: 62px;
-    height: clamp(470px, calc(100vh - 100px), 680px);
+    top: 56px;
+    height: calc(100vh - 72px);
+    min-height: 540px;
+    max-height: 920px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
   }
 
   #nbx-wedekind-tshirt-vouloir-vivre .wed-stage-wrap {
     position: relative;
-    flex: 1;
+    flex: 1 1 auto;
     width: 100%;
-    min-height: 410px;
+    min-height: 460px;
     background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   #nb3d-wed-mount {
@@ -49,12 +55,12 @@
   /* Etiquettes placées proprement au-dessus du portant sans masquer les T-shirts */
   .wed-shirt-hud {
     position: absolute;
-    top: 2px;
+    top: 10px;
     left: 2%;
     right: 2%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.6rem;
+    gap: 0.65rem;
     pointer-events: none;
     z-index: 4;
   }
@@ -62,18 +68,20 @@
   .wed-shirt-tag {
     pointer-events: auto;
     cursor: pointer;
-    padding: 0.45rem 0.65rem;
+    padding: 0.48rem 0.65rem;
     border-radius: 10px;
     border: 1px solid var(--inc-divider);
     border-top: 2.5px solid var(--wed-col, var(--nb-gold));
-    background: rgba(255, 255, 255, 0.52);
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     text-align: center;
-    opacity: 0.72;
+    opacity: 0.78;
     transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
   }
 
   html.dark .wed-shirt-tag {
-    background: rgba(20, 18, 16, 0.56);
+    background: rgba(20, 18, 16, 0.62);
   }
 
   .wed-shirt-tag.on,
@@ -87,7 +95,7 @@
     position: absolute;
     left: 2%;
     right: 2%;
-    bottom: 6px;
+    bottom: 12px;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
@@ -115,8 +123,8 @@
   .wed-rail {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    padding-bottom: 2rem;
+    gap: 1.6rem;
+    padding: 1.5rem 0 2.5rem;
   }
 
   .wed-beat {
@@ -186,13 +194,15 @@
       position: relative;
       top: 0;
       height: auto;
+      min-height: 0;
+      max-height: none;
     }
     #nbx-wedekind-tshirt-vouloir-vivre .wed-stage-wrap {
       height: 390px;
       min-height: 360px;
     }
     .wed-rail {
-      padding-bottom: 0.4rem;
+      padding: 0 0 0.4rem;
     }
     .wed-beat {
       opacity: 1;
@@ -343,10 +353,10 @@
   ];
 
   const PHASES = [
-    { name: "Le protocole des 3 jours", cam: [0, 0.35, 9.2], look: [0, 0.15, 0] },
-    { name: "Signal olfactif à l'aveugle", cam: [-0.65, 0.2, 8.6], look: [-0.1, 0.05, 0] },
-    { name: "Double hélice HLA & Vouloir-vivre", cam: [0.35, -0.35, 8.2], look: [0, -0.35, 0] },
-    { name: "Prisme de l'illusion consciente", cam: [0.45, 0.65, 8.9], look: [0.05, 0.45, 0] }
+    { name: "Le protocole des 3 jours", cam: [0, 0.35, 8.2], look: [0, 0.18, 0] },
+    { name: "Signal olfactif à l'aveugle", cam: [-0.58, 0.22, 7.8], look: [-0.08, 0.08, 0] },
+    { name: "Double hélice HLA & Vouloir-vivre", cam: [0.32, -0.35, 7.5], look: [0, -0.32, 0] },
+    { name: "Prisme de l'illusion consciente", cam: [0.42, 0.62, 8.0], look: [0.05, 0.42, 0] }
   ];
 
   let profIdx = 0, phIdx = 0, autoPlay = false, autoTimer = 0;
@@ -714,7 +724,13 @@
 
   new ResizeObserver(() => {
     const nw = mount.clientWidth, nh = mount.clientHeight;
-    if (nw > 40 && nh > 40) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); }
+    if (nw > 40 && nh > 40) {
+      camera.aspect = nw / nh;
+      camera.fov = nw < 540 ? 44 : 38;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh);
+      renderer.render(scene, camera);
+    }
   }).observe(mount);
 
   let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now();

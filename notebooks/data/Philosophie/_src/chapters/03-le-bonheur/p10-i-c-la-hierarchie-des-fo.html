@@ -1,104 +1,367 @@
-<!-- SOUS-PARTIE I.C : LA HIÉRARCHIE DES VIES SELON ARISTOTE -->
-<div class="tint-amber p-6 rounded-2xl mb-8 border border-amber-200/50 shadow-sm relative overflow-hidden">
-  <div class="nb-shader-bg" data-preset="aurora" data-palette="amber" data-intensity="0.45"></div>
-  <div class="flex items-center gap-4 mb-3">
-    <div class="ico-badge text-2xl"><i class="fas fa-layer-group"></i></div>
-    <div>
-      <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 dark:text-amber-400">Aristote — Éthique à Nicomaque</span>
-      <h3 class="text-xl font-bold ink m-0">I. C. La hiérarchie des formes de vie et l'idéal contemplatif</h3>
-    </div>
+<header class="bon-part-header" data-bon-reveal>
+  <div>
+    <span class="bon-kicker"><i class="fas fa-trophy"></i> I. C — Aristote (Éthique à Nicomaque)</span>
+    <h2>La hiérarchie des formes de vie et l'idéal contemplatif</h2>
   </div>
-  <p class="text-sm leading-relaxed ink m-0">
-    Pour Aristote, toute activité qui nous permet d'exprime en <span class="def-term" data-term="acte" data-def="Réalisation effective et accomplie d'une faculté (opposer à ce qui n'est qu'en puissance).">acte</span> ce que nous possédons en <span class="def-term" data-term="puissance" data-def="Capacité ou faculté virtuelle qui demande à être réalisée par l'action.">puissance</span> produit du bonheur. Mais toutes les vies ne se valent pas : il existe une échelle du bonheur selon la noblesse de la faculté développée.
-  </p>
-</div>
+  <p>Faites défiler les étapes ou survolez chaque forme d'existence : la caméra s'élève des aléas de l'action politique jusqu'à la contemplation sereine.</p>
+</header>
 
-<!-- CONCEPT CLÉ : DU VIRTUEL À L'ACCOMPLI -->
-<div class="nb-grid mb-8">
-  <div class="tint-gold">
-    <div class="ico-badge"><i class="fas fa-seedling"></i></div>
-    <h4 class="ink text-lg font-bold mb-2">1. Être en puissance</h4>
-    <p class="text-sm ink">
-      C'est le potentiel virtuel contenu dans la nature humaine (ex : la capacité d'apprendre, de raisonner, de nouer des amitiés). La puissance reste incomplète tant qu'elle n'est pas mise en pratique.
-    </p>
-  </div>
-  <div class="tint-emerald">
-    <div class="ico-badge"><i class="fas fa-tree"></i></div>
-    <h4 class="ink text-lg font-bold mb-2">2. Passer en acte</h4>
-    <p class="text-sm ink">
-      C'est l'actualisation concrète de nos facultés morales et intellectuelles. Le véritable bonheur survient lors du passage parfait de la puissance à l'acte.
-    </p>
-  </div>
-</div>
+<style id="bon-p10-styles">
+  .vies-scrolly {
+    position: relative;
+    max-width: 1440px;
+    margin: 0.75rem auto 3rem;
+    padding: 0 clamp(1rem, 3vw, 2.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.54fr) minmax(300px, 0.96fr);
+    gap: 2.2rem;
+    align-items: start;
+  }
 
-<!-- ACCORDÉON DE DÉTAIL DES TROIS MODES DE VIE -->
-<div class="mb-8">
-  <h4 class="text-lg font-bold ink mb-4"><i class="fas fa-trophy c-amber mr-2"></i>La hiérarchie des 3 formes d'existence</h4>
+  .vies-stage-col {
+    position: sticky;
+    top: 58px;
+    height: clamp(490px, calc(100vh - 86px), 740px);
+    display: flex;
+    flex-direction: column;
+  }
 
-  <div class="nb-tabs">
-    <div class="nb-tab-buttons">
-      <button class="nb-tab-btn active" onclick="switchTab(event, 'tab-pratique')">
-        <i class="fas fa-hand-holding-heart c-rose mr-1"></i> 1. La vie pratique
-      </button>
-      <button class="nb-tab-btn" onclick="switchTab(event, 'tab-mixte')">
-        <i class="fas fa-balance-scale c-blue mr-1"></i> 2. La vie prudente (mixte)
-      </button>
-      <button class="nb-tab-btn" onclick="switchTab(event, 'tab-contemplative')">
-        <i class="fas fa-crown c-gold mr-1"></i> 3. La vie contemplative
-      </button>
-    </div>
+  #nb3d-vies-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 410px;
+    width: 100%;
+    background: transparent;
+  }
 
-    <!-- TAB 1 -->
-    <div id="tab-pratique" class="nb-tab-panel active">
-      <div class="tint-rose">
-        <div class="ico-badge"><i class="fas fa-running"></i></div>
-        <h4 class="ink font-bold text-base mb-1">L'action politique & sociale courante</h4>
-        <p class="text-sm ink mb-3">
-          Cette vie vise les vertus morales engagées dans le monde. Elle apporte un bonheur réel mais vulnérable.
-        </p>
-        <ul class="text-sm ink space-y-2 list-none p-0 m-0">
-          <li class="flex items-center gap-2"><i class="fas fa-triangle-exclamation text-rose-500"></i> <strong>Limites :</strong> Soumise aux aléas de la fortune, aux obstacles et au désordre des circonstances.</li>
-          <li class="flex items-center gap-2"><i class="fas fa-rotate text-rose-500"></i> <strong>Instabilité :</strong> Le bonheur y est discontinu car la réalité extérieure résiste.</li>
-        </ul>
+  #nb3d-vies-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #nb3d-vies-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+
+  .vies-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .vies-beat {
+    padding: 0.85rem 0.85rem 0.95rem 1.15rem;
+    border-left: 2px solid var(--bon-divider);
+    border-bottom: 1px solid rgba(120, 113, 108, 0.14);
+    cursor: pointer;
+    opacity: 0.72;
+    transition: border-color 0.24s ease, opacity 0.24s ease, transform 0.24s ease, background 0.24s ease;
+  }
+
+  .vies-beat.is-active,
+  .vies-beat:hover {
+    opacity: 1;
+    border-left-color: var(--v-col, var(--nb-gold));
+    border-left-width: 3px;
+    background: linear-gradient(90deg, rgba(184, 144, 90, 0.1) 0%, transparent 100%);
+    transform: translateX(3px);
+  }
+
+  .vies-beat h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1.03rem;
+    font-weight: 800;
+    color: var(--nb-text);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .vies-beat p,
+  .vies-beat li {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--nb-text-muted);
+  }
+
+  .vies-beat p + p {
+    margin-top: 0.4rem;
+  }
+
+  .vies-beat ul {
+    margin: 0.35rem 0 0 1rem;
+    padding: 0;
+  }
+
+  .vies-beat strong {
+    color: var(--nb-text);
+  }
+
+  @media (max-width: 1023px) {
+    .vies-scrolly {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+    .vies-stage-col {
+      position: relative;
+      top: 0;
+      height: auto;
+    }
+    #nb3d-vies-wrap {
+      height: 360px;
+      min-height: 330px;
+    }
+    .vies-beat {
+      opacity: 1;
+    }
+  }
+</style>
+
+<div class="vies-scrolly" id="nbx-aristote-vies" data-testid="scene-3d-vies" data-bon-reveal>
+  <div class="vies-stage-col">
+    <div class="bon-open-head">
+      <div>
+        <div class="bon-open-kicker">Ascension 3D · L'échelle d'Aristote</div>
+        <div class="bon-open-title" id="vies-stage-title">0. Passage de la puissance à l'acte</div>
+      </div>
+      <div class="bon-clean-tabs">
+        <button type="button" class="bon-clean-tab vies-b on" data-v="0">0. Puissance → Acte</button>
+        <button type="button" class="bon-clean-tab vies-b" data-v="1">1. Vie pratique</button>
+        <button type="button" class="bon-clean-tab vies-b" data-v="2">2. Vie prudente</button>
+        <button type="button" class="bon-clean-tab vies-b" data-v="3">3. Contemplative</button>
       </div>
     </div>
 
-    <!-- TAB 2 -->
-    <div id="tab-mixte" class="nb-tab-panel">
-      <div class="tint-blue">
-        <div class="ico-badge"><i class="fas fa-brain"></i></div>
-        <h4 class="ink font-bold text-base mb-1">La vie guidée par la raison pratique (la Phronesis)</h4>
-        <p class="text-sm ink mb-3">
-          Le compromis humain par excellence : associer l'activité pratique au contrôle constant de la réflexion rationnelle.
-        </p>
-        <ul class="text-sm ink space-y-2 list-none p-0 m-0">
-          <li class="flex items-center gap-2"><i class="fas fa-shield-halved text-blue-500"></i> <strong>Maîtrise :</strong> La raison permet d'agir efficacement et de minimiser l'impact du hasard.</li>
-          <li class="flex items-center gap-2"><i class="fas fa-user-check text-blue-500"></i> <strong>Accessibilité :</strong> C'est la vie heureuse réaliste à la portée de l'homme accompli.</li>
-        </ul>
-      </div>
+    <div id="nb3d-vies-wrap">
+      <div id="nb3d-vies-mount"></div>
     </div>
+  </div>
 
-    <!-- TAB 3 -->
-    <div id="tab-contemplative" class="nb-tab-panel">
-      <div class="tint-gold">
-        <div class="ico-badge"><i class="fas fa-star"></i></div>
-        <h4 class="ink font-bold text-base mb-1">La contemplation rationnelle pure (La Théoria)</h4>
-        <p class="text-sm ink mb-3">
-          L'activité de l'esprit recherchant la vérité pour elle-même. C'est l'activité la plus haute, autonome et divine en l'homme.
-        </p>
-        <ul class="text-sm ink space-y-2 list-none p-0 m-0">
-          <li class="flex items-center gap-2"><i class="fas fa-gem text-amber-500"></i> <strong>Autarchie (Autosuffisance) :</strong> Le sage qui contemple s'en suffit à lui-même, indépendamment des autres.</li>
-          <li class="flex items-center gap-2"><i class="fas fa-infinity text-amber-500"></i> <strong>Béatitude :</strong> Elle procure un bonheur pur, stable, inaltérable et quasi divin.</li>
-        </ul>
-      </div>
-    </div>
+  <div class="vies-rail">
+    <article class="vies-beat is-active" data-v="0" style="--v-col:#10b981;">
+      <h4><i class="fas fa-seedling c-emerald"></i> Du virtuel à l'accompli : Puissance → Acte</h4>
+      <p>Toute activité exprimant en <span class="def-term" data-term="acte" data-def="Réalisation effective et accomplie d'une faculté (opposer à ce qui n'est qu'en puissance).">acte</span> ce que nous possédons en <span class="def-term" data-term="puissance" data-def="Capacité ou faculté virtuelle qui demande à être réalisée par l'action.">puissance</span> produit du bonheur. Mais toutes les existences ne se valent pas : l'échelle s'élève selon la noblesse de la faculté exercée.</p>
+    </article>
+
+    <article class="vies-beat" data-v="1" style="--v-col:#e11d48;">
+      <h4><i class="fas fa-running c-rose"></i> 1. La vie pratique (action politique &amp; sociale)</h4>
+      <p>Cette vie vise les vertus morales engagées dans la cité. Elle apporte un bonheur réel mais <strong>vulnérable</strong> :</p>
+      <ul>
+        <li><strong>Limites :</strong> soumise aux aléas de la fortune et aux obstacles extérieurs.</li>
+        <li><strong>Instabilité :</strong> le bonheur y est discontinu car le monde résiste.</li>
+      </ul>
+    </article>
+
+    <article class="vies-beat" data-v="2" style="--v-col:#3b82f6;">
+      <h4><i class="fas fa-balance-scale c-blue"></i> 2. La vie prudente / mixte (la <em>Phronesis</em>)</h4>
+      <p>Le compromis humain par excellence : associer l'action concrète au contrôle constant de la raison pratique.</p>
+      <ul>
+        <li><strong>Maîtrise :</strong> la prudence réduit l'impact du hasard.</li>
+        <li><strong>Accessibilité :</strong> la vie heureuse réaliste à la portée de l'être humain accompli.</li>
+      </ul>
+    </article>
+
+    <article class="vies-beat" data-v="3" style="--v-col:#f59e0b;">
+      <h4><i class="fas fa-crown c-amber"></i> 3. La vie contemplative pure (la <em>Théoria</em>)</h4>
+      <p>L'activité de l'esprit recherchant la vérité pour elle-même : la forme la plus haute, autonome et quasi divine en l'homme.</p>
+      <ul>
+        <li><strong>Autarchie (autosuffisance) :</strong> le sage qui contemple se suffit à lui-même.</li>
+        <li><strong>Béatitude :</strong> bonheur pur, stable et inaltérable.</li>
+      </ul>
+      <blockquote class="bon-quote">
+        « Seule l'activité de l'esprit, étant toute contemplative, semble supérieure en noblesse ; elle ne vise aucun but en dehors d'elle-même et possède un plaisir qui lui est propre. »
+        <cite>— Aristote, Éthique à Nicomaque</cite>
+      </blockquote>
+    </article>
   </div>
 </div>
 
-<!-- RECAPITULATIF THÉORÈME ARISTOTÉLICIEN -->
-<div class="nb-box theoreme">
-  <span class="nb-box-title"><i class="fas fa-quote-left mr-2"></i>L'idéal du Sage chez Aristote</span>
-  <p class="m-0 text-sm leading-relaxed">
-    « Seule l'activité de l'esprit, étant toute contemplative, semble supérieure en noblesse ; elle ne vise aucun but en dehors d'elle-même et possède un plaisir qui lui est propre. L'autosuffisance, le repos et l'absence de fatigue appartiennent à cette activité. »
-  </p>
-</div>
+<script type="module">
+(async function () {
+  if (window.__BON_OBSERVE_REVEALS__) window.__BON_OBSERVE_REVEALS__();
+  const root = document.getElementById("nbx-aristote-vies");
+  const mount = document.getElementById("nb3d-vies-mount");
+  if (!root || !mount || root.dataset.on) return;
+  root.dataset.on = "1";
+
+  let THREE, RoomEnvironment;
+  try { ({ THREE, RoomEnvironment } = await window.__BON_LOAD_THREE__()); } catch (e) { return; }
+
+  const isSoftwareGl = (() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|llvmpipe|Software Rasterizer/i.test(gpu);
+  })();
+  const DPR = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+
+  const stages = [
+    { t: "0. Passage de la puissance à l'acte", camY: -1.65, lookY: -1.55, camZ: 6.2 },
+    { t: "1. La vie pratique (action & aléas de la fortune)", camY: -0.45, lookY: -0.5, camZ: 6.5 },
+    { t: "2. La vie prudente (Phronesis : action guidée par la raison)", camY: 0.75, lookY: 0.7, camZ: 6.2 },
+    { t: "3. La vie contemplative (Théoria : autarchie & béatitude)", camY: 2.1, lookY: 1.95, camZ: 5.7 }
+  ];
+
+  let curV = 0, manualUntil = 0;
+  const beats = Array.from(root.querySelectorAll(".vies-beat"));
+  function setV(k) {
+    curV = k;
+    root.querySelector("#vies-stage-title").textContent = stages[k].t;
+    root.querySelectorAll(".vies-b").forEach((b) => b.classList.toggle("on", +b.dataset.v === k));
+    beats.forEach((b) => b.classList.toggle("is-active", +b.dataset.v === k));
+  }
+  root.querySelectorAll(".vies-b").forEach((b) => {
+    b.addEventListener("mouseenter", () => { manualUntil = performance.now() + 500; setV(+b.dataset.v); });
+    b.addEventListener("click", () => {
+      const k = +b.dataset.v;
+      manualUntil = performance.now() + 850;
+      setV(k);
+      beats[k]?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+  beats.forEach((b) => {
+    b.addEventListener("mouseenter", () => { manualUntil = performance.now() + 500; setV(+b.dataset.v); });
+    b.addEventListener("click", () => { manualUntil = performance.now() + 850; setV(+b.dataset.v); });
+  });
+
+  let rafScroll = 0;
+  function syncScroll() {
+    rafScroll = 0;
+    if (window.innerWidth < 1024 || performance.now() < manualUntil) return;
+    const rr = root.getBoundingClientRect();
+    if (rr.bottom < 80 || rr.top > window.innerHeight - 80) return;
+    const anchor = window.innerHeight * 0.45;
+    let best = curV, bestD = Infinity;
+    beats.forEach((el, idx) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs((r.top + r.bottom) * 0.5 - anchor);
+      if (d < bestD) { bestD = d; best = idx; }
+    });
+    if (best !== curV) setV(best);
+  }
+  window.addEventListener("scroll", () => { if (!rafScroll) rafScroll = requestAnimationFrame(syncScroll); }, { passive: true });
+
+  window.__BON_STAGE__(mount, () => {
+    const w = mount.clientWidth || 620, h = mount.clientHeight || 480;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(DPR); renderer.setSize(w, h, false); renderer.setClearColor(0x000000, 0);
+    mount.innerHTML = ""; mount.appendChild(renderer.domElement);
+    renderer.domElement.style.width = "100%"; renderer.domElement.style.height = "100%";
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+    camera.position.set(0, stages[0].camY, stages[0].camZ);
+    if (RoomEnvironment) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    }
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const key = new THREE.DirectionalLight(0xfff1d6, 1.5); key.position.set(4, 7, 5); scene.add(key);
+
+    // Colonne centrale de l'ascension
+    const spine = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.05, 0.08, 4.4, 16),
+      new THREE.MeshStandardMaterial({ color: 0xc5a059, metalness: 0.75, roughness: 0.25, transparent: true, opacity: 0.45 })
+    );
+    spine.position.y = 0.2;
+    scene.add(spine);
+
+    // Palier 0 : Socle Puissance -> Acte (y = -1.6)
+    const socleGrp = new THREE.Group(); socleGrp.position.y = -1.6;
+    const seedWire = new THREE.Mesh(new THREE.IcosahedronGeometry(0.75, 0), new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true, transparent: true, opacity: 0.6 }));
+    const seedSolid = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 0), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x047857, emissiveIntensity: 0.45, metalness: 0.4, roughness: 0.25 }));
+    socleGrp.add(seedWire, seedSolid);
+    scene.add(socleGrp);
+
+    // Palier 1 : Vie pratique (y = -0.5) - anneau agité + cubes soumis au vent
+    const pratGrp = new THREE.Group(); pratGrp.position.y = -0.5;
+    const pratRing = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.06, 12, 48), new THREE.MeshStandardMaterial({ color: 0xe11d48, metalness: 0.55, roughness: 0.3 }));
+    pratRing.rotation.x = Math.PI * 0.5;
+    pratGrp.add(pratRing);
+    const pratCubes = [];
+    for (let i = 0; i < 6; i++) {
+      const c = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.32, 0.24), new THREE.MeshStandardMaterial({ color: 0xfb7185, metalness: 0.4, roughness: 0.35 }));
+      pratGrp.add(c);
+      pratCubes.push({ c, a: (i / 6) * Math.PI * 2 });
+    }
+    scene.add(pratGrp);
+
+    // Palier 2 : Vie prudente / Phronesis (y = 0.7) - boussole stable
+    const prudGrp = new THREE.Group(); prudGrp.position.y = 0.7;
+    const prudRing = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.055, 12, 48), new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.7, roughness: 0.2 }));
+    prudRing.rotation.x = Math.PI * 0.5;
+    const prudInner = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.035, 10, 48), new THREE.MeshStandardMaterial({ color: 0x93c5fd, metalness: 0.75, roughness: 0.2 }));
+    prudInner.rotation.x = Math.PI * 0.25;
+    prudGrp.add(prudRing, prudInner);
+    scene.add(prudGrp);
+
+    // Palier 3 : Vie contemplative / Théoria (y = 1.95) - étoile dorée autarcique
+    const theoGrp = new THREE.Group(); theoGrp.position.y = 1.95;
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.68, 0), new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.55, metalness: 0.85, roughness: 0.14 }));
+    const halo1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.025, 10, 64), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.75 }));
+    halo1.rotation.x = Math.PI * 0.38;
+    const halo2 = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.018, 10, 64), new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.5 }));
+    halo2.rotation.x = -Math.PI * 0.35;
+    theoGrp.add(star, halo1, halo2);
+    scene.add(theoGrp);
+
+    const ro = new ResizeObserver(() => {
+      const nw = mount.clientWidth || 620, nh = mount.clientHeight || 480;
+      camera.aspect = nw / Math.max(1, nh);
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh, false);
+    });
+    ro.observe(mount);
+
+    let raf = 0, alive = true, t0 = performance.now();
+    let lookY = stages[0].lookY;
+    function tick(now) {
+      if (!alive) return;
+      raf = requestAnimationFrame(tick);
+      const t = (now - t0) * 0.001;
+      const st = stages[curV];
+      camera.position.y += (st.camY - camera.position.y) * 0.07;
+      camera.position.z += (st.camZ - camera.position.z) * 0.07;
+      lookY += (st.lookY - lookY) * 0.08;
+      camera.lookAt(0, lookY, 0);
+
+      seedSolid.scale.setScalar(0.75 + Math.sin(t * 1.4) * 0.18 + (curV === 0 ? 0.15 : 0));
+      seedSolid.rotation.y = t * 0.5;
+      seedWire.rotation.y = -t * 0.3;
+
+      pratGrp.rotation.z = Math.sin(t * 2.4) * (curV === 1 ? 0.12 : 0.05);
+      pratCubes.forEach((o, i) => {
+        const a = o.a + t * 0.85;
+        const jit = Math.sin(t * 4.2 + i) * 0.12;
+        o.c.position.set(Math.cos(a) * (1.45 + jit), Math.cos(t * 3 + i) * 0.1, Math.sin(a) * (1.45 + jit));
+        o.c.rotation.set(t + i, t * 0.7, 0);
+      });
+
+      prudRing.rotation.z = t * 0.3;
+      prudInner.rotation.y = t * 0.55;
+
+      star.rotation.y = t * 0.38;
+      halo1.rotation.z = t * 0.25;
+      halo2.rotation.z = -t * 0.18;
+      star.scale.setScalar(curV === 3 ? 1.15 : 0.95);
+
+      renderer.render(scene, camera);
+    }
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      alive = false; cancelAnimationFrame(raf); ro.disconnect();
+      renderer.dispose();
+      mount.innerHTML = "";
+    };
+  });
+})();
+</script>

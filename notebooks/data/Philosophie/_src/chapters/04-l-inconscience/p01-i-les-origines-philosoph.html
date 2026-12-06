@@ -112,7 +112,7 @@
   .inc-constat-stage {
     position: relative;
     width: 100%;
-    height: 360px;
+    height: 410px;
     pointer-events: auto;
   }
 
@@ -128,7 +128,7 @@
     touch-action: pan-y !important;
   }
 
-  /* Etiquettes centrées DANS chaque bulle 3D + tige lumineuse de connexion */
+  /* Etiquettes positionnées au-dessus du sommet de chaque bulle 3D pour laisser la sculpture interne 100% visible */
   .inc-orb-hud {
     position: absolute;
     inset: 0;
@@ -137,8 +137,8 @@
 
   .inc-orb-label {
     position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    top: 18%;
+    transform: translate(-50%, -100%);
     width: min(210px, 28vw);
     text-align: center;
     pointer-events: auto;
@@ -146,60 +146,75 @@
     transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
   }
 
-  .inc-orb-label[data-orb="0"] { left: 20%; top: 53%; }
-  .inc-orb-label[data-orb="1"] { left: 50%; top: 43%; }
-  .inc-orb-label[data-orb="2"] { left: 80%; top: 53%; }
+  .inc-orb-label[data-orb="0"] { left: 20%; }
+  .inc-orb-label[data-orb="1"] { left: 50%; }
+  .inc-orb-label[data-orb="2"] { left: 80%; }
 
   .inc-orb-label.active,
   .inc-orb-label:hover {
-    transform: translate(-50%, -54%) scale(1.06);
+    transform: translate(-50%, -108%) scale(1.05);
   }
 
   .inc-orb-pill-inner {
     display: inline-block;
-    padding: 0.45rem 0.78rem;
+    padding: 0.38rem 0.8rem;
     border-radius: 12px;
-    background: rgba(12, 16, 28, 0.56);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--orb-accent, rgba(184, 144, 90, 0.45));
+    color: var(--nb-text);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  html.dark .inc-orb-pill-inner {
+    background: rgba(12, 16, 28, 0.72);
+    border-color: rgba(255, 255, 255, 0.2);
     color: #f8fafc;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    transition: border-color 0.25s ease, background 0.25s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   }
 
   .inc-orb-label.active .inc-orb-pill-inner,
   .inc-orb-label:hover .inc-orb-pill-inner {
-    background: rgba(12, 16, 28, 0.78);
+    background: rgba(255, 255, 255, 0.94);
+    border-color: var(--orb-accent, #b8905a);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  }
+
+  html.dark .inc-orb-label.active .inc-orb-pill-inner,
+  html.dark .inc-orb-label:hover .inc-orb-pill-inner {
+    background: rgba(15, 23, 42, 0.9);
     border-color: var(--orb-accent, #e3c68c);
   }
 
   .inc-orb-num {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     font-weight: 800;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
-    color: var(--orb-accent, #e3c68c);
+    color: var(--orb-ink, var(--orb-accent, #8c6422));
   }
 
   .inc-orb-name {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.18;
     margin-top: 1px;
-    color: #ffffff;
+    color: var(--nb-text);
   }
 
   .inc-orb-sub {
-    font-size: 0.72rem;
-    color: rgba(226, 232, 240, 0.88);
-    margin-top: 2px;
+    font-size: 0.71rem;
+    color: var(--nb-text-muted);
+    margin-top: 1px;
   }
 
   .inc-constat-captions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.2rem 2.2rem;
-    margin-top: -0.6rem;
+    margin-top: -0.45rem;
     padding-bottom: 1.35rem;
     border-bottom: 1px solid var(--inc-divider);
   }
@@ -279,10 +294,10 @@
 
   @media (max-width: 900px) {
     .inc-constat-stage {
-      height: 255px;
+      height: 295px;
     }
     .inc-orb-pill-inner {
-      padding: 0.3rem 0.5rem;
+      padding: 0.28rem 0.48rem;
     }
     .inc-orb-name {
       font-size: 0.76rem;
@@ -362,12 +377,29 @@
     position: sticky;
     top: 48px;
     width: 100%;
-    height: calc(100vh - 52px);
+    height: calc(100vh - 48px);
     min-height: 540px;
-    max-height: 860px;
+    max-height: none;
     overflow: hidden;
     z-index: 1;
     background: transparent;
+  }
+
+  .inc-ocean-exit-wave {
+    position: relative;
+    width: 100%;
+    height: 54px;
+    margin-top: -53px;
+    z-index: 8;
+    pointer-events: none;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .inc-ocean-exit-wave svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   /* Voile sous-marin uniquement actif lorsque la caméra plonge sous les vagues (0 en surface !) */
@@ -399,8 +431,8 @@
     position: relative;
     z-index: 4;
     pointer-events: none;
-    margin-top: calc(-1 * clamp(330px, 45vh, 430px));
-    padding: 3vh clamp(1rem, 3vw, 2.75rem) 32vh;
+    margin-top: calc(-1 * clamp(340px, 46vh, 450px));
+    padding: 2vh clamp(1rem, 3vw, 2.75rem) 24vh;
     max-width: 1440px;
     margin-left: auto;
     margin-right: auto;
@@ -410,12 +442,12 @@
     pointer-events: auto;
     width: min(395px, 35vw);
     min-width: 270px;
-    margin-bottom: 38vh;
+    margin-bottom: 30vh;
     padding: 0.45rem 0 0.45rem 1.2rem;
     border-left: 2px solid rgba(125, 211, 252, 0.34);
     background: transparent;
     color: #e2e8f0;
-    transition: border-color 0.25s ease, opacity 0.22s ease, transform 0.25s ease;
+    transition: border-color 0.25s ease, opacity 0.18s ease, transform 0.25s ease;
     opacity: 0.72;
     cursor: pointer;
   }
@@ -471,7 +503,7 @@
 
   .inc-ocean-depth-pill {
     position: absolute;
-    bottom: 58px;
+    bottom: 72px;
     right: 22px;
     z-index: 6;
     text-align: right;
@@ -485,7 +517,7 @@
 
   .inc-ocean-dock {
     position: absolute;
-    bottom: 14px;
+    bottom: 28px;
     right: 18px;
     z-index: 7;
     display: flex;
@@ -543,6 +575,11 @@
       height: 410px;
       min-height: 360px;
     }
+    .inc-ocean-exit-wave {
+      margin-top: 0;
+      height: 42px;
+      background: #051628;
+    }
     .inc-scrolly-rail {
       margin-top: 0;
       padding: 1rem 1rem 1.4rem;
@@ -553,6 +590,7 @@
       min-width: 0;
       margin-bottom: 1.15rem;
       opacity: 1;
+      clip-path: none !important;
     }
     .inc-beat:last-child {
       margin-bottom: 0;
@@ -591,6 +629,10 @@
     grid-template-columns: minmax(0, 1.58fr) minmax(300px, 1fr);
     gap: 2.2rem;
     align-items: start;
+  }
+
+  .inc-split.is-centered {
+    align-items: center;
   }
 
   .inc-split.rev {
@@ -878,21 +920,21 @@
     <div class="inc-constat-stage">
       <div id="inc-constat-canvas-mount"></div>
       <div class="inc-orb-hud">
-        <div class="inc-orb-label" data-orb="0" style="--orb-accent:#93c5fd;">
+        <div class="inc-orb-label" data-orb="0" style="--orb-accent:#3b82f6;--orb-ink:#1d4ed8;">
           <div class="inc-orb-pill-inner">
             <div class="inc-orb-num">01 · Nocturne</div>
             <div class="inc-orb-name">Le rêve</div>
             <div class="inc-orb-sub">Lune &amp; songes</div>
           </div>
         </div>
-        <div class="inc-orb-label" data-orb="1" style="--orb-accent:#fbbf24;">
+        <div class="inc-orb-label" data-orb="1" style="--orb-accent:#d97706;--orb-ink:#b45309;">
           <div class="inc-orb-pill-inner">
             <div class="inc-orb-num">02 · Éclatement</div>
             <div class="inc-orb-name">Les délires</div>
             <div class="inc-orb-sub">Miroirs fracturés</div>
           </div>
         </div>
-        <div class="inc-orb-label" data-orb="2" style="--orb-accent:#34d399;">
+        <div class="inc-orb-label" data-orb="2" style="--orb-accent:#10b981;--orb-ink:#047857;">
           <div class="inc-orb-pill-inner">
             <div class="inc-orb-num">03 · Compulsion</div>
             <div class="inc-orb-name">Les névroses</div>
@@ -987,11 +1029,18 @@
         <p>Elle n'est donc <strong>absolument pas ce qui définit l'être humain (l'essence)</strong> — un renversement radical face à la philosophie classique de Descartes.</p>
       </article>
     </div>
+
+    <div class="inc-ocean-exit-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,26 C260,64 520,2 780,34 C1040,66 1260,10 1440,28 L1440,80 L0,80 Z" fill="rgba(14,116,144,0.22)"></path>
+        <path d="M0,44 C300,8 560,72 880,40 C1140,14 1310,56 1440,36 L1440,80 L0,80 Z" style="fill:var(--nb-bg,#e2e0dc);"></path>
+      </svg>
+    </div>
   </section>
 </div>
 
 <!-- SECTION 3 : COUPE DYNAMIQUE RELIEE AU SURVOL (DESCARTES VS SCHOPENHAUER) -->
-<div class="inc-split" id="nbx-descartes-schop" style="margin-top:1.75rem;" data-inc-reveal>
+<div class="inc-split is-centered" id="nbx-descartes-schop" style="margin-top:1.75rem;" data-inc-reveal>
   <div class="inc-open-stage">
     <div class="inc-open-head">
       <div>
@@ -999,7 +1048,7 @@
         <div class="inc-open-title">Surface consciente (10–15 %) portée par les profondeurs (85–90 %)</div>
       </div>
     </div>
-    <canvas id="ia-depth-cv" style="width:100%;height:300px;display:block;"></canvas>
+    <canvas id="ia-depth-cv" style="width:100%;height:320px;display:block;"></canvas>
   </div>
 
   <div class="inc-side-notes">
@@ -1077,8 +1126,8 @@
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(33, w / h, 0.1, 40);
-    camera.position.set(0, 0.05, 8.9);
+    const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 40);
+    camera.position.set(0, 0.25, w < 720 ? 11.2 : 9.45);
 
     scene.add(new THREE.HemisphereLight(0xfef3c7, 0x1e1b4b, 1.25));
     const key = new THREE.DirectionalLight(0xffffff, 1.9);
@@ -1121,7 +1170,7 @@
             vec3 col = mix(uInner, uOuter, clamp(fresnel * 0.8 + swirl * 0.3, 0.0, 1.0));
             float spec = pow(max(dot(N, normalize(vec3(0.45, 0.85, 0.55))), 0.0), 22.0);
             col += vec3(1.0, 0.96, 0.86) * spec * 0.45;
-            float alpha = clamp(0.24 + fresnel * (0.68 + uHover * 0.16) + swirl * 0.08, 0.22, 0.94);
+            float alpha = clamp(0.18 + fresnel * (0.64 + uHover * 0.16) + swirl * 0.06, 0.16, 0.9);
             gl_FragColor = vec4(col, alpha);
           }
         `
@@ -1129,9 +1178,9 @@
     }
 
     const orbConfigs = [
-      { pos: [-3.35, -0.14, 0], inner: 0x1e3a8a, outer: 0x3b82f6, ringCol: 0x60a5fa, mode: 0.0 },
-      { pos: [0.0, 0.32, 0.12], inner: 0x6d28d9, outer: 0xf59e0b, ringCol: 0xfbbf24, mode: 1.0 },
-      { pos: [3.35, -0.14, 0], inner: 0x065f46, outer: 0x10b981, ringCol: 0x34d399, mode: 2.0 }
+      { pos: [-3.35, -0.45, 0], inner: 0x1e3a8a, outer: 0x3b82f6, ringCol: 0x60a5fa, mode: 0.0 },
+      { pos: [0.0, -0.14, 0.12], inner: 0x6d28d9, outer: 0xf59e0b, ringCol: 0xfbbf24, mode: 1.0 },
+      { pos: [3.35, -0.45, 0], inner: 0x065f46, outer: 0x10b981, ringCol: 0x34d399, mode: 2.0 }
     ];
 
     const orbPickables = [];
@@ -1242,8 +1291,9 @@
     renderer.domElement.addEventListener("pointerleave", onLeave);
 
     const _proj = new THREE.Vector3();
+    const _labelAnchor = new THREE.Vector3();
     function syncOrbPositions() {
-      const nw = mount.clientWidth || 960, nh = mount.clientHeight || 360;
+      const nw = mount.clientWidth || 960, nh = mount.clientHeight || 410;
       const aspect = nw / Math.max(1, nh);
       const halfSpan = aspect * (camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
       const xOffset = Math.min(7.5, halfSpan * 0.667);
@@ -1256,7 +1306,7 @@
       const nw = mount.clientWidth, nh = mount.clientHeight;
       if (nw > 40 && nh > 40) {
         camera.aspect = nw / nh;
-        camera.position.z = nw < 720 ? 10.6 : 8.9;
+        camera.position.z = nw < 720 ? 11.2 : 9.45;
         camera.updateProjectionMatrix();
         renderer.setSize(nw, nh);
         syncOrbPositions();
@@ -1298,14 +1348,15 @@
         o.hover += (targetHover - o.hover) * 0.14;
         o.mat.uniforms.uTime.value = t;
         o.mat.uniforms.uHover.value = o.hover;
-        o.grp.position.y = o.baseY + Math.sin(t * 1.15 + i * 2.1) * 0.11;
+        o.grp.position.y = o.baseY + Math.sin(t * 1.15 + i * 2.1) * 0.1;
         o.coreGrp.rotation.y = t * (i === 1 ? 0.95 : 0.48) * (i === 2 ? -1 : 1);
         o.coreGrp.rotation.x = Math.sin(t * 0.8 + i) * 0.22;
         o.halo.rotation.z = t * (0.32 + i * 0.09);
         o.halo.material.opacity = 0.42 + o.hover * 0.48;
         o.grp.scale.setScalar(1 + o.hover * 0.12);
 
-        _proj.copy(o.grp.position).project(camera);
+        _labelAnchor.set(o.grp.position.x, o.grp.position.y + 1.56 * (1 + o.hover * 0.1), o.grp.position.z);
+        _proj.copy(_labelAnchor).project(camera);
         if (hudLabels[i]) {
           hudLabels[i].style.left = ((_proj.x * 0.5 + 0.5) * 100).toFixed(2) + "%";
           hudLabels[i].style.top = ((-_proj.y * 0.5 + 0.5) * 100).toFixed(2) + "%";
@@ -1779,21 +1830,36 @@
       uwBg.style.opacity = String(uwOpacity.toFixed(3));
     }
     if (window.innerWidth < 1024) {
-      beats.forEach((b) => { b.style.opacity = ""; b.style.pointerEvents = ""; });
+      beats.forEach((b) => { b.style.opacity = ""; b.style.pointerEvents = ""; b.style.clipPath = ""; });
       return;
     }
     const stageRect = wrap.getBoundingClientRect();
     const submergeFrac = Math.min(1, scrollFrac / 0.55);
     const safeTopY = stageRect.top + 36 + (1 - submergeFrac) * (stageRect.height * 0.41);
+    const safeBotY = stageRect.bottom - 14;
     beats.forEach((b, idx) => {
       const br = b.getBoundingClientRect();
-      let fade = 1;
+      let topFade = 1;
       if (br.top < safeTopY) {
-        fade = Math.max(0, 1 - (safeTopY - br.top) / 90);
+        topFade = Math.max(0, 1 - (safeTopY - br.top) / 90);
       }
-      const baseOp = idx === curStep ? 1 : 0.72;
-      b.style.opacity = fade < 0.04 ? "0" : String((fade * baseOp).toFixed(3));
-      b.style.pointerEvents = fade < 0.15 ? "none" : "auto";
+      let botFade = 1;
+      if (br.bottom > safeBotY) {
+        botFade = Math.max(0, 1 - (br.bottom - safeBotY) / 90);
+      }
+      const clipTop = Math.max(0, Math.round(safeTopY - br.top));
+      const clipBot = Math.max(0, Math.round(br.bottom - safeBotY));
+      if (clipTop >= br.height - 4 || clipBot >= br.height - 4) {
+        b.style.clipPath = "inset(100% 0 0 0)";
+        b.style.opacity = "0";
+        b.style.pointerEvents = "none";
+      } else {
+        b.style.clipPath = (clipTop > 0 || clipBot > 0) ? `inset(${clipTop}px 0 ${clipBot}px 0)` : "";
+        const baseOp = idx === curStep ? 1 : 0.72;
+        const combined = Math.min(topFade, botFade) * baseOp;
+        b.style.opacity = combined < 0.04 ? "0" : String(combined.toFixed(3));
+        b.style.pointerEvents = combined < 0.15 ? "none" : "auto";
+      }
     });
   }
 
@@ -2020,88 +2086,118 @@
     if (vis) {
       var th = window.__INC_THEME__ ? window.__INC_THEME__() : { dark: false, text: "#2c2620", muted: "#6b6257", cyan: "#0369a1", emerald: "#047857", violet: "#6d28d9", hairline: "rgba(44,38,32,0.16)" };
       var t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2);
-      var w = Math.max(300, cv.clientWidth || 680), h = 300;
+      var w = Math.max(300, cv.clientWidth || 680), h = 320;
       if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
       var g = cv.getContext("2d");
       g.setTransform(d, 0, 0, d, 0, 0);
       g.clearRect(0, 0, w, h);
 
-      var surfY = 72;
-      var colW = w < 460 ? 96 : Math.min(230, w * 0.34);
+      var surfY = 74;
+      var colW = w < 460 ? 112 : Math.min(252, w * 0.36);
+      var cxWater = colW * 0.54;
+
+      // Halo abyssal diffus sans parois verticales dures
+      var aura = g.createRadialGradient(cxWater, h * 0.62, 12, cxWater, h * 0.62, colW * 0.62);
+      aura.addColorStop(0, focusZone === "abyss" ? "rgba(109, 40, 217, 0.42)" : "rgba(37, 99, 235, 0.24)");
+      aura.addColorStop(0.58, focusZone === "surface" ? "rgba(14, 165, 233, 0.18)" : "rgba(14, 165, 233, 0.12)");
+      aura.addColorStop(1, "rgba(14, 165, 233, 0)");
 
       g.save();
       g.beginPath();
-      g.moveTo(10, surfY);
-      for (var wx = 10; wx <= colW; wx += 6) {
+      g.moveTo(14, surfY);
+      for (var wx = 14; wx <= colW - 8; wx += 6) {
         g.lineTo(wx, surfY + Math.sin(wx * 0.045 + t * 2.2) * 4.5);
       }
-      g.lineTo(colW, h - 18);
-      g.quadraticCurveTo(colW * 0.5, h, 10, h - 18);
+      // Flanc droit organique ondulé s'élargissant dans les profondeurs
+      for (var ry = surfY + 8; ry <= h - 16; ry += 10) {
+        var frac = (ry - surfY) / (h - 16 - surfY);
+        var spread = Math.sin(frac * Math.PI * 0.85) * 18 + Math.sin(ry * 0.03 + t * 1.4) * 4;
+        g.lineTo(colW - 14 + spread * 0.55, ry);
+      }
+      g.quadraticCurveTo(cxWater, h + 4, 18, h - 22);
+      for (var ly = h - 22; ly >= surfY + 8; ly -= 10) {
+        var fracL = (ly - surfY) / (h - 16 - surfY);
+        var spreadL = Math.sin(fracL * Math.PI * 0.85) * 14 + Math.cos(ly * 0.03 - t * 1.3) * 4;
+        g.lineTo(18 - spreadL * 0.45, ly);
+      }
       g.closePath();
 
       var colGrad = g.createLinearGradient(0, surfY, 0, h);
-      colGrad.addColorStop(0, focusZone === "surface" ? "rgba(14, 165, 233, 0.45)" : "rgba(14, 165, 233, 0.28)");
-      colGrad.addColorStop(0.35, "rgba(37, 99, 235, 0.24)");
-      colGrad.addColorStop(1, focusZone === "abyss" ? "rgba(109, 40, 217, 0.52)" : "rgba(109, 40, 217, 0.34)");
+      colGrad.addColorStop(0, focusZone === "surface" ? "rgba(14, 165, 233, 0.42)" : "rgba(14, 165, 233, 0.26)");
+      colGrad.addColorStop(0.45, "rgba(37, 99, 235, 0.22)");
+      colGrad.addColorStop(0.85, focusZone === "abyss" ? "rgba(109, 40, 217, 0.44)" : "rgba(109, 40, 217, 0.28)");
+      colGrad.addColorStop(1, "rgba(109, 40, 217, 0)");
       g.fillStyle = colGrad;
       g.fill();
+      g.fillStyle = aura;
+      g.fillRect(0, surfY - 12, colW + 24, h - surfY + 12);
       g.restore();
 
+      // Crête lumineuse ondulée de la surface consciente
       g.beginPath();
-      for (var x2 = 10; x2 <= colW; x2 += 6) {
+      for (var x2 = 12; x2 <= colW - 4; x2 += 6) {
         var wy2 = surfY + Math.sin(x2 * 0.045 + t * 2.2) * 4.5;
-        if (x2 === 10) g.moveTo(x2, wy2); else g.lineTo(x2, wy2);
+        if (x2 === 12) g.moveTo(x2, wy2); else g.lineTo(x2, wy2);
       }
-      g.strokeStyle = th.cyan; g.lineWidth = focusZone === "surface" ? 4.0 : 2.6; g.stroke();
+      g.strokeStyle = th.cyan; g.lineWidth = focusZone === "surface" ? 4.0 : 2.6; g.lineCap = "round"; g.stroke();
 
-      var gapX = (colW - 42) / 3;
+      // Courants ascendants + petites bulles de perceptions
+      var gapX = (colW - 58) / 3;
       for (var c = 0; c < 4; c++) {
-        var bx = 26 + c * gapX;
+        var bx = 32 + c * gapX;
         g.beginPath();
-        for (var y = h - 22; y >= surfY + 8; y -= 6) {
-          var ox = bx + Math.sin(y * 0.045 - t * (focusZone === "abyss" ? 3.5 : 2.2) + c * 1.4) * (w < 460 ? 5 : 9);
-          if (y === h - 22) g.moveTo(ox, y); else g.lineTo(ox, y);
+        for (var y = h - 30; y >= surfY + 10; y -= 6) {
+          var ox = bx + Math.sin(y * 0.042 - t * (focusZone === "abyss" ? 3.5 : 2.2) + c * 1.4) * (w < 460 ? 5 : 9);
+          if (y === h - 30) g.moveTo(ox, y); else g.lineTo(ox, y);
         }
         g.strokeStyle = c % 2 === 0 ? th.cyan : th.violet;
-        g.globalAlpha = focusZone === "abyss" ? 0.96 : 0.72;
-        g.lineWidth = focusZone === "abyss" ? 2.8 : 2.0; g.stroke();
+        g.globalAlpha = focusZone === "abyss" ? 0.94 : 0.68;
+        g.lineWidth = focusZone === "abyss" ? 2.6 : 1.9; g.stroke();
         g.globalAlpha = 1;
-        var tipX = bx + Math.sin((surfY + 10) * 0.045 - t * (focusZone === "abyss" ? 3.5 : 2.2) + c * 1.4) * (w < 460 ? 5 : 9);
+        var tipX = bx + Math.sin((surfY + 12) * 0.042 - t * (focusZone === "abyss" ? 3.5 : 2.2) + c * 1.4) * (w < 460 ? 5 : 9);
         g.fillStyle = c % 2 === 0 ? th.cyan : th.violet;
         g.beginPath();
-        g.moveTo(tipX, surfY + 4); g.lineTo(tipX - 4.5, surfY + 13); g.lineTo(tipX + 4.5, surfY + 13);
+        g.moveTo(tipX, surfY + 5); g.lineTo(tipX - 4.2, surfY + 13); g.lineTo(tipX + 4.2, surfY + 13);
         g.closePath(); g.fill();
       }
+      for (var b = 0; b < 7; b++) {
+        var bProg = ((t * 0.25) + b * 0.14) % 1;
+        var by = (h - 28) - bProg * (h - surfY - 40);
+        var bpx = 28 + ((b * 29) % Math.max(40, colW - 56)) + Math.sin(t * 2 + b) * 4;
+        g.beginPath(); g.arc(bpx, by, 2.2 + (b % 3), 0, Math.PI * 2);
+        g.fillStyle = th.cyan; g.globalAlpha = Math.sin(bProg * Math.PI) * 0.45; g.fill();
+      }
+      g.globalAlpha = 1;
 
       g.strokeStyle = th.hairline; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(colW + 8, 36); g.lineTo(colW + 24, 36); g.stroke();
-      g.beginPath(); g.moveTo(colW + 8, 122); g.lineTo(colW + 24, 122); g.stroke();
-      g.beginPath(); g.moveTo(colW + 8, 212); g.lineTo(colW + 24, 212); g.stroke();
+      g.beginPath(); g.moveTo(colW + 6, 40); g.lineTo(colW + 22, 40); g.stroke();
+      g.beginPath(); g.moveTo(colW + 6, 134); g.lineTo(colW + 22, 134); g.stroke();
+      g.beginPath(); g.moveTo(colW + 6, 228); g.lineTo(colW + 22, 228); g.stroke();
 
-      var tx = colW + 32, maxW = Math.max(120, w - tx - 14);
+      var tx = colW + 30, maxW = Math.max(120, w - tx - 12);
       g.textAlign = "left";
       g.globalAlpha = focusZone === "abyss" ? 0.45 : 1;
       g.fillStyle = th.cyan; g.font = "800 12px sans-serif";
-      g.fillText("SURFACE (10–15 %) · CONSCIENCE", tx, 38, maxW);
+      g.fillText("SURFACE (10–15 %) · CONSCIENCE", tx, 42, maxW);
       g.fillStyle = th.text; g.font = "600 12px sans-serif";
       wrapLines(g, "Fine pellicule lumineuse, résultat de nos mouvements inconscients (≠ Descartes).", maxW).slice(0, 2).forEach(function (l, idx) {
-        g.fillText(l, tx, 56 + idx * 16, maxW);
+        g.fillText(l, tx, 60 + idx * 16, maxW);
       });
 
       g.globalAlpha = 1;
       g.fillStyle = th.emerald; g.font = "800 12px sans-serif";
-      g.fillText("SEUIL · LEIBNIZ (p. 193 §2)", tx, 124, maxW);
+      g.fillText("SEUIL · LEIBNIZ (p. 193 §2)", tx, 136, maxW);
       g.fillStyle = th.muted; g.font = "600 12px sans-serif";
       wrapLines(g, "Petites perceptions trop fines et trop mêlées pour être isolées.", maxW).slice(0, 2).forEach(function (l, idx) {
-        g.fillText(l, tx, 142 + idx * 16, maxW);
+        g.fillText(l, tx, 154 + idx * 16, maxW);
       });
 
       g.globalAlpha = focusZone === "surface" ? 0.45 : 1;
       g.fillStyle = th.violet; g.font = "800 12px sans-serif";
-      g.fillText("PROFONDEURS (85–90 %) · SCHOPENHAUER", tx, 214, maxW);
+      g.fillText("PROFONDEURS (85–90 %) · SCHOPENHAUER", tx, 230, maxW);
       g.fillStyle = th.muted; g.font = "600 12px sans-serif";
       wrapLines(g, "Courants puissants : pensées complexes, pulsions, sentiments et intuitions hors de notre maîtrise.", maxW).slice(0, 3).forEach(function (l, idx) {
-        g.fillText(l, tx, 232 + idx * 16, maxW);
+        g.fillText(l, tx, 248 + idx * 16, maxW);
       });
       g.globalAlpha = 1;
     }

@@ -1,552 +1,1556 @@
-<div class="course-container space-y-12 pb-12 font-['Comfortaa',sans-serif]">
+<style id="bon-chapter-layout">
+  /* Direction artistique éditoriale unifiée pour 03-le-bonheur */
+  #notebook-content.notebook-content {
+    --bon-stroke: rgba(184, 144, 90, 0.28);
+    --bon-divider: rgba(120, 113, 108, 0.22);
+    --bon-ink: #2c2620;
+    --bon-muted: #6b6257;
+    max-width: none !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow-x: clip;
+  }
 
-  <!-- ========================================== -->
-  <!-- 1. EN-TÊTE HERO DU CHAPITRE               -->
-  <!-- ========================================== -->
-  <header class="section-hero hero-amber text-center py-10 px-6 rounded-3xl border border-amber-200/80 dark:border-amber-800/40 bg-gradient-to-b from-amber-50/90 via-amber-100/30 to-transparent dark:from-amber-950/40 dark:via-stone-900 dark:to-stone-950 shadow-md">
-  <div class="nb-shader-bg" data-preset="sunrise" data-palette="amber" data-intensity="0.7"></div>
-    <div class="w-16 h-16 mx-auto mb-4 bg-amber-500 text-white dark:bg-amber-500 dark:text-stone-950 rounded-2xl flex items-center justify-center text-3xl shadow-lg transform -rotate-3 hover:rotate-0 transition-transform duration-300">
-      <i class="fas fa-sun"></i>
-    </div>
-    <span class="inline-block px-3 py-1 mb-2 text-xs font-bold tracking-widest uppercase rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700/60">
-      Philosophie • Morale &amp; Existence
-    </span>
-    <h1 class="text-3xl md:text-4xl font-extrabold text-stone-900 dark:text-stone-100 mt-2 mb-4 tracking-tight">
-      Le Bonheur
-    </h1>
-    <p class="max-w-2xl mx-auto text-sm md:text-base text-stone-600 dark:text-stone-300 leading-relaxed font-medium">
-      De l'injonction contemporaine à la consommation jusqu'à la sagesse antique : qu'est-ce qu'une vie véritablement accomplie ?
-    </p>
-  </header>
+  html.dark #notebook-content.notebook-content {
+    --bon-ink: #ede6da;
+    --bon-muted: #a89f91;
+    --bon-divider: rgba(184, 144, 90, 0.22);
+  }
 
-  <!-- ========================================== -->
-  <!-- 2. INTRODUCTION : LE BONHEUR MODERNE       -->
-  <!-- ========================================== -->
-  <section class="space-y-6">
-    <div class="flex items-center space-x-4">
-      <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
-        <i class="fas fa-bullhorn"></i>
-      </div>
+  #notebook-content > .nb-chapter-title,
+  .nbn-pager {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1rem, 3.2vw, 3rem);
+    padding-right: clamp(1rem, 3.2vw, 3rem);
+  }
+
+  @media (min-width: 1024px) {
+    #notebook-content.notebook-content {
+      padding: 0 !important;
+    }
+  }
+
+  .nb-part,
+  .bon-part-header,
+  .bon-split,
+  .bon-wrap {
+    scroll-margin-top: 72px;
+  }
+
+  .bon-wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 3vw, 2.75rem);
+  }
+
+  [data-bon-reveal] {
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-bon-reveal="pending"] {
+    opacity: 0.72;
+    transform: translateY(10px);
+  }
+  [data-bon-reveal="shown"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .bon-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--nb-gold-ink, var(--nb-gold));
+    margin-bottom: 0.35rem;
+  }
+
+  .bon-part-header {
+    max-width: 1440px;
+    margin: 2.1rem auto 1.05rem;
+    padding: 0 clamp(1rem, 3vw, 2.75rem) 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.65rem 2rem;
+    border-bottom: 1px solid var(--bon-divider);
+  }
+
+  .bon-part-header h2 {
+    margin: 0;
+    font-size: clamp(1.48rem, 2.75vw, 2.2rem);
+    font-weight: 800;
+    color: var(--nb-text);
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+
+  .bon-part-header p {
+    margin: 0;
+    max-width: 540px;
+    font-size: 0.94rem;
+    color: var(--nb-text-muted);
+    font-style: italic;
+  }
+
+  .bon-split {
+    max-width: 1440px;
+    margin: 1.4rem auto 2.8rem;
+    padding: 0 clamp(1rem, 3vw, 2.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.56fr) minmax(300px, 1fr);
+    gap: 2.2rem;
+    align-items: start;
+  }
+
+  .bon-split.is-centered {
+    align-items: center;
+  }
+
+  .bon-split.rev {
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 1.56fr);
+  }
+
+  .bon-open-stage {
+    position: relative;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    color: var(--nb-text);
+  }
+
+  .bon-open-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem 1.2rem;
+    padding: 0.25rem 0 0.65rem;
+    border-bottom: 1px solid var(--bon-divider);
+    margin-bottom: 0.45rem;
+  }
+
+  .bon-open-kicker {
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nb-gold-ink, var(--nb-gold));
+  }
+
+  .bon-open-title {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--nb-text);
+  }
+
+  .bon-clean-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.95rem;
+    align-items: center;
+  }
+
+  .bon-clean-tab {
+    cursor: pointer;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--nb-text-muted);
+    padding: 0.3rem 0.1rem;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .bon-clean-tab:hover {
+    color: var(--nb-text);
+  }
+
+  .bon-clean-tab.on {
+    color: var(--nb-gold-ink, var(--nb-gold));
+    border-bottom-color: var(--nb-gold-ink, var(--nb-gold));
+  }
+
+  .bon-side-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .bon-note {
+    padding: 0.55rem 0.75rem 0.85rem 1rem;
+    border-left: 2px solid var(--bon-divider);
+    border-bottom: 1px solid rgba(120, 113, 108, 0.14);
+    background: transparent;
+    color: var(--nb-text);
+    transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+  }
+
+  .bon-note[data-link],
+  .bon-note.interactive {
+    cursor: pointer;
+  }
+
+  .bon-note[data-link]:hover,
+  .bon-note.interactive:hover,
+  .bon-note.is-linked {
+    border-left-color: var(--nb-gold);
+    border-left-width: 3px;
+    background: linear-gradient(90deg, rgba(184, 144, 90, 0.11) 0%, transparent 100%);
+    transform: translateX(3px);
+  }
+
+  .bon-note:last-child {
+    border-bottom: none;
+    padding-bottom: 0.45rem;
+  }
+
+  .bon-note.highlight {
+    border-left: 3px solid var(--nb-gold);
+    background: linear-gradient(90deg, rgba(184, 144, 90, 0.08) 0%, transparent 100%);
+    padding-top: 0.65rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .bon-note h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--nb-text);
+    display: block;
+  }
+
+  .bon-note h4 > i {
+    margin-right: 0.42rem;
+  }
+
+  .bon-note p,
+  .bon-note li {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--nb-text-muted);
+  }
+
+  .bon-note p + p {
+    margin-top: 0.45rem;
+  }
+
+  .bon-note ul {
+    margin: 0.4rem 0 0 1.05rem;
+    padding: 0;
+  }
+
+  .bon-note strong {
+    color: var(--nb-text);
+  }
+
+  .bon-quote {
+    margin: 0.55rem 0 0;
+    padding: 0.55rem 0 0.45rem;
+    border-top: 1px dashed var(--bon-divider);
+    font-style: italic;
+    font-size: 0.89rem;
+    line-height: 1.56;
+    color: var(--nb-text);
+  }
+
+  .bon-quote cite {
+    display: block;
+    margin-top: 0.22rem;
+    font-style: normal;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--nb-gold-ink, var(--nb-gold));
+  }
+
+  /* ============================================================================
+     SCENE 1 : PARADOXE CONTEMPORAIN (3D) + SAGESSE ANTIQUE
+     ============================================================================ */
+  #nb3d-bon-paradox-wrap {
+    position: relative;
+    width: 100%;
+    height: 365px;
+    background: transparent;
+  }
+
+  #nb3d-bon-paradox-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #nb3d-bon-paradox-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+
+  .bon-paradox-meters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem 1.4rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--bon-divider);
+  }
+
+  .bon-meter-item {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--nb-text);
+  }
+
+  .bon-meter-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(120, 113, 108, 0.2);
+    margin-top: 4px;
+    overflow: hidden;
+  }
+
+  .bon-meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .bon-antique-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.4rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--bon-divider);
+  }
+
+  .bon-antique-col h5 {
+    margin: 0 0 0.3rem;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--nb-text);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .bon-antique-col li {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ============================================================================
+     4 BULLES-MONDES 3D : PLAISIR, JOIE, BONHEUR, BEATITUDE (TITRES AU-DESSUS)
+     ============================================================================ */
+  .bon-notions-stage {
+    position: relative;
+    width: 100%;
+    height: 365px;
+    margin: 0.5rem 0 0.2rem;
+  }
+
+  #nb3d-bon-notions-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #nb3d-bon-notions-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+
+  .bon-orb-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .bon-orb-badge {
+    position: absolute;
+    top: 16%;
+    transform: translate(-50%, -100%);
+    width: min(190px, 23vw);
+    text-align: center;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bon-orb-badge:hover,
+  .bon-orb-badge.on {
+    transform: translate(-50%, -108%) scale(1.06);
+  }
+
+  .bon-orb-chip {
+    display: inline-block;
+    padding: 0.34rem 0.72rem;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--orb-col, rgba(184, 144, 90, 0.45));
+    color: var(--nb-text);
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  html.dark .bon-orb-chip {
+    background: rgba(15, 23, 42, 0.74);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #f8fafc;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .bon-orb-kicker {
+    font-size: 0.61rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orb-ink, #8c6422);
+  }
+
+  .bon-orb-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-top: 1px;
+  }
+
+  .bon-orb-sub {
+    font-size: 0.69rem;
+    color: var(--nb-text-muted);
+  }
+
+  .bon-notions-captions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin-top: -0.35rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--bon-divider);
+  }
+
+  .bon-trip-col {
+    padding: 0.75rem 0.75rem 0.6rem;
+    position: relative;
+    text-align: left;
+    cursor: pointer;
+    border-top: 2px solid transparent;
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  }
+
+  .bon-trip-col::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -30px;
+    width: 1.5px;
+    height: 30px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, transparent, var(--trip-accent, var(--nb-gold)));
+    opacity: 0.42;
+    transition: opacity 0.22s ease, height 0.22s ease;
+  }
+
+  .bon-trip-col.on,
+  .bon-trip-col:hover {
+    transform: translateY(-2px);
+    border-top-color: var(--trip-accent, var(--nb-gold));
+    background: linear-gradient(180deg, rgba(184, 144, 90, 0.08) 0%, transparent 100%);
+  }
+
+  .bon-trip-col.on::before,
+  .bon-trip-col:hover::before {
+    opacity: 1;
+    height: 36px;
+  }
+
+  .bon-trip-num {
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--trip-accent, var(--nb-gold-ink, var(--nb-gold)));
+    margin-bottom: 0.22rem;
+  }
+
+  .bon-trip-col h4 {
+    margin: 0 0 0.3rem;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--nb-text);
+  }
+
+  .bon-trip-col p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.52;
+    color: var(--nb-text-muted);
+  }
+
+  /* ============================================================================
+     ARISTOTE TELEOLOGIE 3D (MOYENS -> FIN + PUISSANCE -> ACTE)
+     ============================================================================ */
+  #nb3d-aristote-teleo-wrap {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    background: transparent;
+  }
+
+  #nb3d-aristote-teleo-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #nb3d-aristote-teleo-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+
+  @media (max-width: 1023px) {
+    .bon-split,
+    .bon-split.rev {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+    .bon-notions-stage {
+      height: 280px;
+    }
+    .bon-orb-sub {
+      display: none;
+    }
+    .bon-orb-title {
+      font-size: 0.78rem;
+    }
+    .bon-orb-chip {
+      padding: 0.25rem 0.45rem;
+    }
+    .bon-notions-captions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.2rem;
+    }
+    .bon-trip-col::before {
+      display: none;
+    }
+    .bon-antique-grid {
+      grid-template-columns: 1fr;
+    }
+    #nb3d-bon-paradox-wrap,
+    #nb3d-aristote-teleo-wrap {
+      height: 330px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .bon-notions-captions {
+      grid-template-columns: 1fr;
+    }
+    .bon-paradox-meters {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  window.__BON_THEME__ = function () {
+    var dark = document.documentElement.classList.contains("dark");
+    var cs = getComputedStyle(document.documentElement);
+    return {
+      dark: dark,
+      bg: (cs.getPropertyValue("--nb-bg") || (dark ? "#1c1a17" : "#e2e0dc")).trim(),
+      text: dark ? "#ede6da" : "#26201a",
+      muted: dark ? "#a89f91" : "#5c5349",
+      gold: dark ? "#e3c68c" : "#8c6422",
+      cyan: dark ? "#38bdf8" : "#0369a1",
+      emerald: dark ? "#34d399" : "#047857",
+      violet: dark ? "#a78bfa" : "#6d28d9",
+      rose: dark ? "#fb7185" : "#be123c",
+      amber: dark ? "#fbbf24" : "#b45309",
+      blue: dark ? "#60a5fa" : "#1d4ed8",
+      hairline: dark ? "rgba(237,230,218,0.16)" : "rgba(44,38,32,0.16)",
+      subtleFill: dark ? "rgba(255,255,255,0.05)" : "rgba(44,38,32,0.055)"
+    };
+  };
+
+  window.__BON_LOAD_THREE__ = async function () {
+    if (window.__NB_THREE__) return window.__NB_THREE__;
+    if (window.parent && window.parent !== window && window.parent.__NB_THREE__) return window.parent.__NB_THREE__;
+    var results = await Promise.all([
+      import("https://esm.sh/three@0.170.0"),
+      import("https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js")
+    ]);
+    return { THREE: results[0], RoomEnvironment: results[1].RoomEnvironment };
+  };
+
+  window.__BON_OBSERVE_REVEALS__ = function () {
+    if (!("IntersectionObserver" in window)) return;
+    var els = document.querySelectorAll("[data-bon-reveal]");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.setAttribute("data-bon-reveal", "shown");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: "0px 0px 45px 0px" });
+    els.forEach(function (el) {
+      if (el.getAttribute("data-bon-reveal") === "shown") return;
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.95) {
+        el.setAttribute("data-bon-reveal", "shown");
+      } else {
+        el.setAttribute("data-bon-reveal", "pending");
+        io.observe(el);
+      }
+    });
+  };
+
+  // Pool de contextes WebGL (max 3 scènes 3D actives simultanément)
+  var stageEntries = [];
+  var stageActive = [];
+  var stageCounter = 0;
+  function evictFarthest() {
+    while (stageActive.length >= 3) {
+      var vh = window.innerHeight * 0.5;
+      var bestIdx = -1, bestScore = -1;
+      for (var i = 0; i < stageActive.length; i++) {
+        var ent = stageActive[i];
+        var r = ent.el.getBoundingClientRect();
+        var dist = Math.abs((r.top + r.bottom) * 0.5 - vh) + (ent.inView ? 0 : 100000);
+        if (dist > bestScore) { bestScore = dist; bestIdx = i; }
+      }
+      if (bestIdx < 0) break;
+      var vic = stageActive.splice(bestIdx, 1)[0];
+      if (vic.unmount) { try { vic.unmount(); } catch (e) {} vic.unmount = null; }
+      vic.mounting = false;
+    }
+  }
+  async function syncStage(ent) {
+    if (!ent.inView || ent.unmount || ent.mounting) return;
+    ent.mounting = true;
+    ent.seq = ++stageCounter;
+    evictFarthest();
+    try {
+      var fn = await ent.mountFn();
+      if (!ent.inView) { if (typeof fn === "function") fn(); ent.mounting = false; return; }
+      ent.unmount = typeof fn === "function" ? fn : null;
+      if (stageActive.indexOf(ent) < 0) stageActive.push(ent);
+    } catch (e) {}
+    ent.mounting = false;
+  }
+  var stageObs = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      var ent = en.target.__bonStageEnt;
+      if (!ent) return;
+      ent.inView = en.isIntersecting;
+      if (ent.inView) syncStage(ent);
+    });
+  }, { rootMargin: "750px 0px", threshold: 0 }) : null;
+
+  var syncScrollTimer = 0;
+  function checkStagesOnScroll() {
+    var vh = window.innerHeight;
+    for (var i = 0; i < stageEntries.length; i++) {
+      var ent = stageEntries[i];
+      var r = ent.el.getBoundingClientRect();
+      var inRange = r.bottom >= -750 && r.top <= vh + 750;
+      ent.inView = inRange;
+      if (inRange && !ent.unmount && !ent.mounting) syncStage(ent);
+    }
+    document.querySelectorAll('[data-bon-reveal="pending"]').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top <= vh + 45 && r.bottom >= -45) el.setAttribute("data-bon-reveal", "shown");
+    });
+  }
+  window.addEventListener("scroll", function () {
+    if (syncScrollTimer) return;
+    syncScrollTimer = setTimeout(function () { syncScrollTimer = 0; checkStagesOnScroll(); }, 60);
+  }, { passive: true });
+
+  window.__BON_STAGE__ = function (el, mountFn) {
+    if (!el || typeof mountFn !== "function") return;
+    var ent = { el: el, mountFn: mountFn, unmount: null, mounting: false, inView: false, seq: 0 };
+    el.__bonStageEnt = ent;
+    stageEntries.push(ent);
+    if (stageObs) {
+      stageObs.observe(el);
+      var r = el.getBoundingClientRect();
+      if (r.bottom >= -750 && r.top <= window.innerHeight + 750) {
+        ent.inView = true;
+        syncStage(ent);
+      }
+    } else {
+      ent.inView = true;
+      syncStage(ent);
+    }
+  };
+})();
+</script>
+
+<!-- ============================================================================
+     INTRODUCTION : INJONCTION MODERNE, SAGESSE ANTIQUE & PARADOXE CLINIQUE
+     ============================================================================ -->
+<header class="bon-part-header" style="margin-top:0.8rem;" data-bon-reveal>
+  <div>
+    <span class="bon-kicker"><i class="fas fa-sun"></i> Introduction · Morale &amp; Existence</span>
+    <h2>Le Bonheur : injonction moderne, paradoxe et sagesse antique</h2>
+  </div>
+  <p>Survolez ou cliquez les trois états ci-contre pour observer la bascule entre abondance marchande, anxiété et sérénité antique.</p>
+</header>
+
+<div class="bon-split is-centered" id="nbx-bon-paradox" data-testid="scene-3d-paradoxe" data-bon-reveal>
+  <div class="bon-open-stage">
+    <div class="bon-open-head">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Introduction</span>
-        <h2 class="text-2xl font-bold text-stone-900 dark:text-stone-100">L'injonction au bonheur individuel</h2>
+        <div class="bon-open-kicker">Sculpture 3D · Le paradoxe du bien-être</div>
+        <div class="bon-open-title" id="px-title">1. L'injonction marchande : abondance sans ancrage</div>
+      </div>
+      <div class="bon-clean-tabs">
+        <button type="button" class="bon-clean-tab px-btn on" data-px="0">1. Société marchande</button>
+        <button type="button" class="bon-clean-tab px-btn" data-px="1">2. Paradoxe clinique</button>
+        <button type="button" class="bon-clean-tab px-btn" data-px="2">3. Sagesse antique</button>
       </div>
     </div>
 
-    <div class="p-6 rounded-3xl bg-white dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700/80 shadow-sm space-y-4">
-      <p class="text-sm md:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
-        Notre société contemporaine — capitaliste, libérale et individualiste — place la quête du bonheur au sommet de ses priorités. Le bonheur n'est plus seulement une aspiration intime, il devient une véritable <strong class="text-amber-700 dark:text-amber-300">injonction sociale</strong> :
-      </p>
+    <div id="nb3d-bon-paradox-wrap">
+      <div id="nb3d-bon-paradox-mount"></div>
+    </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/50 dark:border-amber-800/30 flex items-start space-x-3">
-          <div class="w-9 h-9 rounded-xl bg-amber-200/60 dark:bg-amber-800/40 text-amber-800 dark:text-amber-300 flex items-center justify-center flex-shrink-0 text-sm">
-            <i class="fas fa-smile-beam"></i>
-          </div>
-          <div>
-            <h4 class="font-bold text-stone-800 dark:text-stone-200 text-sm">Les recettes toutes faites</h4>
-            <p class="text-xs text-stone-600 dark:text-stone-400 mt-1 leading-relaxed">
-              « Voir la vie du bon côté », « sourire à la vie », développement personnel : le bonheur est présenté comme un devoir accessible par de simples techniques positives.
-            </p>
-          </div>
+    <div class="bon-paradox-meters">
+      <div class="bon-meter-item">
+        <div style="display:flex;justify-content:space-between;">
+          <span>Abondance matérielle</span><b id="px-m1-v" style="color:#d97706;">85 %</b>
         </div>
+        <div class="bon-meter-track"><div class="bon-meter-fill" id="px-m1-f" style="width:85%;background:#d97706;"></div></div>
+      </div>
+      <div class="bon-meter-item">
+        <div style="display:flex;justify-content:space-between;">
+          <span>Anxiété &amp; antidépresseurs</span><b id="px-m2-v" style="color:#e11d48;">90 %</b>
+        </div>
+        <div class="bon-meter-track"><div class="bon-meter-fill" id="px-m2-f" style="width:90%;background:#e11d48;"></div></div>
+      </div>
+    </div>
+  </div>
 
-        <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/50 dark:border-blue-800/30 flex items-start space-x-3">
-          <div class="w-9 h-9 rounded-xl bg-blue-200/60 dark:bg-blue-800/40 text-blue-800 dark:text-blue-300 flex items-center justify-center flex-shrink-0 text-sm">
-            <i class="fas fa-shopping-bag"></i>
-          </div>
-          <div>
-            <h4 class="font-bold text-stone-800 dark:text-stone-200 text-sm">L'équation bonheur = consommation</h4>
-            <p class="text-xs text-stone-600 dark:text-stone-400 mt-1 leading-relaxed">
-              Le système marchand promet le bien-être immédiat par l'achat d'objets, de loisirs et l'assouvissement continu de nouveaux désirs.
-            </p>
-          </div>
+  <div class="bon-side-notes">
+    <div class="bon-note interactive is-linked" data-px-link="0">
+      <h4><i class="fas fa-shopping-bag c-amber"></i> L'injonction au bonheur individuel</h4>
+      <p>Notre société capitaliste, libérale et individualiste érige le bonheur en <strong>injonction sociale</strong> : recettes toutes faites du développement personnel (« voir la vie du bon côté ») et équation <strong>bonheur = consommation</strong> promettent un bien-être immédiat par l'assouvissement continu de nouveaux désirs.</p>
+    </div>
+
+    <div class="bon-note interactive" data-px-link="1" style="border-left-color:#e11d48;">
+      <h4><i class="fas fa-pills c-rose"></i> Le paradoxe du mal-être contemporain</h4>
+      <p>Jamais une société n'a disposé d'autant de confort matériel — pourtant des pays comme la France battent des records d'anxiolytiques et d'antidépresseurs. <strong>Problème :</strong> ne confond-on pas la multiplication des <strong>plaisirs éphémères</strong> avec l'état durable du <strong>bonheur</strong> ?</p>
+    </div>
+
+    <div class="bon-note highlight interactive" data-px-link="2">
+      <h4><i class="fas fa-landmark c-emerald"></i> Regard rétrospectif : la sagesse antique</h4>
+      <p>Pour les Anciens, la philosophie est un <strong>art de vivre</strong> qui discipline le désir, source de manque et de souffrance :</p>
+      <div class="bon-antique-grid">
+        <div class="bon-antique-col">
+          <h5><i class="fas fa-seedling c-emerald"></i> Épicurisme (Le Jardin)</h5>
+          <ul>
+            <li>Atteindre l'<span class="def-term" data-term="ataraxie">ataraxie</span> (paix de l'âme) proche de la <span class="def-term" data-term="beatitude">béatitude</span>.</li>
+            <li>Modération stricte (désirs naturels et nécessaires).</li>
+            <li>« Vivre caché », sans craindre ni dieux ni mort.</li>
+          </ul>
+        </div>
+        <div class="bon-antique-col">
+          <h5><i class="fas fa-shield-alt c-violet"></i> Stoïcisme</h5>
+          <ul>
+            <li>Épictète, Sénèque, Marc Aurèle : l'<span class="def-term" data-term="apathie">apathie</span> (absence de passions destructrices).</li>
+            <li>Séparer <em>ce qui dépend de nous</em> (jugements) de <em>ce qui n'en dépend pas</em> (corps, destin).</li>
+            <li>Accepter l'ordre du monde (<em>amor fati</em>).</li>
+          </ul>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 3. BLOC PLIABLE : L'EXPLICATION DE L'ANTIQUE-->
-  <!-- ========================================== -->
-  <section class="space-y-4">
-    <details class="nb-details bg-gradient-to-r from-stone-50 via-amber-50/30 to-stone-50 dark:from-stone-900 dark:via-stone-800 dark:to-stone-900 border-2 border-amber-200 dark:border-amber-800/50 rounded-3xl p-6 shadow-sm hover:border-amber-300 dark:hover:border-amber-700 transition-colors">
-      <summary class="cursor-pointer rounded-2xl font-bold text-stone-900 dark:text-stone-100 flex items-center justify-between text-base md:text-lg select-none">
-        <div class="flex items-center space-x-4">
-          <div class="w-12 h-12 bg-amber-500 text-white rounded-2xl flex items-center justify-center text-xl shadow-md">
-            <i class="fas fa-landmark"></i>
-          </div>
-          <div>
-            <div class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Regard rétrospectif</div>
-            <span class="text-stone-800 dark:text-stone-100">La sagesse antique : se méfier du désir</span>
-          </div>
-        </div>
-        <span class="px-4 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-bold border border-amber-300 dark:border-amber-700 shadow-sm flex items-center space-x-1.5">
-          <span>Déplier</span>
-          <i class="fas fa-chevron-down text-[10px]"></i>
-        </span>
-      </summary>
-
-      <div class="mt-6 pt-6 border-t border-amber-200/60 dark:border-stone-700 space-y-6 text-sm text-stone-700 dark:text-stone-300">
-        <div class="p-4 rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shadow-xs leading-relaxed">
-          <p>
-            Cette conception contemporaine qui lie le bonheur à la prolifération et à la satisfaction illimitée des désirs s'oppose radicalement à la philosophie antique. 
-            Pour les Anciens, <strong>le désir non maîtrisé est une source permanente de manque, de frustration et de souffrance</strong>. Être sage, c'est discipliner ses désirs, voire s'en libérer.
-          </p>
-        </div>
-
-        <!-- Comparaison Épicurisme / Stoïcisme -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Épicurisme -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-stone-800 border border-emerald-200 dark:border-emerald-800/40 shadow-sm space-y-3">
-            <div class="flex items-center space-x-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
-                <i class="fas fa-seedling"></i>
-              </div>
-              <div>
-                <h4 class="font-extrabold text-stone-900 dark:text-stone-100">Épicurisme</h4>
-                <span class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">Épicure (Le « Jardin » à Athènes)</span>
-              </div>
-            </div>
-            <ul class="space-y-2 text-xs md:text-sm text-stone-600 dark:text-stone-400 pt-2">
-              <li class="flex items-start space-x-2">
-                <i class="fas fa-check text-emerald-500 mt-1 flex-shrink-0"></i>
-                <span><strong>Objectif :</strong> Atteindre l'<span class="def-term" data-term="ataraxie">ataraxie</span> (paix de l'âme) proche de la <span class="def-term" data-term="beatitude">béatitude</span>.</span>
-              </li>
-              <li class="flex items-start space-x-2">
-                <i class="fas fa-check text-emerald-500 mt-1 flex-shrink-0"></i>
-                <span><strong>Méthode :</strong> Modération stricte des désirs (seuls les désirs naturels et nécessaires assurent la santé du corps et l'absence d'angoisse).</span>
-              </li>
-              <li class="flex items-start space-x-2">
-                <i class="fas fa-check text-emerald-500 mt-1 flex-shrink-0"></i>
-                <span><strong>Mode de vie :</strong> « Vivre caché », en retrait de l'agitation politique et marchande ; pas de crainte des dieux ni de la mort.</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Stoïcisme -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-stone-800 border border-purple-200 dark:border-purple-800/40 shadow-sm space-y-3">
-            <div class="flex items-center space-x-3">
-              <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg">
-                <i class="fas fa-shield-alt"></i>
-              </div>
-              <div>
-                <h4 class="font-extrabold text-stone-900 dark:text-stone-100">Stoïcisme</h4>
-                <span class="text-xs text-purple-700 dark:text-purple-400 font-semibold">Épictète, Sénèque, Marc Aurèle</span>
-              </div>
-            </div>
-            <ul class="space-y-2 text-xs md:text-sm text-stone-600 dark:text-stone-400 pt-2">
-              <li class="flex items-start space-x-2">
-                <i class="fas fa-check text-purple-500 mt-1 flex-shrink-0"></i>
-                <span><strong>Objectif :</strong> L'<span class="def-term" data-term="apathie">apathie</span> (absence de passions destructrices) et l'accomplissement du devoir par la vertu.</span>
-              </li>
-              <li class="flex items-start space-x-2">
-                <i class="fas fa-check text-purple-500 mt-1 flex-shrink-0"></i>
-                <span><strong>Distinction fondamentale :</strong> Séparer rigoureusement <em>ce qui dépend de nous</em> (nos jugements, nos volontés) de <em>ce qui ne dépend pas de nous</em> (le corps, la gloire, le destin).</span>
-              </li>
-              <li class="flex items-start space-x-2">
-                <i class="fas fa-check text-purple-500 mt-1 flex-shrink-0"></i>
-                <span><strong>Mode de vie :</strong> Intégré dans la cité, accepter l'ordre du monde (<em>amor fati</em>) avec sérénité.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="p-4 bg-amber-100/70 dark:bg-amber-950/40 rounded-2xl border border-amber-300/60 dark:border-amber-800/40 text-center text-xs md:text-sm font-semibold text-amber-900 dark:text-amber-200">
-          <i class="fas fa-quote-left mr-2 opacity-50"></i>
-          Pour l'Antiquité, la philosophie n'est pas un bavardage théorique mais un <strong>art de vivre</strong> bon, juste et serein.
-          <i class="fas fa-quote-right ml-2 opacity-50"></i>
-        </div>
-      </div>
-    </details>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 4. LA FIN DE L'INTRO : PARADOXE & PROBLÈME -->
-  <!-- ========================================== -->
-  <section class="space-y-6">
-    <div class="flex items-center space-x-4">
-      <div class="w-12 h-12 bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 rounded-2xl flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
-        <i class="fas fa-pills"></i>
-      </div>
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400">Tension critique</span>
-        <h2 class="text-2xl font-bold text-stone-900 dark:text-stone-100">Le paradoxe du mal-être contemporain</h2>
-      </div>
-    </div>
-
-    <!-- Schéma comparatif visuel du paradoxe -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <div class="p-6 rounded-3xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shadow-sm flex flex-col justify-between space-y-4">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 mb-3">
-            Côté Face : L'idéal marchand
-          </span>
-          <h3 class="text-lg font-bold text-stone-900 dark:text-stone-100 mb-2">Abondance matérielle</h3>
-          <p class="text-xs md:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-            Jamais une civilisation n'a disposé d'autant de conforts techniques, de loisirs immédiats et de moyens de satisfaire ses désirs en un clic.
-          </p>
-        </div>
-        <div class="h-2 w-full bg-amber-200 dark:bg-amber-800/40 rounded-full overflow-hidden">
-          <div class="h-full bg-amber-500 rounded-full" style="width: 85%;"></div>
-        </div>
-      </div>
-
-      <div class="p-6 rounded-3xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shadow-sm flex flex-col justify-between space-y-4">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300 mb-3">
-            Côté Pile : La réalité clinique
-          </span>
-          <h3 class="text-lg font-bold text-stone-900 dark:text-stone-100 mb-2">Record d'anxiété &amp; antidépresseurs</h3>
-          <p class="text-xs md:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-            Pourtant, des pays développés comme la France figurent parmi les plus grands consommateurs mondiaux d'anxiolytiques et d'antidépresseurs.
-          </p>
-        </div>
-        <div class="h-2 w-full bg-red-200 dark:bg-red-800/40 rounded-full overflow-hidden">
-          <div class="h-full bg-red-500 rounded-full" style="width: 90%;"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Boîte de problématisation -->
-    <div class="nb-box theoreme">
-      <span class="nb-box-title">Problème philosophique central de l'introduction</span>
-      <p class="text-sm md:text-base leading-relaxed text-stone-800 dark:text-stone-200">
-        Pourquoi une société qui promet sans cesse le bonheur produit-elle autant d'angoisse ? Ne confond-on pas la multiplication des <strong>plaisirs éphémères</strong> avec l'état durable et stable du <strong>bonheur</strong> ?
-      </p>
-    </div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 5. LES DÉFINITIONS / DISTINCTIONS          -->
-  <!-- ========================================== -->
-  <section class="space-y-6">
-    <div class="flex items-center space-x-4">
-      <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
-        <i class="fas fa-layer-group"></i>
-      </div>
-      <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Rigueur conceptuelle</span>
-        <h2 class="text-2xl font-bold text-stone-900 dark:text-stone-100">Les 4 notions fondamentales</h2>
-      </div>
-    </div>
-
-    <p class="text-sm text-stone-600 dark:text-stone-400">
-      Pour penser clairement le bonheur, il est indispensable de ne pas mélanger ces quatre états affectifs et existentiels :
-    </p>
-
-      <div class="nb-tabs">
-        <div class="nb-tab-buttons">
-          <button class="nb-tab-btn active"><i class="fas fa-cookie-bite mr-2"></i>1. Plaisir</button>
-          <button class="nb-tab-btn"><i class="fas fa-bolt mr-2"></i>2. Joie</button>
-          <button class="nb-tab-btn"><i class="fas fa-leaf mr-2"></i>3. Bonheur</button>
-          <button class="nb-tab-btn"><i class="fas fa-infinity mr-2"></i>4. Béatitude</button>
-        </div>
-
-        <!-- 1. PLAISIR -->
-        <div class="nb-tab-panel active">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-            <div class="md:col-span-1 text-center p-4 bg-orange-50 dark:bg-orange-950/30 rounded-2xl border border-orange-200 dark:border-orange-900/50">
-              <div class="w-16 h-16 mx-auto bg-orange-500 text-white rounded-full flex items-center justify-center text-2xl shadow-md mb-2">
-                <i class="fas fa-ice-cream"></i>
-              </div>
-              <span class="badge-tag badge-amber">Passager • Sensible</span>
-              <h4 class="font-extrabold text-lg text-gray-800 dark:text-gray-100 mt-2">Le Plaisir</h4>
-            </div>
-            <div class="md:col-span-2 text-sm text-gray-700 dark:text-gray-300 space-y-2">
-              <p>
-                <span class="def-term" data-term="plaisir" data-def="Sensation agréable immédiate, corporelle ou sensible, par nature transitoire et liée à la satisfaction d'un besoin ponctuel.">Plaisir</span> : Sensation agréable, immédiate et essentiellement corporelle ou sensible (ex : manger, boire, s'abriter).
-              </p>
-              <ul class="space-y-1 text-xs text-gray-600 dark:text-gray-400">
-                <li><i class="fas fa-stopwatch text-orange-500 mr-2"></i><strong>Caractère :</strong> Éphémère, s'éteint dès que le besoin est assouvi.</li>
-                <li><i class="fas fa-exclamation-triangle text-amber-500 mr-2"></i><strong>Risque :</strong> Dépendance et insatisfaction perpétuelle s'il est pris pour une fin ultime.</li>
-              </ul>
-              <div class="justify-end mt-4 pt-3 border-t border-stone-300 dark:border-stone-700 text-[11px] text-amber-500 dark:text-amber-500 mr-2 font-semibold flex items-center space-x-1.5">
-                <i class="fas fa-hourglass-start"></i>
-                <span>Court terme / Instantané</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. JOIE -->
-        <div class="nb-tab-panel">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-            <div class="md:col-span-1 text-center p-4 bg-yellow-50 dark:bg-yellow-950/30 rounded-2xl border border-yellow-200 dark:border-yellow-900/50">
-              <div class="w-16 h-16 mx-auto bg-yellow-500 text-white rounded-full flex items-center justify-center text-2xl shadow-md mb-2">
-                <i class="fas fa-fire-alt"></i>
-              </div>
-              <span class="badge-tag badge-purple">Dynamique • Émotion</span>
-              <h4 class="font-extrabold text-lg text-gray-800 dark:text-gray-100 mt-2">La Joie</h4>
-            </div>
-            <div class="md:col-span-2 text-sm text-gray-700 dark:text-gray-300 space-y-2">
-              <p>
-                <span class="def-term" data-term="joie" data-def="Émotion vive, intense et expansive liée au sentiment d'une victoire, d'un progrès ou d'une augmentation de notre puissance d'agir.">Joie</span> : Émotion vive, dynamique et expansive qui emporte l'individu.
-              </p>
-              <ul class="space-y-1 text-xs text-gray-600 dark:text-gray-400">
-                <li><i class="fas fa-trophy text-yellow-500 mr-2"></i><strong>Sens philosophique :</strong> Souvent liée à l'accomplissement d'une <em>victoire</em> ou d'une création (Bergson, Spinoza).</li>
-                <li><i class="fas fa-dna text-yellow-600 mr-2"></i><strong>Point de vue biologique :</strong> Pic d'activation lié à la dopamine et au dépassement d'un obstacle.</li>
-              </ul>
-              <div class="justify-end mt-4 pt-3 border-t border-stone-300 dark:border-stone-700 text-[11px] text-yellow-500 dark:text-yellow-500 mr-2 font-semibold flex items-center space-x-1.5">
-                <i class="fas fa-chart-line"></i>
-                <span>Puissance d'agir en essor</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. BONHEUR -->
-        <div class="nb-tab-panel">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-            <div class="md:col-span-1 text-center p-4 bg-emerald-50 dark:bg-emerald-950/30 rounded-2xl border border-emerald-200 dark:border-emerald-900/50">
-              <div class="w-16 h-16 mx-auto bg-emerald-500 text-white rounded-full flex items-center justify-center text-2xl shadow-md mb-2">
-                <i class="fas fa-sun"></i>
-              </div>
-              <span class="badge-tag badge-emerald">État durable • Plénitude</span>
-              <h4 class="font-extrabold text-lg text-gray-800 dark:text-gray-100 mt-2">Le Bonheur</h4>
-            </div>
-            <div class="md:col-span-2 text-sm text-gray-700 dark:text-gray-300 space-y-2">
-              <p>
-                <span class="def-term" data-term="bonheur">Bonheur</span> : Non pas un pic ponctuel, mais un <strong>état global</strong> de satisfaction équilibrée, de plénitude et de paix intérieure.
-              </p>
-              <ul class="space-y-1 text-xs text-gray-600 dark:text-gray-400">
-                <li><i class="fas fa-hourglass-half text-emerald-500 mr-2"></i><strong>Temporalité :</strong> S'inscrit dans la durée de l'existence.</li>
-                <li><i class="fas fa-spa text-emerald-600 mr-2"></i><strong>Discipline :</strong> Ne s'achète pas : il se cultive activement par la raison, la maîtrise des désirs et la sagesse.</li>
-              </ul>
-              <div class="justify-end mt-4 pt-3 border-t border-stone-300 dark:border-stone-700 text-[11px] text-emerald-500 dark:text-emerald-500 mr-2 font-semibold flex items-center space-x-1.5">
-                <i class="fas fa-calendar-check"></i>
-                <span>Continuité &amp; Stabilité</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. BÉATITUDE -->
-        <div class="nb-tab-panel">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-            <div class="md:col-span-1 text-center p-4 bg-indigo-50 dark:bg-indigo-950/30 rounded-2xl border border-indigo-200 dark:border-indigo-900/50">
-              <div class="w-16 h-16 mx-auto bg-indigo-600 text-white rounded-full flex items-center justify-center text-2xl shadow-md mb-2">
-                <i class="fas fa-meteor"></i>
-              </div>
-              <span class="badge-tag badge-blue">Absolu • Constant</span>
-              <h4 class="font-extrabold text-lg text-gray-800 dark:text-gray-100 mt-2">La Béatitude</h4>
-            </div>
-            <div class="md:col-span-2 text-sm text-gray-700 dark:text-gray-300 space-y-2">
-              <p>
-                <span class="def-term" data-term="beatitude" data-def="Contentement absolu, parfait et inébranlable résultant d'un accord total et lucide avec l'ordre de la nature ou du monde.">Béatitude</span> : Forme suprême et inébranlable du contentement ; perfection absolue où plus aucun manque ne subsiste.
-              </p>
-              <ul class="space-y-1 text-xs text-gray-600 dark:text-gray-400">
-                <li><i class="fas fa-globe text-indigo-500 mr-2"></i><strong>Harmonie :</strong> Accord total de l'esprit avec le Tout et le cosmos.</li>
-                <li><i class="fas fa-gem text-indigo-600 mr-2"></i><strong>Constance :</strong> État immuable préservé des tempêtes émotionnelles du monde.</li>
-              </ul>
-              <div class="justify-end mt-4 pt-3 border-t border-stone-300 dark:border-stone-700 text-[11px] text-indigo-500 dark:text-indigo-500 mr-2 font-semibold flex items-center space-x-1.5">
-                <i class="fas fa-crown"></i>
-                <span>Plénitude absolue</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 6. GRAND I : QU'EST-CE QU'UNE VIE HEUREUSE ?-->
-  <!-- ========================================== -->
-  <section class="space-y-10 pt-8 border-t-2 border-stone-200 dark:border-stone-800">
-
-    <!-- En-tête Grand I -->
-    <div class="flex items-center space-x-5">
-      <div class="w-14 h-14 bg-amber-500 text-stone-950 font-black text-2xl rounded-2xl flex items-center justify-center shadow-lg">
-        I
-      </div>
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Première Grande Partie</span>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-stone-900 dark:text-stone-100">Qu'est-ce qu'une vie heureuse ?</h2>
-      </div>
-    </div>
-
-    <!-- ------------------------------------------ -->
-    <!-- I.1 : KANT & L'IMPOSSIBILITÉ D'UNE FORMULE -->
-    <!-- ------------------------------------------ -->
-    <div class="p-6 md:p-8 rounded-3xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700/80 shadow-sm space-y-6">
-      <div class="flex items-center space-x-3">
-        <span class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-black flex items-center justify-center text-sm">
-          1
-        </span>
-        <h3 class="text-lg md:text-xl font-bold text-stone-900 dark:text-stone-100">
-          L'impossibilité d'une définition rationnelle et universelle (Kant)
-        </h3>
-      </div>
-
-      <p class="text-sm md:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
-        Selon <strong>Emmanuel Kant</strong>, tous les êtres humains veulent être heureux : c'est un désir universellement partagé. Et pourtant, personne n'est capable d'expliquer avec précision et certitude rationnelle ce qu'il désire véritablement pour l'être !
-      </p>
-
-      <!-- Cartouche Thèse Kant -->
-      <div class="p-5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 space-y-3">
-        <div class="flex items-center space-x-2 text-amber-800 dark:text-amber-300 font-bold text-sm">
-          <i class="fas fa-lightbulb"></i>
-          <span>La thèse kantienne : un idéal de l'imagination</span>
-        </div>
-        <p class="text-xs md:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
-          « Le bonheur est un idéal, non pas de la raison, mais de l'imagination. » Pour l'atteindre, nous ne pouvons suivre <strong>aucun impératif certain de la raison</strong>. Nous en sommes réduits à suivre des <em>conseils pragmatiques</em> issus de l'expérience (régime, épargne, modération), sans garantie aucune de réussite.
-        </p>
-      </div>
-
-      <!-- Schéma visuel de l'illusion -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-center text-xs">
-        <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-700">
-          <i class="fas fa-coins text-amber-500 text-lg mb-1.5"></i>
-          <p class="font-bold text-stone-800 dark:text-stone-200">On veut la richesse ?</p>
-          <span class="text-stone-500 dark:text-stone-400">On s'attire soucis, jalousie et insécurité.</span>
-        </div>
-        <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-700">
-          <i class="fas fa-graduation-cap text-blue-500 text-lg mb-1.5"></i>
-          <p class="font-bold text-stone-800 dark:text-stone-200">On veut le savoir ?</p>
-          <span class="text-stone-500 dark:text-stone-400">On découvre l'angoisse et la lucidité douloureuse.</span>
-        </div>
-        <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-900/60 border border-stone-200 dark:border-stone-700">
-          <i class="fas fa-heartbeat text-red-500 text-lg mb-1.5"></i>
-          <p class="font-bold text-stone-800 dark:text-stone-200">Une longue vie ?</p>
-          <span class="text-stone-500 dark:text-stone-400">Elle peut signifier déchéance et souffrances prolongées.</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ------------------------------------------ -->
-    <!-- I.2 : LA CONCEPTION D'ARISTOTE            -->
-    <!-- ------------------------------------------ -->
-    <div class="p-6 md:p-8 rounded-3xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700/80 shadow-sm space-y-8">
-      <div class="flex items-center space-x-3">
-        <span class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-black flex items-center justify-center text-sm">
-          2
-        </span>
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">L'accomplissement de la nature humaine</span>
-          <h3 class="text-lg md:text-xl font-bold text-stone-900 dark:text-stone-100">
-            La conception du bonheur selon Aristote dans <em>Éthique à Nicomaque</em>
-          </h3>
-        </div>
-      </div>
-
-      <!-- Point A : Le Bonheur est une fin en soi -->
-      <div class="space-y-4">
-        <div class="flex items-center space-x-3 text-stone-800 dark:text-stone-200 font-extrabold text-base">
-          <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center text-sm">
-            <i class="fas fa-bullseye"></i>
-          </div>
-          <h4>A. Le bonheur est une fin en soi (le Souverain Bien)</h4>
-        </div>
-
-        <p class="text-sm md:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
-          Pour Aristote, toute action humaine poursuit un objectif, c'est-à-dire un « bien ». Mais la plupart de nos choix ne sont que des instruments pour parvenir à autre chose. Seul le bonheur est visé exclusivement pour lui-même :
-        </p>
-
-        <!-- Citations Aristote -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900/60 border-l-4 border-amber-500 dark:border-amber-400 text-xs md:text-sm text-stone-700 dark:text-stone-300 italic">
-            <i class="fas fa-quote-left text-amber-500 mr-1.5 opacity-60"></i>
-            « Le bien est ce vers quoi tout être tend. »
-            <div class="text-right not-italic font-bold text-amber-700 dark:text-amber-400 text-xs mt-2">— Aristote</div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-900/60 border-l-4 border-amber-500 dark:border-amber-400 text-xs md:text-sm text-stone-700 dark:text-stone-300 italic">
-            <i class="fas fa-quote-left text-amber-500 mr-1.5 opacity-60"></i>
-            « Tout ce que nous choisissons, c'est en vue d'autre chose, à l'exception du bonheur qui est une fin en soi. »
-            <div class="text-right not-italic font-bold text-amber-700 dark:text-amber-400 text-xs mt-2">— Aristote</div>
-          </div>
-        </div>
-
-        <!-- Schéma interactif visuel : Moyen vs Fin -->
-        <div class="p-5 rounded-2xl bg-stone-50 dark:bg-stone-900/50 border border-stone-200 dark:border-stone-700/80">
-          <div class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-3 text-center">
-            Structure téléologique de l'action humaine selon Aristote
-          </div>
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
-            <div class="w-full sm:w-1/4 p-3 rounded-xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shadow-xs">
-              <i class="fas fa-coins text-amber-500 mb-1"></i>
-              <div class="font-bold text-xs text-stone-800 dark:text-stone-200">Argent &amp; Santé</div>
-              <div class="text-[10px] text-stone-500">Moyens intermédiaires</div>
-            </div>
-            <i class="fas fa-arrow-right text-stone-400 hidden sm:block"></i>
-            <i class="fas fa-arrow-down text-stone-400 sm:hidden"></i>
-            <div class="w-full sm:w-1/4 p-3 rounded-xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shadow-xs">
-              <i class="fas fa-award text-purple-500 mb-1"></i>
-              <div class="font-bold text-xs text-stone-800 dark:text-stone-200">Succès &amp; Honneurs</div>
-              <div class="text-[10px] text-stone-500">Moyens secondaires</div>
-            </div>
-            <i class="fas fa-arrow-right text-stone-400 hidden sm:block"></i>
-            <i class="fas fa-arrow-down text-stone-400 sm:hidden"></i>
-            <div class="w-full sm:w-1/3 p-4 rounded-2xl bg-amber-500 text-stone-950 font-extrabold shadow-md transform sm:scale-105">
-              <i class="fas fa-crown text-base mb-1"></i>
-              <div class="text-sm uppercase tracking-wide">LE BONHEUR</div>
-              <div class="text-[11px] font-medium opacity-90">Fin en soi • Rien au-delà</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Point B : Le Bonheur comme réalisation de sa fin naturelle -->
-      <div class="space-y-5 pt-4 border-t border-stone-200 dark:border-stone-700">
-        <div class="flex items-center space-x-3 text-stone-800 dark:text-stone-200 font-extrabold text-base">
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-sm">
-            <i class="fas fa-dna"></i>
-          </div>
-          <h4>B. Le bonheur comme réalisation de sa fin naturelle</h4>
-        </div>
-
-        <p class="text-sm md:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
-          Pour Aristote, l'univers est un cosmos ordonné : tout être qui existe a une place précise et une essence propre. En découvrant l'essence d'un être, on peut connaître sa <strong class="text-emerald-700 dark:text-emerald-300">fonction propre</strong> au sein de l'harmonie générale.
-        </p>
-
-        <!-- Puissance & Acte -->
-        <div class="p-5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/30 space-y-3">
-          <div class="flex items-center space-x-2 text-emerald-800 dark:text-emerald-300 font-bold text-sm">
-            <i class="fas fa-seedling"></i>
-            <span>De la puissance à l'acte : l'actualisation de nos facultés</span>
-          </div>
-          <p class="text-xs md:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
-            Nous pouvons espérer atteindre le bonheur lorsque nos facultés, nos potentialités — c'est-à-dire <strong>ce que nous sommes en puissance</strong> — sont <strong>réalisées en acte</strong>. C'est lorsque toutes nos potentialités sont pleinement actualisées que nous atteignons notre <em>perfection</em> et trouvons notre véritable repos.
-          </p>
-        </div>
-
-        <!-- Les deux types de facultés indispensables pour être heureux -->
-        <div class="space-y-3 pt-2">
-          <h5 class="font-bold text-stone-900 dark:text-stone-100 text-sm flex items-center space-x-2">
-            <i class="fas fa-user-check text-amber-500"></i>
-            <span>Pour être un homme heureux : développer toutes les facultés humaines</span>
-          </h5>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 flex items-start space-x-3">
-              <div class="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 flex items-center justify-center text-lg flex-shrink-0">
-                <i class="fas fa-running"></i>
-              </div>
-              <div class="space-y-1">
-                <h6 class="font-bold text-stone-800 dark:text-stone-200 text-sm">1. Les facultés corporelles</h6>
-                <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                  Ce qui nous relie au vivant et à la biologie : la nutrition, la croissance, la motricité, la reproduction. Elles doivent être entretenues et saines.
-                </p>
-              </div>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 flex items-start space-x-3">
-              <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg flex-shrink-0">
-                <i class="fas fa-brain"></i>
-              </div>
-              <div class="space-y-1">
-                <h6 class="font-bold text-stone-800 dark:text-stone-200 text-sm">2. Les facultés rationnelles</h6>
-                <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                  Le propre de l'être humain : la raison et la pensée. Un homme n'est pas accompli s'il ne cherche pas à déployer pleinement sa raison et sa vertu.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
+  </div>
 </div>
+
+<!-- ============================================================================
+     4 BULLES-MONDES 3D : PLAISIR, JOIE, BONHEUR, BEATITUDE
+     ============================================================================ -->
+<div class="bon-wrap" style="margin-top:2.2rem;" id="nbx-bon-notions" data-bon-reveal>
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;margin-bottom:0.2rem;">
+    <h3 style="margin:0;font-size:1.28rem;font-weight:800;"><i class="fas fa-layer-group c-blue" style="margin-right:0.45rem;"></i> Les 4 notions fondamentales : ne plus tout mélanger</h3>
+    <span style="font-size:0.84rem;color:var(--nb-text-muted);font-style:italic;">Survolez chaque bulle-monde : son mouvement 3D interne traduit la nature exacte de l'état affectif.</span>
+  </div>
+
+  <div class="bon-notions-stage" id="nb3d-bon-notions-wrap">
+    <div id="nb3d-bon-notions-mount"></div>
+    <div class="bon-orb-hud">
+      <div class="bon-orb-badge" data-orb="0" style="--orb-col:#f97316;--orb-ink:#c2410c;left:14%;">
+        <div class="bon-orb-chip">
+          <div class="bon-orb-kicker">01 · Instantané</div>
+          <div class="bon-orb-title">Le Plaisir</div>
+          <div class="bon-orb-sub">Étincelle sensible</div>
+        </div>
+      </div>
+      <div class="bon-orb-badge" data-orb="1" style="--orb-col:#eab308;--orb-ink:#a16207;left:38%;">
+        <div class="bon-orb-chip">
+          <div class="bon-orb-kicker">02 · Dynamique</div>
+          <div class="bon-orb-title">La Joie</div>
+          <div class="bon-orb-sub">Élan &amp; victoire</div>
+        </div>
+      </div>
+      <div class="bon-orb-badge" data-orb="2" style="--orb-col:#10b981;--orb-ink:#047857;left:62%;">
+        <div class="bon-orb-chip">
+          <div class="bon-orb-kicker">03 · Durable</div>
+          <div class="bon-orb-title">Le Bonheur</div>
+          <div class="bon-orb-sub">Équilibre continu</div>
+        </div>
+      </div>
+      <div class="bon-orb-badge" data-orb="3" style="--orb-col:#6366f1;--orb-ink:#4338ca;left:86%;">
+        <div class="bon-orb-chip">
+          <div class="bon-orb-kicker">04 · Absolu</div>
+          <div class="bon-orb-title">La Béatitude</div>
+          <div class="bon-orb-sub">Accord cosmique</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bon-notions-captions">
+    <article class="bon-trip-col" data-orb="0" style="--trip-accent:#f97316;">
+      <div class="bon-trip-num">Court terme · Corporel</div>
+      <h4><span class="def-term" data-term="plaisir" data-def="Sensation agréable immédiate, corporelle ou sensible, par nature transitoire et liée à la satisfaction d'un besoin ponctuel.">Plaisir</span></h4>
+      <p>Sensation agréable immédiate liée à un besoin (manger, boire). Éphémère, il s'éteint dès l'assouvissement et risque l'insatisfaction perpétuelle.</p>
+    </article>
+
+    <article class="bon-trip-col" data-orb="1" style="--trip-accent:#eab308;">
+      <div class="bon-trip-num">Puissance d'agir en essor</div>
+      <h4><span class="def-term" data-term="joie" data-def="Émotion vive, intense et expansive liée au sentiment d'une victoire, d'un progrès ou d'une augmentation de notre puissance d'agir.">Joie</span></h4>
+      <p>Émotion vive et expansive (Bergson, Spinoza) liée à une victoire ou une création ; biologiquement associée à un pic de dopamine face à un obstacle franchi.</p>
+    </article>
+
+    <article class="bon-trip-col" data-orb="2" style="--trip-accent:#10b981;">
+      <div class="bon-trip-num">Continuité &amp; Stabilité</div>
+      <h4><span class="def-term" data-term="bonheur">Bonheur</span></h4>
+      <p>État global et durable de satisfaction équilibrée et de paix intérieure. Ne s'achète pas : se cultive par la raison, la maîtrise des désirs et la sagesse.</p>
+    </article>
+
+    <article class="bon-trip-col" data-orb="3" style="--trip-accent:#6366f1;">
+      <div class="bon-trip-num">Plénitude absolue</div>
+      <h4><span class="def-term" data-term="beatitude" data-def="Contentement absolu, parfait et inébranlable résultant d'un accord total et lucide avec l'ordre de la nature ou du monde.">Béatitude</span></h4>
+      <p>Contentement suprême et inébranlable où aucun manque ne subsiste : accord total et lucide de l'esprit avec l'ordre du monde.</p>
+    </article>
+  </div>
+</div>
+
+<!-- ============================================================================
+     GRAND I : KANT (IDEAL DE L'IMAGINATION)
+     ============================================================================ -->
+<header class="bon-part-header" data-bon-reveal>
+  <div>
+    <span class="bon-kicker"><i class="fas fa-compass"></i> I. 1 — Qu'est-ce qu'une vie heureuse ? (Emmanuel Kant)</span>
+    <h2>L'impossibilité d'une définition rationnelle et universelle</h2>
+  </div>
+  <p>Testez chacun des trois idéaux terrestres dans le prisme de l'imagination : aucun ne garantit la certitude rationnelle du bonheur.</p>
+</header>
+
+<div class="bon-split rev is-centered" id="nbx-kant-imagination" data-bon-reveal>
+  <div class="bon-side-notes">
+    <div class="bon-note highlight">
+      <h4><i class="fas fa-lightbulb c-amber"></i> Un idéal de l'imagination, non de la raison</h4>
+      <p>Pour <strong>Emmanuel Kant</strong>, tous les humains veulent être heureux, mais nul ne peut déterminer avec certitude rationnelle ce qu'il veut vraiment. Il n'existe donc <strong>aucun impératif de la raison</strong> dictant comment atteindre le bonheur, mais seulement des <em>conseils pragmatiques</em> issus de l'expérience (régime, épargne, modération).</p>
+      <blockquote class="bon-quote">
+        « Le bonheur est un idéal, non pas de la raison, mais de l'imagination. »
+        <cite>— Emmanuel Kant</cite>
+      </blockquote>
+    </div>
+
+    <div class="bon-note interactive is-linked" data-k-idx="0" style="border-left-color:#d97706;">
+      <h4><i class="fas fa-coins c-amber"></i> On veut la richesse ?</h4>
+      <p>Loin d'assurer la sérénité, l'accumulation de biens attire souvent soucis, jalousie et insécurité permanente.</p>
+    </div>
+
+    <div class="bon-note interactive" data-k-idx="1" style="border-left-color:#3b82f6;">
+      <h4><i class="fas fa-graduation-cap c-blue"></i> On veut le savoir ?</h4>
+      <p>À force de connaître et d'analyser le monde, on découvre l'angoisse et une lucidité parfois douloureuse.</p>
+    </div>
+
+    <div class="bon-note interactive" data-k-idx="2" style="border-left-color:#e11d48;">
+      <h4><i class="fas fa-heartbeat c-rose"></i> Une longue vie ?</h4>
+      <p>Prolonger sa durée de vie sans condition peut signifier déchéance physique et souffrances prolongées.</p>
+    </div>
+  </div>
+
+  <div class="bon-open-stage">
+    <div class="bon-open-head">
+      <div>
+        <div class="bon-open-kicker">Prisme 2D · Antinomies de l'expérience</div>
+        <div class="bon-open-title" id="kant-title">Richesse → Soucis, jalousie &amp; insécurité</div>
+      </div>
+      <div class="bon-clean-tabs">
+        <button type="button" class="bon-clean-tab kt-b on" data-k="0">Richesse</button>
+        <button type="button" class="bon-clean-tab kt-b" data-k="1">Savoir</button>
+        <button type="button" class="bon-clean-tab kt-b" data-k="2">Longue vie</button>
+      </div>
+    </div>
+    <canvas id="kant-cv" style="width:100%;height:345px;display:block;"></canvas>
+  </div>
+</div>
+
+<!-- ============================================================================
+     GRAND I.2 : ARISTOTE (SOUVERAIN BIEN + PUISSANCE EN ACTE)
+     ============================================================================ -->
+<header class="bon-part-header" data-bon-reveal>
+  <div>
+    <span class="bon-kicker"><i class="fas fa-crown"></i> I. 2 — Aristote (Éthique à Nicomaque)</span>
+    <h2>Le bonheur comme fin en soi et actualisation de notre nature</h2>
+  </div>
+  <p>Basculez entre la chaîne téléologique (moyens vers le Souverain Bien) et le passage de nos facultés de la puissance à l'acte.</p>
+</header>
+
+<div class="bon-split is-centered" id="nbx-aristote-teleo" data-testid="scene-3d-aristote-teleo" data-bon-reveal>
+  <div class="bon-open-stage">
+    <div class="bon-open-head">
+      <div>
+        <div class="bon-open-kicker">Architecture 3D · Éthique à Nicomaque</div>
+        <div class="bon-open-title" id="ar-t-title">A. Structure téléologique : tout converge vers le Bonheur</div>
+      </div>
+      <div class="bon-clean-tabs">
+        <button type="button" class="bon-clean-tab ar-b on" data-ar="0">A. Moyens → Fin en soi</button>
+        <button type="button" class="bon-clean-tab ar-b" data-ar="1">B. Puissance → Acte</button>
+      </div>
+    </div>
+
+    <div id="nb3d-aristote-teleo-wrap">
+      <div id="nb3d-aristote-teleo-mount"></div>
+    </div>
+  </div>
+
+  <div class="bon-side-notes">
+    <div class="bon-note interactive is-linked" data-ar-link="0">
+      <h4><i class="fas fa-bullseye c-amber"></i> A. Le Bonheur est une fin en soi (Souverain Bien)</h4>
+      <p>Toute action vise un bien, mais argent, santé, succès et honneurs ne sont que des <strong>moyens intermédiaires</strong>. Seul le bonheur est voulu exclusivement pour lui-même.</p>
+      <blockquote class="bon-quote">
+        « Tout ce que nous choisissons, c'est en vue d'autre chose, à l'exception du bonheur qui est une fin en soi. »
+        <cite>— Aristote (Éthique à Nicomaque)</cite>
+      </blockquote>
+    </div>
+
+    <div class="bon-note interactive" data-ar-link="1" style="border-left-color:#10b981;">
+      <h4><i class="fas fa-dna c-emerald"></i> B. Réalisation de sa fin naturelle : Puissance → Acte</h4>
+      <p>Dans un cosmos ordonné, chaque être a une <strong>fonction propre</strong>. Le bonheur survient quand nos potentialités (<strong>en puissance</strong>) sont pleinement réalisées <strong>en acte</strong> — c'est alors l'état de perfection et de repos véritable.</p>
+      <ul>
+        <li><strong>1. Facultés corporelles :</strong> nutrition, croissance, motricité, reproduction (corps sain).</li>
+        <li><strong>2. Facultés rationnelles :</strong> raison, pensée et vertu — le propre de l'être humain.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+(async function () {
+  if (window.__BON_OBSERVE_REVEALS__) window.__BON_OBSERVE_REVEALS__();
+  let THREE, RoomEnvironment;
+  try { ({ THREE, RoomEnvironment } = await window.__BON_LOAD_THREE__()); } catch (e) { return; }
+
+  const isSoftwareGl = (() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|llvmpipe|Software Rasterizer/i.test(gpu);
+  })();
+  const DPR = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+
+  /* --------------------------------------------------------------------------
+     1. SCENE 3D : PARADOXE CONTEMPORAIN (MARCHAND / ANXIEUX / ANTIQUE)
+     -------------------------------------------------------------------------- */
+  const pxRoot = document.getElementById("nbx-bon-paradox");
+  const pxMount = document.getElementById("nb3d-bon-paradox-mount");
+  if (pxRoot && pxMount && !pxRoot.dataset.on) {
+    pxRoot.dataset.on = "1";
+    const pxData = [
+      { t: "1. L'injonction marchande : abondance sans ancrage", m1: 85, m2: 90 },
+      { t: "2. Paradoxe clinique : anxiété sous l'éclat extérieur", m1: 88, m2: 92 },
+      { t: "3. Sagesse antique : maîtrise des désirs & sérénité", m1: 42, m2: 12 }
+    ];
+    let pxIdx = 0;
+    const setPx = (k) => {
+      pxIdx = k;
+      const d = pxData[k];
+      pxRoot.querySelector("#px-title").textContent = d.t;
+      pxRoot.querySelector("#px-m1-v").textContent = d.m1 + " %";
+      pxRoot.querySelector("#px-m1-f").style.width = d.m1 + "%";
+      pxRoot.querySelector("#px-m2-v").textContent = d.m2 + " %";
+      pxRoot.querySelector("#px-m2-f").style.width = d.m2 + "%";
+      pxRoot.querySelectorAll(".px-btn").forEach((b) => b.classList.toggle("on", +b.dataset.px === k));
+      pxRoot.querySelectorAll("[data-px-link]").forEach((n) => n.classList.toggle("is-linked", +n.dataset.pxLink === k));
+    };
+    pxRoot.querySelectorAll(".px-btn").forEach((b) => {
+      b.addEventListener("mouseenter", () => setPx(+b.dataset.px));
+      b.addEventListener("click", () => setPx(+b.dataset.px));
+    });
+    pxRoot.querySelectorAll("[data-px-link]").forEach((n) => {
+      n.addEventListener("mouseenter", () => setPx(+n.dataset.pxLink));
+      n.addEventListener("click", () => setPx(+n.dataset.pxLink));
+    });
+
+    window.__BON_STAGE__(pxMount, () => {
+      const w = pxMount.clientWidth || 560, h = pxMount.clientHeight || 410;
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(DPR);
+      renderer.setSize(w, h, false);
+      renderer.setClearColor(0x000000, 0);
+      pxMount.innerHTML = "";
+      pxMount.appendChild(renderer.domElement);
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+      camera.position.set(0, 0.7, 7.6);
+      if (RoomEnvironment) {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      }
+      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const key = new THREE.DirectionalLight(0xfff1d6, 1.5); key.position.set(4, 6, 5); scene.add(key);
+      const rim = new THREE.PointLight(0x38bdf8, 1.8, 18); rim.position.set(-4, -2, 3); scene.add(rim);
+
+      const grp = new THREE.Group();
+      scene.add(grp);
+
+      // Noyau intérieur (creux en mode consommateur, fracturé en mode anxieux, cristal serein en mode antique)
+      const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.35, roughness: 0.18, metalness: 0.15, transmission: 0.45, transparent: true, opacity: 0.9 });
+      const coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.92, 1), coreMat);
+      grp.add(coreMesh);
+
+      const coreWire = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.05, 1),
+        new THREE.MeshBasicMaterial({ color: 0xf59e0b, wireframe: true, transparent: true, opacity: 0.45 })
+      );
+      grp.add(coreWire);
+
+      // Anneaux d'agitation / sérénité
+      const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.028, 12, 64), new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.8, roughness: 0.2 }));
+      const ringB = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.022, 12, 64), new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.75, roughness: 0.25 }));
+      grp.add(ringA, ringB);
+
+      // Prisme consommateurs / fragments flottants en orbite
+      const orbs = [];
+      const orbGeo = new THREE.OctahedronGeometry(0.22, 0);
+      for (let i = 0; i < 14; i++) {
+        const mat = new THREE.MeshStandardMaterial({ color: i % 2 ? 0xfbbf24 : 0xf43f5e, metalness: 0.82, roughness: 0.18 });
+        const m = new THREE.Mesh(orbGeo, mat);
+        grp.add(m);
+        orbs.push({ m, ang: (i / 14) * Math.PI * 2, rad: 1.9 + (i % 3) * 0.42, spd: 0.75 + (i % 4) * 0.25, yOff: ((i % 5) - 2) * 0.32 });
+      }
+
+      const ro = new ResizeObserver(() => {
+        const nw = pxMount.clientWidth || 560, nh = pxMount.clientHeight || 410;
+        camera.aspect = nw / Math.max(1, nh);
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh, false);
+      });
+      ro.observe(pxMount);
+
+      let raf = 0, alive = true, t0 = performance.now();
+      let curCol = new THREE.Color(0xf59e0b);
+      const colTargets = [new THREE.Color(0xf59e0b), new THREE.Color(0xe11d48), new THREE.Color(0x10b981)];
+      function tick(now) {
+        if (!alive) return;
+        raf = requestAnimationFrame(tick);
+        const t = (now - t0) * 0.001;
+        curCol.lerp(colTargets[pxIdx], 0.08);
+
+        if (pxIdx === 0) {
+          coreMat.opacity = 0.22;
+          coreMat.emissive.setHex(0x451a03);
+          coreWire.scale.setScalar(1.02 + Math.sin(t * 3.5) * 0.04);
+          ringA.rotation.set(Math.PI * 0.32 + Math.sin(t * 2.2) * 0.25, t * 1.4, 0);
+          ringB.rotation.set(-Math.PI * 0.36, -t * 1.1, Math.cos(t) * 0.3);
+        } else if (pxIdx === 1) {
+          coreMat.opacity = 0.55;
+          coreMat.emissive.setHex(0x881337);
+          coreWire.scale.setScalar(1.12 + Math.sin(t * 7.5) * 0.09);
+          ringA.rotation.set(Math.sin(t * 3) * 0.8, t * 2.1, Math.cos(t * 2.4) * 0.5);
+          ringB.rotation.set(Math.cos(t * 2.6) * 0.7, -t * 1.9, Math.sin(t * 1.8) * 0.6);
+        } else {
+          coreMat.opacity = 0.94;
+          coreMat.emissive.setHex(0x065f46);
+          coreWire.scale.setScalar(1.0);
+          ringA.rotation.x += (Math.PI * 0.5 - ringA.rotation.x) * 0.06;
+          ringA.rotation.y = t * 0.22;
+          ringB.rotation.x += (Math.PI * 0.24 - ringB.rotation.x) * 0.06;
+          ringB.rotation.y = -t * 0.16;
+        }
+        coreMat.color.copy(curCol);
+        coreMesh.rotation.y = t * (pxIdx === 2 ? 0.28 : 0.95);
+        coreWire.rotation.y = -coreMesh.rotation.y * 0.7;
+
+        orbs.forEach((o, i) => {
+          const mul = pxIdx === 2 ? 0.32 : (pxIdx === 1 ? 1.55 : 1.15);
+          const a = o.ang + t * o.spd * mul;
+          const r = pxIdx === 2 ? 2.55 : o.rad + (pxIdx === 1 ? Math.sin(t * 4 + i) * 0.22 : 0);
+          const y = pxIdx === 2 ? Math.sin(t * 0.8 + i) * 0.18 : o.yOff + Math.sin(t * 2 + i) * 0.22;
+          o.m.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+          o.m.rotation.set(t + i, t * 1.2, 0);
+          o.m.scale.setScalar(pxIdx === 2 ? 0.58 : 1.0);
+        });
+        renderer.render(scene, camera);
+      }
+      raf = requestAnimationFrame(tick);
+
+      return () => {
+        alive = false; cancelAnimationFrame(raf); ro.disconnect();
+        renderer.dispose();
+        pxMount.innerHTML = "";
+      };
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     2. SCENE 3D : 4 BULLES-MONDES (PLAISIR, JOIE, BONHEUR, BEATITUDE)
+     -------------------------------------------------------------------------- */
+  const notionsRoot = document.getElementById("nbx-bon-notions");
+  const notionsMount = document.getElementById("nb3d-bon-notions-mount");
+  if (notionsRoot && notionsMount && !notionsRoot.dataset.on) {
+    notionsRoot.dataset.on = "1";
+    const badges = Array.from(notionsRoot.querySelectorAll(".bon-orb-badge"));
+    const cols = Array.from(notionsRoot.querySelectorAll(".bon-trip-col"));
+    let activeOrb = -1;
+    const setOrb = (k) => {
+      activeOrb = k;
+      badges.forEach((b) => b.classList.toggle("on", +b.dataset.orb === k));
+      cols.forEach((c) => c.classList.toggle("on", +c.dataset.orb === k));
+    };
+    badges.forEach((b) => b.addEventListener("mouseenter", () => setOrb(+b.dataset.orb)));
+    cols.forEach((c) => {
+      c.addEventListener("mouseenter", () => setOrb(+c.dataset.orb));
+      c.addEventListener("click", () => setOrb(+c.dataset.orb));
+    });
+
+    window.__BON_STAGE__(notionsMount, () => {
+      const w = notionsMount.clientWidth || 960, h = notionsMount.clientHeight || 365;
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(DPR);
+      renderer.setSize(w, h, false);
+      renderer.setClearColor(0x000000, 0);
+      notionsMount.innerHTML = "";
+      notionsMount.appendChild(renderer.domElement);
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(22, w / h, 0.1, 100);
+      camera.position.set(0, 0.25, 15.6);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+      const key = new THREE.DirectionalLight(0xfff1d6, 1.45); key.position.set(3, 6, 5); scene.add(key);
+
+      const orbVert = `
+        varying vec3 vNorm; varying vec3 vView; varying vec3 vPos;
+        void main() {
+          vPos = position;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vNorm = normalize(normalMatrix * normal);
+          vView = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }
+      `;
+      const orbFrag = `
+        uniform float uTime; uniform float uHover; uniform float uMode;
+        uniform vec3 uC1; uniform vec3 uC2;
+        varying vec3 vNorm; varying vec3 vView; varying vec3 vPos;
+        void main() {
+          float ndv = clamp(dot(normalize(vNorm), normalize(vView)), 0.0, 1.0);
+          float fres = pow(1.0 - ndv, 2.1);
+          float wave = 0.5 + 0.5 * sin(vPos.y * 4.0 - uTime * (1.8 + uMode * 0.4) + vPos.x * 2.5);
+          vec3 irid = mix(uC1, uC2, clamp(wave * 0.65 + fres * 0.55, 0.0, 1.0));
+          float alpha = clamp(0.14 + fres * 0.62 + uHover * 0.14, 0.08, 0.88);
+          gl_FragColor = vec4(irid * (0.95 + fres * 0.5 + uHover * 0.25), alpha);
+        }
+      `;
+
+      const specs = [
+        { x: -3.75, y: -0.25, c1: 0xf97316, c2: 0xfef08a, mode: 0 },
+        { x: -1.25, y: -0.1,  c1: 0xeab308, c2: 0xfde047, mode: 1 },
+        { x: 1.25,  y: -0.1,  c1: 0x10b981, c2: 0x6ee7b7, mode: 2 },
+        { x: 3.75,  y: -0.25, c1: 0x6366f1, c2: 0xe0e7ff, mode: 3 }
+      ];
+
+      const pickables = [];
+      const orbMeshes = specs.map((sp, idx) => {
+        const grp = new THREE.Group();
+        const mat = new THREE.ShaderMaterial({
+          vertexShader: orbVert, fragmentShader: orbFrag, transparent: true, depthWrite: false,
+          uniforms: { uTime: { value: 0 }, uHover: { value: 0 }, uMode: { value: sp.mode }, uC1: { value: new THREE.Color(sp.c1) }, uC2: { value: new THREE.Color(sp.c2) } }
+        });
+        const shell = new THREE.Mesh(new THREE.SphereGeometry(1.02, 32, 32), mat);
+        shell.userData.orbIdx = idx;
+        pickables.push(shell);
+        grp.add(shell);
+
+        const core = new THREE.Group();
+        if (idx === 0) {
+          // Plaisir : étincelles rapides
+          for (let i = 0; i < 8; i++) {
+            const p = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshStandardMaterial({ color: 0xfb923c, emissive: 0xea580c, emissiveIntensity: 0.7 }));
+            const a = (i / 8) * Math.PI * 2;
+            p.position.set(Math.cos(a) * 0.42, ((i % 3) - 1) * 0.25, Math.sin(a) * 0.42);
+            core.add(p);
+          }
+        } else if (idx === 1) {
+          // Joie : spirale ascendante
+          const pts = [];
+          for (let i = 0; i <= 28; i++) {
+            const u = i / 28, a = u * Math.PI * 4.5;
+            pts.push(new THREE.Vector3(Math.cos(a) * (0.48 - u * 0.25), (u - 0.5) * 0.9, Math.sin(a) * (0.48 - u * 0.25)));
+          }
+          core.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.055, 8, false), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.55 })));
+        } else if (idx === 2) {
+          // Bonheur : gyroscope équilibré
+          const r1 = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.04, 10, 32), new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.7, roughness: 0.2 }));
+          const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.035, 10, 32), new THREE.MeshStandardMaterial({ color: 0x6ee7b7, metalness: 0.65, roughness: 0.25 }));
+          r2.rotation.x = Math.PI * 0.45;
+          const center = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.5 }));
+          core.add(r1, r2, center);
+        } else {
+          // Béatitude : étoile cosmique immobile
+          core.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.44, 0), new THREE.MeshStandardMaterial({ color: 0x818cf8, emissive: 0x4f46e5, emissiveIntensity: 0.65, metalness: 0.45, roughness: 0.15 })));
+          const halo = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.018, 8, 40), new THREE.MeshBasicMaterial({ color: 0xc7d2fe, transparent: true, opacity: 0.65 }));
+          halo.rotation.x = Math.PI * 0.35;
+          core.add(halo);
+        }
+        grp.add(core);
+        grp.position.set(sp.x, sp.y, 0);
+        scene.add(grp);
+        return { grp, mat, core, baseY: sp.y, hover: 0 };
+      });
+
+      const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
+      const onMove = (e) => {
+        const r = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(pickables, false);
+        if (hits.length) setOrb(hits[0].object.userData.orbIdx);
+      };
+      renderer.domElement.addEventListener("pointermove", onMove);
+      renderer.domElement.addEventListener("pointerleave", () => setOrb(-1));
+
+      const _anchor = new THREE.Vector3();
+      const syncLayout = () => {
+        const nw = notionsMount.clientWidth || 960, nh = notionsMount.clientHeight || 365;
+        const aspect = nw / Math.max(1, nh);
+        camera.aspect = aspect;
+        camera.position.z = nw < 640 ? 20.5 : 15.6;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh, false);
+        const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
+        const visW = visH * aspect;
+        const spread = visW * (nw < 640 ? 0.235 : 0.248);
+        const sc = nw < 640 ? 0.72 : 1.12;
+        orbMeshes.forEach((o, i) => {
+          o.grp.position.x = (i - 1.5) * spread;
+          o.grp.scale.setScalar(sc);
+          _anchor.set(o.grp.position.x, o.baseY + (nw < 640 ? 0.96 : 1.38), 0).project(camera);
+          if (badges[i]) {
+            badges[i].style.left = ((_anchor.x * 0.5 + 0.5) * 100).toFixed(2) + "%";
+            badges[i].style.top = ((-_anchor.y * 0.5 + 0.5) * 100).toFixed(2) + "%";
+          }
+        });
+      };
+      syncLayout();
+      const ro = new ResizeObserver(syncLayout);
+      ro.observe(notionsMount);
+
+      let raf = 0, alive = true, t0 = performance.now();
+      function tick(now) {
+        if (!alive) return;
+        raf = requestAnimationFrame(tick);
+        const t = (now - t0) * 0.001;
+        orbMeshes.forEach((o, i) => {
+          const isOn = activeOrb === i;
+          o.hover += ((isOn ? 1 : 0) - o.hover) * 0.1;
+          o.mat.uniforms.uTime.value = t;
+          o.mat.uniforms.uHover.value = o.hover;
+          o.grp.position.y = o.baseY + Math.sin(t * 1.15 + i * 1.4) * 0.06 + o.hover * 0.1;
+          if (i === 0) o.core.rotation.y = t * 2.2;
+          else if (i === 1) o.core.rotation.y = t * 1.1;
+          else if (i === 2) { o.core.rotation.y = t * 0.5; o.core.rotation.x = Math.sin(t * 0.6) * 0.2; }
+          else o.core.rotation.y = t * 0.15;
+        });
+        renderer.render(scene, camera);
+      }
+      raf = requestAnimationFrame(tick);
+
+      return () => {
+        alive = false; cancelAnimationFrame(raf); ro.disconnect();
+        renderer.domElement.removeEventListener("pointermove", onMove);
+        renderer.dispose();
+        notionsMount.innerHTML = "";
+      };
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     3. KANT 2D PRISME : IDEAL DE L'IMAGINATION VS RAISON
+     -------------------------------------------------------------------------- */
+  const ktRoot = document.getElementById("nbx-kant-imagination");
+  const ktCv = document.getElementById("kant-cv");
+  if (ktRoot && ktCv && !ktRoot.dataset.on) {
+    ktRoot.dataset.on = "1";
+    const ktData = [
+      { t: "Richesse → Soucis, jalousie & insécurité", start: "Désir de richesse", outcomes: ["Soucis matériels", "Jalousie sociale", "Insécurité"] },
+      { t: "Savoir → Lucidité douloureuse & angoisse", start: "Désir de savoir", outcomes: ["Doute permanent", "Lucidité amère", "Angoisse"] },
+      { t: "Longue vie → Déchéance & souffrances prolongées", start: "Désir de longue vie", outcomes: ["Déchéance", "Solitude accrue", "Souffrances"] }
+    ];
+    let ktIdx = 0, ktHover = -1;
+    const setKt = (k) => {
+      ktIdx = k;
+      ktRoot.querySelector("#kant-title").textContent = ktData[k].t;
+      ktRoot.querySelectorAll(".kt-b").forEach((b) => b.classList.toggle("on", +b.dataset.k === k));
+      ktRoot.querySelectorAll("[data-k-idx]").forEach((n) => n.classList.toggle("is-linked", +n.dataset.kIdx === k));
+    };
+    ktRoot.querySelectorAll(".kt-b").forEach((b) => {
+      b.addEventListener("mouseenter", () => setKt(+b.dataset.k));
+      b.addEventListener("click", () => setKt(+b.dataset.k));
+    });
+    ktRoot.querySelectorAll("[data-k-idx]").forEach((n) => {
+      n.addEventListener("mouseenter", () => setKt(+n.dataset.kIdx));
+      n.addEventListener("click", () => setKt(+n.dataset.kIdx));
+    });
+
+    const g = ktCv.getContext("2d");
+    let ktW = 540, ktH = 345;
+    const resizeKt = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ktW = Math.max(300, ktCv.parentElement.clientWidth || 540);
+      ktH = 345;
+      ktCv.width = Math.round(ktW * dpr);
+      ktCv.height = Math.round(ktH * dpr);
+      ktCv.style.width = ktW + "px";
+      ktCv.style.height = ktH + "px";
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeKt();
+    new ResizeObserver(resizeKt).observe(ktCv.parentElement);
+
+    const drawKant = (now) => {
+      requestAnimationFrame(drawKant);
+      const T = window.__BON_THEME__();
+      const t = now * 0.001;
+      const d = ktData[ktIdx];
+      g.clearRect(0, 0, ktW, ktH);
+
+      const startX = Math.max(85, ktW * 0.16);
+      const prismX = ktW * 0.48;
+      const endX = ktW - Math.max(95, ktW * 0.19);
+      const midY = ktH * 0.5;
+
+      // Raison (ligne barrée en haut) vs Imagination (prisme central)
+      g.save();
+      g.fillStyle = T.muted; g.font = "700 11px sans-serif"; g.textAlign = "center";
+      g.fillText("Pas d'impératif certain de la Raison", prismX, 24);
+      g.fillStyle = T.gold; g.font = "800 12px sans-serif";
+      g.fillText("PRISME DE L'IMAGINATION (KANT)", prismX, 42);
+      g.restore();
+
+      // Rayon entrant (Souhait humain)
+      g.strokeStyle = T.amber; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(startX, midY); g.lineTo(prismX - 24, midY); g.stroke();
+      g.fillStyle = T.text; g.font = "800 12px sans-serif"; g.textAlign = "center";
+      g.fillText(d.start, startX, midY - 18);
+
+      // Particule entrante
+      const uIn = (t * 0.65) % 1;
+      g.fillStyle = T.amber;
+      g.beginPath(); g.arc(startX + (prismX - 24 - startX) * uIn, midY, 4.5, 0, Math.PI * 2); g.fill();
+
+      // Prisme losange central
+      const pr = 30;
+      const grad = g.createRadialGradient(prismX, midY, 4, prismX, midY, 54);
+      grad.addColorStop(0, T.dark ? "rgba(251,191,36,0.28)" : "rgba(217,119,6,0.22)");
+      grad.addColorStop(1, "transparent");
+      g.fillStyle = grad; g.beginPath(); g.arc(prismX, midY, 54, 0, Math.PI * 2); g.fill();
+
+      g.strokeStyle = T.gold; g.lineWidth = 2.2;
+      g.beginPath(); g.moveTo(prismX, midY - pr); g.lineTo(prismX + pr, midY); g.lineTo(prismX, midY + pr); g.lineTo(prismX - pr, midY); g.closePath();
+      g.stroke();
+
+      // 3 faisceaux divergents vers conséquences imprévisibles
+      const targetsY = [midY - 88, midY, midY + 88];
+      const colors = [T.rose, T.cyan, T.amber];
+      targetsY.forEach((ty, i) => {
+        const wob = Math.sin(t * 1.9 + i * 2.1) * 10;
+        const p0x = prismX + 24, p0y = midY;
+        const p1x = prismX + (endX - prismX) * 0.45, p1y = midY + (ty - midY) * 0.2 + wob;
+        const p2x = prismX + (endX - prismX) * 0.72, p2y = ty + wob * 0.5;
+        const p3x = endX - 22, p3y = ty;
+
+        g.strokeStyle = colors[i]; g.lineWidth = 2.2; g.setLineDash([5, 4]);
+        g.beginPath(); g.moveTo(p0x, p0y); g.bezierCurveTo(p1x, p1y, p2x, p2y, p3x, p3y); g.stroke();
+        g.setLineDash([]);
+
+        const u = (t * 0.55 + i * 0.31) % 1, iu = 1 - u;
+        const bx = iu * iu * iu * p0x + 3 * iu * iu * u * p1x + 3 * iu * u * u * p2x + u * u * u * p3x;
+        const by = iu * iu * iu * p0y + 3 * iu * iu * u * p1y + 3 * iu * u * u * p2y + u * u * u * p3y;
+        g.fillStyle = colors[i];
+        g.beginPath(); g.arc(bx, by, 4, 0, Math.PI * 2); g.fill();
+
+        g.fillStyle = colors[i];
+        g.beginPath(); g.arc(endX - 10, ty, 6, 0, Math.PI * 2); g.fill();
+        g.fillStyle = T.text; g.font = "700 11.5px sans-serif"; g.textAlign = "left";
+        g.fillText(d.outcomes[i], endX + 4, ty + 4);
+      });
+
+      g.fillStyle = T.muted; g.font = "italic 11px sans-serif"; g.textAlign = "center";
+      g.fillText("Seuls des conseils pragmatiques existent (régime, épargne, modération)", ktW * 0.5, ktH - 16);
+    };
+    requestAnimationFrame(drawKant);
+  }
+
+  /* --------------------------------------------------------------------------
+     4. SCENE 3D : ARISTOTE (MOYENS -> FIN EN SOI & PUISSANCE -> ACTE)
+     -------------------------------------------------------------------------- */
+  const arRoot = document.getElementById("nbx-aristote-teleo");
+  const arMount = document.getElementById("nb3d-aristote-teleo-mount");
+  if (arRoot && arMount && !arRoot.dataset.on) {
+    arRoot.dataset.on = "1";
+    let arMode = 0;
+    const setAr = (k) => {
+      arMode = k;
+      arRoot.querySelector("#ar-t-title").textContent = k === 0
+        ? "A. Structure téléologique : tout converge vers le Bonheur"
+        : "B. De la puissance à l'acte : déploiement des facultés";
+      arRoot.querySelectorAll(".ar-b").forEach((b) => b.classList.toggle("on", +b.dataset.ar === k));
+      arRoot.querySelectorAll("[data-ar-link]").forEach((n) => n.classList.toggle("is-linked", +n.dataset.arLink === k));
+    };
+    arRoot.querySelectorAll(".ar-b").forEach((b) => {
+      b.addEventListener("mouseenter", () => setAr(+b.dataset.ar));
+      b.addEventListener("click", () => setAr(+b.dataset.ar));
+    });
+    arRoot.querySelectorAll("[data-ar-link]").forEach((n) => {
+      n.addEventListener("mouseenter", () => setAr(+n.dataset.arLink));
+      n.addEventListener("click", () => setAr(+n.dataset.arLink));
+    });
+
+    window.__BON_STAGE__(arMount, () => {
+      const w = arMount.clientWidth || 560, h = arMount.clientHeight || 410;
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(DPR); renderer.setSize(w, h, false); renderer.setClearColor(0x000000, 0);
+      arMount.innerHTML = ""; arMount.appendChild(renderer.domElement);
+      renderer.domElement.style.width = "100%"; renderer.domElement.style.height = "100%";
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+      camera.position.set(0, 0.4, 7.6);
+      if (RoomEnvironment) {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      }
+      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const key = new THREE.DirectionalLight(0xfff1d6, 1.5); key.position.set(4, 6, 5); scene.add(key);
+
+      // Mode A : Moyens inférieurs -> Couronne du Bonheur (Fin en soi)
+      const teleoGrp = new THREE.Group();
+      const crownMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 0.4, metalness: 0.72, roughness: 0.16 });
+      const crown = new THREE.Mesh(new THREE.OctahedronGeometry(0.82, 0), crownMat);
+      crown.position.y = 1.45;
+      teleoGrp.add(crown);
+      const crownRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.025, 10, 48), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.7 }));
+      crownRing.position.y = 1.45; crownRing.rotation.x = Math.PI * 0.45;
+      teleoGrp.add(crownRing);
+
+      const means = [];
+      const meanColors = [0x38bdf8, 0x10b981, 0xa855f7, 0xfbbf24];
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2;
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 20), new THREE.MeshStandardMaterial({ color: meanColors[i], metalness: 0.45, roughness: 0.25 }));
+        m.position.set(Math.cos(a) * 1.9, -1.25, Math.sin(a) * 1.9);
+        teleoGrp.add(m);
+        means.push({ m, baseA: a });
+      }
+      const streamDots = [];
+      for (let i = 0; i < 20; i++) {
+        const d = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+        teleoGrp.add(d);
+        streamDots.push({ d, leg: i % 4, phase: (i / 20) });
+      }
+      scene.add(teleoGrp);
+
+      // Mode B : Graine en Puissance -> Floraison complète en Acte (Corps + Raison)
+      const actGrp = new THREE.Group();
+      const wireCore = new THREE.Mesh(new THREE.DodecahedronGeometry(1.1, 0), new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true, transparent: true, opacity: 0.55 }));
+      const solidCore = new THREE.Mesh(new THREE.DodecahedronGeometry(1.05, 0), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x047857, emissiveIntensity: 0.35, metalness: 0.45, roughness: 0.2, transparent: true, opacity: 0.9 }));
+      const bodyRing = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.04, 12, 48), new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.6, roughness: 0.25 }));
+      const reasonRing = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.04, 12, 48), new THREE.MeshStandardMaterial({ color: 0x6366f1, metalness: 0.65, roughness: 0.2 }));
+      actGrp.add(wireCore, solidCore, bodyRing, reasonRing);
+      actGrp.visible = false;
+      scene.add(actGrp);
+
+      const ro = new ResizeObserver(() => {
+        const nw = arMount.clientWidth || 560, nh = arMount.clientHeight || 410;
+        camera.aspect = nw / Math.max(1, nh);
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh, false);
+      });
+      ro.observe(arMount);
+
+      let raf = 0, alive = true, t0 = performance.now();
+      function tick(now) {
+        if (!alive) return;
+        raf = requestAnimationFrame(tick);
+        const t = (now - t0) * 0.001;
+        teleoGrp.visible = arMode === 0;
+        actGrp.visible = arMode === 1;
+
+        if (arMode === 0) {
+          crown.rotation.y = t * 0.7;
+          crownRing.rotation.z = t * 0.5;
+          means.forEach((o, i) => {
+            const a = o.baseA + t * 0.38;
+            o.m.position.set(Math.cos(a) * 1.85, -1.25 + Math.sin(t * 1.5 + i) * 0.1, Math.sin(a) * 1.85);
+          });
+          streamDots.forEach((s) => {
+            const u = (s.phase + t * 0.45) % 1;
+            const src = means[s.leg].m.position;
+            s.d.position.lerpVectors(src, crown.position, u);
+            s.d.scale.setScalar(0.6 + Math.sin(u * Math.PI) * 0.8);
+          });
+        } else {
+          const bloom = 0.5 + 0.5 * Math.sin(t * 1.25);
+          solidCore.scale.setScalar(0.35 + bloom * 0.68);
+          solidCore.rotation.y = t * 0.55;
+          wireCore.rotation.y = -t * 0.3;
+          bodyRing.rotation.set(Math.PI * 0.35, t * 0.7, 0);
+          reasonRing.rotation.set(-Math.PI * 0.35, -t * 0.5, 0);
+        }
+        renderer.render(scene, camera);
+      }
+      raf = requestAnimationFrame(tick);
+
+      return () => {
+        alive = false; cancelAnimationFrame(raf); ro.disconnect();
+        renderer.dispose();
+        arMount.innerHTML = "";
+      };
+    });
+  }
+})();
+</script>

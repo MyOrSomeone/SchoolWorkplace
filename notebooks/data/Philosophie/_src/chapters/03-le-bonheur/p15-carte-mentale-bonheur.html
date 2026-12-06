@@ -1,0 +1,250 @@
+<header class="bon-part-header" data-bon-reveal>
+  <div>
+    <span class="bon-kicker"><i class="fas fa-sitemap"></i> Synthèse Panoramique · Tous les auteurs</span>
+    <h2>Carte Mentale Interactive : Le Bonheur</h2>
+  </div>
+  <p>Visualisez d'un seul coup d'œil tous les philosophes, notions et distinctions du chapitre. Cliquez sur une branche pour déployer ses arguments, glissez pour naviguer et zoomez à la molette.</p>
+</header>
+
+<div class="bon-wrap my-6" data-bon-reveal>
+  <!-- Barre d'outils -->
+  <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-3 bg-[var(--nb-gold-soft)] p-4 rounded-xl border border-[var(--nb-border)]">
+    <div>
+      <h3 class="text-lg font-bold text-[var(--nb-gold)] flex items-center gap-2 m-0">
+        <i class="fas fa-brain"></i> Mémo Visuel : 10 Auteurs &amp; 6 Axes Clés
+      </h3>
+      <p class="text-xs text-[var(--nb-text-muted)] mt-0.5 mb-0">
+        Glisse pour te déplacer · Molette ou boutons +/- pour zoomer · Clique sur un axe pour réviser les détails
+      </p>
+    </div>
+
+    <div class="flex items-center gap-1 bg-[var(--nb-bg-card)] p-1.5 rounded-lg border border-[var(--nb-border)] shadow-sm shrink-0">
+      <button id="mm-zoom-in" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] transition cursor-pointer" title="Zoomer">
+        <i class="fas fa-search-plus"></i>
+      </button>
+      <button id="mm-zoom-out" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] transition cursor-pointer" title="Dézoomer">
+        <i class="fas fa-search-minus"></i>
+      </button>
+      <button id="mm-reset" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] transition cursor-pointer" title="Réinitialiser la vue">
+        <i class="fas fa-compress-arrows-alt"></i>
+      </button>
+      <div class="w-[1px] h-4 bg-[var(--nb-border)] mx-1"></div>
+      <button id="mm-toggle-all" type="button" class="px-3 py-1 text-xs font-semibold rounded bg-[var(--nb-gold)] text-white hover:opacity-90 transition cursor-pointer">
+        <i class="fas fa-layer-group mr-1"></i> Unfold All
+      </button>
+    </div>
+  </div>
+
+  <!-- Zone d'affichage interactive -->
+  <div id="mm-viewport" class="relative w-full h-[680px] sm:h-[780px] overflow-hidden rounded-2xl border-2 border-[var(--nb-border)] bg-[var(--nb-bg-card)] cursor-grab active:cursor-grabbing select-none shadow-inner touch-none overscroll-none" data-testid="mindmap-bonheur">
+    <!-- Quadrillage -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(var(--nb-gold) 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <!-- Canvas Transformable (1260 x 920 : centré à scale 0.9 et sans chevauchement même tout déplié) -->
+    <div id="mm-canvas" class="absolute left-1/2 top-1/2 w-[1260px] h-[920px] origin-center will-change-transform" style="transform: translate3d(-50%, -50%, 0) scale(0.9);">
+
+      <!-- Lignes de connexion SVG générées par notebooks.js -->
+      <svg id="mm-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+
+      <!-- NOEUD CENTRAL -->
+      <div id="mm-node-center" class="absolute left-[490px] top-[385px] z-20 cursor-pointer group">
+        <div class="relative px-7 py-5 rounded-3xl shadow-2xl border-4 border-[var(--nb-bg-card)] text-center transform group-hover:scale-105 transition-all duration-300 w-[280px]" style="background-color: #92400e; background-image: linear-gradient(135deg, #b45309 0%, #92400e 55%, #78350f 100%); color: #ffffff;">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-300 text-amber-950 text-[10px] font-black px-3 py-0.5 rounded-full uppercase tracking-widest shadow-md whitespace-nowrap" style="background-color: #fcd34d; color: #451a03;">
+            Synthèse du Chapitre
+          </div>
+          <i class="fas fa-sun text-2xl text-amber-200 mb-1 animate-pulse" style="color: #fde68a;"></i>
+          <h3 class="text-xl font-black tracking-wider m-0" style="color: #ffffff;">LE BONHEUR</h3>
+          <p class="text-[11px] italic mt-1 mb-0" style="color: #fef3c7;">Désirs, Raison, Sagesse &amp; Ouverture à autrui</p>
+          <span class="inline-block mt-2.5 text-[10px] px-2.5 py-0.5 rounded-full font-sans font-semibold" style="background-color: rgba(255,255,255,0.2); color: #ffffff;">Clique pour tout déployer</span>
+        </div>
+      </div>
+
+      <!-- AXE 1 (ROUGE) : Introduction, 4 Notions & Kant -->
+      <div class="mm-branch absolute left-[24px] top-[80px] z-10 w-[355px]" data-node="1">
+        <div class="bg-[var(--nb-bg-card)] border-2 border-red-500/45 rounded-2xl p-3.5 shadow-lg hover:shadow-xl transition-all">
+          <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(1)">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-red-500/15 text-red-500 flex items-center justify-center font-bold text-sm shrink-0">
+                <i class="fas fa-balance-scale"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-red-500 uppercase tracking-wide block">Axe 1 · Intro &amp; Kant</span>
+                <h4 class="font-bold text-sm text-[var(--nb-text)] m-0">Notions &amp; Idéal d'imagination</h4>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down text-xs text-[var(--nb-text-muted)] transition-transform duration-300 mm-icon-1 shrink-0"></i>
+          </div>
+          <p class="text-[11px] text-[var(--nb-text-muted)] mt-1.5 mb-0 leading-snug">
+            <strong>4 notions</strong> (Plaisir, Joie, Bonheur, Béatitude) · <strong>Kant</strong> : idéal d'imagination.
+          </p>
+
+          <div class="mm-branch-body hidden mt-2.5 pt-2.5 border-t border-[var(--nb-border)] text-[11px] space-y-1.5 text-[var(--nb-text)] leading-snug">
+            <p class="m-0"><i class="fas fa-angle-right text-red-500 mr-1"></i> <strong>Paradoxe clinique :</strong> plus le bonheur est une injonction marchande, plus l'anxiété augmente.</p>
+            <ul class="ml-3 space-y-0.5 text-[10.5px] text-[var(--nb-text-muted)] list-none p-0 m-0">
+              <li>• <em>Plaisir :</em> bref, sensible · <em>Joie :</em> élan actif d'expansion.</li>
+              <li>• <em>Bonheur :</em> équilibre durable · <em>Béatitude :</em> plénitude absolue.</li>
+            </ul>
+            <div class="bg-[var(--nb-gold-soft)] p-1.5 rounded-lg italic border-l-2 border-red-500 text-[10.5px]">
+              <strong>Kant :</strong> Richesse, savoir ou longue vie sont ambigus ; nul ne sait ce qui le rendra heureux.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AXE 2 (BLEU) : Aristote & Les 3 Formes de Vie -->
+      <div class="mm-branch absolute left-[881px] top-[80px] z-10 w-[355px]" data-node="2">
+        <div class="bg-[var(--nb-bg-card)] border-2 border-blue-500/45 rounded-2xl p-3.5 shadow-lg hover:shadow-xl transition-all">
+          <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(2)">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center font-bold text-sm shrink-0">
+                <i class="fas fa-landmark"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-blue-500 uppercase tracking-wide block">Axe 2 · Aristote</span>
+                <h4 class="font-bold text-sm text-[var(--nb-text)] m-0">Souverain Bien &amp; 3 Formes de Vie</h4>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down text-xs text-[var(--nb-text-muted)] transition-transform duration-300 mm-icon-2 shrink-0"></i>
+          </div>
+          <p class="text-[11px] text-[var(--nb-text-muted)] mt-1.5 mb-0 leading-snug">
+            <strong>Aristote</strong> : <em>puissance → acte</em> · Sommet = <strong>Vie contemplative</strong> (Théoria &amp; autarchie).
+          </p>
+
+          <div class="mm-branch-body hidden mt-2.5 pt-2.5 border-t border-[var(--nb-border)] text-[11px] space-y-1.5 text-[var(--nb-text)] leading-snug">
+            <p class="m-0"><i class="fas fa-angle-right text-blue-500 mr-1"></i> <strong>Fin en soi :</strong> Seul bien voulu pour lui-même (jamais comme un moyen).</p>
+            <ul class="ml-3 space-y-0.5 text-[10.5px] text-[var(--nb-text-muted)] list-none p-0 m-0">
+              <li>1. <em>Vie pratique :</em> action politique, vulnérable aux aléas.</li>
+              <li>2. <em>Vie prudente (Phronesis) :</em> juste milieu guidé par la raison.</li>
+              <li>3. <em>Vie contemplative (Théoria) :</em> vérité, autosuffisance (<strong>autarchie</strong>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- AXE 3 (EMERAUDE) : Calliclès (Platon) & Rousseau -->
+      <div class="mm-branch absolute left-[24px] top-[365px] z-10 w-[355px]" data-node="3">
+        <div class="bg-[var(--nb-bg-card)] border-2 border-emerald-500/45 rounded-2xl p-3.5 shadow-lg hover:shadow-xl transition-all">
+          <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(3)">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center font-bold text-sm shrink-0">
+                <i class="fas fa-tint"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-emerald-500 uppercase tracking-wide block">Axe 3 · Calliclès &amp; Rousseau</span>
+                <h4 class="font-bold text-sm text-[var(--nb-text)] m-0">Le Désir : Manque ou Mirage ?</h4>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down text-xs text-[var(--nb-text-muted)] transition-transform duration-300 mm-icon-3 shrink-0"></i>
+          </div>
+          <p class="text-[11px] text-[var(--nb-text-muted)] mt-1.5 mb-0 leading-snug">
+            <strong>Calliclès (Gorgias)</strong> : tonneau percé vs « pierre » · <strong>Rousseau</strong> : mirage de l'attente.
+          </p>
+
+          <div class="mm-branch-body hidden mt-2.5 pt-2.5 border-t border-[var(--nb-border)] text-[11px] space-y-1.5 text-[var(--nb-text)] leading-snug">
+            <p class="m-0"><i class="fas fa-angle-right text-emerald-500 mr-1"></i> <strong>Calliclès (Platon, <em>Gorgias</em>) :</strong> Laisser croître ses désirs ; la tempérance équivaut à l'inertie d'une <strong>pierre</strong>.</p>
+            <p class="m-0"><i class="fas fa-angle-right text-emerald-500 mr-1"></i> <strong>Limite (Socrate) :</strong> Le <em>tonneau des Danaïdes</em> (remplir sans fin).</p>
+            <div class="bg-emerald-500/10 p-1.5 rounded-lg border-l-2 border-emerald-500 text-[10.5px]">
+              <strong>Rousseau (<em>Nouvelle Héloïse</em>) :</strong> On jouit davantage de ce que l'on <strong>espère</strong> que de ce que l'on obtient.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AXE 4 (AMBRE) : Schopenhauer & Pascal -->
+      <div class="mm-branch absolute left-[881px] top-[365px] z-10 w-[355px]" data-node="4">
+        <div class="bg-[var(--nb-bg-card)] border-2 border-amber-500/45 rounded-2xl p-3.5 shadow-lg hover:shadow-xl transition-all">
+          <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(4)">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center font-bold text-sm shrink-0">
+                <i class="fas fa-hourglass-half"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-amber-500 uppercase tracking-wide block">Axe 4 · Schopenhauer &amp; Pascal</span>
+                <h4 class="font-bold text-sm text-[var(--nb-text)] m-0">Pendule &amp; Divertissement</h4>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down text-xs text-[var(--nb-text-muted)] transition-transform duration-300 mm-icon-4 shrink-0"></i>
+          </div>
+          <p class="text-[11px] text-[var(--nb-text-muted)] mt-1.5 mb-0 leading-snug">
+            <strong>Schopenhauer</strong> : Souffrance ↔ Ennui · <strong>Pascal</strong> : fuir la chambre par le <em>divertissement</em>.
+          </p>
+
+          <div class="mm-branch-body hidden mt-2.5 pt-2.5 border-t border-[var(--nb-border)] text-[11px] space-y-1.5 text-[var(--nb-text)] leading-snug">
+            <p class="m-0"><i class="fas fa-angle-right text-amber-500 mr-1"></i> <strong>Schopenhauer (Pendule) :</strong> Désirer = manque (souffrance) ; posséder = <strong>ennui</strong> (plaisir négatif et furtif).</p>
+            <div class="bg-amber-500/10 p-1.5 rounded-lg border-l-2 border-amber-500 text-[10.5px]">
+              <strong>Pascal (<em>Pensées</em>) :</strong> Rester seul dans une chambre confronte à la mort ; le <strong>divertissement</strong> (jeux, chasse) nous détourne de nous-mêmes sans guérir.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AXE 5 (VIOLET) : Épicure & Stoïcisme -->
+      <div class="mm-branch absolute left-[24px] top-[645px] z-10 w-[355px]" data-node="5">
+        <div class="bg-[var(--nb-bg-card)] border-2 border-purple-500/45 rounded-2xl p-3.5 shadow-lg hover:shadow-xl transition-all">
+          <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(5)">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center font-bold text-sm shrink-0">
+                <i class="fas fa-seedling"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-purple-500 uppercase tracking-wide block">Axe 5 · Épicure &amp; Stoïciens</span>
+                <h4 class="font-bold text-sm text-[var(--nb-text)] m-0">Typologie des Désirs &amp; Sagesse</h4>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down text-xs text-[var(--nb-text-muted)] transition-transform duration-300 mm-icon-5 shrink-0"></i>
+          </div>
+          <p class="text-[11px] text-[var(--nb-text-muted)] mt-1.5 mb-0 leading-snug">
+            <strong>Épicure</strong> : 3 désirs → <em>Ataraxie</em> · <strong>Stoïciens</strong> (Épictète, Sénèque, Marc Aurèle) → <em>Apathie</em>.
+          </p>
+
+          <div class="mm-branch-body hidden mt-2.5 pt-2.5 border-t border-[var(--nb-border)] text-[11px] space-y-1.5 text-[var(--nb-text)] leading-snug">
+            <ul class="ml-3 space-y-0.5 text-[10.5px] text-[var(--nb-text-muted)] list-none p-0 m-0">
+              <li>• <strong>1. Naturels &amp; nécessaires :</strong> corps, philosophie, amis → <em>Ataraxie</em>.</li>
+              <li>• <strong>2. Naturels non nécessaires :</strong> luxe → parsimonie.</li>
+              <li>• <strong>3. Vains :</strong> pouvoir, richesse, gloire → à écarter.</li>
+            </ul>
+            <p class="m-0"><i class="fas fa-angle-right text-purple-500 mr-1"></i> <strong>Stoïcisme :</strong> distinguer ce qui dépend de nous ou non (<em>apathie</em>).</p>
+            <p class="m-0"><i class="fas fa-angle-right text-purple-500 mr-1"></i> <strong>Paradoxe :</strong> Un sage isolé détruirait la cité → rôle clé de la <strong>sociabilité</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AXE 6 (OR) : Bertrand Russell & Denis Diderot -->
+      <div class="mm-branch absolute left-[881px] top-[645px] z-10 w-[355px]" data-node="6">
+        <div class="bg-[var(--nb-bg-card)] border-2 border-amber-700/45 rounded-2xl p-3.5 shadow-lg hover:shadow-xl transition-all">
+          <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(6)">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-amber-600/15 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-sm shrink-0">
+                <i class="fas fa-hands-helping"></i>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide block">Axe 6 · Russell &amp; Diderot</span>
+                <h4 class="font-bold text-sm text-[var(--nb-text)] m-0">Passions, Don Gratuit &amp; Effet Secondaire</h4>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down text-xs text-[var(--nb-text-muted)] transition-transform duration-300 mm-icon-6 shrink-0"></i>
+          </div>
+          <p class="text-[11px] text-[var(--nb-text-muted)] mt-1.5 mb-0 leading-snug">
+            <strong>Russell</strong> : briser la prison du Moi · <strong>Diderot</strong> : ouverture gratuite · <strong>Effet secondaire</strong>.
+          </p>
+
+          <div class="mm-branch-body hidden mt-2.5 pt-2.5 border-t border-[var(--nb-border)] text-[11px] space-y-1.5 text-[var(--nb-text)] leading-snug">
+            <p class="m-0"><i class="fas fa-angle-right text-amber-600 mr-1"></i> <strong>Russell :</strong> Rejet du calcul froid inhumain et de la <em>prison du Moi</em> ; s'ouvrir vers l'extérieur.</p>
+            <p class="m-0"><i class="fas fa-angle-right text-amber-600 mr-1"></i> <strong>Diderot :</strong> L'intérêt calculé blesse ; donner et recevoir <strong>gratuitement</strong>.</p>
+            <div class="bg-[var(--nb-gold-soft)] p-1.5 rounded-lg italic border-l-2 border-amber-600 text-[10.5px]">
+              <strong>Conclusion :</strong> Le bonheur surgit comme <em>effet secondaire</em> d'une vie juste et ouverte aux autres.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  if (window.__BON_OBSERVE_REVEALS__) window.__BON_OBSERVE_REVEALS__();
+  if (window.NB && window.NB.reinit) window.NB.reinit();
+})();
+</script>

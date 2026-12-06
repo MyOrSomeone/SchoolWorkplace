@@ -10,7 +10,7 @@
   .p04-spec-stage {
     position: relative;
     width: 100%;
-    height: 300px;
+    height: 360px;
     margin-top: 0.4rem;
   }
   #p04-spec-gl-mount {
@@ -30,36 +30,66 @@
   }
   .p04-orb-badge {
     position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    top: 20%;
+    transform: translate(-50%, -100%);
     width: min(176px, 22vw);
     text-align: center;
     pointer-events: auto;
     cursor: pointer;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .p04-orb-badge[data-orb="0"] { left: 12.5%; top: 52%; }
-  .p04-orb-badge[data-orb="1"] { left: 37.5%; top: 47%; }
-  .p04-orb-badge[data-orb="2"] { left: 62.5%; top: 52%; }
-  .p04-orb-badge[data-orb="3"] { left: 87.5%; top: 47%; }
+  .p04-orb-badge[data-orb="0"] { left: 12.5%; }
+  .p04-orb-badge[data-orb="1"] { left: 37.5%; }
+  .p04-orb-badge[data-orb="2"] { left: 62.5%; }
+  .p04-orb-badge[data-orb="3"] { left: 87.5%; }
   .p04-orb-badge.active,
   .p04-orb-badge:hover {
-    transform: translate(-50%, -54%) scale(1.06);
+    transform: translate(-50%, -106%) scale(1.05);
   }
   .p04-orb-chip {
     display: inline-block;
-    padding: 0.35rem 0.62rem;
+    padding: 0.34rem 0.65rem;
     border-radius: 10px;
-    background: rgba(12, 16, 28, 0.62);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.74);
+    border: 1px solid var(--orb-col, rgba(184, 144, 90, 0.45));
+    color: var(--nb-text);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  html.dark .p04-orb-chip {
+    background: rgba(12, 16, 28, 0.74);
+    border-color: rgba(255, 255, 255, 0.2);
     color: #f8fafc;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
-    transition: border-color 0.2s ease, background 0.2s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
   }
   .p04-orb-badge.active .p04-orb-chip,
   .p04-orb-badge:hover .p04-orb-chip {
-    background: rgba(12, 16, 28, 0.82);
+    background: rgba(255, 255, 255, 0.94);
+    border-color: var(--orb-col, #b8905a);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+  }
+  html.dark .p04-orb-badge.active .p04-orb-chip,
+  html.dark .p04-orb-badge:hover .p04-orb-chip {
+    background: rgba(15, 23, 42, 0.92);
     border-color: var(--orb-col, #e3c68c);
+  }
+  .p04-orb-kicker {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--orb-ink, var(--orb-col, #8c6422));
+    text-transform: uppercase;
+  }
+  .p04-orb-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--nb-text);
+  }
+  .p04-orb-sub {
+    font-size: 0.68rem;
+    color: var(--nb-text-muted);
   }
 
   .inc-spectrum {
@@ -131,8 +161,8 @@
   .inc-spec-col strong { color: var(--nb-text); }
 
   .rv-proc-line {
-    padding: 0.35rem 0.5rem;
-    margin: 0.25rem -0.5rem;
+    padding: 0.42rem 0.55rem;
+    margin: 0.25rem -0.55rem;
     border-left: 2px solid transparent;
     cursor: pointer;
     transition: border-color 0.2s ease, background 0.2s ease;
@@ -143,10 +173,14 @@
     background: rgba(139, 92, 246, 0.08);
   }
 
+  .nv-stage-col {
+    position: sticky;
+    top: 68px;
+  }
   #nb3d-nv-wrap {
     position: relative;
     width: 100%;
-    height: 365px;
+    height: 390px;
     background: transparent;
   }
   #nb3d-nv-mount {
@@ -160,11 +194,58 @@
     touch-action: pan-y !important;
   }
 
+  .nv-story-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .nv-story-step {
+    padding: 0.58rem 0.75rem 0.65rem 1rem;
+    border-left: 2.5px solid var(--inc-divider);
+    border-bottom: 1px solid rgba(120, 113, 108, 0.12);
+    cursor: pointer;
+    opacity: 0.66;
+    transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+  .nv-story-step:last-child {
+    border-bottom: none;
+  }
+  .nv-story-step.on,
+  .nv-story-step:hover {
+    opacity: 1;
+    border-left-color: var(--nv-col, #8b5cf6);
+    border-left-width: 3.5px;
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.09) 0%, transparent 100%);
+    transform: translateX(3px);
+  }
+  .nv-story-kicker {
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nv-col, #8b5cf6);
+    margin-bottom: 0.18rem;
+  }
+  .nv-story-step h5 {
+    margin: 0 0 0.24rem;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--nb-text);
+  }
+  .nv-story-step p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.52;
+    color: var(--nb-text-muted);
+  }
+
   @media (max-width: 1023px) {
-    .p04-spec-stage { height: 225px; }
+    .p04-spec-stage { height: 270px; }
     .p04-orb-badge { width: 22vw; }
     .p04-orb-chip { padding: 0.22rem 0.35rem; font-size: 0.7rem; }
     .p04-orb-sub { display: none; }
+    .nv-stage-col { position: relative; top: 0; }
+    .nv-story-step { opacity: 1; }
     .inc-spectrum { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1.2rem; margin-top: 0.4rem; }
     .inc-spec-col::after { display: none; }
     .inc-spec-col:nth-child(odd)::before { display: none; }
@@ -212,12 +293,13 @@
     <div class="inc-note interactive" data-s="0">
       <h4><i class="fas fa-wand-magic-sparkles c-violet"></i> Contenu latent → <span class="def-term" data-term="contenu-manifeste" data-def="Récit apparent du rêve (images, scénario, émotions éprouvées consciemment), produit par le déguisement du contenu latent.">Contenu manifeste</span></h4>
       <p id="rv-desc">Sous sa forme brute, le désir choque la censure et réveillerait le dormeur.</p>
+      <p id="rv-example-line" style="margin-top:0.45rem;padding-top:0.45rem;border-top:1px dashed var(--inc-divider);font-size:0.86rem;color:var(--nb-text);"></p>
     </div>
     <div class="inc-note">
       <h4><i class="fas fa-layer-group c-blue"></i> Les 3 procédés du travail du rêve (survolez)</h4>
-      <p class="rv-proc-line" data-s="1"><strong>Déplacement :</strong> déporter l'importance sur un détail ou projeter sur autrui.</p>
-      <p class="rv-proc-line" data-s="2"><strong>Condensation :</strong> fusionner plusieurs désirs en une seule figure hybride.</p>
-      <p class="rv-proc-line" data-s="3"><strong>Symbolisation :</strong> traduire par des symboles collectifs (contes, mythes) ou personnels.</p>
+      <p class="rv-proc-line" data-s="1"><strong>1. Déplacement :</strong> déporter l'émotion sur un détail mineur (ex : un bouton manquant) ou projeter le désir sur un inconnu.</p>
+      <p class="rv-proc-line" data-s="2"><strong>2. Condensation :</strong> fusionner plusieurs figures et désirs diurnes en une seule personne ou image hybride.</p>
+      <p class="rv-proc-line" data-s="3"><strong>3. Symbolisation :</strong> traduire par des symboles collectifs (contes, mythes : loup) ou personnels (clé, porte close).</p>
     </div>
   </div>
 
@@ -234,11 +316,11 @@
         <button type="button" class="inc-clean-tab rv-b" data-s="3">3. Symbolisation</button>
       </div>
     </div>
-    <canvas id="rv-cv" style="width:100%;height:345px;display:block;"></canvas>
+    <canvas id="rv-cv" style="width:100%;height:365px;display:block;"></canvas>
   </div>
 </div>
 
-<!-- 3. 4 GRANDES BULLES CLINIQUE SCULPTEES PERSONNALISEES (TITRE INTERNE + SURVOL + FILAMENTS) -->
+<!-- 3. 4 GRANDES BULLES CLINIQUE SCULPTEES PERSONNALISEES (TITRES AU-DESSUS + SURVOL + FILAMENTS) -->
 <div class="inc-wrap" style="margin-top:2.4rem;" id="p04-spectrum-root" data-inc-reveal>
   <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;margin-bottom:0.25rem;">
     <h3 style="margin:0;font-size:1.25rem;font-weight:800;"><i class="fas fa-notes-medical c-rose" style="margin-right:0.45rem;"></i> 3) Psychoses, pathologies intermédiaires et névroses</h3>
@@ -248,32 +330,32 @@
   <div class="p04-spec-stage" id="p04-spec-gl-wrap">
     <div id="p04-spec-gl-mount"></div>
     <div class="p04-orb-hud">
-      <div class="p04-orb-badge" data-orb="0" style="--orb-col:#fb7185;">
+      <div class="p04-orb-badge" data-orb="0" style="--orb-col:#f43f5e;--orb-ink:#be123c;">
         <div class="p04-orb-chip">
-          <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.1em;color:#fb7185;text-transform:uppercase;">Hors cure</div>
-          <div style="font-size:0.88rem;font-weight:800;">Psychoses</div>
-          <div class="p04-orb-sub" style="font-size:0.68rem;color:#cbd5e1;">Cristal brisé</div>
+          <div class="p04-orb-kicker">Hors cure</div>
+          <div class="p04-orb-title">Psychoses</div>
+          <div class="p04-orb-sub">Cristal brisé</div>
         </div>
       </div>
-      <div class="p04-orb-badge" data-orb="1" style="--orb-col:#fbbf24;">
+      <div class="p04-orb-badge" data-orb="1" style="--orb-col:#f59e0b;--orb-ink:#b45309;">
         <div class="p04-orb-chip">
-          <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.1em;color:#fbbf24;text-transform:uppercase;">Déni de loi</div>
-          <div style="font-size:0.88rem;font-weight:800;">Perversions</div>
-          <div class="p04-orb-sub" style="font-size:0.68rem;color:#cbd5e1;">Anneaux froids</div>
+          <div class="p04-orb-kicker">Déni de loi</div>
+          <div class="p04-orb-title">Perversions</div>
+          <div class="p04-orb-sub">Anneaux froids</div>
         </div>
       </div>
-      <div class="p04-orb-badge" data-orb="2" style="--orb-col:#c4b5fd;">
+      <div class="p04-orb-badge" data-orb="2" style="--orb-col:#8b5cf6;--orb-ink:#6d28d9;">
         <div class="p04-orb-chip">
-          <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.1em;color:#c4b5fd;text-transform:uppercase;">Frontière</div>
-          <div style="font-size:0.88rem;font-weight:800;">États limites</div>
-          <div class="p04-orb-sub" style="font-size:0.68rem;color:#cbd5e1;">Faille instable</div>
+          <div class="p04-orb-kicker">Frontière</div>
+          <div class="p04-orb-title">États limites</div>
+          <div class="p04-orb-sub">Faille instable</div>
         </div>
       </div>
-      <div class="p04-orb-badge" data-orb="3" style="--orb-col:#34d399;">
+      <div class="p04-orb-badge" data-orb="3" style="--orb-col:#10b981;--orb-ink:#047857;">
         <div class="p04-orb-chip">
-          <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.1em;color:#34d399;text-transform:uppercase;">Cure possible</div>
-          <div style="font-size:0.88rem;font-weight:800;">Névroses</div>
-          <div class="p04-orb-sub" style="font-size:0.68rem;color:#cbd5e1;">Soupape tendue</div>
+          <div class="p04-orb-kicker">Cure possible</div>
+          <div class="p04-orb-title">Névroses</div>
+          <div class="p04-orb-sub">Soupape tendue</div>
         </div>
       </div>
     </div>
@@ -307,9 +389,9 @@
   </div>
 </div>
 
-<!-- 4. SPIRALE 3D DE LA NEVROSE DE LAVAGE (EAU DE JAVEL) -->
+<!-- 4. SPIRALE 3D DE LA NEVROSE DE LAVAGE (RECIT COMPLET + EAU DE JAVEL) -->
 <div class="inc-split" id="nbx-nevrose-lavage" data-inc-reveal>
-  <div class="inc-open-stage">
+  <div class="inc-open-stage nv-stage-col">
     <div class="inc-open-head">
       <div>
         <div class="inc-open-kicker">Cas clinique 3D · Escalade obsessionnelle</div>
@@ -326,22 +408,49 @@
     <div id="nb3d-nv-wrap">
       <div id="nb3d-nv-mount"></div>
     </div>
-  </div>
-
-  <div class="inc-side-notes">
-    <div class="inc-note highlight">
-      <h4><i class="fas fa-hands-bubbles c-rose"></i> Mécanisme de la névrose</h4>
-      <p>Un <strong>traumatisme</strong> subi plus jeune est violemment <strong>refoulé</strong>, puis déplacé vers un rituel de protection qui se sclérose. Comme le conflit profond reste irrésolu, la compulsion se répète et s'aggrave.</p>
-    </div>
-    <div class="inc-note" id="nv-box"></div>
-    <div class="inc-note" style="border-left-color:#e11d48;">
-      <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:800;margin-bottom:0.45rem;">
+    <div style="padding:0.45rem 0.2rem 0;border-top:1px solid var(--inc-divider);">
+      <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:800;margin-bottom:0.4rem;">
         <span style="color:var(--nb-text);">Envahissement du symptôme</span>
-        <span id="nv-pct" style="color:#e11d48;">20 %</span>
+        <span id="nv-pct" style="color:#8b5cf6;">20 %</span>
       </div>
       <div style="height:6px;border-radius:999px;background:rgba(127,127,127,0.18);overflow:hidden;">
         <div id="nv-bar" style="height:100%;width:20%;background:#8b5cf6;transition:width .3s ease,background-color .3s ease;"></div>
       </div>
+    </div>
+  </div>
+
+  <div class="inc-side-notes">
+    <div class="inc-note highlight">
+      <h4><i class="fas fa-hands-bubbles c-rose"></i> Histoire clinique complète (survolez ou lisez étape par étape)</h4>
+      <p>Un <strong>traumatisme</strong> subi dans la jeunesse est violemment <strong>refoulé</strong>, puis déplacé vers un rituel de purification qui se sclérose. Faute de guérir la cause, la compulsion gagne toute la vie familiale :</p>
+    </div>
+
+    <div class="nv-story-list" id="nv-story-list">
+      <article class="nv-story-step on" data-k="0" style="--nv-col:#8b5cf6;">
+        <div class="nv-story-kicker">Étape 0 · Origine refoulée</div>
+        <h5>Des agressions subies dans la jeunesse</h5>
+        <p>Une patiente a subi des agressions plus jeune. Trop insupportable pour la conscience, ce traumatisme est violemment refoulé dans l'inconscient, mais la souffrance reste intacte.</p>
+      </article>
+      <article class="nv-story-step" data-k="1" style="--nv-col:#06b6d4;">
+        <div class="nv-story-kicker">Étape 1 · Premiers rituels</div>
+        <h5>Se laver les mains de manière compulsive</h5>
+        <p>Le sentiment diffus de souillure se déplace sur un geste quotidien : elle se met à se laver les mains sans cesse, espérant apaiser une angoisse dont elle ignore la source.</p>
+      </article>
+      <article class="nv-story-step" data-k="2" style="--nv-col:#f59e0b;">
+        <div class="nv-story-kicker">Étape 2 · Extension à la famille</div>
+        <h5>Chaussures et mains dès l'entrée</h5>
+        <p>Le premier rituel ne suffit plus : lorsqu'ils rentrent de l'extérieur, ses enfants doivent obligatoirement retirer leurs chaussures devant la porte puis aller se laver les mains.</p>
+      </article>
+      <article class="nv-story-step" data-k="3" style="--nv-col:#f97316;">
+        <div class="nv-story-kicker">Étape 3 · Sclérose du symptôme</div>
+        <h5>Lavage puis déshabillage complet</h5>
+        <p>La contrainte redouble : ses enfants doivent désormais se laver les mains, se déshabiller entièrement pour écarter toute trace impure, avant de se laver de nouveau.</p>
+      </article>
+      <article class="nv-story-step" data-k="4" style="--nv-col:#e11d48;">
+        <div class="nv-story-kicker">Étape 4 · Paroxysme avant la cure</div>
+        <h5>Laver ses enfants à l'eau de Javel</h5>
+        <p>Dernier stade avant sa prise en charge : elle en arrive à laver ses propres enfants à l'<strong>eau de Javel</strong>. Lucidement consciente que ses actes sont excessifs mais impuissante à s'arrêter, elle relève typiquement de la névrose obsessionnelle.</p>
+      </article>
     </div>
   </div>
 </div>
@@ -405,8 +514,8 @@
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, w / h, 0.1, 45);
-    camera.position.set(0, 0.05, 8.6);
+    const camera = new THREE.PerspectiveCamera(33, w / h, 0.1, 45);
+    camera.position.set(0, 0.26, w < 720 ? 11.2 : 9.15);
 
     scene.add(new THREE.HemisphereLight(0xfffbeb, 0x1e1b4b, 1.25));
     const key = new THREE.DirectionalLight(0xffffff, 1.85);
@@ -414,10 +523,10 @@
     scene.add(key);
 
     const specs = [
-      { x: -3.95, y: -0.06, c1: 0x881337, c2: 0xf43f5e, mode: 0.0 },
-      { x: -1.32, y: 0.14, c1: 0x78350f, c2: 0xf59e0b, mode: 1.0 },
-      { x: 1.32, y: -0.06, c1: 0x4c1d95, c2: 0xa78bfa, mode: 2.0 },
-      { x: 3.95, y: 0.14, c1: 0x065f46, c2: 0x34d399, mode: 3.0 },
+      { x: -3.95, y: -0.38, c1: 0x881337, c2: 0xf43f5e, mode: 0.0 },
+      { x: -1.32, y: -0.18, c1: 0x78350f, c2: 0xf59e0b, mode: 1.0 },
+      { x: 1.32, y: -0.38, c1: 0x4c1d95, c2: 0xa78bfa, mode: 2.0 },
+      { x: 3.95, y: -0.18, c1: 0x065f46, c2: 0x34d399, mode: 3.0 },
     ];
 
     const pickables = [];
@@ -545,8 +654,9 @@
     renderer.domElement.addEventListener("pointerleave", onLeave);
 
     const _proj = new THREE.Vector3();
+    const _labelAnchor = new THREE.Vector3();
     function syncSpecPositions() {
-      const nw = mount.clientWidth || 960, nh = mount.clientHeight || 300;
+      const nw = mount.clientWidth || 960, nh = mount.clientHeight || 360;
       const aspect = nw / Math.max(1, nh);
       const halfSpan = aspect * (camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
       const step = Math.min(6.0, halfSpan * 0.5);
@@ -559,7 +669,7 @@
       const nw = mount.clientWidth, nh = mount.clientHeight;
       if (nw > 40 && nh > 20) {
         camera.aspect = nw / nh;
-        camera.position.z = nw < 720 ? 10.6 : 8.6;
+        camera.position.z = nw < 720 ? 11.2 : 9.15;
         camera.updateProjectionMatrix();
         renderer.setSize(nw, nh);
         syncSpecPositions();
@@ -599,13 +709,14 @@
         m.hover += (targetH - m.hover) * 0.14;
         m.mat.uniforms.uTime.value = t;
         m.mat.uniforms.uHover.value = m.hover;
-        m.grp.position.y = m.baseY + Math.sin(t * 1.4 + i * 1.6) * 0.08;
+        m.grp.position.y = m.baseY + Math.sin(t * 1.4 + i * 1.6) * 0.075;
         m.core.rotation.y = t * (i === 1 ? 0.9 : 0.55) * (i === 2 ? -1 : 1);
         m.core.rotation.x = Math.sin(t * 1.1 + i) * 0.25;
         m.ring.rotation.z = t * (i % 2 === 0 ? 0.55 : -0.45);
         m.grp.scale.setScalar(1 + m.hover * 0.12);
 
-        _proj.copy(m.grp.position).project(camera);
+        _labelAnchor.set(m.grp.position.x, m.grp.position.y + 1.28 * (1 + m.hover * 0.1), m.grp.position.z);
+        _proj.copy(_labelAnchor).project(camera);
         if (badges[i]) {
           badges[i].style.left = ((_proj.x * 0.5 + 0.5) * 100).toFixed(2) + "%";
           badges[i].style.top = ((-_proj.y * 0.5 + 0.5) * 100).toFixed(2) + "%";
@@ -645,14 +756,16 @@
   nv.dataset.glReady = "1";
 
   const nvStages = [
-    { pct: 20, hex: 0x8b5cf6, lbl: "Origine : traumatisme refoulé", t: "Agressions subies dans la jeunesse", d: "Des agressions subies plus jeune sont enfouies dans l'inconscient. Le traumatisme n'est plus conscient, mais la tension reste active." },
-    { pct: 40, hex: 0x06b6d4, lbl: "Stade 1 : lavage excessif des mains", t: "Stade 1 : se laver les mains excessivement", d: "Le traumatisme se déplace sur un rituel de purification : elle commence par se laver les mains de manière compulsive." },
-    { pct: 62, hex: 0xf59e0b, lbl: "Stade 2 : enfants (chaussures & mains)", t: "Stade 2 : protocole imposé aux enfants", d: "Le symptôme s'étend à sa famille : ses enfants doivent retirer leurs chaussures et se laver les mains dès l'entrée." },
-    { pct: 84, hex: 0xf97316, lbl: "Stade 3 : déshabillage complet avant lavage", t: "Stade 3 : se laver et se déshabiller entièrement", d: "Le rituel se rigidifie : les enfants doivent se laver puis se déshabiller entièrement avant d'aller se laver." },
-    { pct: 100, hex: 0xe11d48, lbl: "Stade 4 : lavage des enfants à l'eau de Javel", t: "Stade 4 : lavage à l'eau de Javel (avant soin)", d: "Dernier stade avant prise en charge : elle lave ses enfants à l'eau de Javel. Consciente de l'excès mais impuissante, elle relève pleinement de la névrose obsessionnelle." }
+    { pct: 20, hex: 0x8b5cf6, lbl: "Origine : traumatisme refoulé" },
+    { pct: 40, hex: 0x06b6d4, lbl: "Stade 1 : lavage excessif des mains" },
+    { pct: 62, hex: 0xf59e0b, lbl: "Stade 2 : enfants (chaussures & mains)" },
+    { pct: 84, hex: 0xf97316, lbl: "Stade 3 : déshabillage complet avant lavage" },
+    { pct: 100, hex: 0xe11d48, lbl: "Stade 4 : lavage des enfants à l'eau de Javel" }
   ];
 
   let nvIdx = 0;
+  let nvManualUntil = 0;
+  const storySteps = Array.from(nv.querySelectorAll(".nv-story-step"));
   function showNv(k) {
     nvIdx = k;
     const s = nvStages[k], col = "#" + s.hex.toString(16).padStart(6, "0");
@@ -661,13 +774,50 @@
     nv.querySelector("#nv-bar").style.background = col;
     nv.querySelector("#nv-pct").textContent = s.pct + " %";
     nv.querySelector("#nv-pct").style.color = col;
-    nv.querySelector("#nv-box").innerHTML = '<h4>' + s.t + '</h4><p style="margin-top:0.35rem;">' + s.d + '</p>';
     nv.querySelectorAll(".nv-b").forEach((x) => x.classList.toggle("on", +x.dataset.k === k));
+    storySteps.forEach((x) => x.classList.toggle("on", +x.dataset.k === k));
   }
   nv.querySelectorAll(".nv-b").forEach((b) => {
-    b.addEventListener("mouseenter", () => showNv(+b.dataset.k));
-    b.addEventListener("click", () => showNv(+b.dataset.k));
+    b.addEventListener("mouseenter", () => {
+      nvManualUntil = performance.now() + 500;
+      showNv(+b.dataset.k);
+    });
+    b.addEventListener("click", () => {
+      const k = +b.dataset.k;
+      nvManualUntil = performance.now() + 850;
+      showNv(k);
+      storySteps[k]?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
   });
+  storySteps.forEach((stEl) => {
+    stEl.addEventListener("mouseenter", () => {
+      nvManualUntil = performance.now() + 500;
+      showNv(+stEl.dataset.k);
+    });
+    stEl.addEventListener("click", () => {
+      nvManualUntil = performance.now() + 850;
+      showNv(+stEl.dataset.k);
+    });
+  });
+  let nvScrollRaf = 0;
+  function syncNvScroll() {
+    nvScrollRaf = 0;
+    if (window.innerWidth < 1024) return;
+    if (performance.now() < nvManualUntil) return;
+    const nr = nv.getBoundingClientRect();
+    if (nr.bottom < 80 || nr.top > window.innerHeight - 80) return;
+    const anchorY = window.innerHeight * 0.46;
+    let best = nvIdx, bestD = Infinity;
+    storySteps.forEach((el, idx) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > 60 && r.top < window.innerHeight - 60) {
+        const d = Math.abs((r.top + r.bottom) * 0.5 - anchorY);
+        if (d < bestD) { bestD = d; best = idx; }
+      }
+    });
+    if (best !== nvIdx) showNv(best);
+  }
+  window.addEventListener("scroll", () => { if (!nvScrollRaf) nvScrollRaf = requestAnimationFrame(syncNvScroll); }, { passive: true });
   showNv(0);
 
   const loadThree = async () => {
@@ -690,7 +840,7 @@
   })();
 
   const mountStage = () => {
-    const w = Math.max(300, mount.clientWidth || 640), h = 365;
+    const w = Math.max(300, mount.clientWidth || 640), h = 390;
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, preserveDrawingBuffer: true });
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -881,6 +1031,73 @@
     });
     showAm(0);
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { amVis = es[0].isIntersecting; }).observe(am);
+    function cubicPt(p0, p1, p2, p3, u) {
+      var m = 1 - u;
+      return {
+        x: m * m * m * p0.x + 3 * m * m * u * p1.x + 3 * m * u * u * p2.x + u * u * u * p3.x,
+        y: m * m * m * p0.y + 3 * m * m * u * p1.y + 3 * m * u * u * p2.y + u * u * u * p3.y
+      };
+    }
+
+    function drawAmIllust(g, idx, cx, cy, T, t) {
+      g.save();
+      g.translate(cx, cy);
+      if (idx === 0) {
+        // Podium / Micro + bulle de lapsus fendue (Versuche -> Versuchungen)
+        g.strokeStyle = T.cyan; g.lineWidth = 2.2;
+        g.beginPath(); g.roundRect ? g.roundRect(-34, -28, 16, 26, 8) : g.rect(-34, -28, 16, 26); g.stroke();
+        g.beginPath(); g.moveTo(-26, -2); g.lineTo(-26, 14); g.moveTo(-36, 14); g.lineTo(-16, 14); g.stroke();
+        // Bulle de parole fissurée (assez large pour "Versuchungen !")
+        g.fillStyle = T.dark ? "rgba(251, 191, 36, 0.14)" : "rgba(217, 119, 6, 0.1)";
+        g.strokeStyle = T.amber; g.lineWidth = 1.8;
+        g.beginPath(); g.moveTo(-6, -30); g.lineTo(88, -30); g.lineTo(88, 4); g.lineTo(14, 4); g.lineTo(2, 13); g.lineTo(5, 4); g.lineTo(-6, 4); g.closePath();
+        g.fill(); g.stroke();
+        g.fillStyle = T.muted; g.font = "700 9.5px sans-serif"; g.textAlign = "center";
+        g.fillText("Versuche", 41, -17);
+        g.strokeStyle = T.rose; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(16, -20); g.lineTo(66, -20); g.stroke();
+        g.fillStyle = T.rose; g.font = "800 9.5px sans-serif";
+        g.fillText("Versuchungen !", 41, -4);
+      } else if (idx === 1) {
+        // Horloge & calendrier barré (Oubli d'un rendez-vous)
+        g.strokeStyle = T.cyan; g.lineWidth = 2;
+        g.fillStyle = T.dark ? "rgba(56, 189, 248, 0.1)" : "rgba(3, 105, 161, 0.08)";
+        g.beginPath(); g.arc(-14, -6, 22, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.strokeStyle = T.rose; g.lineWidth = 2.2;
+        g.beginPath(); g.moveTo(-14, -6); g.lineTo(-14, -19); g.moveTo(-14, -6); g.lineTo(-3, -1); g.stroke();
+        // Feuillet calendrier à droite avec X
+        g.strokeStyle = T.amber; g.lineWidth = 1.8;
+        g.strokeRect(14, -24, 28, 30);
+        g.fillStyle = T.amber; g.fillRect(14, -24, 28, 8);
+        g.strokeStyle = T.rose; g.lineWidth = 2.2;
+        g.beginPath(); g.moveTo(20, -10); g.lineTo(36, 2); g.moveTo(36, -10); g.lineTo(20, 2); g.stroke();
+      } else {
+        // Vase brisé + Clé perdue (Maladresse / Perte)
+        // Vase fendu à gauche
+        g.strokeStyle = T.rose; g.lineWidth = 2;
+        g.fillStyle = T.dark ? "rgba(251, 113, 133, 0.14)" : "rgba(190, 18, 60, 0.1)";
+        g.beginPath();
+        g.moveTo(-34, -26); g.lineTo(-22, -26); g.lineTo(-24, -18);
+        g.bezierCurveTo(-14, -10, -15, 8, -21, 14);
+        g.lineTo(-35, 14);
+        g.bezierCurveTo(-41, 8, -42, -10, -32, -18);
+        g.closePath(); g.fill(); g.stroke();
+        // Fissure éclair + tessons
+        g.beginPath(); g.moveTo(-28, -16); g.lineTo(-23, -7); g.lineTo(-30, 1); g.lineTo(-24, 12); g.stroke();
+        g.fillStyle = T.rose;
+        g.beginPath(); g.moveTo(-14, -2); g.lineTo(-7, -6); g.lineTo(-9, 3); g.closePath(); g.fill();
+        // Clé dorée inclinée à droite
+        g.save();
+        g.translate(22, -6 + Math.sin(t * 2.5) * 2.5);
+        g.rotate(0.45);
+        g.strokeStyle = T.amber; g.lineWidth = 2.4;
+        g.beginPath(); g.arc(-10, 0, 7.5, 0, Math.PI * 2); g.stroke();
+        g.beginPath(); g.moveTo(-2.5, 0); g.lineTo(18, 0); g.moveTo(11, 0); g.lineTo(11, 6); g.moveTo(16, 0); g.lineTo(16, 5); g.stroke();
+        g.restore();
+      }
+      g.restore();
+    }
+
     (function loopAm(now) {
       if (amVis) {
         var T = th(), t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, amCv.clientWidth || 640), h = 300;
@@ -888,22 +1105,26 @@
         var g = amCv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
         var cur = amData[amIdx], prog = (t * 0.34) % 1;
 
-        var leftW = Math.min(210, Math.max(125, w * 0.31));
-        var rightX = Math.max(leftW + 76, w * 0.62);
-        var midX = (leftW + 20 + rightX) * 0.5;
+        var leftW = Math.min(205, Math.max(120, w * 0.3));
+        var sx = 16 + leftW;
+        var rightX = Math.max(sx + 84, w * 0.6);
+        var midX = (sx + rightX) * 0.5;
         var midY = h * 0.5;
 
+        var topP0 = { x: sx, y: 66 }, topP1 = { x: midX - 24, y: 66 }, topP2 = { x: midX - 22, y: midY - 8 }, topP3 = { x: midX, y: midY };
+        var botP0 = { x: sx, y: h - 66 }, botP1 = { x: midX - 24, y: h - 66 }, botP2 = { x: midX - 22, y: midY + 8 }, botP3 = { x: midX, y: midY };
+
         g.lineCap = "round";
-        g.strokeStyle = T.cyan; g.globalAlpha = 0.25; g.lineWidth = 7;
-        g.beginPath(); g.moveTo(16 + leftW, 66); g.bezierCurveTo(midX - 24, 66, midX - 22, midY - 8, midX, midY); g.stroke();
+        g.strokeStyle = T.cyan; g.globalAlpha = 0.24; g.lineWidth = 7;
+        g.beginPath(); g.moveTo(topP0.x, topP0.y); g.bezierCurveTo(topP1.x, topP1.y, topP2.x, topP2.y, topP3.x, topP3.y); g.stroke();
         g.globalAlpha = 0.92; g.lineWidth = 2.4; g.stroke();
 
-        g.strokeStyle = T.amber; g.globalAlpha = 0.25; g.lineWidth = 7;
-        g.beginPath(); g.moveTo(16 + leftW, h - 66); g.bezierCurveTo(midX - 24, h - 66, midX - 22, midY + 8, midX, midY); g.stroke();
+        g.strokeStyle = T.amber; g.globalAlpha = 0.24; g.lineWidth = 7;
+        g.beginPath(); g.moveTo(botP0.x, botP0.y); g.bezierCurveTo(botP1.x, botP1.y, botP2.x, botP2.y, botP3.x, botP3.y); g.stroke();
         g.globalAlpha = 0.92; g.lineWidth = 2.4; g.stroke();
 
         g.strokeStyle = T.rose; g.globalAlpha = 0.9; g.lineWidth = 3.5;
-        g.beginPath(); g.moveTo(midX, midY); g.lineTo(rightX - 10, midY); g.stroke();
+        g.beginPath(); g.moveTo(midX, midY); g.lineTo(rightX - 12, midY); g.stroke();
         g.globalAlpha = 1;
 
         g.fillStyle = T.cyan; g.fillRect(10, 42, 3, 42);
@@ -918,50 +1139,91 @@
         g.fillStyle = T.text; g.font = "700 13px sans-serif";
         fitText(g, cur.botWord, 22, h - 53, leftW - 14, "left");
 
-        var easeP = Math.min(1, prog * 1.45);
-        var sx = 16 + leftW, ix = sx + easeP * (midX - sx);
-        var iyTop = 66 + (midY - 66) * Math.pow(easeP, 1.25);
-        var iyBot = (h - 66) + (midY - (h - 66)) * Math.pow(easeP, 1.25);
-        g.beginPath(); g.arc(ix, iyTop, 5.5, 0, Math.PI * 2); g.fillStyle = T.cyan; g.fill();
-        g.beginPath(); g.arc(ix, iyBot, 7, 0, Math.PI * 2); g.fillStyle = T.amber; g.fill();
+        // Les particules suivent STRICTEMENT les courbes de Bézier cubiques jusqu'à la collision, puis la sortie !
+        var easeP = Math.min(1, prog / 0.65);
+        for (var tr = 2; tr >= 0; tr--) {
+          var uu = Math.max(0, easeP - tr * 0.055);
+          var ptT = cubicPt(topP0, topP1, topP2, topP3, uu);
+          var ptB = cubicPt(botP0, botP1, botP2, botP3, uu);
+          g.globalAlpha = tr === 0 ? 1 : 0.34 / tr;
+          g.beginPath(); g.arc(ptT.x, ptT.y, 5.5 - tr * 1.1, 0, Math.PI * 2); g.fillStyle = T.cyan; g.fill();
+          g.beginPath(); g.arc(ptB.x, ptB.y, 6.8 - tr * 1.3, 0, Math.PI * 2); g.fillStyle = T.amber; g.fill();
+        }
+        g.globalAlpha = 1;
 
-        g.beginPath(); g.arc(midX, midY, 6.5 + Math.sin(t * 5) * 1.4, 0, Math.PI * 2);
+        g.beginPath(); g.arc(midX, midY, 6.2 + Math.sin(t * 5) * 1.2, 0, Math.PI * 2);
         g.fillStyle = T.rose; g.fill();
-        if (prog > 0.62) {
-          var rad = (prog - 0.62) * 145;
+        if (prog > 0.65) {
+          var outU = (prog - 0.65) / 0.35;
+          var rad = outU * 95;
           g.beginPath(); g.arc(midX, midY, rad, 0, Math.PI * 2);
-          g.strokeStyle = T.rose; g.globalAlpha = Math.max(0, 1 - (prog - 0.62) * 2.6);
-          g.lineWidth = 2.4; g.stroke(); g.globalAlpha = 1;
+          g.strokeStyle = T.rose; g.globalAlpha = Math.max(0, 0.85 - outU);
+          g.lineWidth = 2.2; g.stroke();
+          var ox = midX + outU * (rightX - 14 - midX);
+          g.globalAlpha = 1;
+          g.beginPath(); g.arc(ox, midY, 6.5, 0, Math.PI * 2); g.fillStyle = T.rose; g.fill();
         }
 
-        var rw = Math.max(115, w - rightX - 10);
+        var rw = Math.max(118, w - rightX - 10);
+        drawAmIllust(g, amIdx, rightX + Math.min(82, rw * 0.45), midY - 56, T, t);
+
         g.fillStyle = T.rose; g.font = "800 10px sans-serif";
-        fitText(g, "ACTE MANQUÉ = DÉSIR RÉUSSI", rightX, midY - 14, rw, "left");
+        fitText(g, "ACTE MANQUÉ = DÉSIR RÉUSSI", rightX, midY + 4, rw, "left");
         g.fillStyle = T.text; g.font = "800 13.5px sans-serif";
-        fitText(g, cur.outWord, rightX, midY + 11, rw, "left");
+        fitText(g, cur.outWord, rightX, midY + 26, rw, "left");
         g.strokeStyle = T.rose; g.globalAlpha = 0.45; g.lineWidth = 2;
-        g.beginPath(); g.moveTo(rightX, midY + 21); g.lineTo(rightX + rw * 0.85, midY + 21); g.stroke();
+        g.beginPath(); g.moveTo(rightX, midY + 36); g.lineTo(rightX + rw * 0.85, midY + 36); g.stroke();
         g.globalAlpha = 1;
       }
       requestAnimationFrame(loopAm);
     })(performance.now());
   }
 
-  // 2) PRISME ONIRIQUE DU REVE RELIE AU SURVOL DES PROCEDES
+  // 2) PRISME ONIRIQUE DU REVE AVEC EXEMPLES CONCRETS ET ILLUSTRATIONS
   var rv = document.getElementById("nbx-reve-atelier");
   if (rv && !rv.dataset.on) {
     rv.dataset.on = "1";
     var st = 0, rvCv = rv.querySelector("#rv-cv"), rvVis = true;
     var rvInfo = [
-      { lbl: "Désir latent brut (bloqué par la censure)", colKey: "rose", pass: false, txt: "Sous sa forme brute, le désir inconscient choque la censure nocturne : il provoquerait un réveil d'angoisse." },
-      { lbl: "1. Déplacement : l'accent glisse vers un détail", colKey: "amber", pass: true, txt: "Le désir se déporte vers un détail anodin ou un autre personnage pour tromper la censure." },
-      { lbl: "2. Condensation : fusion en une image composite", colKey: "cyan", pass: true, txt: "Plusieurs désirs et souvenirs fusionnent en un unique personnage ou objet chimérique." },
-      { lbl: "3. Symbolisation : mise en images poétiques", colKey: "violet", pass: true, txt: "Le désir s'habille de symboles (mythes, contes, métaphores) : le contenu manifeste protège le sommeil !" }
+      {
+        lbl: "Désir latent brut (bloqué par la censure)",
+        colKey: "rose",
+        pass: false,
+        txt: "Sous sa forme brute, le désir inconscient choque la censure nocturne : il provoquerait un réveil d'angoisse.",
+        exTitle: "Ex. : souhait agressif ou désir interdit sans déguisement",
+        exText: "Souhaiter sans filtre la mort d'un rival proche heurte de front la censure morale → cauchemar et réveil."
+      },
+      {
+        lbl: "1. Déplacement : l'accent glisse vers un détail",
+        colKey: "amber",
+        pass: true,
+        txt: "Le désir se déporte vers un détail anodin, sur un inconnu, ou s'inverse en son contraire pour tromper la censure.",
+        exTitle: "Ex. du cours : colère déplacée sur un bouton de manteau",
+        exText: "Rêver d'être furieux pour un banal bouton manquant (ou voir un inconnu exprimer ce désir à sa place)."
+      },
+      {
+        lbl: "2. Condensation : fusion en une image composite",
+        colKey: "cyan",
+        pass: true,
+        txt: "Plusieurs désirs et souvenirs diurnes fusionnent en un unique personnage, lieu ou objet hybride.",
+        exTitle: "Ex. du cours : une figure hybride (Ami + Père + Professeur)",
+        exText: "Rêver d'un personnage ayant le visage d'un ami, le costume d'un professeur et la voix d'un père."
+      },
+      {
+        lbl: "3. Symbolisation : mise en images poétiques",
+        colKey: "violet",
+        pass: true,
+        txt: "Le désir s'habille de symboles collectifs (contes, mythes) ou personnels pour franchir la censure et garder le sommeil.",
+        exTitle: "Ex. du cours : Loup (collectif) ou Clé / Porte close (personnel)",
+        exText: "Le loup du Petit Chaperon rouge ou un serpent (culturel) ; une clé perdue ou maison fermée (histoire intime)."
+      }
     ];
     function updRv(next) {
       st = next;
       rv.querySelector("#rv-stage-lbl").textContent = rvInfo[st].lbl;
       rv.querySelector("#rv-desc").textContent = rvInfo[st].txt;
+      var exEl = rv.querySelector("#rv-example-line");
+      if (exEl) exEl.innerHTML = '<strong>Exemple concret :</strong> ' + rvInfo[st].exText;
       rv.querySelectorAll(".rv-b").forEach(function (x) { x.classList.toggle("on", +x.dataset.s === st); });
       rv.querySelectorAll(".rv-proc-line").forEach(function (x) { x.classList.toggle("on", +x.dataset.s === st); });
     }
@@ -973,10 +1235,10 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { rvVis = es[0].isIntersecting; }).observe(rv);
     (function loopRv(now) {
       if (rvVis) {
-        var T = th(), t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, rvCv.clientWidth || 640), h = 345;
+        var T = th(), t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, rvCv.clientWidth || 640), h = 365;
         if (rvCv.width !== Math.round(w*d) || rvCv.height !== Math.round(h*d)) { rvCv.width = Math.round(w*d); rvCv.height = Math.round(h*d); }
         var g = rvCv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
-        var cur = rvInfo[st], col = T[cur.colKey], cx = w * 0.5, gateY = h * 0.55;
+        var cur = rvInfo[st], col = T[cur.colKey], cx = w * 0.5, gateY = h * 0.63;
 
         g.strokeStyle = cur.pass ? T.violet : T.rose;
         g.globalAlpha = cur.pass ? 0.55 : 0.9;
@@ -987,26 +1249,86 @@
 
         if (cur.pass) {
           g.save(); g.translate(cx, gateY); g.rotate(Math.sin(t) * 0.06);
-          g.beginPath(); g.moveTo(0, -24); g.lineTo(24, 0); g.lineTo(0, 24); g.lineTo(-24, 0); g.closePath();
+          g.beginPath(); g.moveTo(0, -22); g.lineTo(22, 0); g.lineTo(0, 22); g.lineTo(-22, 0); g.closePath();
           g.strokeStyle = col; g.lineWidth = 2; g.stroke();
           g.fillStyle = T.dark ? "rgba(167,139,250,0.16)" : "rgba(109,40,217,0.12)"; g.fill();
           g.restore();
         }
 
         g.fillStyle = T.violet; g.font = "800 10.5px sans-serif";
-        fitText(g, "CONTENU MANIFESTE (SCÉNARIO DU RÊVE)", cx, 26, w - 36, "center");
+        fitText(g, "CONTENU MANIFESTE (SCÉNARIO DU RÊVE)", cx, 20, w - 36, "center");
         g.fillStyle = T.text; g.font = "700 13px sans-serif";
-        fitText(g, cur.pass ? "Sommeil préservé (« gardien du sommeil »)" : "ALERTE : angoisse et réveil du dormeur !", cx, 48, w - 36, "center");
+        fitText(g, cur.pass ? "Sommeil préservé (« gardien du sommeil »)" : "ALERTE : angoisse et réveil du dormeur !", cx, 39, w - 36, "center");
 
         var waveHalf = Math.min(185, w * 0.38);
         g.beginPath();
         for (var x = cx - waveHalf; x <= cx + waveHalf; x += 4) {
-          var amp = cur.pass ? 9 : 19;
+          var amp = cur.pass ? 6.5 : 14;
           var freq = cur.pass ? 0.036 : 0.14;
-          var y = 86 + Math.sin(x * freq + t * (cur.pass ? 3 : 10)) * amp;
+          var y = 62 + Math.sin(x * freq + t * (cur.pass ? 3 : 10)) * amp;
           if (x === cx - waveHalf) g.moveTo(x, y); else g.lineTo(x, y);
         }
-        g.strokeStyle = cur.pass ? T.emerald : T.rose; g.lineWidth = 2.6; g.stroke();
+        g.strokeStyle = cur.pass ? T.emerald : T.rose; g.lineWidth = 2.4; g.stroke();
+
+        // Scène concrète illustrée au-dessus du seuil pour chaque exemple
+        var sceneY = 114;
+        g.save();
+        if (st === 0) {
+          // Mur rouge + onde de choc
+          g.fillStyle = T.rose; g.font = "800 11.5px sans-serif";
+          fitText(g, "Désir brut bloqué → réveil brutal", cx, sceneY - 12, w - 60, "center");
+          g.strokeStyle = T.rose; g.lineWidth = 2.2;
+          g.beginPath(); g.arc(cx, sceneY + 24, 15 + Math.sin(t * 7) * 3, 0, Math.PI * 2); g.stroke();
+          g.fillStyle = T.rose; g.font = "800 14px sans-serif"; g.textAlign = "center";
+          g.fillText("!", cx, sceneY + 29);
+        } else if (st === 1) {
+          // Déplacement latéral : gros poids rouge -> bouton de manteau à droite + silhouette
+          var btnX = cx + Math.min(110, w * 0.22);
+          g.strokeStyle = T.amber; g.lineWidth = 2;
+          g.beginPath(); g.arc(btnX, sceneY + 12, 16, 0, Math.PI * 2); g.stroke();
+          g.fillStyle = T.amber;
+          [[-5,-5],[5,-5],[-5,5],[5,5]].forEach(function (pt) {
+            g.beginPath(); g.arc(btnX + pt[0], sceneY + 12 + pt[1], 2.1, 0, Math.PI * 2); g.fill();
+          });
+          g.fillStyle = T.text; g.font = "700 11px sans-serif";
+          fitText(g, "Bouton manquant", btnX, sceneY + 42, 140, "center");
+          // Flèche courbée montrant le glissement
+          g.strokeStyle = T.amber; g.setLineDash([4, 4]);
+          g.beginPath(); g.moveTo(cx - 40, gateY - 14); g.quadraticCurveTo(cx + 25, sceneY - 8, btnX - 22, sceneY + 10); g.stroke();
+          g.setLineDash([]);
+        } else if (st === 2) {
+          // Condensation : 3 cercles (Ami, Père, Prof) fusionnant en une silhouette hybride
+          var labelsC = ["Ami", "Père", "Prof"];
+          var colsC = [T.cyan, T.amber, T.violet];
+          for (var cIdx = 0; cIdx < 3; cIdx++) {
+            var ox = cx + (cIdx - 1) * 18 + Math.sin(t * 2 + cIdx * 2) * 3;
+            g.fillStyle = colsC[cIdx]; g.globalAlpha = 0.38;
+            g.beginPath(); g.arc(ox, sceneY + 10, 22, 0, Math.PI * 2); g.fill();
+            g.globalAlpha = 1; g.strokeStyle = colsC[cIdx]; g.lineWidth = 1.6; g.stroke();
+            g.fillStyle = T.text; g.font = "700 10px sans-serif"; g.textAlign = "center";
+            g.fillText(labelsC[cIdx], ox + (cIdx - 1) * 26, sceneY + 42);
+          }
+          g.fillStyle = T.text; g.font = "800 11px sans-serif";
+          fitText(g, "1 figure composite (Ami + Père + Prof)", cx, sceneY - 18, w - 40, "center");
+        } else {
+          // Symbolisation : Loup / Clé symbolique
+          var kX = cx - 44, lX = cx + 44;
+          // Clé
+          g.strokeStyle = T.violet; g.lineWidth = 2.2;
+          g.beginPath(); g.arc(kX - 10, sceneY + 10, 8, 0, Math.PI * 2); g.stroke();
+          g.beginPath(); g.moveTo(kX - 2, sceneY + 10); g.lineTo(kX + 20, sceneY + 10); g.moveTo(kX + 14, sceneY + 10); g.lineTo(kX + 14, sceneY + 17); g.stroke();
+          g.fillStyle = T.text; g.font = "700 10.5px sans-serif";
+          fitText(g, "Clé (intime)", kX, sceneY + 38, 100, "center");
+          // Loup / masque stylisé
+          g.strokeStyle = T.emerald; g.lineWidth = 2;
+          g.beginPath(); g.moveTo(lX - 16, sceneY + 18); g.lineTo(lX - 11, sceneY - 4); g.lineTo(lX - 3, sceneY + 6); g.lineTo(lX + 3, sceneY + 6); g.lineTo(lX + 11, sceneY - 4); g.lineTo(lX + 16, sceneY + 18); g.closePath(); g.stroke();
+          fitText(g, "Loup (conte)", lX, sceneY + 38, 100, "center");
+        }
+        g.restore();
+
+        // Bannière exemple concret du cours
+        g.fillStyle = col; g.font = "800 11px sans-serif";
+        fitText(g, cur.exTitle, cx, gateY - 36, w - 34, "center");
 
         g.fillStyle = T.rose; g.font = "800 10.5px sans-serif";
         fitText(g, "CONTENU LATENT (INCONSCIENT)", cx, h - 42, w - 36, "center");
@@ -1022,25 +1344,38 @@
         for (var k = 0; k < 5; k++) {
           var prog = ((t * 0.34) + k * 0.2) % 1;
           var py = cur.pass
-            ? (h - 76) - prog * (h - 196)
-            : (prog < 0.5 ? (h - 76) - prog * 2 * (h - 76 - gateY - 12) : (gateY + 12) + (prog - 0.5) * 2 * (h - 76 - gateY - 12));
-          var span = Math.min(38, (w - 80) * 0.09);
-          var px = cx + (k - 2) * span + (st === 1 ? Math.sin(prog * 6.2) * 32 : 0);
-          if (st === 2 && py < gateY) px = cx + (px - cx) * 0.14;
+            ? (h - 72) - prog * (h - 178)
+            : (prog < 0.5 ? (h - 72) - prog * 2 * (h - 72 - gateY - 12) : (gateY + 12) + (prog - 0.5) * 2 * (h - 72 - gateY - 12));
+          var sideSign = k < 2 ? -1 : k > 2 ? 1 : (k % 2 === 0 ? -1 : 1);
+          var span = Math.min(36, (w - 80) * 0.085);
+          var px = cx + (k - 2) * span + (st === 1 ? Math.sin(prog * 6.2) * 24 : 0);
+          // Contournement latéral élégant au-dessus du seuil pour ne jamais masquer l'illustration centrale
+          if (cur.pass && py < gateY - 6) {
+            var aboveFrac = Math.min(1, (gateY - py) / 110);
+            var wingOffset = Math.min(185, w * 0.31) * Math.sin(aboveFrac * Math.PI * 0.85);
+            if (st === 2) {
+              // En condensation, convergence en anneau extérieur doux autour de la figure
+              px = cx + sideSign * Math.max(76, wingOffset * 0.72);
+            } else {
+              px = cx + sideSign * (Math.abs(px - cx) + wingOffset * 0.78);
+            }
+          }
 
           g.save();
           g.translate(px, py);
+          g.globalAlpha = cur.pass && py < gateY - 10 ? 0.72 : 0.95;
           g.fillStyle = py < gateY ? col : T.rose;
           if (st === 3 && py < gateY) {
             g.rotate(t + k);
-            g.fillRect(-6.5, -6.5, 13, 13);
+            g.fillRect(-5.5, -5.5, 11, 11);
           } else {
             g.beginPath();
-            g.arc(0, 0, st === 2 && py < gateY ? 11.5 : 8, 0, Math.PI * 2);
+            g.arc(0, 0, st === 2 && py < gateY ? 8.5 : 6.8, 0, Math.PI * 2);
             g.fill();
           }
           g.restore();
         }
+        g.globalAlpha = 1;
       }
       requestAnimationFrame(loopRv);
     })(performance.now());

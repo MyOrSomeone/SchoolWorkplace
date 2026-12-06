@@ -3,44 +3,50 @@
   "title": "Le Bonheur",
   "group": "",
   "parent": "",
-  "status": "in_progress",
-  "summary": "",
+  "status": "complete",
+  "summary": "De l'injonction moderne à la consommation jusqu'à la sagesse antique : distinctions conceptuelles, Kant, Aristote, Calliclès, Rousseau, Schopenhauer, Pascal, Épicure, Stoïcisme, Russell, Diderot et carte mentale de synthèse.",
   "parts": [
     {
       "id": "p09-introduction-le-bonheur",
       "title": "I. Qu'est-ce qu'une vie heureuse ? (Kant & Aristote)",
       "level": 1,
-      "summary": "Introduction au chapitre sur le Bonheur : paradoxe de la société de consommation, distinctions fondamentales (plaisir, joie, bonheur, béatitude) et rupture entre conception moderne et conceptions antique et classique du désir."
+      "summary": "Injonction contemporaine, paradoxe clinique, épicurisme vs stoïcisme, 4 notions (plaisir, joie, bonheur, béatitude), idéal d'imagination chez Kant et Souverain Bien chez Aristote."
     },
     {
       "id": "p10-i-c-la-hierarchie-des-fo",
       "title": "I. C. La hiérarchie des formes de vie et l'idéal contemplatif (Aristote)",
       "level": 2,
-      "summary": ""
+      "summary": "Passage de la puissance à l'acte et échelle des trois existences selon Aristote : vie pratique, vie prudente (Phronesis) et vie contemplative (Théoria, autarchie)."
     },
     {
       "id": "p11-ii-le-desir-est-il-un-ob",
       "title": "II. Le désir est-il un obstacle au bonheur ?",
       "level": 1,
-      "summary": ""
+      "summary": "Problématique du manque et du désir moteur : l'hédonisme radical de Calliclès (Platon, Gorgias) face à l'enchantement de l'imagination chez Rousseau."
     },
     {
       "id": "p12-ii-c-d-le-desir-comme-po",
       "title": "II. C & D. Le Désir comme poison (Schopenhauer) et le Divertissement (Pascal)",
       "level": 2,
-      "summary": ""
+      "summary": "Le pendule existentiel de Schopenhauer entre souffrance du manque et ennui, puis la misère mortelle et la fuite dans le divertissement chez Pascal."
     },
     {
       "id": "p13-iii-la-typologie-des-des",
       "title": "III. La typologie des désirs et la voie de la sagesse (Épicure)",
       "level": 1,
-      "summary": ""
+      "summary": "Classification épicurienne en trois désirs (naturels nécessaires, naturels non nécessaires, vains), recherche de l'ataraxie et paradoxe du sage solitaire face à la sociabilité."
     },
     {
       "id": "p14-iv-echapper-aux-passions",
       "title": "IV. Échapper aux passions : entre calcul et altruisme (Russell & Diderot)",
       "level": 1,
-      "summary": ""
+      "summary": "Rejet du calcul froid et du repli égocentrique chez Russell, ouverture gratuite sans attente chez Diderot et bonheur comme effet secondaire."
+    },
+    {
+      "id": "p15-carte-mentale-bonheur",
+      "title": "Synthèse · Carte Mentale Interactive : Le Bonheur",
+      "level": 1,
+      "summary": "Vue panoramique et exploratoire de tous les philosophes et concepts du chapitre Le Bonheur pour tout mémoriser d'un seul coup d'œil."
     }
   ],
   "created_at": "2026-10-18T11:33:20"
