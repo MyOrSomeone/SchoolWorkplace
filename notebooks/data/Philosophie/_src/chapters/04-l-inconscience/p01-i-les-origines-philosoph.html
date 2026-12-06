@@ -1,24 +1,36 @@
 <style id="inc-chapter-layout">
-  /* Architecture éditoriale grand écran pour 04-l-inconscience : zéro empilement monotone de boîtes */
+  /* Architecture éditoriale grand écran pour 04-l-inconscience : intégration organique sans cadre ni fond rectangulaire */
   #notebook-content.notebook-content {
     --inc-stroke: rgba(184, 144, 90, 0.28);
     --inc-divider: rgba(120, 113, 108, 0.22);
+    --inc-ink: #2c2620;
+    --inc-muted: #6b6257;
     overflow-x: clip;
   }
 
+  html.dark #notebook-content.notebook-content {
+    --inc-ink: #ede6da;
+    --inc-muted: #a89f91;
+    --inc-divider: rgba(184, 144, 90, 0.2);
+  }
+
+  #notebook-content.notebook-content {
+    max-width: none !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #notebook-content > .nb-chapter-title,
+  .nbn-pager {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1rem, 3.2vw, 3rem);
+    padding-right: clamp(1rem, 3.2vw, 3rem);
+  }
   @media (min-width: 1024px) {
     #notebook-content.notebook-content {
-      max-width: none !important;
-      width: 100% !important;
       padding: 0 !important;
-    }
-    #notebook-content > .nb-chapter-title,
-    .nbn-pager {
-      max-width: 1440px;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: clamp(1.25rem, 3.2vw, 3rem);
-      padding-right: clamp(1.25rem, 3.2vw, 3rem);
     }
   }
 
@@ -44,13 +56,13 @@
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--nb-gold);
+    color: var(--nb-gold-ink, var(--nb-gold));
     margin-bottom: 0.35rem;
   }
 
   .inc-part-header {
     max-width: 1440px;
-    margin: 2.5rem auto 1.35rem;
+    margin: 2.8rem auto 1.35rem;
     padding: 0 clamp(1rem, 3vw, 2.75rem) 0.85rem;
     display: flex;
     flex-wrap: wrap;
@@ -70,35 +82,50 @@
 
   .inc-part-header p {
     margin: 0;
-    max-width: 520px;
+    max-width: 540px;
     font-size: 0.94rem;
     color: var(--nb-text-muted);
     font-style: italic;
   }
 
-  /* Triptyque éditorial ouvert (Étape 0 séparée de l'eau) */
-  .inc-triptych {
+  /* Constellation en carte mentale GLSL pour le constat initial (zéro boîte) */
+  .inc-constat-wrap {
+    position: relative;
+    margin: 0.5rem 0 1.25rem;
+  }
+
+  .inc-constat-stage {
+    position: relative;
+    width: 100%;
+    height: 310px;
+    pointer-events: auto;
+  }
+
+  #inc-constat-canvas-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .inc-constat-captions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 2rem;
-    margin: 1.1rem 0 1.4rem;
-    border-top: 1px solid var(--inc-divider);
+    gap: 1.2rem 2.2rem;
+    margin-top: -0.35rem;
+    padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--inc-divider);
   }
 
   .inc-trip-col {
-    padding: 1.25rem 0.25rem;
+    padding: 0.35rem 0.25rem;
     position: relative;
+    text-align: center;
+    transition: transform 0.25s ease;
   }
 
-  .inc-trip-col + .inc-trip-col::before {
-    content: "";
-    position: absolute;
-    left: -1rem;
-    top: 1.25rem;
-    bottom: 1.25rem;
-    width: 1px;
-    background: var(--inc-divider);
+  .inc-trip-col.active {
+    transform: translateY(-2px);
   }
 
   .inc-trip-num {
@@ -106,24 +133,25 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--nb-gold);
-    margin-bottom: 0.35rem;
-    display: flex;
+    color: var(--nb-gold-ink, var(--nb-gold));
+    margin-bottom: 0.3rem;
+    display: inline-flex;
     align-items: center;
     gap: 0.45rem;
   }
 
   .inc-trip-col h3 {
-    margin: 0 0 0.4rem;
+    margin: 0 0 0.38rem;
     font-size: 1.08rem;
     font-weight: 800;
     color: var(--nb-text);
   }
 
   .inc-trip-col p {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.55;
+    margin: 0 auto;
+    max-width: 340px;
+    font-size: 0.89rem;
+    line-height: 1.54;
     color: var(--nb-text-muted);
   }
 
@@ -133,87 +161,82 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
-    padding: 0.5rem 0 1.5rem;
+    padding: 1rem 0 0.75rem;
     font-size: 0.98rem;
     color: var(--nb-text);
   }
 
   @media (max-width: 900px) {
-    .inc-triptych {
+    .inc-constat-stage {
+      height: 210px;
+    }
+    .inc-constat-captions {
       grid-template-columns: 1fr;
+      gap: 0.85rem;
     }
-    .inc-trip-col + .inc-trip-col {
-      border-top: 1px solid var(--inc-divider);
+    .inc-trip-col {
+      text-align: left;
+      border-left: 2px solid var(--inc-divider);
+      padding-left: 0.9rem;
     }
-    .inc-trip-col + .inc-trip-col::before {
-      display: none;
+    .inc-trip-col p {
+      margin: 0;
+      max-width: none;
     }
   }
 
-  /* Transition atmosphérique SANS bordure dure ni bande grise vers l'Océan */
+  /* EN-TETE DE L'OCEAN DIRECTEMENT SUR LE PAPIER (ZERO DEGRADE GRIS) */
   .inc-ocean-band {
+    position: relative;
+    width: 100%;
+    background: transparent;
+    margin-top: 1.5rem;
+  }
+
+  .inc-ocean-intro {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0.5rem clamp(1rem, 3vw, 2.75rem) 0.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.65rem 2rem;
+  }
+
+  .inc-ocean-intro h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.8vw, 2.2rem);
+    font-weight: 800;
+    color: var(--nb-text);
+  }
+
+  .inc-ocean-intro p {
+    margin: 0;
+    max-width: 520px;
+    font-size: 0.93rem;
+    color: var(--nb-text-muted);
+    font-style: italic;
+  }
+
+  /* Scrollytelling Océan pleine largeur : alpha transparent au-dessus des vagues */
+  .inc-scrolly {
     position: relative;
     width: 100%;
     background: transparent;
     color: #f1f5f9;
   }
 
-  .inc-ocean-fade-top {
-    position: relative;
-    padding: 3.2rem clamp(1rem, 3vw, 2.75rem) 1.8rem;
-    background: linear-gradient(180deg, rgba(6, 24, 44, 0) 0%, rgba(6, 24, 44, 0.65) 45%, #06182c 100%);
-  }
-
-  .inc-ocean-fade-top-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 0.75rem 2rem;
-  }
-
-  .inc-ocean-fade-top h2 {
-    margin: 0;
-    font-size: clamp(1.45rem, 2.8vw, 2.2rem);
-    font-weight: 800;
-    color: #f8fafc;
-    text-shadow: 0 2px 16px rgba(2, 12, 27, 0.55);
-  }
-
-  .inc-ocean-fade-top p {
-    margin: 0;
-    max-width: 520px;
-    font-size: 0.93rem;
-    color: #bae6fd;
-    font-style: italic;
-  }
-
-  .inc-ocean-fade-bottom {
-    height: 92px;
-    width: 100%;
-    background: linear-gradient(180deg, #06182c 0%, rgba(4, 19, 34, 0.74) 32%, rgba(4, 19, 34, 0.22) 70%, rgba(4, 19, 34, 0) 100%);
-    pointer-events: none;
-  }
-
-  /* Scrollytelling Océan pleine largeur SANS cartes encadrées à gauche */
-  .inc-scrolly {
-    position: relative;
-    width: 100%;
-    background: #06182c;
-    color: #f1f5f9;
-  }
-
   .inc-scrolly-stage {
     position: sticky;
-    top: 46px;
+    top: 48px;
     width: 100%;
-    height: calc(100vh - 50px);
+    height: calc(100vh - 52px);
     min-height: 540px;
     max-height: 860px;
     overflow: hidden;
     z-index: 1;
+    background: transparent;
   }
 
   #nb3d-schop-mount {
@@ -221,36 +244,33 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    background: transparent;
   }
 
-  /* Doux dégradé latéral sur l'eau calme à gauche pour lire la typographie ouverte sans boîte */
-  .inc-scrolly-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(4, 15, 29, 0.74) 0%, rgba(4, 15, 29, 0.42) 32%, rgba(4, 15, 29, 0.0) 56%);
-    pointer-events: none;
-    z-index: 2;
+  #nb3d-schop-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
   }
 
+  /* Texte ouvert posé dans l'eau à gauche le long d'une jauge de profondeur */
   .inc-scrolly-rail {
     position: relative;
     z-index: 4;
     pointer-events: none;
-    margin-top: calc(-1 * clamp(520px, 84vh, 800px));
-    padding: 2rem clamp(1rem, 3vw, 2.75rem) 4rem;
+    margin-top: calc(-1 * clamp(330px, 45vh, 430px));
+    padding: 3vh clamp(1rem, 3vw, 2.75rem) 32vh;
     max-width: 1440px;
     margin-left: auto;
     margin-right: auto;
   }
 
-  /* Texte ouvert directement posé sur l'eau le long d'une jauge de profondeur */
   .inc-beat {
     pointer-events: auto;
     width: min(390px, 34vw);
-    min-width: 280px;
-    margin-bottom: 36vh;
-    padding: 0.35rem 0 0.35rem 1.25rem;
-    border-left: 2px solid rgba(125, 211, 252, 0.28);
+    min-width: 270px;
+    margin-bottom: 38vh;
+    padding: 0.45rem 0 0.45rem 1.2rem;
+    border-left: 2px solid rgba(125, 211, 252, 0.34);
     background: transparent;
     color: #e2e8f0;
     transition: border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
@@ -259,7 +279,7 @@
   }
 
   .inc-beat:last-child {
-    margin-bottom: 11vh;
+    margin-bottom: 14vh;
   }
 
   .inc-beat.is-active {
@@ -276,6 +296,7 @@
     text-transform: uppercase;
     color: #7dd3fc;
     margin-bottom: 0.3rem;
+    text-shadow: 0 1px 10px rgba(2, 12, 27, 0.9);
   }
 
   .inc-beat h3 {
@@ -283,7 +304,7 @@
     font-size: 1.24rem;
     font-weight: 800;
     color: #ffffff;
-    text-shadow: 0 2px 12px rgba(2, 6, 23, 0.65);
+    text-shadow: 0 2px 14px rgba(2, 12, 27, 0.9);
   }
 
   .inc-beat p,
@@ -292,7 +313,7 @@
     font-size: 0.92rem;
     line-height: 1.6;
     color: #e2e8f0;
-    text-shadow: 0 1px 8px rgba(2, 6, 23, 0.7);
+    text-shadow: 0 1px 10px rgba(2, 12, 27, 0.92);
   }
 
   .inc-beat ul {
@@ -305,19 +326,16 @@
     border-bottom-color: #7dd3fc;
   }
 
-  .inc-ocean-hud {
+  /* Repère minimaliste sous la crête des vagues (zéro boîte qui recouvre le titre) */
+  .inc-ocean-depth-pill {
     position: absolute;
-    top: 14px;
-    right: 18px;
+    bottom: 58px;
+    right: 22px;
     z-index: 6;
-    max-width: 340px;
-    padding: 8px 13px;
-    border-radius: 12px;
-    background: rgba(5, 16, 30, 0.64);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(125, 211, 252, 0.24);
-    color: #f8fafc;
+    text-align: right;
+    color: #e0f2fe;
     pointer-events: none;
+    text-shadow: 0 1px 10px rgba(2, 12, 27, 0.9);
   }
 
   .inc-ocean-dock {
@@ -328,64 +346,62 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
+    gap: 10px;
+    padding: 5px 12px;
     border-radius: 999px;
-    background: rgba(5, 16, 30, 0.72);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(4, 18, 34, 0.48);
+    backdrop-filter: blur(6px);
     max-width: calc(100% - 28px);
   }
 
   .inc-ocean-dock button {
     cursor: pointer;
-    padding: 5px 11px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 4px 2px;
+    border: none;
+    border-bottom: 2px solid transparent;
     background: transparent;
-    color: #e2e8f0;
+    color: rgba(226, 232, 240, 0.78);
     font: inherit;
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
-    transition: all 0.15s ease;
+    text-shadow: 0 1px 8px rgba(2, 12, 27, 0.85);
+    transition: all 0.16s ease;
   }
 
   .inc-ocean-dock button.active {
-    background: #0ea5e9;
-    border-color: #0ea5e9;
+    border-bottom-color: #38bdf8;
     color: #ffffff;
   }
 
   .inc-ocean-dock button.play-btn {
-    border-color: #10b981;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.55);
     color: #6ee7b7;
   }
 
   .inc-ocean-dock button.play-btn.playing {
     background: #10b981;
+    border-color: #10b981;
     color: #06281e;
+    text-shadow: none;
   }
 
   @media (max-width: 1023px) {
     .inc-part-header {
       margin: 1rem auto 0.75rem;
     }
-    .inc-ocean-fade-top {
-      padding: 1.6rem 1rem 1rem;
-    }
     .inc-scrolly-stage {
       position: relative;
       top: 0;
-      height: 400px;
+      height: 410px;
       min-height: 360px;
-    }
-    .inc-scrolly-scrim {
-      display: none;
     }
     .inc-scrolly-rail {
       margin-top: 0;
       padding: 1rem 1rem 1.4rem;
+      background: #051628;
     }
     .inc-beat {
       width: 100%;
@@ -396,37 +412,30 @@
     .inc-beat:last-child {
       margin-bottom: 0;
     }
-    .inc-ocean-hud {
-      top: 8px;
-      left: 8px;
-      right: 8px;
-      max-width: none;
-      padding: 6px 10px;
-    }
-    #nb3d-schop-desc {
+    .inc-ocean-depth-pill {
       display: none;
     }
     .inc-ocean-dock {
       left: 8px;
       right: 8px;
       bottom: 8px;
-      transform: none;
       width: auto;
       max-width: none;
-      border-radius: 14px;
       flex-wrap: nowrap;
       overflow-x: auto;
       justify-content: flex-start;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding: 5px 8px;
+      padding: 4px 8px;
+      background: rgba(4, 18, 34, 0.55);
+      border-radius: 10px;
     }
     .inc-ocean-dock::-webkit-scrollbar {
       display: none;
     }
   }
 
-  /* Split-screen visuel réutilisable SANS empilement monotone de boîtes */
+  /* Architecture ouverte réutilisable SANS bordure ni boîte sombre */
   .inc-split {
     max-width: 1440px;
     margin: 1.5rem auto 2.8rem;
@@ -441,20 +450,76 @@
     grid-template-columns: minmax(300px, 1fr) minmax(0, 1.58fr);
   }
 
-  /* Scène visuelle fluide, sans cadre épais ni bordure monotone */
-  .inc-stage-box {
-    border-radius: 1rem;
-    overflow: hidden;
-    background: #08111f;
-    color: #f8fafc;
-    box-shadow: 0 22px 48px rgba(2, 6, 23, 0.22);
+  .inc-open-stage {
+    position: relative;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    color: var(--nb-text);
+  }
+
+  .inc-open-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem 1.2rem;
+    padding: 0.25rem 0 0.65rem;
+    border-bottom: 1px solid var(--inc-divider);
+    margin-bottom: 0.45rem;
+  }
+
+  .inc-open-kicker {
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nb-gold-ink, var(--nb-gold));
+  }
+
+  .inc-open-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--nb-text);
+  }
+
+  /* Contrôles en onglets soulignés épurés (pas de pilules lourdes) */
+  .inc-clean-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.95rem;
+    align-items: center;
+  }
+
+  .inc-clean-tab {
+    cursor: pointer;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--nb-text-muted);
+    padding: 0.3rem 0.1rem;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .inc-clean-tab:hover {
+    color: var(--nb-text);
+  }
+
+  .inc-clean-tab.on {
+    color: var(--nb-gold-ink, var(--nb-gold));
+    border-bottom-color: var(--nb-gold-ink, var(--nb-gold));
   }
 
   /* Colonne éditoriale ouverte (filets discrets au lieu de cartes répétitives) */
   .inc-side-notes {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
+    gap: 1.05rem;
   }
 
   .inc-note {
@@ -512,32 +577,63 @@
   }
 </style>
 
-<!-- SECTION SEPAREE DE L'EAU : CONSTAT PHILOSOPHIQUE INITIAL -->
+<script>
+(function () {
+  // Utilitaire partagé pour lire les couleurs réelles du thème (clair ou sombre) sur chaque canvas/shader
+  window.__INC_THEME__ = function () {
+    var dark = document.documentElement.classList.contains("dark");
+    var cs = getComputedStyle(document.documentElement);
+    return {
+      dark: dark,
+      bg: (cs.getPropertyValue("--nb-bg") || (dark ? "#1c1a17" : "#e2e0dc")).trim(),
+      text: dark ? "#ede6da" : "#26201a",
+      muted: dark ? "#a89f91" : "#5c5349",
+      gold: dark ? "#e3c68c" : "#8c6422",
+      cyan: dark ? "#38bdf8" : "#0369a1",
+      emerald: dark ? "#34d399" : "#047857",
+      violet: dark ? "#a78bfa" : "#6d28d9",
+      rose: dark ? "#fb7185" : "#be123c",
+      amber: dark ? "#fbbf24" : "#b45309",
+      blue: dark ? "#60a5fa" : "#1d4ed8",
+      hairline: dark ? "rgba(237,230,218,0.16)" : "rgba(44,38,32,0.16)",
+      subtleFill: dark ? "rgba(255,255,255,0.045)" : "rgba(44,38,32,0.045)"
+    };
+  };
+})();
+</script>
+
+<!-- SECTION 1 : CONSTAT INITIAL EN CONSTELLATION DE BULLES SHADER GLSL (CARTE MENTALE VISUELLE) -->
 <header class="inc-part-header" style="margin-top: 0.65rem;">
   <div>
     <span class="inc-kicker"><i class="fas fa-circle-question"></i> I. A — Origines philosophiques · Constat initial</span>
     <h2>Les limites de la théorie classique de la conscience</h2>
   </div>
-  <p>Avant même toute métaphore océanique, trois phénomènes quotidiens ou cliniques prouvent que l'esprit déborde la conscience.</p>
+  <p>Trois phénomènes irréductibles brisent l'illusion d'un esprit entièrement transparent à lui-même.</p>
 </header>
 
 <div class="inc-wrap">
-  <div class="inc-triptych">
-    <article class="inc-trip-col">
-      <div class="inc-trip-num"><i class="fas fa-moon"></i> Phénomène 01</div>
-      <h3>Le rêve nocturne</h3>
-      <p>Des scénarios cohérents ou étranges s'imposent durant la nuit sans aucune décision volontaire du sujet éveillé.</p>
-    </article>
-    <article class="inc-trip-col">
-      <div class="inc-trip-num"><i class="fas fa-bolt"></i> Phénomène 02</div>
-      <h3>Les délires des fous</h3>
-      <p>Une logique implacable mais étrangère au moi conscient gouverne les représentations et les discours.</p>
-    </article>
-    <article class="inc-trip-col">
-      <div class="inc-trip-num"><i class="fas fa-repeat"></i> Phénomène 03</div>
-      <h3>Les névroses</h3>
-      <p>Des symptômes et rituels compulsifs résistent à la raison alors même que leur cause profonde demeure cachée.</p>
-    </article>
+  <div class="inc-constat-wrap" id="inc-constat-gl">
+    <div class="inc-constat-stage">
+      <div id="inc-constat-canvas-mount"></div>
+    </div>
+
+    <div class="inc-constat-captions">
+      <article class="inc-trip-col" data-orb="0">
+        <div class="inc-trip-num"><i class="fas fa-moon"></i> Phénomène 01</div>
+        <h3>Le rêve nocturne</h3>
+        <p>Des scénarios cohérents ou étranges s'imposent durant la nuit sans aucune décision volontaire du sujet éveillé.</p>
+      </article>
+      <article class="inc-trip-col" data-orb="1">
+        <div class="inc-trip-num"><i class="fas fa-bolt"></i> Phénomène 02</div>
+        <h3>Les délires des fous</h3>
+        <p>Une logique implacable mais étrangère au moi conscient gouverne les représentations et les discours.</p>
+      </article>
+      <article class="inc-trip-col" data-orb="2">
+        <div class="inc-trip-num"><i class="fas fa-repeat"></i> Phénomène 03</div>
+        <h3>Les névroses</h3>
+        <p>Des symptômes et rituels compulsifs résistent à la raison alors même que leur cause profonde demeure cachée.</p>
+      </article>
+    </div>
   </div>
 
   <div class="inc-lead-bar">
@@ -545,27 +641,23 @@
   </div>
 </div>
 
-<!-- TRANSITION SANS BORDURE VERS L'OCEAN ET LES PROFONDEURS -->
+<!-- SECTION 2 : TRANSITION PAR LES VAGUES 3D PURES (AUCUN DEGRADE RECTANGULAIRE) -->
 <div class="inc-ocean-band" data-nb-no-tg="1">
-  <div class="inc-ocean-fade-top">
-    <div class="inc-ocean-fade-top-inner">
-      <div>
-        <span class="inc-kicker" style="color:#7dd3fc;"><i class="fas fa-wind"></i> Métaphore du vent et des profondeurs</span>
-        <h2>La structure de notre esprit selon Leibniz &amp; Schopenhauer</h2>
-      </div>
-      <p>Faites défiler la plongée à gauche — ou lancez la visite vidéo — pour explorer l'océan de la surface aux abysses.</p>
+  <div class="inc-ocean-intro">
+    <div>
+      <span class="inc-kicker"><i class="fas fa-wind"></i> Métaphore du vent et des profondeurs</span>
+      <h2>La structure de notre esprit selon Leibniz &amp; Schopenhauer</h2>
     </div>
+    <p>Faites défiler la plongée à gauche — ou lancez la visite vidéo — pour descendre de la crête des vagues aux abysses.</p>
   </div>
 
   <section class="inc-scrolly" data-testid="scene-3d-schopenhauer" id="inc-ocean-scrolly">
     <div class="inc-scrolly-stage" id="nb3d-schop-wrap">
       <div id="nb3d-schop-mount"></div>
-      <div class="inc-scrolly-scrim"></div>
 
-      <div class="inc-ocean-hud">
-        <div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#7dd3fc;">Plongée interactive · 3D &amp; Shaders</div>
-        <div id="nb3d-schop-title" style="font-size:13.5px;font-weight:800;margin-top:2px;">1. La surface claire : Conscience (10–15 %)</div>
-        <div id="nb3d-schop-desc" style="font-size:11.5px;color:#cbd5e1;margin-top:3px;line-height:1.42;">Le bateau glisse sur une mince pellicule lumineuse, porté par le vent et les vagues venus du dessous.</div>
+      <div class="inc-ocean-depth-pill">
+        <div style="font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#7dd3fc;">Plongée 3D · Shaders</div>
+        <div id="nb3d-schop-title" style="font-size:13px;font-weight:800;">1. La surface claire : Conscience (10–15 %)</div>
       </div>
 
       <div class="inc-ocean-dock" id="nb3d-schop-dock">
@@ -610,17 +702,15 @@
       </article>
     </div>
   </section>
-
-  <div class="inc-ocean-fade-bottom"></div>
 </div>
 
-<!-- COUPE ANIMEE DE SYNTHESE : DESCARTES VS SCHOPENHAUER (REMPLACE L'ANCIEN SCHEMA SVG) -->
+<!-- SECTION 3 : COUPE DYNAMIQUE OUVERTE SUR LE PAPIER (SANS FOND SOMBRE NI CADRE) -->
 <div class="inc-split" id="nbx-descartes-schop" style="margin-top:1.75rem;">
-  <div class="inc-stage-box" style="background:radial-gradient(circle at 30% 15%, #0e2d4f 0%, #051221 82%);">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(4,12,24,0.65);">
+  <div class="inc-open-stage">
+    <div class="inc-open-head">
       <div>
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#38bdf8;">Coupe dynamique · Modèle Leibniz &amp; Schopenhauer</div>
-        <div style="font-size:14px;font-weight:800;color:#f8fafc;">Surface consciente (10–15 %) portée par les profondeurs (85–90 %)</div>
+        <div class="inc-open-kicker">Coupe dynamique · Modèle Leibniz &amp; Schopenhauer</div>
+        <div class="inc-open-title">Surface consciente (10–15 %) portée par les profondeurs (85–90 %)</div>
       </div>
     </div>
     <canvas id="ia-depth-cv" style="width:100%;height:300px;display:block;"></canvas>
@@ -639,6 +729,203 @@
 </div>
 
 <script type="module">
+// ============================================================================
+// 1. CONSTELLATION SHADER GLSL DES 3 CONSTATS (BULLES FRESNEL + FILAMENTS OR)
+// ============================================================================
+(async function () {
+  const wrap = document.getElementById("inc-constat-gl");
+  const mount = document.getElementById("inc-constat-canvas-mount");
+  if (!wrap || !mount || wrap.dataset.ready) return;
+  wrap.dataset.ready = "1";
+
+  const loadThree = async () => {
+    if (window.__NB_THREE__) return window.__NB_THREE__;
+    if (window.parent && window.parent !== window && window.parent.__NB_THREE__) return window.parent.__NB_THREE__;
+    const THREE = await import("https://esm.sh/three@0.170.0");
+    return { THREE };
+  };
+
+  let THREE;
+  try { ({ THREE } = await loadThree()); } catch (e) { return; }
+
+  const isSoftwareGl = (() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+  })();
+
+  const w = Math.max(300, mount.clientWidth || 960), h = Math.max(190, mount.clientHeight || 310);
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, powerPreference: "high-performance", preserveDrawingBuffer: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h);
+  mount.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 40);
+  camera.position.set(0, 0.1, 8.6);
+
+  function makeOrbMaterial(cInner, cOuter, mode) {
+    return new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uTime: { value: 0 },
+        uInner: { value: new THREE.Color(cInner) },
+        uOuter: { value: new THREE.Color(cOuter) },
+        uMode: { value: mode },
+        uHover: { value: 0 }
+      },
+      vertexShader: `
+        uniform float uTime;
+        uniform float uMode;
+        uniform float uHover;
+        varying vec3 vNormal;
+        varying vec3 vViewDir;
+        varying vec3 vLocal;
+        void main() {
+          vec3 pos = position;
+          float n = sin(pos.x * 3.4 + uTime * 1.4 + uMode) * cos(pos.y * 3.2 - uTime * 1.1) * sin(pos.z * 3.0 + uTime);
+          pos += normal * n * (0.045 + uHover * 0.035);
+          vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+          vNormal = normalize(normalMatrix * normal);
+          vViewDir = normalize(-mv.xyz);
+          vLocal = pos;
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uInner;
+        uniform vec3 uOuter;
+        uniform float uMode;
+        uniform float uHover;
+        varying vec3 vNormal;
+        varying vec3 vViewDir;
+        varying vec3 vLocal;
+        void main() {
+          vec3 N = normalize(vNormal);
+          vec3 V = normalize(vViewDir);
+          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.35);
+          float swirl = 0.5 + 0.5 * sin(vLocal.x * 4.5 + vLocal.y * 3.8 - uTime * (1.5 + uMode * 0.35) + sin(vLocal.z * 4.0 + uTime));
+          float rings = 0.5 + 0.5 * sin(length(vLocal.xy) * 10.0 - uTime * 2.4 + uMode * 2.1);
+          float pattern = mix(swirl, rings, uMode * 0.32);
+          vec3 col = mix(uInner, uOuter, clamp(fresnel * 0.78 + pattern * 0.42, 0.0, 1.0));
+          col += vec3(1.0, 0.92, 0.76) * pow(max(dot(N, normalize(vec3(0.45, 0.8, 0.55))), 0.0), 18.0) * 0.65;
+          float alpha = clamp(0.32 + fresnel * 0.62 + pattern * 0.14 + uHover * 0.1, 0.25, 0.94);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+  }
+
+  const orbConfigs = [
+    { pos: [-3.35, -0.16, 0], inner: 0x312e81, outer: 0xd4a359, mode: 0.0 },
+    { pos: [0.0, 0.34, 0.18], inner: 0x6d28d9, outer: 0xf59e0b, mode: 1.0 },
+    { pos: [3.35, -0.16, 0], inner: 0x0f766e, outer: 0xf43f5e, mode: 2.0 }
+  ];
+
+  const orbs = orbConfigs.map((cfg) => {
+    const grp = new THREE.Group();
+    const mat = makeOrbMaterial(cfg.inner, cfg.outer, cfg.mode);
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.04, isSoftwareGl ? 28 : 48, isSoftwareGl ? 22 : 36), mat);
+    grp.add(sphere);
+
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(1.28, 0.013, 8, 56),
+      new THREE.MeshBasicMaterial({ color: 0xd4a359, transparent: true, opacity: 0.35 })
+    );
+    ring.rotation.x = Math.PI * 0.36 + cfg.mode * 0.35;
+    ring.rotation.y = cfg.mode * 0.55;
+    grp.add(ring);
+
+    grp.position.set(...cfg.pos);
+    scene.add(grp);
+    return { grp, mat, ring, baseY: cfg.pos[1], hover: 0 };
+  });
+
+  // Filaments dorés reliant les 3 bulles comme une carte mentale vivante
+  const filMat = new THREE.MeshBasicMaterial({ color: 0xc59b52, transparent: true, opacity: 0.52 });
+  const filPairs = [[0, 1], [1, 2], [0, 2]];
+  filPairs.forEach(([a, b], idx) => {
+    const p0 = new THREE.Vector3(...orbConfigs[a].pos);
+    const p1 = new THREE.Vector3(...orbConfigs[b].pos);
+    const mid = p0.clone().lerp(p1, 0.5).add(new THREE.Vector3(0, idx === 2 ? -0.78 : -0.32, -0.15));
+    const curve = new THREE.CatmullRomCurve3([p0, mid, p1]);
+    scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.013, 6, false), filMat));
+  });
+
+  const cols = Array.from(wrap.querySelectorAll(".inc-trip-col"));
+  let hoveredIdx = -1;
+  cols.forEach((c, idx) => {
+    c.addEventListener("mouseenter", () => { hoveredIdx = idx; cols.forEach((x, j) => x.classList.toggle("active", j === idx)); });
+    c.addEventListener("mouseleave", () => { hoveredIdx = -1; cols.forEach((x) => x.classList.remove("active")); });
+  });
+
+  new ResizeObserver(() => {
+    const nw = mount.clientWidth, nh = mount.clientHeight;
+    if (nw > 40 && nh > 40) {
+      camera.aspect = nw / nh;
+      const spread = nw < 720 ? 0.72 : 1.0;
+      orbs.forEach((o, i) => { o.grp.position.x = orbConfigs[i].pos[0] * spread; });
+      camera.position.z = nw < 720 ? 10.6 : 8.6;
+      camera.updateProjectionMatrix();
+      renderer.setSize(nw, nh);
+    }
+  }).observe(mount);
+
+  let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now();
+  new IntersectionObserver((es) => {
+    vis = es[0].isIntersecting;
+    if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
+  }, { threshold: 0.02 }).observe(wrap);
+
+  function afterDraw(cb) {
+    const gl = renderer.getContext();
+    const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+    gl.flush();
+    if (!sync) { frameId = window.setTimeout(cb, 75); return; }
+    const poll = () => {
+      if (disposed) { gl.deleteSync(sync); return; }
+      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+      else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 75); }
+    };
+    frameId = window.setTimeout(poll, 5);
+  }
+
+  function tick() {
+    frameId = 0;
+    if (disposed || !vis) return;
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+    lastMs = now;
+    t += dt;
+
+    orbs.forEach((o, i) => {
+      const targetHover = hoveredIdx === i ? 1 : 0;
+      o.hover += (targetHover - o.hover) * 0.1;
+      o.mat.uniforms.uTime.value = t;
+      o.mat.uniforms.uHover.value = o.hover;
+      o.grp.position.y = o.baseY + Math.sin(t * 1.15 + i * 2.1) * 0.11;
+      o.ring.rotation.z = t * (0.28 + i * 0.08);
+      o.grp.scale.setScalar(1 + o.hover * 0.08);
+    });
+
+    renderer.render(scene, camera);
+    if (isSoftwareGl) afterDraw(tick);
+    else frameId = requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// ============================================================================
+// 2. OCEAN 3D SANS BANDE DEGRADE : LES VAGUES FORMENT LA TRANSITION + SCROLL FLUIDE
+// ============================================================================
 (async function () {
   const scrolly = document.getElementById("inc-ocean-scrolly");
   const wrap = document.getElementById("nb3d-schop-wrap");
@@ -659,7 +946,7 @@
 
   let lib;
   try { lib = await loadThree(); } catch (e) {
-    mount.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:#e2e8f0;padding:1.5rem;">Scène 3D indisponible hors ligne.</div>';
+    mount.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:var(--nb-text);padding:1.5rem;">Scène 3D indisponible hors ligne.</div>';
     return;
   }
   const { THREE, OrbitControls, RoomEnvironment } = lib;
@@ -677,51 +964,50 @@
 
   const w = Math.max(320, mount.clientWidth || 1200);
   const h = Math.max(360, mount.clientHeight || 640);
-  const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: "high-performance", preserveDrawingBuffer: true });
+  // Renderer ALPHA : au-dessus de la crête des vagues, le papier --nb-bg reste 100 % pur sans bande grise !
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, powerPreference: "high-performance", preserveDrawingBuffer: true });
+  renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.1;
   renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h);
   renderer.shadowMap.enabled = !isSoftwareGl;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   mount.appendChild(renderer.domElement);
+  renderer.domElement.style.touchAction = "pan-y";
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   pmrem.dispose();
 
-  const surfaceSkyColor = new THREE.Color(0x06182c);
-  const deepAbyssColor = new THREE.Color(0x041322);
-  const currentBgColor = surfaceSkyColor.clone();
-  scene.background = currentBgColor;
-  const fog = new THREE.FogExp2(0x06182c, 0.022);
-  scene.fog = fog;
-
-  const camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 140);
-  camera.position.set(4.7, 2.35, 5.8);
+  const deepFogColor = new THREE.Color(0x051a30);
+  const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 140);
+  camera.position.set(4.5, 1.38, 6.8);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = !isSoftwareGl;
-  controls.dampingFactor = 0.055;
+  controls.dampingFactor = 0.06;
   controls.enableZoom = false;
-  controls.minDistance = 4;
-  controls.maxDistance = 24;
-  controls.target.set(1.1, 0.35, 0);
+  controls.enablePan = false;
+  controls.minPolarAngle = Math.PI * 0.18;
+  controls.maxPolarAngle = Math.PI * 0.72;
+  controls.target.set(0.85, -0.35, -0.3);
   controls.update();
+  // Préserver le scroll tactile vertical sur toute la scène 3D
+  renderer.domElement.style.touchAction = "pan-y";
 
-  const hemi = new THREE.HemisphereLight(0x93c5fd, 0x041322, 1.05);
+  const hemi = new THREE.HemisphereLight(0xbbe6ff, 0x041322, 1.15);
   scene.add(hemi);
-  const sunKey = new THREE.DirectionalLight(0xfff7ed, 2.2);
-  sunKey.position.set(10, 18, 8);
+  const sunKey = new THREE.DirectionalLight(0xfff7ed, 2.3);
+  sunKey.position.set(10, 16, 8);
   sunKey.castShadow = !isSoftwareGl;
-  sunKey.shadow.bias = -0.0005;
   scene.add(sunKey);
-  const abyssPoint = new THREE.PointLight(0x22d3ee, 2.8, 24);
+  const abyssPoint = new THREE.PointLight(0x22d3ee, 3.0, 26);
   abyssPoint.position.set(2.2, -5.2, 1.0);
   scene.add(abyssPoint);
-  const impulsePoint = new THREE.PointLight(0xa78bfa, 2.2, 18);
+  const impulsePoint = new THREE.PointLight(0xa78bfa, 2.4, 20);
   impulsePoint.position.set(0.8, -7.2, -1.5);
   scene.add(impulsePoint);
 
@@ -734,10 +1020,6 @@
     for (let y = 0; y < 256; y += 16) {
       ctx.fillStyle = y % 32 === 0 ? "rgba(60,30,10,0.28)" : "rgba(255,215,170,0.08)";
       ctx.fillRect(0, y, 256, 2);
-      for (let i = 0; i < 16; i++) {
-        ctx.fillStyle = "rgba(40,20,5,0.12)";
-        ctx.fillRect((i * 47 + y) % 256, y + 3, 28, 1);
-      }
     }
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -745,21 +1027,24 @@
     return tex;
   }
 
-  // Offset X vers la droite sur PC pour laisser une eau calme sous le texte de gauche
   const heroX = 2.25;
+  const CREST_Z = -2.35;
 
-  // 1. SURFACE D'EAU GLSL TRANSLUCIDE BLEUE + CAUSTIQUES + SILLAGE
   const waterUniforms = {
     uTime: { value: 0 },
     uWindBoost: { value: 1.0 },
     uBoatPos: { value: new THREE.Vector3(heroX, 0, 0) },
-    uFogColor: { value: currentBgColor },
+    uFogColor: { value: deepFogColor },
     uFogDensity: { value: 0.022 },
   };
 
-  const waterSeg = isSoftwareGl ? 48 : 96;
-  const waterGeo = new THREE.PlaneGeometry(58, 58, waterSeg, waterSeg);
+  // 1. SURFACE DES VAGUES 3D (z de CREST_Z à +5.4) : la crête arrière découpe librement le ciel transparent !
+  const waterSegX = isSoftwareGl ? 64 : 120;
+  const waterSegZ = isSoftwareGl ? 28 : 48;
+  const waterGeo = new THREE.PlaneGeometry(36, 7.8, waterSegX, waterSegZ);
   waterGeo.rotateX(-Math.PI / 2);
+  waterGeo.translate(0, 0, 1.55); // z va de -2.35 (crête) à +5.45 (devant)
+
   const waterMat = new THREE.ShaderMaterial({
     uniforms: waterUniforms,
     transparent: true,
@@ -771,11 +1056,12 @@
       varying vec3 vWorldPos;
       varying vec3 vNormal;
       varying float vWaveH;
+      varying float vCrestDist;
 
       float waveHeight(vec2 p, float t) {
-        float w1 = sin(p.x * 0.55 + t * 1.45 + p.y * 0.18) * 0.22;
-        float w2 = cos(p.y * 0.72 - t * 1.15 + p.x * 0.28) * 0.16;
-        float w3 = sin((p.x + p.y) * 1.25 + t * 2.3) * 0.07;
+        float w1 = sin(p.x * 0.55 + t * 1.45 + p.y * 0.18) * 0.28;
+        float w2 = cos(p.y * 0.72 - t * 1.15 + p.x * 0.28) * 0.18;
+        float w3 = sin((p.x + p.y) * 1.25 + t * 2.3) * 0.08;
         return (w1 + w2 + w3) * uWindBoost;
       }
 
@@ -783,7 +1069,7 @@
         vec3 pos = position;
         float h = waveHeight(pos.xz, uTime);
         pos.y += h;
-        float eps = 0.18;
+        float eps = 0.16;
         float hx = waveHeight(pos.xz + vec2(eps, 0.0), uTime);
         float hz = waveHeight(pos.xz + vec2(0.0, eps), uTime);
         vec3 n = normalize(vec3(h - hx, eps, h - hz));
@@ -791,25 +1077,24 @@
         vec4 wp = modelMatrix * vec4(pos, 1.0);
         vWorldPos = wp.xyz;
         vWaveH = h;
+        vCrestDist = wp.z - (${CREST_Z.toFixed(2)});
         gl_Position = projectionMatrix * viewMatrix * wp;
       }
     `,
     fragmentShader: `
       uniform float uTime;
       uniform vec3 uBoatPos;
-      uniform vec3 uFogColor;
-      uniform float uFogDensity;
       varying vec3 vWorldPos;
       varying vec3 vNormal;
       varying float vWaveH;
+      varying float vCrestDist;
 
       float causticPattern(vec2 uv, float t) {
-        vec2 p = uv * 0.42;
+        vec2 p = uv * 0.44;
         float c1 = sin(p.x * 2.1 + t * 1.1 + sin(p.y * 1.7 - t * 0.8));
         float c2 = cos(p.y * 2.4 - t * 0.95 + cos(p.x * 1.9 + t * 1.2));
-        float c3 = sin((p.x - p.y) * 1.85 + t * 1.45);
-        float ridge = 1.0 - abs(c1 + c2 * 0.7 + c3 * 0.45) * 0.42;
-        return pow(clamp(ridge, 0.0, 1.0), 5.0);
+        float ridge = 1.0 - abs(c1 + c2 * 0.75) * 0.46;
+        return pow(clamp(ridge, 0.0, 1.0), 4.6);
       }
 
       void main() {
@@ -817,37 +1102,37 @@
         vec3 N = normalize(vNormal);
         if (!gl_FrontFacing) N = -N;
 
-        float fresnel = pow(1.0 - max(dot(V, N), 0.0), 3.0);
-        vec3 deepCol = vec3(0.04, 0.17, 0.32);
-        vec3 midCol  = vec3(0.09, 0.36, 0.58);
-        vec3 skyCol  = vec3(0.32, 0.68, 0.90);
+        float fresnel = pow(1.0 - max(dot(V, N), 0.0), 2.8);
+        vec3 deepCol = vec3(0.03, 0.16, 0.30);
+        vec3 midCol  = vec3(0.08, 0.40, 0.62);
+        vec3 crestCol = vec3(0.22, 0.68, 0.85);
 
         float caus = causticPattern(vWorldPos.xz, uTime);
-        float caus2 = causticPattern(vWorldPos.xz * 1.35 + vec2(4.2, -3.1), -uTime * 0.85);
-        float cMix = clamp(caus * 0.65 + caus2 * 0.45, 0.0, 1.0);
+        vec3 base = mix(deepCol, midCol, smoothstep(-0.28, 0.32, vWaveH));
+        base = mix(base, crestCol, fresnel * 0.46);
+        base += vec3(0.26, 0.74, 0.92) * caus * 0.42;
 
-        vec3 base = mix(deepCol, midCol, smoothstep(-0.22, 0.28, vWaveH));
-        base += vec3(0.20, 0.66, 0.88) * cMix * 0.44;
-        base = mix(base, skyCol, fresnel * 0.54);
+        // Ecume nacrée dynamique sur la ligne de crête arrière + sommets des vagues
+        float ridgeFoam = smoothstep(0.68, 0.0, vCrestDist) * (0.65 + 0.35 * sin(vWorldPos.x * 3.8 + uTime * 2.5));
+        float peakFoam = smoothstep(0.24, 0.48, vWaveH) * 0.65;
+
+        // Sillage autour du bateau
+        float dBoat = length(vWorldPos.xz - uBoatPos.xz);
+        float wakeMask = smoothstep(2.4, 0.6, dBoat) * smoothstep(0.32, 0.58, dBoat);
+        float wakeWave = sin(dBoat * 14.0 - uTime * 4.5) * 0.5 + 0.5;
+        float wakeFoam = wakeMask * smoothstep(0.45, 0.88, wakeWave) * 0.8;
+
+        float foam = clamp(ridgeFoam * 0.85 + peakFoam + wakeFoam, 0.0, 1.0);
+        base = mix(base, vec3(0.95, 0.98, 1.0), foam);
 
         vec3 L = normalize(vec3(0.55, 0.82, 0.35));
         vec3 H = normalize(L + V);
-        float spec = pow(max(dot(N, H), 0.0), 72.0);
-        base += vec3(0.88, 0.96, 1.0) * spec * 0.72;
+        float spec = pow(max(dot(N, H), 0.0), 68.0);
+        base += vec3(0.90, 0.97, 1.0) * spec * 0.65;
 
-        float dBoat = length(vWorldPos.xz - uBoatPos.xz);
-        float wakeMask = smoothstep(2.4, 0.65, dBoat) * smoothstep(0.35, 0.62, dBoat);
-        float wakeWave = sin(dBoat * 14.0 - uTime * 4.5) * 0.5 + 0.5;
-        float foam = wakeMask * smoothstep(0.42, 0.85, wakeWave) * 0.85;
-        base = mix(base, vec3(0.92, 0.97, 1.0), foam);
-
-        float dist = length(cameraPosition - vWorldPos);
-        float fogFactor = 1.0 - exp(-pow(dist * uFogDensity, 2.0));
-        vec3 finalCol = mix(base, uFogColor, clamp(fogFactor, 0.0, 1.0));
-
-        float alpha = mix(0.40, 0.72, fresnel) + foam * 0.36;
-        if (!gl_FrontFacing) alpha = mix(0.36, 0.66, fresnel);
-        gl_FragColor = vec4(finalCol, clamp(alpha, 0.34, 0.92));
+        float alpha = mix(0.58, 0.86, fresnel) + foam * 0.32;
+        if (!gl_FrontFacing) alpha = mix(0.42, 0.72, fresnel);
+        gl_FragColor = vec4(base, clamp(alpha, 0.42, 0.96));
       }
     `,
   });
@@ -855,105 +1140,123 @@
   waterMesh.renderOrder = 3;
   scene.add(waterMesh);
 
-  // 2. FOND MARIN SABLONNEUX AVEC CAUSTIQUES PROJETEES
-  const sbSeg = isSoftwareGl ? 40 : 72;
-  const seabedGeo = new THREE.PlaneGeometry(58, 58, sbSeg, sbSeg);
-  seabedGeo.rotateX(-Math.PI / 2);
-  const sbPos = seabedGeo.attributes.position;
-  for (let i = 0; i < sbPos.count; i++) {
-    const x = sbPos.getX(i);
-    const z = sbPos.getZ(i);
-    const dune = Math.sin(x * 0.38) * Math.cos(z * 0.32) * 0.45 + Math.sin(x * 1.1 + z * 0.8) * 0.14;
-    sbPos.setY(i, -8.8 + dune);
-  }
-  seabedGeo.computeVertexNormals();
+  // 2. RIDEAU VOLUMETRIQUE SOUS-MARIN (z = CREST_Z) : sommet exactement calé sur la vague, ZÉRO pixel au-dessus !
+  const curtainSegX = isSoftwareGl ? 72 : 136;
+  const curtainGeo = new THREE.PlaneGeometry(36, 11.4, curtainSegX, 24);
+  curtainGeo.translate(0, -5.7, CREST_Z); // y va de 0 (haut) à -11.4 (bas)
 
-  const seabedMat = new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uFogColor: { value: currentBgColor },
-      uFogDensity: { value: 0.030 },
-    },
+  const curtainMat = new THREE.ShaderMaterial({
+    uniforms: waterUniforms,
+    transparent: true,
+    depthWrite: true,
     vertexShader: `
+      uniform float uTime;
+      uniform float uWindBoost;
+      varying vec2 vUv;
       varying vec3 vWorldPos;
+
+      float waveHeight(vec2 p, float t) {
+        float w1 = sin(p.x * 0.55 + t * 1.45 + p.y * 0.18) * 0.28;
+        float w2 = cos(p.y * 0.72 - t * 1.15 + p.x * 0.28) * 0.18;
+        float w3 = sin((p.x + p.y) * 1.25 + t * 2.3) * 0.08;
+        return (w1 + w2 + w3) * uWindBoost;
+      }
+
       void main() {
-        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vec3 pos = position;
+        // Seule la lisière haute suit exactement la vague de CREST_Z ; plus on descend, plus elle se lisse
+        float topFactor = smoothstep(0.0, 1.0, uv.y);
+        float h = waveHeight(vec2(pos.x, ${CREST_Z.toFixed(2)}), uTime);
+        pos.y += h * pow(topFactor, 1.25);
+        vUv = uv;
+        vec4 wp = modelMatrix * vec4(pos, 1.0);
         vWorldPos = wp.xyz;
         gl_Position = projectionMatrix * viewMatrix * wp;
       }
     `,
     fragmentShader: `
       uniform float uTime;
-      uniform vec3 uFogColor;
-      uniform float uFogDensity;
+      varying vec2 vUv;
       varying vec3 vWorldPos;
 
+      void main() {
+        // Profondeur verticale de la surface (1.0) jusqu'aux abysses (0.0)
+        float depthFrac = 1.0 - vUv.y;
+        vec3 shallowCol = vec3(0.06, 0.30, 0.48);
+        vec3 midCol     = vec3(0.03, 0.14, 0.26);
+        vec3 abyssCol   = vec3(0.015, 0.065, 0.14);
+
+        vec3 col = mix(shallowCol, midCol, smoothstep(0.0, 0.38, depthFrac));
+        col = mix(col, abyssCol, smoothstep(0.35, 0.92, depthFrac));
+
+        // Rayons de lumière doux filtrant sous les vagues
+        float shafts = sin(vWorldPos.x * 0.9 + uTime * 0.65) * 0.5 + 0.5;
+        float shaftMask = pow(shafts, 3.0) * smoothstep(0.65, 0.02, depthFrac);
+        col += vec3(0.16, 0.54, 0.72) * shaftMask * 0.28;
+
+        // Légère houle lumineuse au tout sommet de la crête pour souligner le découpage sur le papier
+        float topRim = smoothstep(0.955, 1.0, vUv.y);
+        col = mix(col, vec3(0.88, 0.96, 1.0), topRim * 0.65);
+
+        // Sortie douce en bas de la scène abyssale
+        float bottomFade = smoothstep(0.0, 0.09, vUv.y);
+        gl_FragColor = vec4(col, bottomFade * 0.97);
+      }
+    `,
+  });
+  const curtainMesh = new THREE.Mesh(curtainGeo, curtainMat);
+  curtainMesh.renderOrder = 1;
+  scene.add(curtainMesh);
+
+  // 3. FOND MARIN SABLONNEUX AVEC CAUSTIQUES PROJETEES
+  const sbSeg = isSoftwareGl ? 38 : 68;
+  const seabedGeo = new THREE.PlaneGeometry(36, 11, sbSeg, sbSeg);
+  seabedGeo.rotateX(-Math.PI / 2);
+  seabedGeo.translate(0, 0, 1.8);
+  const sbPos = seabedGeo.attributes.position;
+  for (let i = 0; i < sbPos.count; i++) {
+    const x = sbPos.getX(i), z = sbPos.getZ(i);
+    sbPos.setY(i, -8.8 + Math.sin(x * 0.38) * Math.cos(z * 0.32) * 0.42 + Math.sin(x * 1.1 + z * 0.8) * 0.14);
+  }
+  seabedGeo.computeVertexNormals();
+
+  const seabedMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uFogColor: { value: deepFogColor } },
+    transparent: true,
+    vertexShader: `varying vec3 vWorldPos; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vWorldPos = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uFogColor;
+      varying vec3 vWorldPos;
       float caustic(vec2 uv, float t) {
         vec2 p = uv * 0.55;
         float a = sin(p.x * 2.2 + t * 1.15 + cos(p.y * 1.9 - t * 0.9));
         float b = cos(p.y * 2.5 - t * 1.05 + sin(p.x * 1.6 + t * 1.3));
-        float v = 1.0 - abs(a + b) * 0.48;
-        return pow(clamp(v, 0.0, 1.0), 4.5);
+        return pow(clamp(1.0 - abs(a + b) * 0.48, 0.0, 1.0), 4.5);
       }
-
       void main() {
-        vec3 sand = vec3(0.10, 0.23, 0.28);
-        vec3 lightSand = vec3(0.18, 0.40, 0.45);
-        float ripple = 0.5 + 0.5 * sin(vWorldPos.x * 2.5 + vWorldPos.z * 1.2);
-        vec3 col = mix(sand, lightSand, ripple * 0.45);
-
-        float c = caustic(vWorldPos.xz, uTime) * 0.7 + caustic(vWorldPos.xz * 1.4 + 2.7, -uTime * 0.8) * 0.4;
-        float centerFade = smoothstep(22.0, 3.0, length(vWorldPos.xz - vec2(${heroX.toFixed(1)}, 0.0)));
-        col += vec3(0.24, 0.72, 0.82) * c * 0.50 * centerFade;
-
-        float anchorShadow = smoothstep(1.8, 0.3, length(vWorldPos.xz - vec2(${heroX.toFixed(1)}, 0.1)));
-        col *= 1.0 - anchorShadow * 0.42;
-
-        float dist = length(cameraPosition - vWorldPos);
-        float fogFactor = 1.0 - exp(-pow(dist * uFogDensity, 2.0));
-        gl_FragColor = vec4(mix(col, uFogColor, clamp(fogFactor, 0.0, 1.0)), 1.0);
+        vec3 col = mix(vec3(0.08, 0.21, 0.27), vec3(0.16, 0.38, 0.44), 0.5 + 0.5 * sin(vWorldPos.x * 2.4 + vWorldPos.z * 1.2));
+        float c = caustic(vWorldPos.xz, uTime);
+        float centerFade = smoothstep(16.0, 2.5, length(vWorldPos.xz - vec2(${heroX.toFixed(1)}, 0.0)));
+        col += vec3(0.24, 0.72, 0.82) * c * 0.46 * centerFade;
+        float alpha = smoothstep(18.0, 10.0, abs(vWorldPos.x)) * smoothstep(7.2, 4.5, vWorldPos.z);
+        gl_FragColor = vec4(mix(col, uFogColor, 0.25), alpha);
       }
     `,
   });
   scene.add(new THREE.Mesh(seabedGeo, seabedMat));
 
-  // 3. RAYONS DE LUMIERE VOLUMETRIQUES
-  const rayMat = new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 } },
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `
-      uniform float uTime;
-      varying vec2 vUv;
-      void main() {
-        float vFade = smoothstep(0.0, 0.35, vUv.y) * smoothstep(1.0, 0.15, vUv.y);
-        float edge = sin(vUv.x * 3.14159);
-        float shimmer = 0.7 + 0.3 * sin(uTime * 0.9 + vUv.x * 6.0);
-        gl_FragColor = vec4(0.28, 0.78, 0.95, vFade * edge * 0.11 * shimmer);
-      }
-    `,
-  });
-  for (let i = 0; i < 6; i++) {
-    const ray = new THREE.Mesh(new THREE.ConeGeometry(1.6 + (i % 2) * 0.6, 10.5, 16, 1, true), rayMat);
-    ray.position.set(heroX - 3.2 + i * 1.45, -4.4, -2.5 + (i % 3) * 1.8);
-    ray.rotation.z = -0.18;
-    scene.add(ray);
-  }
-
-  // 4. BATEAU STYLISÉ MULTI-PARTIES
+  // 4. BATEAU DETAILLE MULTI-PARTIES (qui chevauche librement la crête devant le papier)
   const boat = new THREE.Group();
   const woodTex = makeWoodTexture();
-  const hullOuterMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.42, metalness: 0.08 });
-  const hullKeelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.18 });
-  const trimMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.25 });
-  const cabinMat = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.38, metalness: 0.12 });
-  const roofMat = new THREE.MeshStandardMaterial({ color: 0x9333ea, roughness: 0.5, metalness: 0.08 });
-  const deckMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.78, metalness: 0.04 });
+  const hullOuterMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.38, metalness: 0.08 });
+  const hullKeelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.52, metalness: 0.22 });
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.32, metalness: 0.25 });
+  const cabinMat = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.36, metalness: 0.14 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: 0x9333ea, roughness: 0.48, metalness: 0.1 });
+  const deckMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.74, metalness: 0.04 });
   const steelMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.85 });
-  const windowMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.65, roughness: 0.15 });
+  const windowMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.7, roughness: 0.15 });
 
   const hullShape = new THREE.Shape();
   hullShape.moveTo(-0.85, 0);
@@ -965,57 +1268,39 @@
   const hullGeo = new THREE.ExtrudeGeometry(hullShape, { depth: 0.52, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 4 });
   hullGeo.rotateX(Math.PI / 2);
   const hullMesh = new THREE.Mesh(hullGeo, hullOuterMat);
-  hullMesh.position.y = 0.28;
-  hullMesh.scale.set(0.68, 1, 1.15);
+  hullMesh.position.y = 0.28; hullMesh.scale.set(0.68, 1, 1.15);
   boat.add(hullMesh);
 
   const keelBand = new THREE.Mesh(hullGeo, hullKeelMat);
-  keelBand.position.y = -0.02;
-  keelBand.scale.set(0.64, 0.45, 1.1);
+  keelBand.position.y = -0.02; keelBand.scale.set(0.64, 0.45, 1.1);
   boat.add(keelBand);
 
   const rimBand = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.045, 10, 28), trimMat);
-  rimBand.rotation.x = Math.PI / 2;
-  rimBand.scale.set(0.92, 1.55, 1);
-  rimBand.position.y = 0.34;
+  rimBand.rotation.x = Math.PI / 2; rimBand.scale.set(0.92, 1.55, 1); rimBand.position.y = 0.34;
   boat.add(rimBand);
 
   const deckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.54, 0.06, 20), deckMat);
-  deckMesh.scale.set(0.92, 1, 1.55);
-  deckMesh.position.y = 0.31;
+  deckMesh.scale.set(0.92, 1, 1.55); deckMesh.position.y = 0.31;
   boat.add(deckMesh);
 
   const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.48, 0.72), cabinMat);
-  cabin.position.set(0, 0.57, -0.1);
-  boat.add(cabin);
+  cabin.position.set(0, 0.57, -0.1); boat.add(cabin);
   const cabinRoof = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.08, 0.82), roofMat);
-  cabinRoof.position.set(0, 0.84, -0.1);
-  boat.add(cabinRoof);
+  cabinRoof.position.set(0, 0.84, -0.1); boat.add(cabinRoof);
   const frontWin = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.2, 0.06), windowMat);
-  frontWin.position.set(0, 0.62, 0.25);
-  boat.add(frontWin);
+  frontWin.position.set(0, 0.62, 0.25); boat.add(frontWin);
 
   const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.62, 14), steelMat);
-  funnel.position.set(0.15, 1.12, -0.22);
-  boat.add(funnel);
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.035, 1.15, 10), steelMat);
-  mast.position.set(-0.14, 1.38, -0.05);
-  boat.add(mast);
+  funnel.position.set(0.15, 1.12, -0.22); boat.add(funnel);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.035, 1.18, 10), steelMat);
+  mast.position.set(-0.14, 1.40, -0.05); boat.add(mast);
 
-  const ropeMat = new THREE.MeshBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.72 });
+  const ropeMat = new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.78 });
   for (let targetPt of [new THREE.Vector3(0, 0.42, 0.92), new THREE.Vector3(0.18, 0.86, -0.52), new THREE.Vector3(-0.36, 0.38, -0.35)]) {
-    const rCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.14, 1.9, -0.05), targetPt]);
+    const rCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.14, 1.94, -0.05), targetPt]);
     boat.add(new THREE.Mesh(new THREE.TubeGeometry(rCurve, 10, 0.011, 5, false), ropeMat));
   }
-  for (let side of [-1, 1]) {
-    for (let zOff of [-0.25, 0.25]) {
-      const buoy = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.03, 8, 16), hullKeelMat);
-      buoy.rotation.y = Math.PI / 2;
-      buoy.position.set(side * 0.57, 0.2, zOff);
-      boat.add(buoy);
-    }
-  }
-  boat.position.set(heroX, 0, 0);
+  boat.position.set(heroX, 0, -0.1);
   boat.rotation.y = -0.35;
   scene.add(boat);
 
@@ -1023,28 +1308,19 @@
   const anchorGroup = new THREE.Group();
   const ironMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.82 });
   const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 1.75, 12), ironMat);
-  shank.position.y = 0.88;
-  anchorGroup.add(shank);
+  shank.position.y = 0.88; anchorGroup.add(shank);
   const stock = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.15, 10), ironMat);
-  stock.rotation.z = Math.PI / 2;
-  stock.position.y = 1.45;
-  anchorGroup.add(stock);
+  stock.rotation.z = Math.PI / 2; stock.position.y = 1.45; anchorGroup.add(stock);
   const crown = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.095, 10, 24, Math.PI), ironMat);
-  crown.rotation.z = Math.PI;
-  crown.position.y = 0.68;
-  anchorGroup.add(crown);
+  crown.rotation.z = Math.PI; crown.position.y = 0.68; anchorGroup.add(crown);
   for (let s of [-1, 1]) {
     const fluke = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.42, 4), ironMat);
-    fluke.position.set(s * 0.65, 0.82, 0);
-    fluke.rotation.z = s * -0.45;
-    anchorGroup.add(fluke);
+    fluke.position.set(s * 0.65, 0.82, 0); fluke.rotation.z = s * -0.45; anchorGroup.add(fluke);
   }
   const topRing = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.045, 8, 18), ironMat);
-  topRing.position.y = 1.82;
-  anchorGroup.add(topRing);
-  anchorGroup.position.set(heroX + 0.1, -8.45, 0.15);
-  anchorGroup.rotation.z = 0.26;
-  anchorGroup.rotation.y = 0.45;
+  topRing.position.y = 1.82; anchorGroup.add(topRing);
+  anchorGroup.position.set(heroX + 0.1, -8.45, 0.1);
+  anchorGroup.rotation.z = 0.26; anchorGroup.rotation.y = 0.45;
   scene.add(anchorGroup);
 
   const LINKS = 24;
@@ -1052,8 +1328,8 @@
   chainMesh.frustumCulled = false;
   scene.add(chainMesh);
 
-  // 6. ALGUES EFFILEES & GALETS
-  const KELP_COUNT = 58;
+  // 6. ALGUES & GALETS
+  const KELP_COUNT = 52;
   const kelpGeo = new THREE.PlaneGeometry(0.36, 4.2, 2, 10);
   kelpGeo.translate(0, 2.1, 0);
   const kelpMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.62, metalness: 0.04, side: THREE.DoubleSide });
@@ -1076,14 +1352,11 @@
   const _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _c = new THREE.Color();
   for (let i = 0; i < KELP_COUNT; i++) {
     const side = i % 2 === 0 ? -1 : 1;
-    const x = heroX + side * (2.8 + ((i * 29) % 100) / 100 * 6.2);
-    const z = -6.5 + ((i * 53) % 100) / 100 * 13.0;
+    const x = heroX + side * (2.6 + ((i * 29) % 100) / 100 * 6.0);
+    const z = -1.6 + ((i * 53) % 100) / 100 * 5.2;
     const scY = 0.7 + ((i * 37) % 100) / 100 * 0.95;
-    _v.set(x, -8.9, z);
-    _e.set(0, ((i * 41) % 314) / 100, 0);
-    _q.setFromEuler(_e);
-    _s.set(0.75 + (i % 3) * 0.22, scY, 1);
-    _m.compose(_v, _q, _s);
+    _v.set(x, -8.9, z); _e.set(0, ((i * 41) % 314) / 100, 0); _q.setFromEuler(_e);
+    _s.set(0.75 + (i % 3) * 0.22, scY, 1); _m.compose(_v, _q, _s);
     kelpMesh.setMatrixAt(i, _m);
     _c.setHSL(0.37 + (i % 5) * 0.02, 0.52, 0.19 + (i % 4) * 0.045);
     kelpMesh.setColorAt(i, _c);
@@ -1092,56 +1365,24 @@
   if (kelpMesh.instanceColor) kelpMesh.instanceColor.needsUpdate = true;
   scene.add(kelpMesh);
 
-  const PEBBLE_COUNT = 26;
-  const pebbleMesh = new THREE.InstancedMesh(
-    new THREE.DodecahedronGeometry(0.14, 0),
-    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.82 }),
-    PEBBLE_COUNT
-  );
-  pebbleMesh.frustumCulled = false;
-  for (let i = 0; i < PEBBLE_COUNT; i++) {
-    const px = heroX - 4.8 + ((i * 61) % 100) / 100 * 11.0;
-    const pz = -4.2 + ((i * 73) % 100) / 100 * 8.4;
-    const py = -8.72 + Math.sin(px * 0.38) * Math.cos(pz * 0.32) * 0.45;
-    _v.set(px, py, pz);
-    _e.set(0, i * 0.6, 0);
-    _q.setFromEuler(_e);
-    _s.set(1.1 + (i % 3) * 0.35, 0.42, 0.95 + (i % 2) * 0.3);
-    _m.compose(_v, _q, _s);
-    pebbleMesh.setMatrixAt(i, _m);
-    _c.setHex(i % 6 === 0 ? 0xb45309 : 0x334155);
-    pebbleMesh.setColorAt(i, _c);
-  }
-  pebbleMesh.instanceMatrix.needsUpdate = true;
-  if (pebbleMesh.instanceColor) pebbleMesh.instanceColor.needsUpdate = true;
-  scene.add(pebbleMesh);
-
-  // 7. PARTICULES DE LEIBNIZ & POISSONS
-  const LEIB_COUNT = 110;
+  // 7. PARTICULES DE LEIBNIZ & ORBES DE SCHOPENHAUER
+  const LEIB_COUNT = 120;
   const leibMesh = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(0.055, 8, 8),
-    new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.72 }),
+    new THREE.SphereGeometry(0.052, 8, 8),
+    new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.78 }),
     LEIB_COUNT
   );
   leibMesh.frustumCulled = false;
   const leibData = [];
   for (let i = 0; i < LEIB_COUNT; i++) {
-    leibData.push({ r: 1.0 + ((i * 37) % 100) / 100 * 5.8, a: (i / LEIB_COUNT) * Math.PI * 8, y: -0.7 - ((i * 43) % 100) / 100 * 3.1, sp: 0.35 + ((i * 17) % 100) / 100 * 0.55 });
+    leibData.push({ r: 0.8 + ((i * 37) % 100) / 100 * 6.2, a: (i / LEIB_COUNT) * Math.PI * 8, y: -0.65 - ((i * 43) % 100) / 100 * 3.0, sp: 0.35 + ((i * 17) % 100) / 100 * 0.55 });
   }
   scene.add(leibMesh);
 
-  const FISH_COUNT = 20;
-  const fishGeo = new THREE.ConeGeometry(0.08, 0.32, 6);
-  fishGeo.rotateX(Math.PI / 2);
-  const fishMesh = new THREE.InstancedMesh(fishGeo, new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3, metalness: 0.5 }), FISH_COUNT);
-  fishMesh.frustumCulled = false;
-  scene.add(fishMesh);
-
-  // 8. ORBES MONTANTES DE SCHOPENHAUER (densité dosée autour de la chaîne)
   const ABYSS_COUNT = 26;
   const abyssOrbs = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(0.16, 12, 12),
-    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x6d28d9, emissiveIntensity: 0.65, roughness: 0.2 }),
+    new THREE.SphereGeometry(0.15, 12, 12),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x0ea5e9, emissiveIntensity: 0.75, roughness: 0.2 }),
     ABYSS_COUNT
   );
   abyssOrbs.frustumCulled = false;
@@ -1155,93 +1396,161 @@
   scene.add(abyssOrbs);
 
   const windGroup = new THREE.Group();
+  const windMat = new THREE.MeshBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.54 });
   for (let i = 0; i < 4; i++) {
-    const z = -1.8 + i * 1.1;
+    const z = -1.3 + i * 0.8;
     const curve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(-2.5, 1.35 + (i % 2) * 0.4, z),
       new THREE.Vector3(0.4, 1.85 + (i % 2) * 0.35, z + 0.35),
       new THREE.Vector3(3.4, 1.45 + (i % 2) * 0.4, z - 0.25),
       new THREE.Vector3(6.8, 1.85 + (i % 2) * 0.3, z + 0.15),
     ]);
-    windGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.025, 8, false), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.38 })));
+    windGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.022, 8, false), windMat));
   }
   scene.add(windGroup);
 
-  // 9. CHOREGRAPHIE 4 ETAPES DE L'EAU
+  // 8. CHOREGRAPHIE CONTINUE LIEE AU SCROLL (CORRECTION COMPLETE DU BUG DE SCROLL)
   const stepsCfg = [
     {
       title: "1. La surface claire : Conscience (10–15 %)",
-      desc: "Le navire flotte sur une fine pellicule lumineuse, animée par le vent et les vagues venues du dessous.",
-      cam: [4.7, 2.35, 5.8],
-      target: [1.1, 0.35, 0.0],
-      bg: 0x06182c,
+      cam: [4.5, 1.38, 6.8],
+      target: [0.85, -0.35, -0.3],
       wind: 1.0,
     },
     {
-      title: "2. Juste sous la surface : Petites perceptions (Leibniz)",
-      desc: "Sous la ligne d'eau tourbillonnent des perceptions trop fines et trop mêlées pour être isolées.",
-      cam: [4.2, -1.75, 6.2],
-      target: [1.2, -2.1, 0.0],
-      bg: 0x061d34,
-      wind: 1.0,
+      title: "2. Seuil : Petites perceptions (Leibniz)",
+      cam: [4.2, -2.55, 6.35],
+      target: [1.0, -2.65, -0.3],
+      wind: 1.05,
     },
     {
-      title: "3. Les profondeurs abyssales (Schopenhauer · 85–90 %)",
-      desc: "Pulsions, sentiments, pensées complexes et intuitions s'élèvent des abysses et propulsent l'esprit.",
-      cam: [4.6, -5.8, 6.7],
-      target: [1.3, -6.3, 0.0],
-      bg: 0x041322,
-      wind: 1.2,
+      title: "3. Profondeurs abyssales (Schopenhauer · 85–90 %)",
+      cam: [4.6, -5.9, 6.9],
+      target: [1.1, -6.25, -0.3],
+      wind: 1.25,
     },
     {
       title: "4. Renversement de Descartes : le lien abyssal",
-      desc: "Comme le bateau tenu par sa chaîne et son ancre, la conscience apparaît comme le résultat de nos mouvements inconscients.",
-      cam: [7.8, -2.0, 10.6],
-      target: [1.2, -3.4, 0.0],
-      bg: 0x05182d,
+      cam: [7.6, -2.2, 10.6],
+      target: [1.1, -3.5, -0.3],
       wind: 1.35,
     },
   ];
 
   let curStep = 0;
+  let scrollFrac = 0; // 0..3 continu en fonction du scroll réel
   let userOrbiting = false;
   let autoPlay = false;
   let autoTimer = 0;
-  let programmaticScrollUntil = 0;
 
   const targetCam = new THREE.Vector3(...stepsCfg[0].cam);
   const targetLook = new THREE.Vector3(...stepsCfg[0].target);
-  const targetBg = new THREE.Color(stepsCfg[0].bg);
 
   const beats = Array.from(document.querySelectorAll("#inc-ocean-rail .inc-beat"));
   const dockBtns = Array.from(document.querySelectorAll("#nb3d-schop-dock .nb3d-btn"));
   const playBtn = document.getElementById("nb3d-schop-play");
+  const titleEl = document.getElementById("nb3d-schop-title");
 
-  function setStep(idx, scrollBeat) {
-    curStep = Math.max(0, Math.min(stepsCfg.length - 1, idx));
-    const cfg = stepsCfg[curStep];
-    userOrbiting = false;
+  function updateStepUI(idx) {
+    if (curStep === idx && titleEl.textContent === stepsCfg[idx].title) return;
+    curStep = idx;
+    titleEl.textContent = stepsCfg[idx].title;
+    beats.forEach((b, i) => b.classList.toggle("is-active", i === idx));
+    dockBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+  }
+
+  function updateBeatWaterlineMask() {
+    if (window.innerWidth < 1024) {
+      beats.forEach((b) => { b.style.opacity = ""; b.style.pointerEvents = ""; });
+      return;
+    }
+    const stageRect = wrap.getBoundingClientRect();
+    const submergeFrac = Math.min(1, scrollFrac / 0.55);
+    // Tant que la caméra est en surface, on masque tout texte avant qu'il n'atteigne la crête des vagues (45 % du stage)
+    const safeTopY = stageRect.top + 36 + (1 - submergeFrac) * (stageRect.height * 0.41);
+    beats.forEach((b, idx) => {
+      const br = b.getBoundingClientRect();
+      let fade = 1;
+      if (br.top < safeTopY) {
+        fade = Math.max(0, 1 - (safeTopY - br.top) / 90);
+      }
+      const baseOp = idx === curStep ? 1 : 0.72;
+      b.style.opacity = fade < 0.04 ? "0" : String((fade * baseOp).toFixed(3));
+      b.style.pointerEvents = fade < 0.15 ? "none" : "auto";
+    });
+  }
+
+  function sampleKeyframes(f) {
+    const clamped = Math.max(0, Math.min(stepsCfg.length - 1, f));
+    const i0 = Math.floor(clamped);
+    const i1 = Math.min(stepsCfg.length - 1, i0 + 1);
+    const alpha = clamped - i0;
     const isMob = window.innerWidth < 1024;
-    targetCam.set(cfg.cam[0] - (isMob ? 1.1 : 0), cfg.cam[1], cfg.cam[2]);
-    targetLook.set(isMob ? heroX : cfg.target[0], cfg.target[1], cfg.target[2]);
-    targetBg.setHex(cfg.bg);
-    waterUniforms.uWindBoost.value = cfg.wind;
+    const c0 = stepsCfg[i0], c1 = stepsCfg[i1];
+    targetCam.set(
+      THREE.MathUtils.lerp(c0.cam[0], c1.cam[0], alpha) - (isMob ? 1.15 : 0),
+      THREE.MathUtils.lerp(c0.cam[1], c1.cam[1], alpha),
+      THREE.MathUtils.lerp(c0.cam[2], c1.cam[2], alpha)
+    );
+    targetLook.set(
+      isMob ? heroX : THREE.MathUtils.lerp(c0.target[0], c1.target[0], alpha),
+      THREE.MathUtils.lerp(c0.target[1], c1.target[1], alpha),
+      THREE.MathUtils.lerp(c0.target[2], c1.target[2], alpha)
+    );
+    waterUniforms.uWindBoost.value = THREE.MathUtils.lerp(c0.wind, c1.wind, alpha);
+  }
 
-    document.getElementById("nb3d-schop-title").textContent = cfg.title;
-    document.getElementById("nb3d-schop-desc").textContent = cfg.desc;
+  function computeScrollProgress() {
+    if (window.innerWidth < 1024) { updateBeatWaterlineMask(); return; }
+    if (!autoPlay) {
+      const vh = window.innerHeight || 800;
+      const focusY = vh * 0.58;
+      const centers = beats.map((b) => {
+        const r = b.getBoundingClientRect();
+        return r.top + r.height * 0.5;
+      });
+      if (centers.length >= 2) {
+        if (focusY <= centers[0]) {
+          scrollFrac = 0;
+        } else if (focusY >= centers[centers.length - 1]) {
+          scrollFrac = centers.length - 1;
+        } else {
+          for (let i = 0; i < centers.length - 1; i++) {
+            if (focusY >= centers[i] && focusY <= centers[i + 1]) {
+              const span = Math.max(1, centers[i + 1] - centers[i]);
+              scrollFrac = i + (focusY - centers[i]) / span;
+              break;
+            }
+          }
+        }
+        userOrbiting = false;
+        sampleKeyframes(scrollFrac);
+        updateStepUI(Math.round(scrollFrac));
+      }
+    }
+    updateBeatWaterlineMask();
+  }
 
-    beats.forEach((b, i) => b.classList.toggle("is-active", i === curStep));
-    dockBtns.forEach((b, i) => b.classList.toggle("active", i === curStep));
-
-    if (scrollBeat && beats[curStep]) {
-      programmaticScrollUntil = performance.now() + 950;
-      beats[curStep].scrollIntoView({ behavior: "smooth", block: "center" });
+  function jumpToStep(idx, shouldScroll) {
+    const clamped = Math.max(0, Math.min(stepsCfg.length - 1, idx));
+    scrollFrac = clamped;
+    userOrbiting = false;
+    sampleKeyframes(clamped);
+    updateStepUI(clamped);
+    updateBeatWaterlineMask();
+    if (shouldScroll && beats[clamped]) {
+      const r = beats[clamped].getBoundingClientRect();
+      const targetTop = window.scrollY + r.top + r.height * 0.5 - (window.innerHeight * 0.58);
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
     }
   }
 
+  window.addEventListener("scroll", computeScrollProgress, { passive: true });
+  window.addEventListener("resize", updateBeatWaterlineMask, { passive: true });
+  computeScrollProgress();
   controls.addEventListener("start", () => { userOrbiting = true; autoPlay = false; updatePlayUI(); });
-  dockBtns.forEach((b) => b.addEventListener("click", () => { autoPlay = false; updatePlayUI(); setStep(+b.dataset.step, window.innerWidth >= 1024); }));
-  beats.forEach((b) => b.addEventListener("click", () => { autoPlay = false; updatePlayUI(); setStep(+b.dataset.step, false); }));
+  dockBtns.forEach((b) => b.addEventListener("click", () => { autoPlay = false; updatePlayUI(); jumpToStep(+b.dataset.step, window.innerWidth >= 1024); }));
+  beats.forEach((b) => b.addEventListener("click", () => { autoPlay = false; updatePlayUI(); jumpToStep(+b.dataset.step, false); }));
 
   function updatePlayUI() {
     if (!playBtn) return;
@@ -1251,18 +1560,8 @@
   if (playBtn) {
     playBtn.addEventListener("click", () => {
       autoPlay = !autoPlay; autoTimer = 0; updatePlayUI();
-      if (autoPlay) setStep((curStep + 1) % stepsCfg.length, false);
+      if (autoPlay) jumpToStep((curStep + 1) % stepsCfg.length, false);
     });
-  }
-
-  if ("IntersectionObserver" in window) {
-    const beatIo = new IntersectionObserver((entries) => {
-      if (autoPlay || performance.now() < programmaticScrollUntil) return;
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.intersectionRatio > 0.45) setStep(+entry.target.dataset.step, false);
-      });
-    }, { threshold: [0.45, 0.7] });
-    beats.forEach((b) => beatIo.observe(b));
   }
 
   new ResizeObserver(() => {
@@ -1298,9 +1597,9 @@
 
   let lastMs = performance.now(), t = 0;
   function waveAt(x, z, time, windBoost) {
-    const w1 = Math.sin(x * 0.55 + time * 1.45 + z * 0.18) * 0.22;
-    const w2 = Math.cos(z * 0.72 - time * 1.15 + x * 0.28) * 0.16;
-    const w3 = Math.sin((x + z) * 1.25 + time * 2.3) * 0.07;
+    const w1 = Math.sin(x * 0.55 + time * 1.45 + z * 0.18) * 0.28;
+    const w2 = Math.cos(z * 0.72 - time * 1.15 + x * 0.28) * 0.18;
+    const w3 = Math.sin((x + z) * 1.25 + time * 2.3) * 0.08;
     return (w1 + w2 + w3) * windBoost;
   }
 
@@ -1314,26 +1613,22 @@
 
     if (autoPlay) {
       autoTimer += dt;
-      if (autoTimer > 5.0) { autoTimer = 0; setStep((curStep + 1) % stepsCfg.length, false); }
+      if (autoTimer > 4.6) { autoTimer = 0; jumpToStep((curStep + 1) % stepsCfg.length, false); }
     }
 
     if (!userOrbiting) {
-      const k = isSoftwareGl ? 0.44 : 1 - Math.exp(-3.6 * dt);
+      const k = isSoftwareGl ? 0.42 : 1 - Math.exp(-4.2 * dt);
       camera.position.lerp(targetCam, k);
       controls.target.lerp(targetLook, k);
-      currentBgColor.lerp(targetBg, k);
-      fog.color.copy(currentBgColor);
-      fog.density = camera.position.y < -0.2 ? 0.033 : 0.021;
     }
     controls.update();
 
     waterUniforms.uTime.value = t;
     seabedMat.uniforms.uTime.value = t;
-    rayMat.uniforms.uTime.value = t;
 
     const wb = waterUniforms.uWindBoost.value;
-    const bx = heroX + Math.sin(t * 0.35) * 0.32;
-    const bz = Math.cos(t * 0.28) * 0.22;
+    const bx = heroX + Math.sin(t * 0.35) * 0.28;
+    const bz = -0.1 + Math.cos(t * 0.28) * 0.18;
     const by = waveAt(bx, bz, t, wb);
     boat.position.set(bx, by - 0.03, bz);
     boat.rotation.z = (waveAt(bx - 0.4, bz, t, wb) - waveAt(bx + 0.4, bz, t, wb)) * 0.55;
@@ -1344,13 +1639,9 @@
       const frac = i / (LINKS - 1);
       const lx = THREE.MathUtils.lerp(bx, anchorGroup.position.x, frac) + Math.sin(frac * Math.PI) * 0.18;
       const ly = THREE.MathUtils.lerp(by - 0.1, -6.65, frac);
-      const lz = THREE.MathUtils.lerp(bz + 0.55, anchorGroup.position.z, frac);
-      _v.set(lx, ly, lz);
-      _e.set(0, (i % 2) * (Math.PI / 2), 0);
-      _q.setFromEuler(_e);
-      _s.set(1, 1, 1);
-      _m.compose(_v, _q, _s);
-      chainMesh.setMatrixAt(i, _m);
+      const lz = THREE.MathUtils.lerp(bz + 0.45, anchorGroup.position.z, frac);
+      _v.set(lx, ly, lz); _e.set(0, (i % 2) * (Math.PI / 2), 0); _q.setFromEuler(_e); _s.set(1, 1, 1);
+      _m.compose(_v, _q, _s); chainMesh.setMatrixAt(i, _m);
     }
     chainMesh.instanceMatrix.needsUpdate = true;
 
@@ -1359,26 +1650,17 @@
     for (let i = 0; i < LEIB_COUNT; i++) {
       const p = leibData[i];
       const ang = p.a + t * p.sp * 0.35;
-      _v.set(heroX + Math.cos(ang) * p.r, p.y + Math.sin(t * 1.6 + i) * 0.18, Math.sin(ang) * p.r * 0.72);
+      _v.set(heroX + Math.cos(ang) * p.r, p.y + Math.sin(t * 1.6 + i) * 0.18, -0.2 + Math.sin(ang) * Math.min(1.6, p.r * 0.42));
       _q.identity(); _s.set(1, 1, 1); _m.compose(_v, _q, _s);
       leibMesh.setMatrixAt(i, _m);
     }
     leibMesh.instanceMatrix.needsUpdate = true;
 
-    for (let i = 0; i < FISH_COUNT; i++) {
-      const fa = t * 0.55 + i * 0.28;
-      const fr = 1.9 + (i % 4) * 0.45;
-      _v.set(heroX - 0.6 + Math.cos(fa) * fr, -3.8 - (i % 5) * 0.45 + Math.sin(t * 2 + i) * 0.12, Math.sin(fa) * fr * 0.7);
-      _e.set(0, -fa, 0); _q.setFromEuler(_e); _s.set(1, 1, 1); _m.compose(_v, _q, _s);
-      fishMesh.setMatrixAt(i, _m);
-    }
-    fishMesh.instanceMatrix.needsUpdate = true;
-
     for (let i = 0; i < ABYSS_COUNT; i++) {
       const a = abyssData[i];
       const ang = a.a + t * a.sp * 0.4;
       const cy = -8.2 + ((a.y0 + t * a.sp * 0.9) % 7.2);
-      _v.set(heroX + Math.cos(ang) * a.r, cy, Math.sin(ang) * a.r * 0.8);
+      _v.set(heroX + Math.cos(ang) * a.r, cy, -0.2 + Math.sin(ang) * Math.min(1.8, a.r * 0.5));
       _q.identity(); _s.setScalar(a.sc); _m.compose(_v, _q, _s);
       abyssOrbs.setMatrixAt(i, _m);
     }
@@ -1392,7 +1674,9 @@
 </script>
 
 <script>
-// COUPE ANIMEE DE SYNTHESE (SURFACE 10-15 % vs PROFONDEURS 85-90 %, zéro flèche sur le texte)
+// ============================================================================
+// 3. COUPE DE SYNTHESE TRANSPARENTE SUR LE PAPIER (CLAIR / SOMBRE ADAPTATIF)
+// ============================================================================
 (function () {
   var box = document.getElementById("nbx-descartes-schop");
   var cv = document.getElementById("ia-depth-cv");
@@ -1414,6 +1698,7 @@
 
   (function loop(now) {
     if (vis) {
+      var th = window.__INC_THEME__ ? window.__INC_THEME__() : { dark: false, text: "#2c2620", muted: "#6b6257", cyan: "#0369a1", emerald: "#047857", violet: "#6d28d9" };
       var t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2);
       var w = Math.max(300, cv.clientWidth || 680), h = 300;
       if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
@@ -1421,74 +1706,82 @@
       g.setTransform(d, 0, 0, d, 0, 0);
       g.clearRect(0, 0, w, h);
 
-      var surfY = 76;
-      // Zone Profondeurs (85-90 %)
-      var bgGrad = g.createLinearGradient(0, surfY, 0, h);
-      bgGrad.addColorStop(0, "rgba(14, 116, 144, 0.34)");
-      bgGrad.addColorStop(0.35, "rgba(30, 58, 138, 0.38)");
-      bgGrad.addColorStop(1, "rgba(15, 23, 42, 0.92)");
-      g.fillStyle = bgGrad;
-      g.fillRect(0, surfY, w, h - surfY);
+      var surfY = 72;
+      var colW = w < 460 ? 96 : Math.min(230, w * 0.34);
 
-      // Courants ascendants à gauche uniquement (colonne fluide adaptée au mobile)
-      var colW = w < 460 ? 78 : Math.min(220, w * 0.34);
-      var gapX = (colW - 34) / 3;
+      // Colonne d'eau translucide flottante à gauche (zéro rectangle opaque sur toute la largeur)
+      g.save();
+      g.beginPath();
+      g.moveTo(10, surfY);
+      for (var wx = 10; wx <= colW; wx += 6) {
+        g.lineTo(wx, surfY + Math.sin(wx * 0.045 + t * 2.2) * 4.5);
+      }
+      g.lineTo(colW, h - 18);
+      g.quadraticCurveTo(colW * 0.5, h, 10, h - 18);
+      g.closePath();
+
+      var colGrad = g.createLinearGradient(0, surfY, 0, h);
+      colGrad.addColorStop(0, "rgba(14, 165, 233, 0.28)");
+      colGrad.addColorStop(0.35, "rgba(37, 99, 235, 0.24)");
+      colGrad.addColorStop(1, "rgba(109, 40, 217, 0.34)");
+      g.fillStyle = colGrad;
+      g.fill();
+      g.restore();
+
+      // Crête ondulante claire 10-15 %
+      g.beginPath();
+      for (var x2 = 10; x2 <= colW; x2 += 6) {
+        var wy2 = surfY + Math.sin(x2 * 0.045 + t * 2.2) * 4.5;
+        if (x2 === 10) g.moveTo(x2, wy2); else g.lineTo(x2, wy2);
+      }
+      g.strokeStyle = th.cyan; g.lineWidth = 2.6; g.stroke();
+
+      // Courants ascendants fluides dans la colonne d'eau
+      var gapX = (colW - 42) / 3;
       for (var c = 0; c < 4; c++) {
-        var bx = 18 + c * gapX;
+        var bx = 26 + c * gapX;
         g.beginPath();
-        for (var y = h - 18; y >= surfY + 6; y -= 6) {
-          var ox = bx + Math.sin(y * 0.045 - t * 2.2 + c * 1.4) * (w < 460 ? 6 : 12);
-          if (y === h - 18) g.moveTo(ox, y); else g.lineTo(ox, y);
+        for (var y = h - 22; y >= surfY + 8; y -= 6) {
+          var ox = bx + Math.sin(y * 0.045 - t * 2.2 + c * 1.4) * (w < 460 ? 5 : 9);
+          if (y === h - 22) g.moveTo(ox, y); else g.lineTo(ox, y);
         }
-        g.strokeStyle = c % 2 === 0 ? "rgba(56, 189, 248, 0.55)" : "rgba(167, 139, 250, 0.55)";
-        g.lineWidth = 2.2;
-        g.stroke();
-        var tipX = bx + Math.sin((surfY + 8) * 0.045 - t * 2.2 + c * 1.4) * (w < 460 ? 6 : 12);
-        g.fillStyle = c % 2 === 0 ? "#38bdf8" : "#a78bfa";
+        g.strokeStyle = c % 2 === 0 ? th.cyan : th.violet;
+        g.globalAlpha = 0.72; g.lineWidth = 2.1; g.stroke();
+        g.globalAlpha = 1;
+        var tipX = bx + Math.sin((surfY + 10) * 0.045 - t * 2.2 + c * 1.4) * (w < 460 ? 5 : 9);
+        g.fillStyle = c % 2 === 0 ? th.cyan : th.violet;
         g.beginPath();
-        g.moveTo(tipX, surfY + 2); g.lineTo(tipX - 5, surfY + 12); g.lineTo(tipX + 5, surfY + 12);
+        g.moveTo(tipX, surfY + 4); g.lineTo(tipX - 4.5, surfY + 13); g.lineTo(tipX + 4.5, surfY + 13);
         g.closePath(); g.fill();
       }
 
-      // Ligne d'eau ondulante (Surface 10-15 %)
-      g.beginPath();
-      for (var x = 0; x <= w; x += 8) {
-        var wy = surfY + Math.sin(x * 0.03 + t * 2.2) * 4.5;
-        if (x === 0) g.moveTo(x, wy); else g.lineTo(x, wy);
-      }
-      g.lineTo(w, 0); g.lineTo(0, 0); g.closePath();
-      g.fillStyle = "rgba(56, 189, 248, 0.16)";
-      g.fill();
+      // Repères horizontaux légers vers le texte (aucun cadre)
+      g.strokeStyle = th.hairline; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(colW + 8, 36); g.lineTo(colW + 24, 36); g.stroke();
+      g.beginPath(); g.moveTo(colW + 8, 122); g.lineTo(colW + 24, 122); g.stroke();
+      g.beginPath(); g.moveTo(colW + 8, 212); g.lineTo(colW + 24, 212); g.stroke();
 
-      g.beginPath();
-      for (var x2 = 0; x2 <= w; x2 += 8) {
-        var wy2 = surfY + Math.sin(x2 * 0.03 + t * 2.2) * 4.5;
-        if (x2 === 0) g.moveTo(x2, wy2); else g.lineTo(x2, wy2);
-      }
-      g.strokeStyle = "#38bdf8"; g.lineWidth = 2.5; g.stroke();
-
-      // Zone texte à droite (colW + 14 .. w - 16) : zéro flèche ne traverse et zéro rognage mobile
-      var tx = colW + 14, maxW = Math.max(120, w - tx - 16);
+      var tx = colW + 32, maxW = Math.max(120, w - tx - 14);
       g.textAlign = "left";
-      g.fillStyle = "#7dd3fc"; g.font = w < 460 ? "800 11px sans-serif" : "800 12px sans-serif";
-      g.fillText("SURFACE (10–15 %) · CONSCIENCE", tx, 28, maxW);
-      g.fillStyle = "#e2e8f0"; g.font = w < 460 ? "600 11px sans-serif" : "600 12px sans-serif";
+      g.fillStyle = th.cyan; g.font = "800 12px sans-serif";
+      g.fillText("SURFACE (10–15 %) · CONSCIENCE", tx, 38, maxW);
+      g.fillStyle = th.text; g.font = "600 12px sans-serif";
       wrapLines(g, "Fine pellicule lumineuse, résultat de nos mouvements inconscients (≠ Descartes).", maxW).slice(0, 2).forEach(function (l, idx) {
-        g.fillText(l, tx, 45 + idx * 14, maxW);
+        g.fillText(l, tx, 56 + idx * 16, maxW);
       });
 
-      g.fillStyle = "#34d399"; g.font = w < 460 ? "800 11px sans-serif" : "800 12px sans-serif";
-      g.fillText("SEUIL · LEIBNIZ (p. 193 §2)", tx, 114, maxW);
-      g.fillStyle = "#cbd5e1"; g.font = w < 460 ? "600 11px sans-serif" : "600 12px sans-serif";
-      wrapLines(g, "Petites perceptions trop fines et trop mêlées pour être isolées.", maxW).slice(0, 3).forEach(function (l, idx) {
-        g.fillText(l, tx, 132 + idx * 14, maxW);
+      g.fillStyle = th.emerald; g.font = "800 12px sans-serif";
+      g.fillText("SEUIL · LEIBNIZ (p. 193 §2)", tx, 124, maxW);
+      g.fillStyle = th.muted; g.font = "600 12px sans-serif";
+      wrapLines(g, "Petites perceptions trop fines et trop mêlées pour être isolées.", maxW).slice(0, 2).forEach(function (l, idx) {
+        g.fillText(l, tx, 142 + idx * 16, maxW);
       });
 
-      g.fillStyle = "#c4b5fd"; g.font = w < 460 ? "800 11px sans-serif" : "800 12px sans-serif";
-      g.fillText("PROFONDEURS (85–90 %) · SCHOPENHAUER", tx, 196, maxW);
-      g.fillStyle = "#cbd5e1"; g.font = w < 460 ? "600 11px sans-serif" : "600 12px sans-serif";
-      wrapLines(g, "Courants puissants : pensées complexes, pulsions, sentiments et intuitions hors de notre maîtrise.", maxW).slice(0, 4).forEach(function (l, idx) {
-        g.fillText(l, tx, 214 + idx * 15, maxW);
+      g.fillStyle = th.violet; g.font = "800 12px sans-serif";
+      g.fillText("PROFONDEURS (85–90 %) · SCHOPENHAUER", tx, 214, maxW);
+      g.fillStyle = th.muted; g.font = "600 12px sans-serif";
+      wrapLines(g, "Courants puissants : pensées complexes, pulsions, sentiments et intuitions hors de notre maîtrise.", maxW).slice(0, 3).forEach(function (l, idx) {
+        g.fillText(l, tx, 232 + idx * 16, maxW);
       });
     }
     requestAnimationFrame(loop);

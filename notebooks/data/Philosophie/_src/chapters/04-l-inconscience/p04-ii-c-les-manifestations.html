@@ -11,11 +11,11 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0 1.6rem;
-    margin: 0.9rem 0 2rem;
+    margin: 0.25rem 0 2rem;
     border-bottom: 1px solid var(--inc-divider);
   }
   .inc-spec-col {
-    padding: 1rem 0.2rem 1.25rem;
+    padding: 0.75rem 0.2rem 1.25rem;
     position: relative;
     border-top: 2px solid var(--spec-col, var(--inc-divider));
   }
@@ -23,7 +23,7 @@
     content: "";
     position: absolute;
     left: -0.8rem;
-    top: 0.95rem;
+    top: 0.85rem;
     bottom: 1.15rem;
     width: 1px;
     background: var(--inc-divider);
@@ -33,7 +33,7 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--spec-col, var(--nb-gold));
+    color: var(--spec-col, var(--nb-gold-ink, var(--nb-gold)));
     margin-bottom: 0.25rem;
   }
   .inc-spec-col h4 {
@@ -48,56 +48,34 @@
     line-height: 1.54;
     color: var(--nb-text-muted);
   }
-  .inc-spec-col p + p {
-    margin-top: 0.42rem;
-  }
-  .inc-spec-col strong {
-    color: var(--nb-text);
-  }
+  .inc-spec-col p + p { margin-top: 0.42rem; }
+  .inc-spec-col strong { color: var(--nb-text); }
+
   @media (max-width: 1023px) {
-    .inc-spectrum {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 1.2rem;
-    }
-    .inc-spec-col:nth-child(odd)::before {
-      display: none;
-    }
+    .inc-spectrum { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
+    .inc-spec-col:nth-child(odd)::before { display: none; }
   }
   @media (max-width: 639px) {
-    .inc-spectrum {
-      grid-template-columns: 1fr;
-    }
-    .inc-spec-col + .inc-spec-col::before {
-      display: none;
-    }
+    .inc-spectrum { grid-template-columns: 1fr; }
+    .inc-spec-col + .inc-spec-col::before { display: none; }
   }
-
-  #nbx-actes-manques .am-b, #nbx-reve-atelier .rv-b, #nbx-nevrose-lavage .nv-b {
-    cursor: pointer; padding: 5px 10px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.22); background: transparent;
-    color: #e2e8f0; font: inherit; font-size: 11.5px; font-weight: 700; white-space: nowrap;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-  #nbx-actes-manques .am-b.on { background: #f59e0b; border-color: #f59e0b; color: #1c1002; }
-  #nbx-reve-atelier .rv-b.on { background: #8b5cf6; border-color: #8b5cf6; color: #fff; }
-  #nbx-nevrose-lavage .nv-b.on { background: #e11d48; border-color: #e11d48; color: #fff; }
 </style>
 
-<!-- 1. ACTES MANQUES : COLLISION ANIMEE + EXPLICATION OUVERTE -->
+<!-- 1. ACTES MANQUES : COLLISION CINETIQUE TRANSPARENTE SUR LE PAPIER -->
 <div class="inc-split" id="nbx-actes-manques">
-  <div class="inc-stage-box" style="background:radial-gradient(circle at 25% 25%, #231910 0%, #0b101b 82%);">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(10,12,18,0.68);">
+  <div class="inc-open-stage">
+    <div class="inc-open-head">
       <div>
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#fbbf24;">1) Actes manqués · Collision de deux intentions</div>
-        <div id="am-stage-lbl" style="font-size:14px;font-weight:800;color:#f8fafc;">Lapsus du professeur : « Versuchungen »</div>
+        <div class="inc-open-kicker">1) Actes manqués · Collision de deux trajectoires</div>
+        <div class="inc-open-title" id="am-stage-lbl">Lapsus du professeur : « Versuchungen »</div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;" id="am-btns">
-        <button type="button" class="am-b on" data-i="0">Lapsus (Versuchungen)</button>
-        <button type="button" class="am-b" data-i="1">Oubli d'un RDV</button>
-        <button type="button" class="am-b" data-i="2">Maladresse / Perte</button>
+      <div class="inc-clean-tabs" id="am-btns">
+        <button type="button" class="inc-clean-tab am-b on" data-i="0">Lapsus (Versuchungen)</button>
+        <button type="button" class="inc-clean-tab am-b" data-i="1">Oubli d'un RDV</button>
+        <button type="button" class="inc-clean-tab am-b" data-i="2">Maladresse / Perte</button>
       </div>
     </div>
-    <canvas id="am-cv" style="width:100%;height:310px;display:block;"></canvas>
+    <canvas id="am-cv" style="width:100%;height:300px;display:block;"></canvas>
   </div>
 
   <div class="inc-side-notes">
@@ -110,7 +88,7 @@
   </div>
 </div>
 
-<!-- 2. ATELIER DU REVE : TEXTE OUVERT A GAUCHE, THEATRE NOCTURNE A DROITE -->
+<!-- 2. LE REVE : PRISME ONIRIQUE TRANSPARENT SUR LE PAPIER -->
 <div class="inc-split rev" id="nbx-reve-atelier">
   <div class="inc-side-notes">
     <div class="inc-note highlight">
@@ -129,29 +107,34 @@
     </div>
   </div>
 
-  <div class="inc-stage-box" style="background:radial-gradient(circle at 75% 20%, #1e1640 0%, #090d1b 82%);">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(8,10,20,0.72);">
+  <div class="inc-open-stage">
+    <div class="inc-open-head">
       <div>
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#c4b5fd;">Théâtre nocturne · Le travail du rêve</div>
-        <div id="rv-stage-lbl" style="font-size:14px;font-weight:800;color:#f8fafc;">Désir latent brut (bloqué par la censure)</div>
+        <div class="inc-open-kicker">Prisme onirique · Le travail du rêve</div>
+        <div class="inc-open-title" id="rv-stage-lbl">Désir latent brut (bloqué par la censure)</div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;">
-        <button type="button" class="rv-b on" data-s="0">État brut</button>
-        <button type="button" class="rv-b" data-s="1">1. Déplacement</button>
-        <button type="button" class="rv-b" data-s="2">2. Condensation</button>
-        <button type="button" class="rv-b" data-s="3">3. Symbolisation</button>
+      <div class="inc-clean-tabs">
+        <button type="button" class="inc-clean-tab rv-b on" data-s="0">État brut</button>
+        <button type="button" class="inc-clean-tab rv-b" data-s="1">1. Déplacement</button>
+        <button type="button" class="inc-clean-tab rv-b" data-s="2">2. Condensation</button>
+        <button type="button" class="inc-clean-tab rv-b" data-s="3">3. Symbolisation</button>
       </div>
     </div>
-    <canvas id="rv-cv" style="width:100%;height:360px;display:block;"></canvas>
+    <canvas id="rv-cv" style="width:100%;height:345px;display:block;"></canvas>
   </div>
 </div>
 
-<!-- 3. CONTINUUM CLINIQUE OUVERT (SANS BOITES) + SPIRALE ANIMEE DE LA NEVROSE DE LAVAGE -->
+<!-- 3. CONTINUUM CLINIQUE EN BULLES SHADER + SPIRALE DU LAVAGE COMPULSIF (SANS BOITES) -->
 <div class="inc-wrap" style="margin-top:2.2rem;">
-  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;margin-bottom:0.25rem;">
     <h3 style="margin:0;font-size:1.25rem;font-weight:800;"><i class="fas fa-notes-medical c-rose" style="margin-right:0.45rem;"></i> 3) Psychoses, pathologies intermédiaires et névroses</h3>
     <span style="font-size:0.84rem;color:var(--nb-text-muted);font-style:italic;">La cure freudienne traite les névroses (conscientes de leur excès), non les psychoses.</span>
   </div>
+
+  <div id="p04-spec-gl-wrap" style="width:100%;height:185px;position:relative;margin-top:0.35rem;">
+    <div id="p04-spec-gl-mount" style="position:absolute;inset:0;"></div>
+  </div>
+
   <div class="inc-spectrum">
     <div class="inc-spec-col" style="--spec-col:#e11d48;">
       <div class="inc-spec-tag">Hors champ analytique</div>
@@ -181,21 +164,21 @@
 </div>
 
 <div class="inc-split" id="nbx-nevrose-lavage">
-  <div class="inc-stage-box" style="background:radial-gradient(circle at 30% 30%, #2a121c 0%, #0d1018 84%);">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(10,10,16,0.72);">
+  <div class="inc-open-stage">
+    <div class="inc-open-head">
       <div>
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#fb7185;">Cas clinique du cours · Escalade obsessionnelle</div>
-        <div id="nv-stage-lbl" style="font-size:14px;font-weight:800;color:#f8fafc;">Origine : traumatisme refoulé</div>
+        <div class="inc-open-kicker">Cas clinique du cours · Escalade obsessionnelle</div>
+        <div class="inc-open-title" id="nv-stage-lbl">Origine : traumatisme refoulé</div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px;" id="nv-steps">
-        <button type="button" class="nv-b on" data-k="0">0. Origine</button>
-        <button type="button" class="nv-b" data-k="1">1. Mains</button>
-        <button type="button" class="nv-b" data-k="2">2. Chaussures</button>
-        <button type="button" class="nv-b" data-k="3">3. Déshabillage</button>
-        <button type="button" class="nv-b" data-k="4">4. Eau de Javel</button>
+      <div class="inc-clean-tabs" id="nv-steps">
+        <button type="button" class="inc-clean-tab nv-b on" data-k="0">0. Origine</button>
+        <button type="button" class="inc-clean-tab nv-b" data-k="1">1. Mains</button>
+        <button type="button" class="inc-clean-tab nv-b" data-k="2">2. Chaussures</button>
+        <button type="button" class="inc-clean-tab nv-b" data-k="3">3. Déshabillage</button>
+        <button type="button" class="inc-clean-tab nv-b" data-k="4">4. Eau de Javel</button>
       </div>
     </div>
-    <canvas id="nv-cv" style="width:100%;height:350px;display:block;"></canvas>
+    <canvas id="nv-cv" style="width:100%;height:345px;display:block;"></canvas>
   </div>
 
   <div class="inc-side-notes">
@@ -209,12 +192,143 @@
         <span style="color:var(--nb-text);">Envahissement du symptôme</span>
         <span id="nv-pct" style="color:#e11d48;">20 %</span>
       </div>
-      <div style="height:8px;border-radius:999px;background:rgba(127,127,127,0.18);overflow:hidden;">
+      <div style="height:6px;border-radius:999px;background:rgba(127,127,127,0.18);overflow:hidden;">
         <div id="nv-bar" style="height:100%;width:20%;background:#8b5cf6;transition:width .3s ease,background-color .3s ease;"></div>
       </div>
     </div>
   </div>
 </div>
+
+<script type="module">
+// ============================================================================
+// 4 ORBES SHADER DU CONTINUUM CLINIQUE FLOTTANTS SUR LA PAGE
+// ============================================================================
+(async function () {
+  const wrap = document.getElementById("p04-spec-gl-wrap");
+  const mount = document.getElementById("p04-spec-gl-mount");
+  if (!wrap || !mount || wrap.dataset.ready) return;
+  wrap.dataset.ready = "1";
+
+  const loadThree = async () => {
+    if (window.__NB_THREE__) return window.__NB_THREE__;
+    if (window.parent && window.parent !== window && window.parent.__NB_THREE__) return window.parent.__NB_THREE__;
+    const THREE = await import("https://esm.sh/three@0.170.0");
+    return { THREE };
+  };
+  let THREE;
+  try { ({ THREE } = await loadThree()); } catch (e) { return; }
+
+  const isSoftwareGl = (() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+  })();
+
+  const w = Math.max(300, mount.clientWidth || 960), h = Math.max(150, mount.clientHeight || 185);
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, preserveDrawingBuffer: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h);
+  mount.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, w / h, 0.1, 40);
+  camera.position.set(0, 0, 6.4);
+
+  const specs = [
+    { x: -4.45, c1: 0x881337, c2: 0xf43f5e, mode: 0.0 },
+    { x: -1.48, c1: 0x78350f, c2: 0xf59e0b, mode: 1.0 },
+    { x: 1.48, c1: 0x4c1d95, c2: 0xa78bfa, mode: 2.0 },
+    { x: 4.45, c1: 0x065f46, c2: 0x34d399, mode: 3.0 },
+  ];
+  const meshes = specs.map((sp) => {
+    const mat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: { uTime: { value: 0 }, uC1: { value: new THREE.Color(sp.c1) }, uC2: { value: new THREE.Color(sp.c2) }, uMode: { value: sp.mode } },
+      vertexShader: `
+        uniform float uTime; uniform float uMode;
+        varying vec3 vN; varying vec3 vV; varying vec3 vP;
+        void main() {
+          float amp = uMode == 0.0 ? 0.09 : uMode == 2.0 ? 0.065 : 0.025;
+          vec3 p = position + normal * sin(position.x * 5.0 + uTime * 2.2 + uMode) * cos(position.y * 5.0 - uTime * 1.7) * amp;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vP = p;
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime; uniform vec3 uC1; uniform vec3 uC2; uniform float uMode;
+        varying vec3 vN; varying vec3 vV; varying vec3 vP;
+        void main() {
+          float fr = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.1);
+          float w = 0.5 + 0.5 * sin(vP.y * 8.0 - uTime * 2.6 + uMode * 2.0);
+          vec3 col = mix(uC1, uC2, clamp(fr * 0.8 + w * 0.35, 0.0, 1.0));
+          gl_FragColor = vec4(col, clamp(0.28 + fr * 0.65, 0.24, 0.94));
+        }
+      `
+    });
+    const grp = new THREE.Group();
+    const geo = sp.mode === 1.0 ? new THREE.OctahedronGeometry(0.76, 1) : new THREE.SphereGeometry(0.76, 28, 22);
+    grp.add(new THREE.Mesh(geo, mat));
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.98, 0.018, 8, 44, sp.mode === 0.0 ? Math.PI * 1.35 : Math.PI * 2),
+      new THREE.MeshBasicMaterial({ color: sp.c2, transparent: true, opacity: 0.58 })
+    );
+    ring.rotation.x = Math.PI * 0.38;
+    grp.add(ring);
+    grp.position.set(sp.x, 0, 0);
+    scene.add(grp);
+    return { grp, mat, ring };
+  });
+
+  new ResizeObserver(() => {
+    const nw = mount.clientWidth, nh = mount.clientHeight;
+    if (nw > 40 && nh > 20) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); }
+  }).observe(mount);
+
+  let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now();
+  new IntersectionObserver((es) => {
+    vis = es[0].isIntersecting;
+    if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
+  }, { threshold: 0.02 }).observe(wrap);
+
+  function afterDraw(cb) {
+    const gl = renderer.getContext();
+    const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+    gl.flush();
+    if (!sync) { frameId = window.setTimeout(cb, 75); return; }
+    const poll = () => {
+      if (disposed) { gl.deleteSync(sync); return; }
+      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+      else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 75); }
+    };
+    frameId = window.setTimeout(poll, 5);
+  }
+
+  function tick() {
+    frameId = 0;
+    if (disposed || !vis) return;
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+    lastMs = now; t += dt;
+    meshes.forEach((m, i) => {
+      m.mat.uniforms.uTime.value = t;
+      m.grp.position.y = Math.sin(t * 1.4 + i * 1.6) * 0.08;
+      m.ring.rotation.z = t * (i % 2 === 0 ? 0.55 : -0.45);
+    });
+    renderer.render(scene, camera);
+    if (isSoftwareGl) afterDraw(tick);
+    else frameId = requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
 
 <script>
 (function () {
@@ -222,8 +336,11 @@
     g.textAlign = align || "left";
     g.fillText(text, x, y, Math.max(24, maxW));
   }
+  function th() {
+    return window.__INC_THEME__ ? window.__INC_THEME__() : { dark: false, text: "#2c2620", muted: "#6b6257", cyan: "#0369a1", amber: "#b45309", rose: "#be123c", violet: "#6d28d9", emerald: "#047857", gold: "#8c6422", hairline: "rgba(44,38,32,0.16)" };
+  }
 
-  // 1) ACTES MANQUES ANIMES
+  // 1) ACTES MANQUES CINETIQUES TRANSPARENTS
   var am = document.getElementById("nbx-actes-manques");
   if (am && !am.dataset.on) {
     am.dataset.on = "1";
@@ -277,98 +394,86 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { amVis = es[0].isIntersecting; }).observe(am);
     (function loopAm(now) {
       if (amVis) {
-        var t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, amCv.clientWidth || 640), h = 310;
+        var T = th(), t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, amCv.clientWidth || 640), h = 300;
         if (amCv.width !== Math.round(w*d) || amCv.height !== Math.round(h*d)) { amCv.width = Math.round(w*d); amCv.height = Math.round(h*d); }
         var g = amCv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
         var cur = amData[amIdx], prog = (t * 0.34) % 1;
 
-        var leftW = Math.min(205, Math.max(130, w * 0.31));
+        var leftW = Math.min(210, Math.max(125, w * 0.31));
         var rightX = Math.max(leftW + 76, w * 0.62);
         var midX = (leftW + 20 + rightX) * 0.5;
         var midY = h * 0.5;
 
-        // Grille neurale très subtile
-        g.strokeStyle = "rgba(148,163,184,0.06)";
-        g.lineWidth = 1;
-        for (var gx = 32; gx < w; gx += 48) {
-          g.beginPath(); g.moveTo(gx, 12); g.lineTo(gx, h - 12); g.stroke();
-        }
-
-        // Faisceaux lumineux convergents
+        // Deux trajectoires lumineuses ouvertes (aucun rectangle autour des textes)
         g.lineCap = "round";
-        g.strokeStyle = "rgba(56,189,248,0.35)"; g.lineWidth = 7;
-        g.beginPath(); g.moveTo(18 + leftW, 66); g.bezierCurveTo(midX - 24, 66, midX - 22, midY - 8, midX, midY); g.stroke();
-        g.strokeStyle = "#38bdf8"; g.lineWidth = 2.5; g.stroke();
+        g.strokeStyle = T.cyan; g.globalAlpha = 0.25; g.lineWidth = 7;
+        g.beginPath(); g.moveTo(16 + leftW, 66); g.bezierCurveTo(midX - 24, 66, midX - 22, midY - 8, midX, midY); g.stroke();
+        g.globalAlpha = 0.92; g.lineWidth = 2.4; g.stroke();
 
-        g.strokeStyle = "rgba(245,158,11,0.35)"; g.lineWidth = 7;
-        g.beginPath(); g.moveTo(18 + leftW, h - 66); g.bezierCurveTo(midX - 24, h - 66, midX - 22, midY + 8, midX, midY); g.stroke();
-        g.strokeStyle = "#f59e0b"; g.lineWidth = 2.5; g.stroke();
+        g.strokeStyle = T.amber; g.globalAlpha = 0.25; g.lineWidth = 7;
+        g.beginPath(); g.moveTo(16 + leftW, h - 66); g.bezierCurveTo(midX - 24, h - 66, midX - 22, midY + 8, midX, midY); g.stroke();
+        g.globalAlpha = 0.92; g.lineWidth = 2.4; g.stroke();
 
-        // Faisceau résultant
-        var outGrad = g.createLinearGradient(midX, midY, rightX, midY);
-        outGrad.addColorStop(0, "#fb7185");
-        outGrad.addColorStop(1, "#f43f5e");
-        g.strokeStyle = outGrad; g.lineWidth = 4;
-        g.beginPath(); g.moveTo(midX, midY); g.lineTo(rightX, midY); g.stroke();
+        // Faisceau résultant vers la droite
+        g.strokeStyle = T.rose; g.globalAlpha = 0.9; g.lineWidth = 3.5;
+        g.beginPath(); g.moveTo(midX, midY); g.lineTo(rightX - 10, midY); g.stroke();
+        g.globalAlpha = 1;
 
-        // Capsules source gauche (avec marge sûre et fitText)
-        g.fillStyle = "rgba(12, 22, 42, 0.92)"; g.strokeStyle = "rgba(56,189,248,0.65)"; g.lineWidth = 1.4;
-        g.beginPath(); g.roundRect(18, 36, leftW, 54, 12); g.fill(); g.stroke();
-        g.fillStyle = "#7dd3fc"; g.font = "800 9.5px sans-serif";
-        fitText(g, "INTENTION CONSCIENTE", 30, 56, leftW - 22, "left");
-        g.fillStyle = "#f8fafc"; g.font = "700 12px sans-serif";
-        fitText(g, cur.topWord, 30, 76, leftW - 22, "left");
+        // Filets fins à gauche pour les 2 intentions (sans boîtes fermées)
+        g.fillStyle = T.cyan; g.fillRect(10, 42, 3, 42);
+        g.font = "800 10px sans-serif";
+        fitText(g, "INTENTION CONSCIENTE", 22, 56, leftW - 14, "left");
+        g.fillStyle = T.text; g.font = "700 13px sans-serif";
+        fitText(g, cur.topWord, 22, 77, leftW - 14, "left");
 
-        g.fillStyle = "rgba(28, 18, 10, 0.92)"; g.strokeStyle = "rgba(245,158,11,0.7)";
-        g.beginPath(); g.roundRect(18, h - 90, leftW, 54, 12); g.fill(); g.stroke();
-        g.fillStyle = "#fbbf24"; g.font = "800 9.5px sans-serif";
-        fitText(g, "DÉSIR REFOULÉ (ICS)", 30, h - 70, leftW - 22, "left");
-        g.fillStyle = "#f8fafc"; g.font = "700 12px sans-serif";
-        fitText(g, cur.botWord, 30, h - 50, leftW - 22, "left");
+        g.fillStyle = T.amber; g.fillRect(10, h - 88, 3, 42);
+        g.font = "800 10px sans-serif";
+        fitText(g, "DÉSIR REFOULÉ (ICS)", 22, h - 74, leftW - 14, "left");
+        g.fillStyle = T.text; g.font = "700 13px sans-serif";
+        fitText(g, cur.botWord, 22, h - 53, leftW - 14, "left");
 
-        // Impulsions animées le long des courbes
+        // Particules d'impulsion le long des courbes
         var easeP = Math.min(1, prog * 1.45);
-        var sx = 18 + leftW, ix = sx + easeP * (midX - sx);
+        var sx = 16 + leftW, ix = sx + easeP * (midX - sx);
         var iyTop = 66 + (midY - 66) * Math.pow(easeP, 1.25);
         var iyBot = (h - 66) + (midY - (h - 66)) * Math.pow(easeP, 1.25);
+        g.beginPath(); g.arc(ix, iyTop, 5.5, 0, Math.PI * 2); g.fillStyle = T.cyan; g.fill();
+        g.beginPath(); g.arc(ix, iyBot, 7, 0, Math.PI * 2); g.fillStyle = T.amber; g.fill();
 
-        g.beginPath(); g.arc(ix, iyTop, 6, 0, Math.PI * 2); g.fillStyle = "#38bdf8"; g.fill();
-        g.beginPath(); g.arc(ix, iyBot, 7.5, 0, Math.PI * 2); g.fillStyle = "#f59e0b"; g.fill();
-
-        // Point focal + Onde de collision
-        g.beginPath(); g.arc(midX, midY, 7 + Math.sin(t * 5) * 1.5, 0, Math.PI * 2);
-        g.fillStyle = "#fb7185"; g.fill();
-        if (prog > 0.65) {
-          var rad = (prog - 0.65) * 135;
+        // Point focal + double onde de choc shader
+        g.beginPath(); g.arc(midX, midY, 6.5 + Math.sin(t * 5) * 1.4, 0, Math.PI * 2);
+        g.fillStyle = T.rose; g.fill();
+        if (prog > 0.62) {
+          var rad = (prog - 0.62) * 145;
           g.beginPath(); g.arc(midX, midY, rad, 0, Math.PI * 2);
-          g.strokeStyle = "rgba(251, 113, 133, " + Math.max(0, 1 - (prog - 0.65) * 2.9) + ")";
-          g.lineWidth = 2.5; g.stroke();
+          g.strokeStyle = T.rose; g.globalAlpha = Math.max(0, 1 - (prog - 0.62) * 2.6);
+          g.lineWidth = 2.4; g.stroke(); g.globalAlpha = 1;
         }
 
-        // Résultat à droite (avec clamping)
-        var rw = Math.max(105, w - rightX - 18);
-        var rcx = rightX + rw * 0.5;
-        g.fillStyle = "rgba(32, 14, 26, 0.94)"; g.strokeStyle = "#fb7185"; g.lineWidth = 1.8;
-        g.beginPath(); g.roundRect(rightX, midY - 40, rw, 80, 14); g.fill(); g.stroke();
-        g.fillStyle = "#fda4af"; g.font = "800 9.5px sans-serif";
-        fitText(g, "ACTE MANQUÉ = DÉSIR RÉUSSI", rcx, midY - 14, rw - 18, "center");
-        g.fillStyle = "#ffffff"; g.font = "800 12.5px sans-serif";
-        fitText(g, cur.outWord, rcx, midY + 13, rw - 18, "center");
+        // Typographie finale libre à droite (soulignement discret au lieu d'une boîte)
+        var rw = Math.max(115, w - rightX - 10);
+        g.fillStyle = T.rose; g.font = "800 10px sans-serif";
+        fitText(g, "ACTE MANQUÉ = DÉSIR RÉUSSI", rightX, midY - 14, rw, "left");
+        g.fillStyle = T.text; g.font = "800 13.5px sans-serif";
+        fitText(g, cur.outWord, rightX, midY + 11, rw, "left");
+        g.strokeStyle = T.rose; g.globalAlpha = 0.45; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(rightX, midY + 21); g.lineTo(rightX + rw * 0.85, midY + 21); g.stroke();
+        g.globalAlpha = 1;
       }
       requestAnimationFrame(loopAm);
     })(performance.now());
   }
 
-  // 2) ATELIER DU REVE
+  // 2) PRISME ONIRIQUE TRANSPARENT DU REVE
   var rv = document.getElementById("nbx-reve-atelier");
   if (rv && !rv.dataset.on) {
     rv.dataset.on = "1";
     var st = 0, rvCv = rv.querySelector("#rv-cv"), rvVis = true;
     var rvInfo = [
-      { lbl: "Désir latent brut (bloqué par la censure)", col: "#ef4444", pass: false, txt: "Sous sa forme brute, le désir inconscient choque la censure nocturne : il provoquerait un réveil d'angoisse." },
-      { lbl: "1. Déplacement : l'accent glisse vers un détail", col: "#f59e0b", pass: true, txt: "Le désir se déporte vers un détail anodin ou un autre personnage pour tromper la censure." },
-      { lbl: "2. Condensation : fusion en une image composite", col: "#38bdf8", pass: true, txt: "Plusieurs désirs et souvenirs fusionnent en un unique personnage ou objet chimérique." },
-      { lbl: "3. Symbolisation : mise en images poétiques", col: "#a78bfa", pass: true, txt: "Le désir s'habille de symboles (mythes, contes, métaphores) : le contenu manifeste protège le sommeil !" }
+      { lbl: "Désir latent brut (bloqué par la censure)", colKey: "rose", pass: false, txt: "Sous sa forme brute, le désir inconscient choque la censure nocturne : il provoquerait un réveil d'angoisse." },
+      { lbl: "1. Déplacement : l'accent glisse vers un détail", colKey: "amber", pass: true, txt: "Le désir se déporte vers un détail anodin ou un autre personnage pour tromper la censure." },
+      { lbl: "2. Condensation : fusion en une image composite", colKey: "cyan", pass: true, txt: "Plusieurs désirs et souvenirs fusionnent en un unique personnage ou objet chimérique." },
+      { lbl: "3. Symbolisation : mise en images poétiques", colKey: "violet", pass: true, txt: "Le désir s'habille de symboles (mythes, contes, métaphores) : le contenu manifeste protège le sommeil !" }
     ];
     function updRv() {
       rv.querySelector("#rv-stage-lbl").textContent = rvInfo[st].lbl;
@@ -385,77 +490,76 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { rvVis = es[0].isIntersecting; }).observe(rv);
     (function loopRv(now) {
       if (rvVis) {
-        var t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, rvCv.clientWidth || 640), h = 360;
+        var T = th(), t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, rvCv.clientWidth || 640), h = 345;
         if (rvCv.width !== Math.round(w*d) || rvCv.height !== Math.round(h*d)) { rvCv.width = Math.round(w*d); rvCv.height = Math.round(h*d); }
         var g = rvCv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
-        var cur = rvInfo[st], cx = w * 0.5;
+        var cur = rvInfo[st], col = T[cur.colKey], cx = w * 0.5, gateY = h * 0.55;
 
-        // Ciel nocturne & croissant lunaire subtil
-        for (var e = 0; e < 26; e++) {
-          g.fillStyle = "rgba(226, 232, 240, " + (0.2 + 0.25 * Math.sin(t * 2 + e)) + ")";
-          g.beginPath(); g.arc(((e * 83) % (w - 20)) + 10, 14 + (e * 37) % 150, (e % 2) + 0.9, 0, Math.PI * 2); g.fill();
+        // Ligne ondulante du seuil de censure nocturne
+        g.strokeStyle = cur.pass ? T.violet : T.rose;
+        g.globalAlpha = cur.pass ? 0.55 : 0.9;
+        g.lineWidth = 2; g.setLineDash([7, 6]); g.lineDashOffset = -t * 18;
+        g.beginPath(); g.moveTo(20, gateY); g.lineTo(w - 20, gateY); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+        g.fillStyle = cur.pass ? T.violet : T.rose; g.font = "800 10.5px sans-serif";
+        fitText(g, "SEUIL DE CENSURE NOCTURNE", w - 16, gateY - 8, w - 32, "right");
+
+        // Prisme central transparent
+        if (cur.pass) {
+          g.save(); g.translate(cx, gateY); g.rotate(Math.sin(t) * 0.06);
+          g.beginPath(); g.moveTo(0, -24); g.lineTo(24, 0); g.lineTo(0, 24); g.lineTo(-24, 0); g.closePath();
+          g.strokeStyle = col; g.lineWidth = 2; g.stroke();
+          g.fillStyle = T.dark ? "rgba(167,139,250,0.16)" : "rgba(109,40,217,0.12)"; g.fill();
+          g.restore();
         }
-        var moonX = w - 42, moonY = 40;
-        g.beginPath(); g.arc(moonX, moonY, 15, 0, Math.PI * 2); g.fillStyle = "rgba(253, 230, 138, 0.25)"; g.fill();
-        g.beginPath(); g.arc(moonX + 5, moonY - 3, 13, 0, Math.PI * 2); g.fillStyle = "#14102b"; g.fill();
 
-        // Seuil de censure nocturne
-        var gateY = h * 0.57;
-        g.strokeStyle = cur.pass ? "rgba(167,139,250,0.45)" : "#ef4444";
-        g.lineWidth = 2.5; g.setLineDash([8, 6]); g.lineDashOffset = -t * 16;
-        g.beginPath(); g.moveTo(22, gateY); g.lineTo(w - 22, gateY); g.stroke(); g.setLineDash([]);
-        g.fillStyle = cur.pass ? "#c4b5fd" : "#fca5a5"; g.font = "800 10.5px sans-serif";
-        fitText(g, "SEUIL DE CENSURE NOCTURNE", w - 24, gateY - 8, w - 48, "right");
+        // Haut : Onde EEG du sommeil préservé (sans boîte)
+        g.fillStyle = T.violet; g.font = "800 10.5px sans-serif";
+        fitText(g, "CONTENU MANIFESTE (SCÉNARIO DU RÊVE)", cx, 26, w - 36, "center");
+        g.fillStyle = T.text; g.font = "700 13px sans-serif";
+        fitText(g, cur.pass ? "Sommeil préservé (« gardien du sommeil »)" : "ALERTE : angoisse et réveil du dormeur !", cx, 48, w - 36, "center");
 
-        // Bas : Bassin du contenu latent
-        var botW = Math.min(310, w - 44);
-        g.fillStyle = "rgba(127, 29, 29, 0.34)"; g.strokeStyle = "rgba(248, 113, 113, 0.72)"; g.lineWidth = 1.6;
-        g.beginPath(); g.roundRect(cx - botW * 0.5, h - 98, botW, 70, 16); g.fill(); g.stroke();
-        g.fillStyle = "#fca5a5"; g.font = "800 10.5px sans-serif";
-        fitText(g, "CONTENU LATENT (INCONSCIENT)", cx, h - 72, botW - 24, "center");
-        g.fillStyle = "#f8fafc"; g.font = "600 12px sans-serif";
-        fitText(g, "Désir refoulé cherchant satisfaction", cx, h - 49, botW - 24, "center");
-
-        // Haut : Nuage du rêve (Contenu manifeste) + Onde de sommeil EEG
-        var topW = Math.min(410, w - 40);
-        g.fillStyle = cur.pass ? "rgba(76, 29, 149, 0.32)" : "rgba(127, 29, 29, 0.24)";
-        g.strokeStyle = cur.col; g.lineWidth = 2;
-        g.beginPath(); g.roundRect(cx - topW * 0.5, 24, topW, 126, 22); g.fill(); g.stroke();
-        g.fillStyle = "#e9d5ff"; g.font = "800 10.5px sans-serif";
-        fitText(g, "CONTENU MANIFESTE (SCÉNARIO DU RÊVE)", cx, 48, topW - 26, "center");
-        g.fillStyle = "#f8fafc"; g.font = "700 13px sans-serif";
-        fitText(g, cur.pass ? "Sommeil préservé (gardien du sommeil)" : "ALERTE : angoisse et réveil du dormeur !", cx, 72, topW - 26, "center");
-
-        var waveHalf = Math.min(155, topW * 0.42);
+        var waveHalf = Math.min(185, w * 0.38);
         g.beginPath();
-        for (var x = cx - waveHalf; x <= cx + waveHalf; x += 5) {
-          var amp = cur.pass ? 9 : 20;
-          var freq = cur.pass ? 0.035 : 0.14;
-          var y = 114 + Math.sin(x * freq + t * (cur.pass ? 3 : 10)) * amp;
+        for (var x = cx - waveHalf; x <= cx + waveHalf; x += 4) {
+          var amp = cur.pass ? 9 : 19;
+          var freq = cur.pass ? 0.036 : 0.14;
+          var y = 86 + Math.sin(x * freq + t * (cur.pass ? 3 : 10)) * amp;
           if (x === cx - waveHalf) g.moveTo(x, y); else g.lineTo(x, y);
         }
-        g.strokeStyle = cur.pass ? "#34d399" : "#f43f5e"; g.lineWidth = 2.5; g.stroke();
+        g.strokeStyle = cur.pass ? T.emerald : T.rose; g.lineWidth = 2.6; g.stroke();
 
-        // Particules en métamorphose
+        // Bas : Source latente ouverte
+        g.fillStyle = T.rose; g.font = "800 10.5px sans-serif";
+        fitText(g, "CONTENU LATENT (INCONSCIENT)", cx, h - 42, w - 36, "center");
+        g.fillStyle = T.muted; g.font = "600 12px sans-serif";
+        fitText(g, "Désir refoulé cherchant satisfaction", cx, h - 22, w - 36, "center");
+
+        // Halo souterrain discret
+        var botHalo = g.createRadialGradient(cx, h - 56, 4, cx, h - 56, 130);
+        botHalo.addColorStop(0, "rgba(225, 29, 72, 0.22)");
+        botHalo.addColorStop(1, "rgba(225, 29, 72, 0)");
+        g.fillStyle = botHalo;
+        g.beginPath(); g.arc(cx, h - 56, 130, 0, Math.PI * 2); g.fill();
+
+        // Particules en métamorphose ascendante
         for (var k = 0; k < 5; k++) {
           var prog = ((t * 0.34) + k * 0.2) % 1;
           var py = cur.pass
-            ? (h - 102) - prog * (h - 252)
-            : (prog < 0.5 ? (h - 102) - prog * 2 * (h - 102 - gateY - 14) : (gateY + 14) + (prog - 0.5) * 2 * (h - 102 - gateY - 14));
-          var span = Math.min(36, (w - 80) * 0.09);
-          var px = cx + (k - 2) * span + (st === 1 ? Math.sin(prog * 6.2) * 30 : 0);
-          if (st === 2 && py < gateY) px = cx + (px - cx) * 0.16;
+            ? (h - 76) - prog * (h - 196)
+            : (prog < 0.5 ? (h - 76) - prog * 2 * (h - 76 - gateY - 12) : (gateY + 12) + (prog - 0.5) * 2 * (h - 76 - gateY - 12));
+          var span = Math.min(38, (w - 80) * 0.09);
+          var px = cx + (k - 2) * span + (st === 1 ? Math.sin(prog * 6.2) * 32 : 0);
+          if (st === 2 && py < gateY) px = cx + (px - cx) * 0.14;
 
           g.save();
           g.translate(px, py);
-          g.fillStyle = py < gateY ? cur.col : "#ef4444";
+          g.fillStyle = py < gateY ? col : T.rose;
           if (st === 3 && py < gateY) {
-            // Symbole losange poétique
             g.rotate(t + k);
-            g.fillRect(-7, -7, 14, 14);
+            g.fillRect(-6.5, -6.5, 13, 13);
           } else {
             g.beginPath();
-            g.arc(0, 0, st === 2 && py < gateY ? 12 : 8.5, 0, Math.PI * 2);
+            g.arc(0, 0, st === 2 && py < gateY ? 11.5 : 8, 0, Math.PI * 2);
             g.fill();
           }
           g.restore();
@@ -465,26 +569,26 @@
     })(performance.now());
   }
 
-  // 3) SPIRALE CLINIQUE DE LA NEVROSE DE LAVAGE
+  // 3) SPIRALE FLUIDE DU LAVAGE COMPULSIF (EAU DE JAVEL) SANS FOND SOMBRE
   var nv = document.getElementById("nbx-nevrose-lavage");
   if (nv && !nv.dataset.on) {
     nv.dataset.on = "1";
     var nvIdx = 0, nvCv = nv.querySelector("#nv-cv"), nvVis = true;
     var nvStages = [
-      { pct: 20, col: "#8b5cf6", lbl: "Origine : traumatisme refoulé", t: "Agressions subies dans la jeunesse", d: "Des agressions subies plus jeune sont enfouies dans l'inconscient. Le traumatisme n'est plus conscient, mais la tension reste active." },
-      { pct: 40, col: "#38bdf8", lbl: "Stade 1 : lavage excessif des mains", t: "Stade 1 : se laver les mains excessivement", d: "Le traumatisme se déplace sur un rituel de purification : elle commence par se laver les mains de manière compulsive." },
-      { pct: 62, col: "#f59e0b", lbl: "Stade 2 : enfants (chaussures & mains)", t: "Stade 2 : protocole imposé aux enfants", d: "Le symptôme s'étend à sa famille : ses enfants doivent retirer leurs chaussures et se laver les mains dès l'entrée." },
-      { pct: 84, col: "#f97316", lbl: "Stade 3 : déshabillage complet avant lavage", t: "Stade 3 : se laver et se déshabiller entièrement", d: "Le rituel se rigidifie : les enfants doivent se laver puis se déshabiller entièrement avant d'aller se laver." },
-      { pct: 100, col: "#e11d48", lbl: "Stade 4 : lavage des enfants à l'eau de Javel", t: "Stade 4 : lavage à l'eau de Javel (avant soin)", d: "Dernier stade avant prise en charge : elle lave ses enfants à l'eau de Javel. Consciente de l'excès mais impuissante, elle relève pleinement de la névrose obsessionnelle." }
+      { pct: 20, colKey: "violet", lbl: "Origine : traumatisme refoulé", t: "Agressions subies dans la jeunesse", d: "Des agressions subies plus jeune sont enfouies dans l'inconscient. Le traumatisme n'est plus conscient, mais la tension reste active." },
+      { pct: 40, colKey: "cyan", lbl: "Stade 1 : lavage excessif des mains", t: "Stade 1 : se laver les mains excessivement", d: "Le traumatisme se déplace sur un rituel de purification : elle commence par se laver les mains de manière compulsive." },
+      { pct: 62, colKey: "amber", lbl: "Stade 2 : enfants (chaussures & mains)", t: "Stade 2 : protocole imposé aux enfants", d: "Le symptôme s'étend à sa famille : ses enfants doivent retirer leurs chaussures et se laver les mains dès l'entrée." },
+      { pct: 84, colKey: "amber", lbl: "Stade 3 : déshabillage complet avant lavage", t: "Stade 3 : se laver et se déshabiller entièrement", d: "Le rituel se rigidifie : les enfants doivent se laver puis se déshabiller entièrement avant d'aller se laver." },
+      { pct: 100, colKey: "rose", lbl: "Stade 4 : lavage des enfants à l'eau de Javel", t: "Stade 4 : lavage à l'eau de Javel (avant soin)", d: "Dernier stade avant prise en charge : elle lave ses enfants à l'eau de Javel. Consciente de l'excès mais impuissante, elle relève pleinement de la névrose obsessionnelle." }
     ];
     function showNv(k) {
       nvIdx = k;
-      var s = nvStages[k];
+      var s = nvStages[k], T = th(), col = T[s.colKey];
       nv.querySelector("#nv-stage-lbl").textContent = s.lbl;
       nv.querySelector("#nv-bar").style.width = s.pct + "%";
-      nv.querySelector("#nv-bar").style.background = s.col;
+      nv.querySelector("#nv-bar").style.background = col;
       nv.querySelector("#nv-pct").textContent = s.pct + " %";
-      nv.querySelector("#nv-pct").style.color = s.col;
+      nv.querySelector("#nv-pct").style.color = col;
       nv.querySelector("#nv-box").innerHTML = '<h4>' + s.t + '</h4><p style="margin-top:0.35rem;">' + s.d + '</p>';
     }
     nv.querySelectorAll(".nv-b").forEach(function (b) {
@@ -497,38 +601,42 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { nvVis = es[0].isIntersecting; }).observe(nv);
     (function loopNv(now) {
       if (nvVis) {
-        var t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, nvCv.clientWidth || 640), h = 350;
+        var T = th(), t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, nvCv.clientWidth || 640), h = 345;
         if (nvCv.width !== Math.round(w*d) || nvCv.height !== Math.round(h*d)) { nvCv.width = Math.round(w*d); nvCv.height = Math.round(h*d); }
         var g = nvCv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
-        var s = nvStages[nvIdx], cx = w * 0.5, cy = h * 0.47;
-        var maxRingR = Math.min(138, Math.min(w, h) * 0.42);
-        var stepR = (maxRingR - 34) / 4;
+        var s = nvStages[nvIdx], col = T[s.colKey], cx = w * 0.5, cy = h * 0.46;
+        var maxRingR = Math.min(136, Math.min(w, h) * 0.41);
+        var stepR = (maxRingR - 36) / 4;
 
+        // Ondes aquatiques concentriques sur fond transparent
         for (var r = 0; r <= 4; r++) {
-          var rad = 34 + r * stepR;
+          var rad = 36 + r * stepR + Math.sin(t * 2.2 - r) * 2.2;
           var active = r <= nvIdx;
           g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2);
-          g.strokeStyle = active ? nvStages[r].col : "rgba(148,163,184,0.16)";
-          g.lineWidth = r === nvIdx ? 3.8 : 1.6;
+          g.strokeStyle = active ? T[nvStages[r].colKey] : T.hairline;
+          g.globalAlpha = active ? (r === nvIdx ? 0.95 : 0.42) : 0.5;
+          g.lineWidth = r === nvIdx ? 3.4 : 1.5;
           g.stroke();
         }
-        var pulse = 1 + Math.sin(t * 4) * 0.08;
-        g.beginPath(); g.arc(cx, cy, 24 * pulse, 0, Math.PI * 2);
-        g.fillStyle = "#8b5cf6"; g.fill();
-        g.fillStyle = "#fff"; g.font = "800 9.5px sans-serif";
-        fitText(g, "TRAUMA", cx, cy - 2, 42, "center");
-        fitText(g, "REFOULÉ", cx, cy + 10, 42, "center");
+        g.globalAlpha = 1;
 
-        var orbitR = 34 + nvIdx * stepR;
+        var pulse = 1 + Math.sin(t * 4) * 0.08;
+        g.beginPath(); g.arc(cx, cy, 26 * pulse, 0, Math.PI * 2);
+        g.fillStyle = T.violet; g.fill();
+        g.fillStyle = "#ffffff"; g.font = "800 9px sans-serif";
+        fitText(g, "TRAUMA", cx, cy - 2, 44, "center");
+        fitText(g, "REFOULÉ", cx, cy + 10, 44, "center");
+
+        var orbitR = 36 + nvIdx * stepR;
         var count = 3 + nvIdx * 2;
         for (var j = 0; j < count; j++) {
           var ang = t * (1.2 + nvIdx * 0.35) + (j / count) * Math.PI * 2;
           g.beginPath();
-          g.arc(cx + Math.cos(ang) * orbitR, cy + Math.sin(ang) * orbitR, 6.5, 0, Math.PI * 2);
-          g.fillStyle = s.col; g.fill();
+          g.arc(cx + Math.cos(ang) * orbitR, cy + Math.sin(ang) * orbitR, 6, 0, Math.PI * 2);
+          g.fillStyle = col; g.fill();
         }
-        g.fillStyle = "#e2e8f0"; g.font = "700 12px sans-serif";
-        fitText(g, "Boucle de répétition (stade " + nvIdx + "/4) — conflit non résolu", cx, h - 18, w - 36, "center");
+        g.fillStyle = T.muted; g.font = "700 12px sans-serif";
+        fitText(g, "Boucle de répétition (stade " + nvIdx + "/4) — le conflit refoulé reste actif", cx, h - 16, w - 36, "center");
       }
       requestAnimationFrame(loopNv);
     })(performance.now());

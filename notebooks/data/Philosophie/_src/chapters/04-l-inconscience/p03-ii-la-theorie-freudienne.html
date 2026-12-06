@@ -3,42 +3,77 @@
     <span class="inc-kicker"><i class="fas fa-brain"></i> II. a–b — Psychanalyse (Jeanne Hersch pp. 310–327)</span>
     <h2>La théorie freudienne : de l'hypnose à la 1<sup>re</sup> topique (1900)</h2>
   </div>
-  <p>Explorez la maquette architecturale 3D de l'appartement freudien : cliquez sur une pièce ou un scénario pour voir agir la censure et le regard.</p>
+  <p>Explorez la maquette architecturale 3D posée sur la page : basculez entre les 4 scénarios pour voir agir le gardien et le regard de l'hôte.</p>
 </header>
 
-<div class="inc-split" data-testid="scene-3d-antichambre">
-  <!-- SCENE 3D ARCHITECTURALE ENRICHIE -->
-  <div class="inc-stage-box" id="nb3d-freud1-wrap" style="position:relative;height:540px;background:#070d19;">
-    <div id="nb3d-freud1-mount" style="position:absolute;inset:0;width:100%;height:100%;"></div>
+<style id="inc-p03-styles">
+  #nb3d-freud1-wrap {
+    position: relative;
+    height: 490px;
+    width: 100%;
+    background: transparent;
+  }
+  #nb3d-freud1-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #nb3d-freud1-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+  .f1-zone-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding-top: 0.35rem;
+  }
+  @media (max-width: 680px) {
+    #nb3d-freud1-wrap { height: 390px; }
+  }
+</style>
 
-    <!-- Etiquettes spatiales alignées sur les 2 pièces et le seuil -->
-    <div style="position:absolute;top:12px;left:12px;right:12px;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;">
-      <div style="max-width:340px;padding:9px 13px;border-radius:11px;background:rgba(7,13,25,0.72);backdrop-filter:blur(8px);color:#f8fafc;border:1px solid rgba(125,211,252,0.24);">
-        <div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#38bdf8;">Maquette 3D · 1re Topique (1900)</div>
-        <div id="nb3d-f1-title" style="font-size:13.5px;font-weight:800;margin-top:2px;">1. Refoulement : le gardien barre le seuil</div>
-        <div id="nb3d-f1-desc" style="font-size:11.5px;color:#cbd5e1;margin-top:3px;line-height:1.42;">Les pulsions de l'antichambre (Ics) tentent d'entrer : le gardien (Censure) les repousse hors du salon.</div>
+<div class="inc-split" data-testid="scene-3d-antichambre">
+  <!-- MAQUETTE 3D ARCHITECTURALE FLOTTANTE (ALPHA TRANSPARENT, ZERO CADRE) -->
+  <div class="inc-open-stage">
+    <div class="inc-open-head">
+      <div>
+        <div class="inc-open-kicker">Maquette 3D · 1<sup>re</sup> Topique (1900)</div>
+        <div class="inc-open-title" id="nb3d-f1-title">1. Refoulement : le gardien barre le seuil</div>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-        <span style="padding:4px 9px;border-radius:999px;background:rgba(124,58,237,0.26);border:1px solid rgba(167,139,250,0.45);color:#ddd6fe;font-size:11px;font-weight:800;">Antichambre · Ics</span>
-        <span style="padding:4px 9px;border-radius:999px;background:rgba(239,68,68,0.22);border:1px solid rgba(248,113,113,0.45);color:#fecaca;font-size:11px;font-weight:800;">Seuil · Censure</span>
-        <span style="padding:4px 9px;border-radius:999px;background:rgba(14,165,233,0.22);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;font-size:11px;font-weight:800;">Salon · Pcs &amp; Cs</span>
+      <div class="inc-clean-tabs">
+        <button type="button" class="inc-clean-tab f1-btn on" data-sc="refoulement">1. Refoulement (Ics)</button>
+        <button type="button" class="inc-clean-tab f1-btn" data-sc="oubli">2. Oubli simple (Pcs → Cs)</button>
+        <button type="button" class="inc-clean-tab f1-btn" data-sc="deguise">3. Passage déguisé</button>
+        <button type="button" class="inc-clean-tab f1-btn" data-sc="hypnose">4. Hypnose</button>
       </div>
     </div>
 
-    <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px 10px;border-radius:999px;background:rgba(7,13,25,0.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.14);width:max-content;max-width:calc(100% - 20px);">
-      <button type="button" class="f1-btn active" data-sc="refoulement" style="padding:5px 11px;border-radius:999px;border:1px solid #ef4444;background:#ef4444;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">1. Refoulement (Ics)</button>
-      <button type="button" class="f1-btn" data-sc="oubli" style="padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#e2e8f0;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">2. Oubli simple (Pcs → Cs)</button>
-      <button type="button" class="f1-btn" data-sc="deguise" style="padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#e2e8f0;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">3. Passage déguisé</button>
-      <button type="button" class="f1-btn" data-sc="hypnose" style="padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);background:transparent;color:#e2e8f0;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">4. Hypnose (Breuer &amp; Charcot)</button>
+    <p id="nb3d-f1-desc" style="margin:0 0 0.2rem;font-size:0.86rem;color:var(--nb-text-muted);line-height:1.45;">
+      Les pulsions de l'antichambre (Ics) tentent d'entrer : le gardien (Censure) les repousse hors du salon.
+    </p>
+
+    <div id="nb3d-freud1-wrap">
+      <div id="nb3d-freud1-mount"></div>
+    </div>
+
+    <div class="f1-zone-badges">
+      <span style="color:#8b5cf6;"><i class="fas fa-circle" style="font-size:0.55rem;vertical-align:middle;margin-right:5px;"></i>Antichambre · Ics</span>
+      <span style="color:#e11d48;"><i class="fas fa-circle" style="font-size:0.55rem;vertical-align:middle;margin-right:5px;"></i>Seuil · Censure</span>
+      <span style="color:#d97706;"><i class="fas fa-circle" style="font-size:0.55rem;vertical-align:middle;margin-right:5px;"></i>Salon · Pcs &amp; Regard Cs</span>
     </div>
   </div>
 
-  <!-- LEGENDE ARCHITECTURALE OUVERTE ET INTERACTIVE (SANS SCHEMA PLAT REDONDANT) -->
+  <!-- LEGENDE ARCHITECTURALE OUVERTE -->
   <div class="inc-side-notes">
     <div class="inc-note highlight" id="f1-jump-hypnose" style="cursor:pointer;">
       <h4><i class="fas fa-eye c-emerald"></i> II. a. L'hypnose (Breuer &amp; Charcot)</h4>
       <p>Fin XIX<sup>e</sup> (<em>A Dangerous Method</em>) : des patients paralysés <strong>sans aucune lésion physique</strong> guérissent sous hypnose. Le trouble est donc <strong>psychologique</strong> : il révèle un <span class="def-term" data-term="inconscient-dynamique" data-def="Conception freudienne d'un inconscient actif qui agit constamment sur nos pensées, nos désirs et nos symptômes.">inconscient dynamique et actif</span>.</p>
-      <p style="font-size:0.8rem;color:var(--nb-gold);font-weight:700;margin-top:0.35rem;">→ Cliquer ici pour relâcher la censure sous hypnose</p>
+      <p style="font-size:0.8rem;color:var(--nb-gold-ink, var(--nb-gold));font-weight:700;margin-top:0.35rem;">→ Cliquer ici pour relâcher la censure sous hypnose</p>
     </div>
 
     <div class="inc-note" style="border-left-color:#8b5cf6;">
@@ -67,7 +102,8 @@
 (async function () {
   const wrap = document.getElementById("nb3d-freud1-wrap");
   const mount = document.getElementById("nb3d-freud1-mount");
-  if (!wrap || !mount || wrap.dataset.ready) return;
+  const root = wrap?.closest(".inc-split");
+  if (!wrap || !mount || !root || wrap.dataset.ready) return;
   wrap.dataset.ready = "1";
 
   const loadThree = async () => {
@@ -95,44 +131,47 @@
     return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
   })();
 
-  const w = Math.max(320, mount.clientWidth || 780), h = Math.max(320, mount.clientHeight || 540);
-  const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: "high-performance", preserveDrawingBuffer: true });
+  const w = Math.max(320, mount.clientWidth || 760), h = Math.max(320, mount.clientHeight || 490);
+  // Renderer ALPHA : zéro fond noir, la maquette flotte directement sur la page
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, powerPreference: "high-performance", preserveDrawingBuffer: true });
+  renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.15;
   renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h);
   renderer.shadowMap.enabled = !isSoftwareGl;
   mount.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  pmrem.dispose();
+  if (RoomEnvironment) {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+  }
 
-  scene.background = new THREE.Color(0x070d19);
-  scene.fog = new THREE.FogExp2(0x070d19, 0.022);
-
-  const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-  camera.position.set(0.3, 4.7, 9.2);
+  const camera = new THREE.PerspectiveCamera(39, w / h, 0.1, 80);
+  camera.position.set(-0.6, 5.1, 9.6);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = !isSoftwareGl;
-  controls.minDistance = 4.8;
-  controls.maxDistance = 15;
-  controls.maxPolarAngle = Math.PI * 0.48;
-  controls.target.set(0, 0.8, 0);
+  controls.enableZoom = false;
+  controls.minDistance = 5;
+  controls.maxDistance = 14;
+  controls.maxPolarAngle = Math.PI * 0.47;
+  controls.target.set(0, 0.85, 0);
   controls.update();
+  renderer.domElement.style.touchAction = "pan-y";
 
-  scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x1e1b4b, 0.85));
-  const key = new THREE.DirectionalLight(0xfffbeb, 1.4);
-  key.position.set(5, 9, 6);
+  scene.add(new THREE.HemisphereLight(0xfffbeb, 0x1e1b4b, 1.05));
+  const key = new THREE.DirectionalLight(0xfff7ed, 1.65);
+  key.position.set(6, 10, 6);
   key.castShadow = !isSoftwareGl;
   scene.add(key);
-  const salonLamp = new THREE.PointLight(0xfbbf24, 2.6, 8);
-  salonLamp.position.set(2.5, 2.2, -1.2);
+  const salonLamp = new THREE.PointLight(0xfbbf24, 3.2, 9);
+  salonLamp.position.set(2.8, 2.2, -1.2);
   scene.add(salonLamp);
-  const icsGlow = new THREE.PointLight(0x8b5cf6, 2.6, 8);
-  icsGlow.position.set(-2.4, 1.5, 0);
+  const icsGlow = new THREE.PointLight(0x8b5cf6, 3.0, 9);
+  icsGlow.position.set(-2.5, 1.6, 0);
   scene.add(icsGlow);
 
   function makeFloorTex(base, line, wood) {
@@ -153,128 +192,152 @@
     return tx;
   }
 
-  // Sol gauche : Grande Antichambre (Ics) + mur du fond architectural
+  // Maquette architecturale sculptée en coupe isométrique (sans boîte autour)
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0x57534e, roughness: 0.55, metalness: 0.25 });
+
+  // Sol gauche : Grande Antichambre (Ics)
   const icsFloor = new THREE.Mesh(
-    new THREE.BoxGeometry(4.8, 0.22, 4.6),
-    new THREE.MeshStandardMaterial({ map: makeFloorTex("#1b0f3a", "rgba(167,139,250,0.18)", false), roughness: 0.72, metalness: 0.14 })
+    new THREE.BoxGeometry(4.75, 0.24, 4.5),
+    new THREE.MeshStandardMaterial({ map: makeFloorTex("#221542", "rgba(167,139,250,0.22)", false), roughness: 0.72, metalness: 0.14 })
   );
-  icsFloor.position.set(-2.45, -0.11, 0);
+  icsFloor.position.set(-2.45, -0.12, 0);
   icsFloor.receiveShadow = true;
   scene.add(icsFloor);
 
   const backWallIcs = new THREE.Mesh(
-    new THREE.BoxGeometry(4.85, 2.4, 0.18),
-    new THREE.MeshStandardMaterial({ color: 0x1e163b, roughness: 0.78 })
+    new THREE.BoxGeometry(4.8, 2.35, 0.18),
+    new THREE.MeshStandardMaterial({ color: 0x261a47, roughness: 0.75 })
   );
-  backWallIcs.position.set(-2.45, 1.2, -2.28);
+  backWallIcs.position.set(-2.45, 1.18, -2.2);
   scene.add(backWallIcs);
 
-  // Sol droite : Salon chaleureux (Pcs) + mur du fond + lampadaire
-  const pcsFloor = new THREE.Mesh(
-    new THREE.BoxGeometry(4.8, 0.22, 4.6),
-    new THREE.MeshStandardMaterial({ map: makeFloorTex("#103c5c", "rgba(186,230,253,0.22)", true), roughness: 0.36, metalness: 0.16 })
+  const sideWallIcs = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 2.35, 4.5),
+    new THREE.MeshStandardMaterial({ color: 0x1d1338, roughness: 0.78 })
   );
-  pcsFloor.position.set(2.45, -0.11, 0);
+  sideWallIcs.position.set(-4.8, 1.18, 0);
+  scene.add(sideWallIcs);
+
+  // Sol droite : Salon chaleureux en acajou (Pcs)
+  const pcsFloor = new THREE.Mesh(
+    new THREE.BoxGeometry(4.75, 0.24, 4.5),
+    new THREE.MeshStandardMaterial({ map: makeFloorTex("#784824", "rgba(254,243,199,0.22)", true), roughness: 0.34, metalness: 0.12 })
+  );
+  pcsFloor.position.set(2.45, -0.12, 0);
   pcsFloor.receiveShadow = true;
   scene.add(pcsFloor);
 
   const backWallPcs = new THREE.Mesh(
-    new THREE.BoxGeometry(4.85, 2.4, 0.18),
-    new THREE.MeshStandardMaterial({ color: 0x132b44, roughness: 0.65 })
+    new THREE.BoxGeometry(4.8, 2.35, 0.18),
+    new THREE.MeshStandardMaterial({ color: 0x5c361a, roughness: 0.62 })
   );
-  backWallPcs.position.set(2.45, 1.2, -2.28);
+  backWallPcs.position.set(2.45, 1.18, -2.2);
   scene.add(backWallPcs);
 
+  const sideWallPcs = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 2.35, 4.5),
+    new THREE.MeshStandardMaterial({ color: 0x4b2b14, roughness: 0.68 })
+  );
+  sideWallPcs.position.set(4.8, 1.18, 0);
+  scene.add(sideWallPcs);
+
+  // Grande fenêtre ensoleillée du salon + rayon lumineux
+  const winPane = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.4, 1.35),
+    new THREE.MeshBasicMaterial({ color: 0xfef3c7, transparent: true, opacity: 0.92 })
+  );
+  winPane.position.set(4.69, 1.35, -0.3);
+  winPane.rotation.y = -Math.PI / 2;
+  scene.add(winPane);
+
+  const sunBeam = new THREE.Mesh(
+    new THREE.ConeGeometry(1.4, 3.6, 20, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false })
+  );
+  sunBeam.position.set(3.4, 0.72, -0.3);
+  sunBeam.rotation.z = Math.PI * 0.38;
+  scene.add(sunBeam);
+
   // Lampadaire dans le salon (Pcs)
-  const lampStand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 1.85, 10), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.25, metalness: 0.85 }));
-  lampStand.position.set(2.5, 0.92, -1.6);
+  const lampStand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 1.85, 10), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.22, metalness: 0.85 }));
+  lampStand.position.set(3.4, 0.92, -1.65);
   scene.add(lampStand);
-  const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.38, 16, 1, true), new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf59e0b, emissiveIntensity: 0.8, side: THREE.DoubleSide }));
-  lampShade.position.set(2.5, 1.92, -1.6);
+  const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.36, 16, 1, true), new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf59e0b, emissiveIntensity: 0.9, side: THREE.DoubleSide }));
+  lampShade.position.set(3.4, 1.9, -1.65);
   scene.add(lampShade);
 
-  // Cloison du seuil & encadrement sculpté
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.52, metalness: 0.28 });
-  const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 2.4, 1.55), wallMat);
-  jambL.position.set(0, 1.2, -1.52);
-  scene.add(jambL);
-  const jambR = new THREE.Mesh(new THREE.BoxGeometry(0.26, 2.4, 1.55), wallMat);
-  jambR.position.set(0, 1.2, 1.52);
-  scene.add(jambR);
-  const lintel = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.38, 4.65), wallMat);
-  lintel.position.set(0, 2.38, 0);
-  scene.add(lintel);
+  // Cloison sculptée du seuil & arche en pierre
+  const archMat = new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.6, metalness: 0.12 });
+  const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.35, 1.5), trimMat);
+  jambL.position.set(0, 1.18, -1.5); scene.add(jambL);
+  const jambR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.35, 1.5), trimMat);
+  jambR.position.set(0, 1.18, 1.5); scene.add(jambR);
+  const lintel = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.36, 4.55), archMat);
+  lintel.position.set(0, 2.36, 0); scene.add(lintel);
 
-  // Barrière de censure lumineuse + onde de choc au seuil
+  // Barrière de censure lumineuse au seuil
   const barrierMat = new THREE.MeshPhysicalMaterial({
     color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.72,
     transparent: true, opacity: 0.52, roughness: 0.2, depthWrite: false,
   });
-  const barrier = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.15, 1.48), barrierMat);
-  barrier.position.set(0, 1.07, 0);
+  const barrier = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.1, 1.46), barrierMat);
+  barrier.position.set(0, 1.05, 0);
   scene.add(barrier);
 
   // Le Gardien sur le seuil
   const guardian = new THREE.Group();
-  const gPed = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.16, 16), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.75 }));
-  gPed.position.y = 0.08;
-  guardian.add(gPed);
-  const gBody = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.26, 0.9, 14), new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.45, metalness: 0.18 }));
-  gBody.position.y = 0.6;
-  guardian.add(gBody);
-  const gHead = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 14), new THREE.MeshStandardMaterial({ color: 0xfef2f2, roughness: 0.4 }));
-  gHead.position.y = 1.22;
-  guardian.add(gHead);
-  const gShield = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.72, 0.54), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.22, metalness: 0.85 }));
-  gShield.position.set(-0.27, 0.78, 0.08);
-  guardian.add(gShield);
-  guardian.position.set(-0.22, 0, 0.65);
+  const gPed = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.32, 0.16, 16), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.75 }));
+  gPed.position.y = 0.08; guardian.add(gPed);
+  const gBody = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 0.88, 14), new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.45, metalness: 0.18 }));
+  gBody.position.y = 0.6; guardian.add(gBody);
+  const gHead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 14), new THREE.MeshStandardMaterial({ color: 0xfef2f2, roughness: 0.4 }));
+  gHead.position.y = 1.2; guardian.add(gHead);
+  const gShield = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.72, 0.52), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.22, metalness: 0.85 }));
+  gShield.position.set(-0.26, 0.76, 0.08); guardian.add(gShield);
+  guardian.position.set(-0.22, 0, 0.55);
   scene.add(guardian);
 
-  // L'Hôte dans le salon + Cône du Regard orienté vers l'intérieur (-X)
+  // L'Hôte dans le salon + Cône du Regard
   const hostGroup = new THREE.Group();
-  const hBody = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.27, 0.94, 14), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45 }));
-  hBody.position.y = 0.47;
-  hostGroup.add(hBody);
+  const hBody = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.27, 0.94, 14), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 }));
+  hBody.position.y = 0.47; hostGroup.add(hBody);
   const hHead = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 14), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.35, emissive: 0xf59e0b, emissiveIntensity: 0.42 }));
-  hHead.position.y = 1.14;
-  hostGroup.add(hHead);
-  const gazeGeo = new THREE.ConeGeometry(1.12, 3.15, 24, 1, true);
-  gazeGeo.translate(0, -1.575, 0);
+  hHead.position.y = 1.14; hostGroup.add(hHead);
+  const gazeGeo = new THREE.ConeGeometry(1.1, 3.1, 24, 1, true);
+  gazeGeo.translate(0, -1.55, 0);
   gazeGeo.rotateZ(-Math.PI / 2);
-  const gazeMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false });
+  const gazeMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.26, side: THREE.DoubleSide, depthWrite: false });
   const gazeCone = new THREE.Mesh(gazeGeo, gazeMat);
   gazeCone.position.set(0, 1.1, 0);
   hostGroup.add(gazeCone);
-  hostGroup.position.set(4.05, 0, 0);
-  hostGroup.rotation.y = 0;
+  hostGroup.position.set(4.0, 0, 0);
   scene.add(hostGroup);
 
   // Foule agitée dans la grande antichambre (Ics)
-  const CROWD = 30;
+  const CROWD = 28;
   const crowd = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(0.14, 12, 12),
-    new THREE.MeshStandardMaterial({ color: 0xa78bfa, emissive: 0x7c3aed, emissiveIntensity: 0.48, roughness: 0.28 }),
+    new THREE.SphereGeometry(0.135, 12, 12),
+    new THREE.MeshStandardMaterial({ color: 0xa78bfa, emissive: 0x7c3aed, emissiveIntensity: 0.52, roughness: 0.28 }),
     CROWD
   );
   crowd.frustumCulled = false;
   const crowdPts = [];
   for (let i = 0; i < CROWD; i++) {
-    crowdPts.push({ x: -4.2 + ((i * 29) % 100) / 100 * 3.1, z: -1.75 + ((i * 47) % 100) / 100 * 3.5, ph: i * 0.7 });
+    crowdPts.push({ x: -4.15 + ((i * 29) % 100) / 100 * 3.1, z: -1.7 + ((i * 47) % 100) / 100 * 3.4, ph: i * 0.7 });
   }
   scene.add(crowd);
 
   // Souvenir disponible dans le salon (Pcs)
   const pcsMem = new THREE.Mesh(
     new THREE.OctahedronGeometry(0.28, 0),
-    new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.55, roughness: 0.18, metalness: 0.55 })
+    new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.62, roughness: 0.16, metalness: 0.55 })
   );
   pcsMem.position.set(1.85, 0.85, -0.75);
   scene.add(pcsMem);
 
-  // Tendance héroïque active + masque symbolique
+  // Tendance active + masque symbolique
   const heroRep = new THREE.Group();
-  const repOrb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.55, roughness: 0.25 }));
+  const repOrb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.58, roughness: 0.25 }));
   heroRep.add(repOrb);
   const maskRing = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.05, 10, 24), new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.2, metalness: 0.82 }));
   maskRing.visible = false;
@@ -285,26 +348,22 @@
     refoulement: {
       title: "1. Refoulement : le gardien barre le seuil",
       desc: "Une tendance de la grande antichambre (Ics) s'approche de la porte, mais le gardien (Censure) la refoule.",
-      col: "#ef4444",
-      cam: [0.3, 4.7, 9.2],
+      cam: [-0.6, 5.1, 9.6],
     },
     oubli: {
       title: "2. Oubli simple : le regard éclaire le salon (Pcs → Cs)",
       desc: "Le souvenir stocké dans le salon (Pcs) devient conscient dès que le regard de l'hôte (Cs) s'y pose.",
-      col: "#0ea5e9",
-      cam: [2.7, 3.8, 7.3],
+      cam: [2.4, 4.1, 7.6],
     },
     deguise: {
       title: "3. Passage déguisé : compromis avec la censure",
       desc: "La pulsion enfile un masque symbolique (rêve, lapsus, symptôme) pour franchir la porte sans alerter le gardien.",
-      col: "#f59e0b",
-      cam: [0.2, 4.4, 8.2],
+      cam: [-0.2, 4.8, 8.6],
     },
     hypnose: {
       title: "4. Sous hypnose (Breuer & Charcot)",
       desc: "La censure relâche sa garde : le souvenir refoulé accède à la conscience et libère le patient de son symptôme.",
-      col: "#10b981",
-      cam: [0.5, 4.6, 8.6],
+      cam: [0.3, 4.9, 8.8],
     },
   };
 
@@ -320,15 +379,10 @@
     document.getElementById("nb3d-f1-desc").textContent = cfg.desc;
     targetCam.set(...cfg.cam);
     camTrans = true;
-    wrap.querySelectorAll(".f1-btn").forEach((x) => {
-      const on = x.dataset.sc === sc;
-      x.style.background = on ? cfg.col : "transparent";
-      x.style.borderColor = on ? cfg.col : "rgba(255,255,255,0.22)";
-      x.style.color = on ? "#fff" : "#e2e8f0";
-    });
+    root.querySelectorAll(".f1-btn").forEach((x) => x.classList.toggle("on", x.dataset.sc === sc));
   }
 
-  wrap.querySelectorAll(".f1-btn").forEach((b) => b.addEventListener("click", () => selectScenario(b.dataset.sc)));
+  root.querySelectorAll(".f1-btn").forEach((b) => b.addEventListener("click", () => selectScenario(b.dataset.sc)));
   document.getElementById("f1-jump-hypnose")?.addEventListener("click", () => selectScenario("hypnose"));
 
   new ResizeObserver(() => {
@@ -394,8 +448,7 @@
     if (scMode === "refoulement") {
       maskRing.visible = false;
       repOrb.material.color.setHex(0xf43f5e);
-      barrierMat.opacity = 0.62;
-      barrierMat.color.setHex(0xef4444);
+      barrierMat.opacity = 0.62; barrierMat.color.setHex(0xef4444);
       guardian.position.z = THREE.MathUtils.lerp(guardian.position.z, 0.14, 0.12);
       const x = cycle < 0.45 ? -2.7 + (cycle / 0.45) * 2.25 : -0.45 - ((cycle - 0.45) / 0.55) * 2.25;
       heroRep.position.set(x, 0.78 + Math.sin(cycle * Math.PI * 2) * 0.12, 0);
@@ -409,8 +462,7 @@
       pcsMem.scale.setScalar(1.25 + Math.sin(t * 4) * 0.12);
     } else if (scMode === "deguise") {
       maskRing.visible = true;
-      maskRing.rotation.x = t * 2.2;
-      maskRing.rotation.y = t * 1.7;
+      maskRing.rotation.x = t * 2.2; maskRing.rotation.y = t * 1.7;
       repOrb.material.color.setHex(0xf59e0b);
       barrierMat.opacity = 0.35;
       guardian.position.z = THREE.MathUtils.lerp(guardian.position.z, 0.72, 0.12);
@@ -419,8 +471,7 @@
     } else {
       maskRing.visible = false;
       repOrb.material.color.setHex(0x10b981);
-      barrierMat.opacity = 0.12;
-      barrierMat.color.setHex(0x10b981);
+      barrierMat.opacity = 0.12; barrierMat.color.setHex(0x10b981);
       guardian.position.z = THREE.MathUtils.lerp(guardian.position.z, 1.18, 0.12);
       heroRep.position.set(-2.7 + cycle * 5.3, 0.78, 0);
       hostGroup.rotation.y = Math.sin(t * 0.9) * 0.12;

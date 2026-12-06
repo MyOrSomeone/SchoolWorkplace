@@ -3,10 +3,54 @@
     <span class="inc-kicker"><i class="fas fa-scale-balanced"></i> II. d — 2<sup>e</sup> Topique (1920), Pulsions, Stades &amp; Œdipe</span>
     <h2>De la <em>talking cure</em> aux trois instances (Ça, Moi, Surmoi)</h2>
   </div>
-  <p>Modèle dynamique de 1920 : observez le Moi arbitrer entre pulsions du Ça, interdits du Surmoi / Idéal du Moi et principe de réalité.</p>
+  <p>Sculpture psychodynamique 3D : observez la sphère vivante du Moi arbitrer entre poussée du Ça et couronne du Surmoi / Idéal du Moi.</p>
 </header>
 
 <style id="inc-p05-styles">
+  #nb3d-f2-wrap {
+    position: relative;
+    height: 460px;
+    width: 100%;
+    background: transparent;
+  }
+  #nb3d-f2-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #nb3d-f2-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+  .f2-pole-tag {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .f2-controls-open {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 0.9rem 1.4rem;
+    align-items: center;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--inc-divider);
+  }
+  .f2-controls-open label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--nb-text);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
   .inc-trieb-bar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -15,93 +59,62 @@
     border-top: 1px solid var(--inc-divider);
     border-bottom: 1px solid var(--inc-divider);
   }
-  .inc-trieb-col {
-    padding: 1rem 0.2rem 1.15rem;
-    position: relative;
-  }
+  .inc-trieb-col { padding: 1rem 0.2rem 1.15rem; position: relative; }
   .inc-trieb-col + .inc-trieb-col::before {
-    content: "";
-    position: absolute;
-    left: -0.8rem;
-    top: 0.9rem;
-    bottom: 0.9rem;
-    width: 1px;
-    background: var(--inc-divider);
+    content: ""; position: absolute; left: -0.8rem; top: 0.9rem; bottom: 0.9rem; width: 1px; background: var(--inc-divider);
   }
-  .inc-trieb-step {
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--nb-gold);
-    margin-bottom: 0.25rem;
-  }
-  .inc-trieb-col h4 {
-    margin: 0 0 0.3rem;
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--nb-text);
-  }
-  .inc-trieb-col p {
-    margin: 0;
-    font-size: 0.87rem;
-    line-height: 1.52;
-    color: var(--nb-text-muted);
-  }
+  .inc-trieb-step { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nb-gold-ink, var(--nb-gold)); margin-bottom: 0.25rem; }
+  .inc-trieb-col h4 { margin: 0 0 0.3rem; font-size: 1rem; font-weight: 800; color: var(--nb-text); }
+  .inc-trieb-col p { margin: 0; font-size: 0.87rem; line-height: 1.52; color: var(--nb-text-muted); }
   @media (max-width: 960px) {
-    .inc-trieb-bar {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .inc-trieb-col:nth-child(odd)::before {
-      display: none;
-    }
+    .inc-trieb-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .inc-trieb-col:nth-child(odd)::before { display: none; }
+  }
+  @media (max-width: 680px) {
+    #nb3d-f2-wrap { height: 380px; }
   }
   @media (max-width: 580px) {
-    .inc-trieb-bar {
-      grid-template-columns: 1fr;
-    }
-    .inc-trieb-col + .inc-trieb-col::before {
-      display: none;
-    }
+    .inc-trieb-bar { grid-template-columns: 1fr; }
+    .inc-trieb-col + .inc-trieb-col::before { display: none; }
   }
-
-  #nbx-stades-oedipe .st-b {
-    cursor: pointer; padding: 4px 10px; border-radius: 999px;
-    border: 1px solid var(--nb-border); background: transparent;
-    color: var(--nb-text); font: inherit; font-size: 11.5px; font-weight: 700;
-  }
-  #nbx-stades-oedipe .st-b.on { background: #8b5cf6; border-color: #8b5cf6; color: #fff; }
-  #nbx-oedipe-triangle .oe-b {
-    cursor: pointer; padding: 5px 11px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.22); background: transparent;
-    color: #e2e8f0; font: inherit; font-size: 11.5px; font-weight: 700;
-  }
-  #nbx-oedipe-triangle .oe-b.on { background: #8b5cf6; border-color: #8b5cf6; color: #fff; }
 </style>
 
-<!-- 1. CHAMP DE FORCES PSYCHODYNAMIQUE : 2E TOPIQUE (GAUCHE) + TEXTE OUVERT (DROITE) -->
+<!-- 1. SCULPTURE 3D & SHADERS : 2E TOPIQUE SANS FOND SOMBRE -->
 <div class="inc-split" data-testid="scene-3d-deuxieme-topique">
-  <div class="inc-stage-box" id="nb3d-f2-wrap" style="position:relative;height:520px;background:radial-gradient(circle at 50% 45%, #111834 0%, #070b16 88%);">
-    <canvas id="f2-psychic-cv" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
-
-    <div style="position:absolute;top:12px;left:14px;z-index:5;max-width:min(380px,calc(100% - 28px));padding:9px 14px;border-radius:12px;background:rgba(8,12,24,0.72);backdrop-filter:blur(8px);color:#f8fafc;border:1px solid rgba(167,139,250,0.32);pointer-events:none;">
-      <div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#c4b5fd;">Simulation psychodynamique · 2<sup>e</sup> Topique (1920)</div>
-      <div id="f2-status-title" style="font-size:14px;font-weight:800;margin-top:2px;">Équilibre dynamique du Moi</div>
-      <div id="f2-status-desc" style="font-size:12px;color:#cbd5e1;margin-top:3px;line-height:1.42;">Le Moi arbitre entre le Ça (en bas) et le Surmoi / Idéal du Moi (en haut).</div>
+  <div class="inc-open-stage">
+    <div class="inc-open-head">
+      <div>
+        <div class="inc-open-kicker">Sculpture 3D &amp; GLSL · 2<sup>e</sup> Topique (1920)</div>
+        <div class="inc-open-title" id="f2-status-title">Équilibre dynamique du Moi</div>
+      </div>
+      <div style="font-size:0.78rem;font-weight:700;color:var(--nb-text-muted);">
+        Tension : <b id="f2-ten-val" style="color:var(--nb-gold-ink, var(--nb-gold));">50 %</b>
+      </div>
     </div>
 
-    <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:6;width:min(94%,700px);padding:10px 14px;border-radius:14px;background:rgba(8,12,24,0.82);backdrop-filter:blur(10px);color:#f8fafc;border:1px solid rgba(255,255,255,0.14);display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:center;">
-      <label style="font-size:11.5px;font-weight:700;display:flex;flex-direction:column;gap:4px;">
-        <span>Poussée du Ça : <b id="f2-ca-val" style="color:#fb7185;">50 %</b></span>
-        <input id="f2-ca" type="range" min="0" max="100" value="50" style="accent-color:#f43f5e;cursor:pointer;" />
+    <p id="f2-status-desc" style="margin:0 0 0.2rem;font-size:0.86rem;color:var(--nb-text-muted);">
+      Le Moi arbitre entre le Ça (en bas) et le Surmoi / Idéal du Moi (en haut).
+    </p>
+
+    <div id="nb3d-f2-wrap">
+      <div id="nb3d-f2-mount"></div>
+      <div class="f2-pole-tag" style="top:4px;color:#3b82f6;">Surmoi &amp; Idéal du Moi (Acquis · CS &amp; ICS)</div>
+      <div class="f2-pole-tag" style="bottom:2px;color:#e11d48;">Ça · ICS (Principe de plaisir : Libido · Éros · Thanatos)</div>
+    </div>
+
+    <div class="f2-controls-open">
+      <label>
+        <span>Poussée du Ça : <b id="f2-ca-val" style="color:#e11d48;">50 %</b></span>
+        <input id="f2-ca" type="range" min="0" max="100" value="50" style="accent-color:#e11d48;cursor:pointer;" />
       </label>
-      <label style="font-size:11.5px;font-weight:700;display:flex;flex-direction:column;gap:4px;">
-        <span>Pression du Surmoi : <b id="f2-sm-val" style="color:#60a5fa;">50 %</b></span>
+      <label>
+        <span>Pression du Surmoi : <b id="f2-sm-val" style="color:#3b82f6;">50 %</b></span>
         <input id="f2-sm" type="range" min="0" max="100" value="50" style="accent-color:#3b82f6;cursor:pointer;" />
       </label>
-      <div style="display:flex;flex-direction:column;gap:5px;">
-        <div style="font-size:11.5px;font-weight:700;">Tension / Frustration : <b id="f2-ten-val" style="color:#fbbf24;">50 %</b></div>
-        <button id="f2-talk" type="button" style="padding:6px 12px;border-radius:999px;border:1px solid #10b981;background:transparent;color:#34d399;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s ease;">Talking cure (Anna O.)</button>
+      <div style="display:flex;justify-content:flex-end;">
+        <button id="f2-talk" type="button" style="cursor:pointer;padding:6px 14px;border-radius:999px;border:1px solid #10b981;background:transparent;color:#10b981;font:inherit;font-size:0.78rem;font-weight:800;white-space:nowrap;transition:all .16s ease;">
+          Talking cure (Anna O.)
+        </button>
       </div>
     </div>
   </div>
@@ -129,7 +142,7 @@
   </div>
 </div>
 
-<!-- 2. ANATOMIE DE LA PULSION (TRIEB) EN RUBAN TYPOGRAPHIQUE OUVERT -->
+<!-- 2. ANATOMIE DE LA PULSION (TRIEB) EN RUBAN OUVERT -->
 <div class="inc-wrap" style="margin-bottom:2.3rem;">
   <h3 style="margin:0 0 0.25rem;font-size:1.22rem;font-weight:800;"><i class="fas fa-bolt c-amber" style="margin-right:0.45rem;"></i> Anatomie de la <span class="def-term" data-term="pulsion" data-def="Force dynamique (Trieb) poussant l'organisme vers un but, composée d'une source corporelle, d'une poussée, d'un objet et d'un but.">pulsion</span> (<em>Trieb</em>)</h3>
   <div class="inc-trieb-bar">
@@ -156,17 +169,17 @@
   </div>
 </div>
 
-<!-- 3. SPLIT INVERSE : 5 STADES + MYTHE D'OEDIPE (GAUCHE) & TRIANGLE 2D ANIME (DROITE) -->
+<!-- 3. SPLIT INVERSE : 5 STADES + MYTHE D'OEDIPE (GAUCHE) & CONSTELLATION TRIANGULAIRE TRANSPARENTE (DROITE) -->
 <div class="inc-split rev" id="nbx-oedipe-triangle">
   <div class="inc-side-notes">
     <div class="inc-note highlight" id="nbx-stades-oedipe">
       <h4><i class="fas fa-timeline c-violet"></i> Les 5 stades psychosexuels</h4>
-      <div style="display:flex;flex-wrap:wrap;gap:5px;margin:0.55rem 0 0.7rem;" id="st-btns">
-        <button type="button" class="st-b on" data-s="0">1. Oral</button>
-        <button type="button" class="st-b" data-s="1">2. Anal</button>
-        <button type="button" class="st-b" data-s="2">3. Phallique (Œdipe)</button>
-        <button type="button" class="st-b" data-s="3">4. Latence</button>
-        <button type="button" class="st-b" data-s="4">5. Génital</button>
+      <div class="inc-clean-tabs" style="margin:0.4rem 0 0.65rem;" id="st-btns">
+        <button type="button" class="inc-clean-tab st-b on" data-s="0">1. Oral</button>
+        <button type="button" class="inc-clean-tab st-b" data-s="1">2. Anal</button>
+        <button type="button" class="inc-clean-tab st-b" data-s="2">3. Phallique (Œdipe)</button>
+        <button type="button" class="inc-clean-tab st-b" data-s="3">4. Latence</button>
+        <button type="button" class="inc-clean-tab st-b" data-s="4">5. Génital</button>
       </div>
       <div id="st-card" style="font-size:0.89rem;"></div>
     </div>
@@ -180,21 +193,275 @@
     <div class="inc-note" id="oe-txt"></div>
   </div>
 
-  <div class="inc-stage-box" style="background:radial-gradient(circle at 75% 25%, #23183d 0%, #0a101d 84%);">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(8,10,20,0.74);">
+  <div class="inc-open-stage">
+    <div class="inc-open-head">
       <div>
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#c4b5fd;">Animation 2D · Relation triangulaire</div>
-        <div id="oe-lbl" style="font-size:14px;font-weight:800;color:#f8fafc;">1. Attachement premier (relation fusionnelle)</div>
+        <div class="inc-open-kicker">Constellation orbitale · Relation triangulaire</div>
+        <div class="inc-open-title" id="oe-lbl">1. Attachement premier (relation fusionnelle)</div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;" id="oe-btns">
-        <button type="button" class="oe-b on" data-k="0">1. Fusion</button>
-        <button type="button" class="oe-b" data-k="1">2. Rivalité</button>
-        <button type="button" class="oe-b" data-k="2">3. Loi &amp; Surmoi</button>
+      <div class="inc-clean-tabs" id="oe-btns">
+        <button type="button" class="inc-clean-tab oe-b on" data-k="0">1. Fusion</button>
+        <button type="button" class="inc-clean-tab oe-b" data-k="1">2. Rivalité</button>
+        <button type="button" class="inc-clean-tab oe-b" data-k="2">3. Loi &amp; Surmoi</button>
       </div>
     </div>
-    <canvas id="oe-cv" style="width:100%;height:400px;display:block;"></canvas>
+    <canvas id="oe-cv" style="width:100%;height:390px;display:block;"></canvas>
   </div>
 </div>
+
+<script type="module">
+// ============================================================================
+// 1. SCULPTURE 3D & SHADERS DE LA 2E TOPIQUE (ALPHA TRANSPARENT)
+// ============================================================================
+(async function () {
+  const wrap = document.getElementById("nb3d-f2-wrap");
+  const mount = document.getElementById("nb3d-f2-mount");
+  if (!wrap || !mount || wrap.dataset.ready) return;
+  wrap.dataset.ready = "1";
+
+  let caVal = 50, smVal = 50, talkingCure = false;
+  const caSlider = document.getElementById("f2-ca");
+  const smSlider = document.getElementById("f2-sm");
+  const talkBtn = document.getElementById("f2-talk");
+
+  function refreshUI() {
+    document.getElementById("f2-ca-val").textContent = caVal + " %";
+    document.getElementById("f2-sm-val").textContent = smVal + " %";
+    const ten = Math.max(0, Math.round((caVal + smVal) / 2) - (talkingCure ? 28 : 0));
+    document.getElementById("f2-ten-val").textContent = ten + " %";
+    const tEl = document.getElementById("f2-status-title"), dEl = document.getElementById("f2-status-desc");
+    if (talkingCure) {
+      tEl.textContent = "Talking cure active : dénouement par la parole";
+      dEl.textContent = "En mettant les conflits en mots, la parole traverse le Moi et apaise l'affrontement pulsionnel.";
+    } else if (smVal > caVal + 20) {
+      tEl.textContent = "Domination du Surmoi : culpabilité & frustration";
+      dEl.textContent = "Les interdits et l'Idéal du Moi écrasent les pulsions sous une autocritique sévère.";
+    } else if (caVal > smVal + 20) {
+      tEl.textContent = "Domination du Ça : principe de plaisir";
+      dEl.textContent = "Libido, Éros et Thanatos soulèvent la sphère du Moi vers la satisfaction immédiate.";
+    } else if (ten >= 65) {
+      tEl.textContent = "Conflit intrapsychique intense";
+      dEl.textContent = "Pulsions et interdits s'affrontent violemment : le Moi risque le refoulement névrotique.";
+    } else {
+      tEl.textContent = "Équilibre dynamique du Moi";
+      dEl.textContent = "Le Moi concilie avec souplesse le Ça, le Surmoi et le principe de réalité.";
+    }
+  }
+  caSlider.addEventListener("input", () => { caVal = +caSlider.value; refreshUI(); });
+  smSlider.addEventListener("input", () => { smVal = +smSlider.value; refreshUI(); });
+  talkBtn.addEventListener("click", () => {
+    talkingCure = !talkingCure;
+    talkBtn.style.background = talkingCure ? "#10b981" : "transparent";
+    talkBtn.style.color = talkingCure ? "#052e1e" : "#10b981";
+    refreshUI();
+  });
+  refreshUI();
+
+  const loadThree = async () => {
+    if (window.__NB_THREE__) return window.__NB_THREE__;
+    if (window.parent && window.parent !== window && window.parent.__NB_THREE__) return window.parent.__NB_THREE__;
+    const THREE = await import("https://esm.sh/three@0.170.0");
+    return { THREE };
+  };
+  let THREE;
+  try { ({ THREE } = await loadThree()); } catch (e) { return; }
+
+  const isSoftwareGl = (() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+  })();
+
+  const w = Math.max(320, mount.clientWidth || 720), h = Math.max(320, mount.clientHeight || 460);
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, preserveDrawingBuffer: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h);
+  mount.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 40);
+  camera.position.set(0, 0.22, 8.2);
+
+  scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x3b0764, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 1.5);
+  key.position.set(4, 6, 5);
+  scene.add(key);
+
+  // 1) MOI (Centre) : Sphère shader liquide Fresnel déformable
+  const moiMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      uTime: { value: 0 },
+      uTurb: { value: 0.5 },
+      uTalk: { value: 0 },
+    },
+    vertexShader: `
+      uniform float uTime; uniform float uTurb; uniform float uTalk;
+      varying vec3 vN; varying vec3 vV; varying float vDisp;
+      void main() {
+        float amp = (0.04 + uTurb * 0.12) * (1.0 - uTalk * 0.65);
+        float d = sin(position.x * 4.5 + uTime * 2.6) * cos(position.y * 4.2 - uTime * 2.1) * sin(position.z * 4.5 + uTime * 1.7);
+        vec3 p = position + normal * d * amp;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vDisp = d;
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTalk; uniform float uTurb;
+      varying vec3 vN; varying vec3 vV; varying float vDisp;
+      void main() {
+        float fr = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.1);
+        vec3 baseCol = mix(vec3(0.06, 0.72, 0.50), vec3(0.96, 0.62, 0.04), clamp(uTurb * 0.65 - uTalk * 0.5, 0.0, 1.0));
+        vec3 rimCol = mix(vec3(0.22, 0.86, 0.68), vec3(0.42, 0.95, 0.76), uTalk);
+        vec3 col = mix(baseCol, rimCol, clamp(fr + vDisp * 0.25, 0.0, 1.0));
+        gl_FragColor = vec4(col, clamp(0.28 + fr * 0.68, 0.25, 0.94));
+      }
+    `
+  });
+  const moiGroup = new THREE.Group();
+  const moiSphere = new THREE.Mesh(new THREE.SphereGeometry(0.84, 36, 28), moiMat);
+  moiGroup.add(moiSphere);
+  // Anneau horizontal du principe de réalité / monde réel
+  const realRing = new THREE.Mesh(
+    new THREE.TorusGeometry(1.42, 0.022, 10, 64),
+    new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.72 })
+  );
+  realRing.rotation.x = Math.PI * 0.44;
+  moiGroup.add(realRing);
+  scene.add(moiGroup);
+
+  // 2) SURMOI & IDEAL DU MOI (Haut) : Couronne géométrique cristalline + rayons verticaux
+  const surmoiGroup = new THREE.Group();
+  const smMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.48, roughness: 0.18, metalness: 0.75, transparent: true, opacity: 0.88 });
+  const smOuter = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.045, 10, 48), smMat);
+  smOuter.rotation.x = Math.PI * 0.44;
+  surmoiGroup.add(smOuter);
+  const smInner = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), new THREE.MeshStandardMaterial({ color: 0x93c5fd, emissive: 0x60a5fa, emissiveIntensity: 0.55, roughness: 0.15, metalness: 0.85 }));
+  surmoiGroup.add(smInner);
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.24 });
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.035, 1.45, 8), beamMat);
+    beam.position.set(Math.cos(a) * 0.92, -0.75, Math.sin(a) * 0.55);
+    surmoiGroup.add(beam);
+  }
+  surmoiGroup.position.set(0, 1.55, 0);
+  scene.add(surmoiGroup);
+
+  // 3) ÇA (Bas) : Tourbillon volcanique de particules pulsionnelles (Éros / Thanatos)
+  const CA_COUNT = 44;
+  const caMesh = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.085, 10, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.88 }),
+    CA_COUNT
+  );
+  caMesh.frustumCulled = false;
+  const _c = new THREE.Color(), caSeeds = [];
+  for (let i = 0; i < CA_COUNT; i++) {
+    caSeeds.push({ r: 0.35 + ((i * 37) % 100) / 100 * 1.15, a: (i / CA_COUNT) * Math.PI * 6, sp: 0.45 + (i % 5) * 0.12, p0: (i * 0.023) % 1 });
+    _c.setHex(i % 3 === 0 ? 0xf43f5e : i % 3 === 1 ? 0xf59e0b : 0xec4899);
+    caMesh.setColorAt(i, _c);
+  }
+  if (caMesh.instanceColor) caMesh.instanceColor.needsUpdate = true;
+  scene.add(caMesh);
+
+  // 4) Anneaux harmoniques de la Talking Cure (Anna O.)
+  const TALK_RINGS = 3;
+  const talkMeshes = [];
+  for (let i = 0; i < TALK_RINGS; i++) {
+    const tr = new THREE.Mesh(
+      new THREE.TorusGeometry(1.0, 0.024, 8, 48),
+      new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0 })
+    );
+    tr.rotation.x = Math.PI * 0.44;
+    scene.add(tr);
+    talkMeshes.push(tr);
+  }
+
+  new ResizeObserver(() => {
+    const nw = mount.clientWidth, nh = mount.clientHeight;
+    if (nw > 40 && nh > 40) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); }
+  }).observe(mount);
+
+  let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now(), curOffsetY = 0;
+  new IntersectionObserver((es) => {
+    vis = es[0].isIntersecting;
+    if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
+  }, { threshold: 0.02 }).observe(wrap);
+
+  function afterDraw(cb) {
+    const gl = renderer.getContext();
+    const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+    gl.flush();
+    if (!sync) { frameId = window.setTimeout(cb, 70); return; }
+    const poll = () => {
+      if (disposed) { gl.deleteSync(sync); return; }
+      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+      else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 70); }
+    };
+    frameId = window.setTimeout(poll, 5);
+  }
+
+  const _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3();
+
+  function tick() {
+    frameId = 0;
+    if (disposed || !vis) return;
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+    lastMs = now; t += dt;
+
+    const caF = caVal / 100, smF = smVal / 100, talkF = talkingCure ? 1 : 0;
+    const targetY = (caF - smF) * 0.55 * (1 - talkF * 0.65);
+    curOffsetY += (targetY - curOffsetY) * 0.1;
+
+    moiGroup.position.y = curOffsetY;
+    realRing.rotation.z = t * 0.35;
+    moiMat.uniforms.uTime.value = t;
+    moiMat.uniforms.uTurb.value = (caF + smF) * 0.55;
+    moiMat.uniforms.uTalk.value = talkF;
+
+    surmoiGroup.rotation.y = t * (0.28 + smF * 0.4);
+    surmoiGroup.position.y = 1.52 - smF * 0.32;
+    smOuter.scale.setScalar(0.88 + smF * 0.25);
+    beamMat.opacity = 0.12 + smF * 0.32;
+
+    for (let i = 0; i < CA_COUNT; i++) {
+      const sd = caSeeds[i];
+      const prog = (t * sd.sp * (0.55 + caF * 0.85) + sd.p0) % 1;
+      const ang = sd.a + t * (1.2 + caF);
+      const y = THREE.MathUtils.lerp(-1.95, talkF ? 1.35 : curOffsetY - 0.15, prog);
+      const rad = sd.r * (0.75 + Math.sin(prog * Math.PI) * 0.45);
+      _v.set(Math.cos(ang) * rad, y, Math.sin(ang) * rad * 0.65);
+      _s.setScalar(Math.sin(prog * Math.PI) * (0.65 + caF * 0.7));
+      _m.compose(_v, _q, _s);
+      caMesh.setMatrixAt(i, _m);
+    }
+    caMesh.instanceMatrix.needsUpdate = true;
+
+    talkMeshes.forEach((tr, i) => {
+      if (!talkingCure) { tr.material.opacity = 0; return; }
+      const p = (t * 0.45 + i / TALK_RINGS) % 1;
+      tr.position.y = THREE.MathUtils.lerp(-1.7, 1.65, p);
+      tr.scale.setScalar(0.55 + p * 0.95);
+      tr.material.opacity = Math.sin(p * Math.PI) * 0.72;
+    });
+
+    renderer.render(scene, camera);
+    if (isSoftwareGl) afterDraw(tick);
+    else frameId = requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
 
 <script>
 (function () {
@@ -202,215 +469,8 @@
     g.textAlign = align || "left";
     g.fillText(text, x, y, Math.max(24, maxW));
   }
-
-  // 1) CHAMP DE FORCES PSYCHODYNAMIQUE 2E TOPIQUE
-  var wrap = document.getElementById("nb3d-f2-wrap");
-  var cv = document.getElementById("f2-psychic-cv");
-  if (wrap && cv && !wrap.dataset.ready) {
-    wrap.dataset.ready = "1";
-    var caVal = 50, smVal = 50, talkingCure = false, vis = true;
-    var caSlider = document.getElementById("f2-ca");
-    var smSlider = document.getElementById("f2-sm");
-    var talkBtn = document.getElementById("f2-talk");
-    var horizonOffset = 0;
-
-    function refreshUI() {
-      document.getElementById("f2-ca-val").textContent = caVal + " %";
-      document.getElementById("f2-sm-val").textContent = smVal + " %";
-      var ten = Math.max(0, Math.round((caVal + smVal) / 2) - (talkingCure ? 28 : 0));
-      document.getElementById("f2-ten-val").textContent = ten + " %";
-      var tEl = document.getElementById("f2-status-title"), dEl = document.getElementById("f2-status-desc");
-      if (talkingCure) {
-        tEl.textContent = "Talking cure active : dénouement par la parole";
-        dEl.textContent = "En mettant les conflits en mots, la parole traverse le Moi et apaise l'affrontement pulsionnel.";
-      } else if (smVal > caVal + 20) {
-        tEl.textContent = "Domination du Surmoi : culpabilité & frustration";
-        dEl.textContent = "Les interdits et l'Idéal du Moi écrasent les pulsions sous une autocritique sévère.";
-      } else if (caVal > smVal + 20) {
-        tEl.textContent = "Domination du Ça : principe de plaisir";
-        dEl.textContent = "Libido, Éros et Thanatos soulèvent l'horizon du Moi vers la satisfaction immédiate.";
-      } else if (ten >= 65) {
-        tEl.textContent = "Conflit intrapsychique intense";
-        dEl.textContent = "Pulsions et interdits s'affrontent violemment : le Moi risque le refoulement névrotique.";
-      } else {
-        tEl.textContent = "Équilibre dynamique du Moi";
-        dEl.textContent = "Le Moi concilie avec souplesse le Ça, le Surmoi et le principe de réalité.";
-      }
-    }
-    caSlider.addEventListener("input", function () { caVal = +caSlider.value; refreshUI(); });
-    smSlider.addEventListener("input", function () { smVal = +smSlider.value; refreshUI(); });
-    talkBtn.addEventListener("click", function () {
-      talkingCure = !talkingCure;
-      talkBtn.style.background = talkingCure ? "#10b981" : "transparent";
-      talkBtn.style.color = talkingCure ? "#052e1e" : "#34d399";
-      refreshUI();
-    });
-    refreshUI();
-
-    var particles = [];
-    for (var i = 0; i < 34; i++) {
-      particles.push({
-        xFrac: (i * 0.6180339) % 1,
-        phase: i * 0.43,
-        speed: 0.14 + (i % 5) * 0.04,
-        kind: i % 3 === 0 ? "thanatos" : i % 3 === 1 ? "eros" : "libido"
-      });
-    }
-
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(wrap);
-
-    (function loopF2(now) {
-      if (vis) {
-        var t = now * 0.001;
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var w = Math.max(320, wrap.clientWidth || 760);
-        var h = Math.max(360, wrap.clientHeight || 520);
-        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
-          cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-        }
-        var g = cv.getContext("2d");
-        g.setTransform(dpr, 0, 0, dpr, 0, 0);
-        g.clearRect(0, 0, w, h);
-
-        var caF = caVal / 100, smF = smVal / 100;
-        var calm = talkingCure ? 0.38 : 1.0;
-        var targetOff = (smF - caF) * 52 * calm; // Surmoi pousse vers le bas (+y), Ça pousse vers le haut (-y)
-        horizonOffset += (targetOff - horizonOffset) * 0.08;
-        var moiY = h * 0.56 + horizonOffset;
-
-        // 1. Halo supérieur : Idéal du Moi & Colonnes normatives du Surmoi
-        var haloGrad = g.createRadialGradient(w * 0.5, 96, 18, w * 0.5, 96, w * 0.45);
-        haloGrad.addColorStop(0, "rgba(139, 92, 246, " + (0.28 + smF * 0.25) + ")");
-        haloGrad.addColorStop(0.55, "rgba(59, 130, 246, " + (0.12 + smF * 0.14) + ")");
-        haloGrad.addColorStop(1, "rgba(10, 15, 32, 0)");
-        g.fillStyle = haloGrad;
-        g.fillRect(0, 0, w, moiY);
-
-        var colCount = 7;
-        for (var c = 0; c < colCount; c++) {
-          var cx = w * (0.14 + (c / (colCount - 1)) * 0.72);
-          var beamGrad = g.createLinearGradient(cx, 88, cx, moiY - 6);
-          beamGrad.addColorStop(0, "rgba(96, 165, 250, " + (0.12 + smF * 0.28) + ")");
-          beamGrad.addColorStop(1, "rgba(59, 130, 246, 0.02)");
-          g.strokeStyle = beamGrad;
-          g.lineWidth = 2 + smF * 5;
-          g.beginPath();
-          g.moveTo(cx, 92);
-          g.lineTo(cx, moiY - 8);
-          g.stroke();
-        }
-
-        // Couronne lumineuse Idéal du Moi (dégagée sous le cartouche HUD)
-        g.save();
-        g.translate(w * 0.5, 146);
-        g.strokeStyle = "rgba(196, 181, 253, " + (0.35 + smF * 0.45) + ")";
-        g.lineWidth = 1.6;
-        g.beginPath(); g.ellipse(0, 0, 96 + smF * 24, 16, 0, 0, Math.PI * 2); g.stroke();
-        g.fillStyle = "#dbeafe"; g.font = "800 10.5px sans-serif";
-        fitText(g, "SURMOI & IDÉAL DU MOI (ACQUIS · CS & ICS)", 0, 4, w - 48, "center");
-        g.restore();
-
-        // 2. Magma pulsionnel inférieur : Le Ça (Éros / Libido / Thanatos)
-        var caGrad = g.createLinearGradient(0, moiY, 0, h);
-        caGrad.addColorStop(0, "rgba(225, 29, 72, " + (0.16 + caF * 0.28) + ")");
-        caGrad.addColorStop(0.55, "rgba(159, 18, 57, " + (0.28 + caF * 0.34) + ")");
-        caGrad.addColorStop(1, "rgba(18, 6, 18, 0.92)");
-        g.fillStyle = caGrad;
-        g.fillRect(0, moiY, w, h - moiY);
-
-        // Vagues pulsionnelles dans le Ça
-        for (var v = 0; v < 3; v++) {
-          g.beginPath();
-          var baseV = moiY + 34 + v * 36;
-          for (var vx = 0; vx <= w; vx += 12) {
-            var vy = baseV + Math.sin(vx * 0.015 + t * (1.6 + caF) + v * 1.4) * (8 + caF * 13 * calm);
-            if (vx === 0) g.moveTo(vx, vy); else g.lineTo(vx, vy);
-          }
-          g.strokeStyle = v === 0 ? "rgba(251, 113, 133, 0.48)" : v === 1 ? "rgba(52, 211, 153, 0.28)" : "rgba(192, 132, 252, 0.3)";
-          g.lineWidth = 2; g.stroke();
-        }
-
-        // Particules Éros (or/émeraude doux) vs Thanatos (pointes carmin)
-        particles.forEach(function (pt) {
-          var prog = (t * pt.speed * (0.6 + caF) + pt.phase) % 1;
-          var px = 36 + pt.xFrac * (w - 72) + Math.sin(prog * 6 + pt.phase) * 18;
-          var bottomY = h - 78;
-          var py = bottomY - prog * (bottomY - moiY - 14);
-          var alpha = Math.sin(prog * Math.PI);
-          if (talkingCure) {
-            // La parole harmonise les particules et traverse calmement le Moi
-            py = bottomY - prog * (bottomY - 148);
-            g.beginPath();
-            g.arc(px, py, 4.2, 0, Math.PI * 2);
-            g.fillStyle = "rgba(52, 211, 153, " + (alpha * 0.85) + ")";
-            g.fill();
-          } else if (pt.kind === "thanatos") {
-            g.save();
-            g.translate(px, py);
-            g.rotate(t * 2.5 + pt.phase);
-            g.strokeStyle = "rgba(251, 113, 133, " + (alpha * (0.45 + caF * 0.5)) + ")";
-            g.lineWidth = 2;
-            g.beginPath(); g.moveTo(-6, -4); g.lineTo(6, 4); g.moveTo(6, -4); g.lineTo(-6, 4); g.stroke();
-            g.restore();
-          } else {
-            g.beginPath();
-            g.arc(px, py, pt.kind === "eros" ? 4.8 : 3.5, 0, Math.PI * 2);
-            g.fillStyle = pt.kind === "eros" ? "rgba(251, 191, 36, " + (alpha * 0.78) + ")" : "rgba(244, 114, 182, " + (alpha * 0.72) + ")";
-            g.fill();
-          }
-        });
-
-        // Ondes acoustiques de la Talking Cure
-        if (talkingCure) {
-          for (var r = 0; r < 4; r++) {
-            var rp = ((t * 0.45) + r * 0.25) % 1;
-            var ry = (h - 90) - rp * (h - 210);
-            g.beginPath();
-            g.ellipse(w * 0.5, ry, 42 + rp * (w * 0.34), 10 + rp * 14, 0, 0, Math.PI * 2);
-            g.strokeStyle = "rgba(52, 211, 153, " + ((1 - rp) * 0.58) + ")";
-            g.lineWidth = 2.2; g.stroke();
-          }
-        }
-
-        // 3. Membrane vivante du MOI (Principe de réalité)
-        var flex = (caF - smF) * 26 * calm;
-        g.beginPath();
-        g.moveTo(0, moiY);
-        for (var mx = 0; mx <= w; mx += 12) {
-          var norm = mx / w;
-          var bell = Math.sin(norm * Math.PI);
-          var ripple = Math.sin(mx * 0.03 + t * 3.2) * (2.5 + Math.abs(caF - smF) * 6 * calm);
-          var my = moiY - bell * flex + ripple;
-          g.lineTo(mx, my);
-        }
-        g.strokeStyle = talkingCure ? "#34d399" : (caF + smF > 1.35 ? "#fbbf24" : "#10b981");
-        g.lineWidth = 3.5; g.stroke();
-
-        // Nœud central du Moi
-        var nodeY = moiY - flex;
-        var haloMoi = g.createRadialGradient(w * 0.5, nodeY, 4, w * 0.5, nodeY, 46);
-        haloMoi.addColorStop(0, talkingCure ? "rgba(52,211,153,0.45)" : "rgba(16,185,129,0.34)");
-        haloMoi.addColorStop(1, "rgba(16,185,129,0)");
-        g.fillStyle = haloMoi;
-        g.beginPath(); g.arc(w * 0.5, nodeY, 46, 0, Math.PI * 2); g.fill();
-
-        g.fillStyle = "#062c22";
-        g.strokeStyle = talkingCure ? "#6ee7b7" : "#10b981";
-        g.lineWidth = 2.4;
-        g.beginPath(); g.roundRect(w * 0.5 - 98, nodeY - 17, 196, 34, 17); g.fill(); g.stroke();
-        g.fillStyle = "#ecfdf5"; g.font = "800 11.5px sans-serif";
-        fitText(g, "MOI · PRINCIPE DE RÉALITÉ", w * 0.5, nodeY + 4, 180, "center");
-
-        // Repères latéraux Monde réel & Ça
-        g.fillStyle = "rgba(167, 243, 208, 0.72)"; g.font = "700 10px sans-serif";
-        fitText(g, "Monde réel", 20, moiY - 10, 90, "left");
-        fitText(g, "Adaptation", w - 20, moiY - 10, 90, "right");
-
-        g.fillStyle = "#fda4af"; g.font = "800 10.5px sans-serif";
-        fitText(g, "ÇA · ICS (Principe de plaisir : Libido · Éros · Thanatos)", w * 0.5, h - 108, w - 40, "center");
-      }
-      requestAnimationFrame(loopF2);
-    })(performance.now());
+  function th() {
+    return window.__INC_THEME__ ? window.__INC_THEME__() : { dark: false, text: "#2c2620", muted: "#6b6257", cyan: "#0369a1", amber: "#b45309", rose: "#be123c", violet: "#6d28d9", emerald: "#047857", gold: "#8c6422", hairline: "rgba(44,38,32,0.16)" };
   }
 
   // 2) 5 Stades psychosexuels
@@ -436,14 +496,14 @@
     showSt(0);
   }
 
-  // 3) Triangle 2D d'Œdipe avec garde anti-débordement
+  // 3) CONSTELLATION TRIANGULAIRE D'OEDIPE TRANSPARENTE
   var oe = document.getElementById("nbx-oedipe-triangle");
   if (oe && !oe.dataset.on) {
     oe.dataset.on = "1";
     var k = 0, cvOe = oe.querySelector("#oe-cv"), visOe = true;
     var phases = [
       { lbl: "1. Attachement premier (relation fusionnelle)", t: "Le premier objet d'amour et de plaisir du nourrisson est la mère. L'enfant vit dans une relation fusionnelle exclusive (chez la fille, l'attirance pour le père reste contrebalancée par cet amour premier)." },
-      { lbl: "2. Rivalité, interdit & angoisse de castration", t: "L'enfant perçoit le père comme un rival gênant et veut s'unir au parent de sexe opposé. L'interdit parental suscite l'angoisse de castration." },
+      { lbl: "2. Rivalité, interdit & angoisse de castration", t: "L'enfant perçoit le père comme un rival gérant la loi et veut s'unir au parent de sexe opposé. L'interdit parental suscite l'angoisse de castration." },
       { lbl: "3. Dénouement : identification & naissance du Surmoi", t: "L'enfant renonce à la possession exclusive, s'identifie au parent du même sexe, accepte la différence des générations et intériorise la loi (Surmoi)." }
     ];
     function updOe() {
@@ -461,65 +521,66 @@
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visOe = es[0].isIntersecting; }).observe(oe);
     (function loopOe(now) {
       if (visOe) {
-        var t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, cvOe.clientWidth || 640), h = 400;
+        var T = th(), t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, cvOe.clientWidth || 640), h = 390;
         if (cvOe.width !== Math.round(w*d) || cvOe.height !== Math.round(h*d)) { cvOe.width = Math.round(w*d); cvOe.height = Math.round(h*d); }
         var g = cvOe.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
 
-        var mx = Math.max(82, w * 0.27), my = 104;
-        var px = Math.min(w - 82, w * 0.73), py = 104;
-        var ex = w * 0.50, ey = 296;
+        var mx = Math.max(82, w * 0.27), my = 96;
+        var px = Math.min(w - 82, w * 0.73), py = 96;
+        var ex = w * 0.50, ey = 286;
 
-        // Halo doux central selon l'étape
-        var aura = g.createRadialGradient(ex, (my + ey) * 0.52, 12, ex, (my + ey) * 0.52, w * 0.44);
-        aura.addColorStop(0, k === 0 ? "rgba(244,63,94,0.16)" : k === 1 ? "rgba(245,158,11,0.16)" : "rgba(16,185,129,0.16)");
-        aura.addColorStop(1, "rgba(10,16,29,0)");
-        g.fillStyle = aura; g.fillRect(0, 0, w, h);
-
-        // Arête Enfant <-> Mère
-        g.lineWidth = k === 0 ? 5 : 2.8;
-        g.strokeStyle = k === 0 ? "#f43f5e" : "rgba(244,63,94,0.45)";
+        // Liens lumineux ouverts sur fond transparent
+        g.lineWidth = k === 0 ? 4.5 : 2;
+        g.strokeStyle = k === 0 ? T.rose : T.hairline;
         g.beginPath(); g.moveTo(ex, ey); g.lineTo(mx, my); g.stroke();
 
-        // Arête Enfant <-> Père
-        g.lineWidth = k === 1 ? 4.5 : k === 2 ? 4.5 : 2.2;
-        g.strokeStyle = k === 1 ? "#f59e0b" : k === 2 ? "#10b981" : "rgba(148,163,184,0.35)";
-        if (k === 1) g.setLineDash([8, 6]);
+        g.lineWidth = k === 1 || k === 2 ? 4 : 2;
+        g.strokeStyle = k === 1 ? T.amber : k === 2 ? T.emerald : T.hairline;
+        if (k === 1) g.setLineDash([7, 6]);
         g.beginPath(); g.moveTo(ex, ey); g.lineTo(px, py); g.stroke();
         g.setLineDash([]);
 
-        // Arête Mère <-> Père (couple & loi)
-        g.lineWidth = k === 2 ? 4.5 : 2;
-        g.strokeStyle = k === 2 ? "#38bdf8" : "rgba(148,163,184,0.35)";
+        g.lineWidth = k === 2 ? 4 : 1.6;
+        g.strokeStyle = k === 2 ? T.cyan : T.hairline;
         g.beginPath(); g.moveTo(mx, my); g.lineTo(px, py); g.stroke();
 
-        // Libellé dynamique sur l'arête active
-        g.fillStyle = k === 0 ? "#fda4af" : k === 1 ? "#fcd34d" : "#6ee7b7";
-        g.font = "800 10.5px sans-serif";
-        if (k === 0) fitText(g, "Fusion affective", (ex + mx) * 0.5 - 42, (ey + my) * 0.5 + 4, 120, "center");
-        else if (k === 1) fitText(g, "Rivalité & Interdit", (ex + px) * 0.5 + 48, (ey + py) * 0.5 + 4, 130, "center");
-        else fitText(g, "Identification & Loi", (ex + px) * 0.5 + 52, (ey + py) * 0.5 + 4, 140, "center");
+        g.fillStyle = k === 0 ? T.rose : k === 1 ? T.amber : T.emerald;
+        g.font = "800 11px sans-serif";
+        if (k === 0) fitText(g, "Fusion affective", (ex + mx) * 0.5 - 48, (ey + my) * 0.5 + 4, 120, "center");
+        else if (k === 1) fitText(g, "Rivalité & Interdit", (ex + px) * 0.5 + 52, (ey + py) * 0.5 + 4, 130, "center");
+        else fitText(g, "Identification & Loi", (ex + px) * 0.5 + 54, (ey + py) * 0.5 + 4, 140, "center");
 
-        // Flux animé
         var p = (t * 0.5) % 1;
         g.beginPath();
-        if (k === 0) g.arc(ex + (mx - ex) * p, ey + (my - ey) * p, 7, 0, Math.PI * 2);
-        else if (k === 1) g.arc(ex + (px - ex) * p, ey + (py - ey) * p, 7, 0, Math.PI * 2);
-        else g.arc(px + (ex - px) * p, py + (ey - py) * p, 7, 0, Math.PI * 2);
-        g.fillStyle = k === 0 ? "#fb7185" : k === 1 ? "#fbbf24" : "#34d399";
+        if (k === 0) g.arc(ex + (mx - ex) * p, ey + (my - ey) * p, 6.5, 0, Math.PI * 2);
+        else if (k === 1) g.arc(ex + (px - ex) * p, ey + (py - ey) * p, 6.5, 0, Math.PI * 2);
+        else g.arc(px + (ex - px) * p, py + (ey - py) * p, 6.5, 0, Math.PI * 2);
+        g.fillStyle = k === 0 ? T.rose : k === 1 ? T.amber : T.emerald;
         g.fill();
 
-        function node(x, y, col, label, sub) {
-          g.beginPath(); g.arc(x, y, 36, 0, Math.PI * 2);
-          g.fillStyle = col; g.fill();
-          g.strokeStyle = "rgba(255,255,255,0.45)"; g.lineWidth = 2; g.stroke();
-          g.fillStyle = "#fff"; g.font = "800 13px sans-serif";
-          fitText(g, label, x, y + 4, 64, "center");
-          g.fillStyle = "#cbd5e1"; g.font = "600 11px sans-serif";
-          fitText(g, sub, x, y + 54, 148, "center");
+        if (k === 2) {
+          // Anneau doré du Surmoi acquis autour de l'Enfant
+          g.beginPath(); g.arc(ex, ey, 46 + Math.sin(t * 2.5) * 3, 0, Math.PI * 2);
+          g.strokeStyle = T.gold; g.lineWidth = 2; g.stroke();
         }
-        node(mx, my, "#e11d48", "Mère", "Objet d'amour premier");
-        node(px, py, "#0284c7", "Père", k === 2 ? "Modèle & Loi (Surmoi)" : "Tiers & Rival");
-        node(ex, ey, "#8b5cf6", "Enfant", k === 2 ? "Identifié · Surmoi acquis" : "Désir fusionnel");
+
+        function node(x, y, col, label, sub) {
+          var halo = g.createRadialGradient(x, y, 8, x, y, 48);
+          halo.addColorStop(0, col);
+          halo.addColorStop(1, "rgba(0,0,0,0)");
+          g.save(); g.globalAlpha = 0.22; g.fillStyle = halo;
+          g.beginPath(); g.arc(x, y, 48, 0, Math.PI * 2); g.fill(); g.restore();
+
+          g.beginPath(); g.arc(x, y, 34, 0, Math.PI * 2);
+          g.fillStyle = col; g.fill();
+          g.fillStyle = "#ffffff"; g.font = "800 13px sans-serif";
+          fitText(g, label, x, y + 4, 62, "center");
+          g.fillStyle = T.muted; g.font = "700 11px sans-serif";
+          fitText(g, sub, x, y + 52, 148, "center");
+        }
+        node(mx, my, T.rose, "Mère", "Objet d'amour premier");
+        node(px, py, T.cyan, "Père", k === 2 ? "Modèle & Loi (Surmoi)" : "Tiers & Rival");
+        node(ex, ey, T.violet, "Enfant", k === 2 ? "Identifié · Surmoi acquis" : "Désir fusionnel");
       }
       requestAnimationFrame(loopOe);
     })(performance.now());

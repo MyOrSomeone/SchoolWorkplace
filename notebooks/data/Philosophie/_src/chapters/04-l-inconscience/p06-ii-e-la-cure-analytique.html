@@ -6,34 +6,24 @@
   <p>Comment la parole sur le divan surmonte les résistances, mobilise le transfert et renforce le Moi.</p>
 </header>
 
-<style id="inc-p06-styles">
-  #nbx-cure-divan .cu-b {
-    cursor: pointer; padding: 5px 10px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.22); background: transparent;
-    color: #e2e8f0; font: inherit; font-size: 11.5px; font-weight: 700; white-space: nowrap;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-  #nbx-cure-divan .cu-b.on { background: #0284c7; border-color: #0284c7; color: #fff; }
-</style>
-
 <div class="inc-split" id="nbx-cure-divan">
-  <!-- SCENE ANIMEE : CABINET ANALYTIQUE -->
-  <div class="inc-stage-box" style="background:radial-gradient(circle at 75% 22%, #1d243b 0%, #090f1d 84%);">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(8,12,24,0.72);">
+  <!-- FRESQUE ARCHITECTURALE LUMINEUSE SANS BORD NI FOND SOMBRE -->
+  <div class="inc-open-stage">
+    <div class="inc-open-head">
       <div>
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#38bdf8;">Cabinet analytique · Parcours animé</div>
-        <div id="cu-stage-lbl" style="font-size:14px;font-weight:800;color:#f8fafc;">1. Cadre régulier &amp; Libre association</div>
+        <div class="inc-open-kicker">Cabinet analytique · Fresque fluide animée</div>
+        <div class="inc-open-title" id="cu-stage-lbl">1. Cadre régulier &amp; Libre association</div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px;" id="cu-btns">
-        <button type="button" class="cu-b on" data-i="0">1. Libre association</button>
-        <button type="button" class="cu-b" data-i="1">2. Résistance</button>
-        <button type="button" class="cu-b" data-i="2">3. Transfert</button>
-        <button type="button" class="cu-b" data-i="3">4. Prise de conscience</button>
-        <button type="button" class="cu-b" data-i="4">5. Moi renforcé</button>
+      <div class="inc-clean-tabs" id="cu-btns">
+        <button type="button" class="inc-clean-tab cu-b on" data-i="0">1. Libre association</button>
+        <button type="button" class="inc-clean-tab cu-b" data-i="1">2. Résistance</button>
+        <button type="button" class="inc-clean-tab cu-b" data-i="2">3. Transfert</button>
+        <button type="button" class="inc-clean-tab cu-b" data-i="3">4. Prise de conscience</button>
+        <button type="button" class="inc-clean-tab cu-b" data-i="4">5. Moi renforcé</button>
       </div>
     </div>
 
-    <canvas id="cu-cv" style="width:100%;height:400px;display:block;"></canvas>
+    <canvas id="cu-cv" style="width:100%;height:390px;display:block;"></canvas>
   </div>
 
   <!-- EXPLICATION LATERALE OUVERTE -->
@@ -63,6 +53,9 @@
     g.textAlign = align || "left";
     g.fillText(text, x, y, Math.max(24, maxW));
   }
+  function th() {
+    return window.__INC_THEME__ ? window.__INC_THEME__() : { dark: false, text: "#2c2620", muted: "#6b6257", cyan: "#0369a1", amber: "#b45309", rose: "#be123c", violet: "#6d28d9", emerald: "#047857", gold: "#8c6422", hairline: "rgba(44,38,32,0.16)", subtleFill: "rgba(44,38,32,0.06)" };
+  }
 
   var r = document.getElementById("nbx-cure-divan");
   if (!r || r.dataset.on) return;
@@ -90,100 +83,103 @@
   });
 
   function draw(t) {
-    var d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, cv.clientWidth || 640), h = 400;
+    var T = th(), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, cv.clientWidth || 640), h = 390;
     if (cv.width !== Math.round(w*d) || cv.height !== Math.round(h*d)) { cv.width = Math.round(w*d); cv.height = Math.round(h*d); }
     var g = cv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
     var s = steps[idx];
 
     var px = Math.max(105, w * 0.27);
-    var ax = Math.min(w - 68, w * 0.76);
-    var baseY = 236;
+    var ax = Math.min(w - 72, w * 0.76);
+    var baseY = 232;
 
-    // Lueur chaude de lampe de cabinet derrière l'analyste
-    var lamp = g.createRadialGradient(ax + 12, baseY - 96, 8, ax + 12, baseY - 96, 170);
-    lamp.addColorStop(0, "rgba(251, 191, 36, 0.22)");
-    lamp.addColorStop(0.55, "rgba(139, 92, 246, 0.08)");
-    lamp.addColorStop(1, "rgba(9, 15, 29, 0)");
+    // Lueur discrète autour de l'analyste
+    var lamp = g.createRadialGradient(ax + 12, baseY - 96, 8, ax + 12, baseY - 96, 150);
+    lamp.addColorStop(0, "rgba(217, 119, 6, 0.16)");
+    lamp.addColorStop(1, "rgba(0, 0, 0, 0)");
     g.fillStyle = lamp;
-    g.fillRect(0, 0, w, baseY + 45);
+    g.beginPath(); g.arc(ax + 12, baseY - 96, 150, 0, Math.PI * 2); g.fill();
 
-    // Ligne de sol du cabinet
-    g.strokeStyle = "rgba(148, 163, 184, 0.14)";
-    g.lineWidth = 1;
-    g.beginPath(); g.moveTo(22, baseY + 12); g.lineTo(w - 22, baseY + 12); g.stroke();
+    // Ligne d'horizon du cabinet posée à même le papier
+    g.strokeStyle = T.hairline; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(20, baseY + 12); g.lineTo(w - 20, baseY + 12); g.stroke();
 
-    // Ondes d'écoute flottante autour de l'analyste
+    // Ondes acoustiques d'écoute flottante
     for (var ew = 0; ew < 3; ew++) {
       var ep = (t * 0.28 + ew * 0.33) % 1;
       g.beginPath();
       g.arc(ax, baseY - 82, 22 + ep * 42, Math.PI * 0.72, Math.PI * 1.45);
-      g.strokeStyle = "rgba(167, 139, 250, " + ((1 - ep) * 0.48) + ")";
-      g.lineWidth = 1.6;
-      g.stroke();
+      g.strokeStyle = T.violet; g.globalAlpha = (1 - ep) * 0.55;
+      g.lineWidth = 1.7; g.stroke();
     }
+    g.globalAlpha = 1;
 
-    // Divan du patient (gauche)
+    // Épure du divan (gauche)
     var couchW = Math.min(188, Math.max(120, px * 1.45));
-    g.fillStyle = "#17253d"; g.strokeStyle = "rgba(56,189,248,0.75)"; g.lineWidth = 1.8;
+    g.fillStyle = T.dark ? "rgba(56,189,248,0.14)" : "rgba(3,105,161,0.1)";
+    g.strokeStyle = T.cyan; g.lineWidth = 2;
     g.beginPath(); g.roundRect(px - couchW * 0.5, baseY - 22, couchW, 32, 12); g.fill(); g.stroke();
 
-    // Patient allongé (tête orientée vers l'analyste mais regard vers l'intérieur)
-    g.fillStyle = "#0ea5e9";
-    g.beginPath(); g.arc(px + couchW * 0.26, baseY - 40, 17, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.roundRect(px - couchW * 0.4, baseY - 42, couchW * 0.56, 20, 10); g.fill();
-    g.fillStyle = "#e0f2fe"; g.font = "800 11px sans-serif";
+    g.fillStyle = T.cyan;
+    g.beginPath(); g.arc(px + couchW * 0.26, baseY - 40, 16, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.roundRect(px - couchW * 0.4, baseY - 42, couchW * 0.56, 18, 9); g.fill();
+    g.fillStyle = T.text; g.font = "800 11px sans-serif";
     fitText(g, "Patient (sur le divan)", px, baseY + 30, couchW + 24, "center");
 
     // Analyste en retrait (droite)
-    g.fillStyle = "#2b2458"; g.strokeStyle = "rgba(167,139,250,0.78)"; g.lineWidth = 1.8;
-    g.beginPath(); g.roundRect(ax - 28, baseY - 62, 56, 72, 14); g.fill(); g.stroke();
-    g.beginPath(); g.arc(ax, baseY - 82, 17, 0, Math.PI * 2); g.fillStyle = "#8b5cf6"; g.fill();
-    g.fillStyle = "#ede9fe"; g.font = "800 11px sans-serif";
-    fitText(g, "Analyste (écoute flottante)", ax, baseY + 30, 150, "center");
+    g.fillStyle = T.dark ? "rgba(167,139,250,0.16)" : "rgba(109,40,217,0.11)";
+    g.strokeStyle = T.violet; g.lineWidth = 2;
+    g.beginPath(); g.roundRect(ax - 26, baseY - 62, 52, 72, 14); g.fill(); g.stroke();
+    g.beginPath(); g.arc(ax, baseY - 82, 16, 0, Math.PI * 2); g.fillStyle = T.violet; g.fill();
+    g.fillStyle = T.text; g.font = "800 11px sans-serif";
+    fitText(g, "Analyste (écoute flottante)", ax, baseY + 30, 155, "center");
 
-    // Barrière de résistance centrale (s'effondre aux étapes 4 et 5)
+    // Rideau ondulant de résistance centrale
     var wallX = (px + ax) * 0.52;
     var wallH = (s.res / 100) * 116;
-    g.fillStyle = "rgba(239, 68, 68, " + (0.12 + s.res / 190) + ")";
-    g.strokeStyle = s.res > 50 ? "#ef4444" : "rgba(52, 211, 153, 0.55)";
-    g.lineWidth = 1.8;
-    g.beginPath(); g.roundRect(wallX - 7, 178 - wallH, 14, wallH, 6); g.fill(); g.stroke();
-    g.fillStyle = s.res > 50 ? "#fca5a5" : "#6ee7b7"; g.font = "700 10.5px sans-serif";
-    fitText(g, "Résistance (" + s.res + "%)", wallX, 196, 120, "center");
+    g.strokeStyle = s.res > 50 ? T.rose : T.emerald;
+    g.lineWidth = 2.6;
+    g.beginPath();
+    for (var wy = 178 - wallH; wy <= 178; wy += 5) {
+      var wx = wallX + Math.sin(wy * 0.14 + t * 4) * (s.res > 50 ? 4.5 : 1.5);
+      if (wy === 178 - wallH) g.moveTo(wx, wy); else g.lineTo(wx, wy);
+    }
+    g.stroke();
+    g.fillStyle = s.res > 50 ? T.rose : T.emerald; g.font = "700 10.5px sans-serif";
+    fitText(g, "Résistance (" + s.res + "%)", wallX, 198, 125, "center");
 
-    // Flux de parole & transfert au-dessus
+    // Flux de parole & transfert en ruban ouvert
     for (var i = 0; i < 16; i++) {
       var p = ((t * 0.32) + i / 16) % 1;
       var startArc = px + couchW * 0.25;
       var arcX = startArc + p * (ax - 18 - startArc);
-      var arcY = 132 - Math.sin(p * Math.PI) * (64 + Math.sin(t * 2 + i) * 5);
+      var arcY = 128 - Math.sin(p * Math.PI) * (62 + Math.sin(t * 2 + i) * 5);
       g.beginPath(); g.arc(arcX, arcY, idx === 2 ? 5.2 : 4, 0, Math.PI * 2);
-      g.fillStyle = idx === 2 ? "#f59e0b" : idx >= 3 ? "#34d399" : "#38bdf8";
+      g.fillStyle = idx === 2 ? T.amber : idx >= 3 ? T.emerald : T.cyan;
       g.globalAlpha = Math.sin(p * Math.PI);
       g.fill();
     }
     g.globalAlpha = 1;
-    g.fillStyle = idx === 2 ? "#fbbf24" : idx >= 3 ? "#6ee7b7" : "#7dd3fc";
-    g.font = "700 12px sans-serif";
-    fitText(g, idx === 2 ? "Névrose de transfert (amour / haine rejoués)" : "Libre association sans censure volontaire", w * 0.5, 42, w - 40, "center");
+    g.fillStyle = idx === 2 ? T.amber : idx >= 3 ? T.emerald : T.cyan;
+    g.font = "800 12px sans-serif";
+    fitText(g, idx === 2 ? "Névrose de transfert (amour / haine rejoués)" : "Libre association sans censure volontaire", w * 0.5, 38, w - 40, "center");
 
-    // 3 jauges d'évolution en bas (avec fitText pour éviter tout débordement)
+    // 3 jauges fines posées à nu sur le papier
     var bars = [
-      { lbl: "Résistance", v: s.res, col: "#ef4444" },
-      { lbl: "Transfert", v: s.tr, col: "#f59e0b" },
-      { lbl: "Lucidité du Moi", v: s.moi, col: "#10b981" }
+      { lbl: "Résistance", v: s.res, col: T.rose },
+      { lbl: "Transfert", v: s.tr, col: T.amber },
+      { lbl: "Lucidité du Moi", v: s.moi, col: T.emerald }
     ];
-    var gap = 14;
+    var gap = 18;
     var bw = Math.min(185, (w - 48 - gap * 2) / 3);
     var startX = (w - (bw * 3 + gap * 2)) * 0.5;
     bars.forEach(function (b, k) {
-      var bx = startX + k * (bw + gap), by = 332;
-      g.fillStyle = "#e2e8f0"; g.font = "700 11px sans-serif";
-      fitText(g, b.lbl + " · " + b.v + "%", bx, by - 8, bw, "left");
-      g.fillStyle = "rgba(255,255,255,0.08)";
-      g.beginPath(); g.roundRect(bx, by, bw, 12, 6); g.fill();
+      var bx = startX + k * (bw + gap), by = 328;
+      g.fillStyle = T.text; g.font = "700 11px sans-serif";
+      fitText(g, b.lbl + " · " + b.v + "%", bx, by - 9, bw, "left");
+      g.fillStyle = T.subtleFill;
+      g.beginPath(); g.roundRect(bx, by, bw, 7, 3.5); g.fill();
       g.fillStyle = b.col;
-      g.beginPath(); g.roundRect(bx + 2, by + 2, Math.max(6, (bw - 4) * (b.v / 100)), 8, 4); g.fill();
+      g.beginPath(); g.roundRect(bx, by, Math.max(6, bw * (b.v / 100)), 7, 3.5); g.fill();
     });
   }
 

@@ -6,32 +6,126 @@
   <p>L'expérience des T-shirts (3 jours) de Claus Wedekind : comment le vouloir-vivre oriente nos désirs à l'insu de notre conscience.</p>
 </header>
 
+<style id="inc-p02-styles">
+  #nbx-wedekind-tshirt-vouloir-vivre .wed-stage-wrap {
+    position: relative;
+    width: 100%;
+    height: 490px;
+    background: transparent;
+  }
+  #nb3d-wed-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #nb3d-wed-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+  .wed-overlay-info {
+    position: absolute;
+    right: 6%;
+    width: min(260px, 44%);
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .wed-overlay-illusion {
+    top: 18px;
+  }
+  .wed-overlay-instinct {
+    bottom: 6px;
+  }
+  .wed-shirt-labels {
+    position: absolute;
+    left: 2%;
+    top: 24px;
+    bottom: 28px;
+    width: 34%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    pointer-events: none;
+  }
+  .wed-shirt-tag {
+    pointer-events: auto;
+    cursor: pointer;
+    padding-left: 0.55rem;
+    border-left: 2px solid transparent;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+    opacity: 0.68;
+  }
+  .wed-shirt-tag.on {
+    opacity: 1;
+    border-left-color: var(--wed-col, var(--nb-gold));
+  }
+  @media (max-width: 680px) {
+    #nbx-wedekind-tshirt-vouloir-vivre .wed-stage-wrap {
+      height: 410px;
+    }
+    .wed-overlay-info {
+      right: 2%;
+      width: 48%;
+    }
+  }
+</style>
+
 <div class="inc-split" id="nbx-wedekind-tshirt-vouloir-vivre">
-  <!-- SCENE 2D ANIMEE HAUTE DEFINITION -->
-  <div class="inc-stage-box" style="background: radial-gradient(circle at 22% 20%, #102a2e 0%, #07111e 80%);">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:rgba(5,12,22,0.7);">
+  <!-- SCENE 3D SANS BORD NI FOND : 3 T-SHIRTS DRAPES + FLUX OLFACTIF GLSL + SPHERE FRESNEL -->
+  <div class="inc-open-stage">
+    <div class="inc-open-head">
       <div>
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:#34d399;">Expérience animée · Claus Wedekind (1995)</div>
-        <div id="wed-stage-title" style="font-size:14px;font-weight:800;color:#f8fafc;">Phase 1 : Le protocole des 3 jours</div>
+        <div class="inc-open-kicker">Expérience 3D &amp; Shaders · Claus Wedekind (1995)</div>
+        <div class="inc-open-title" id="wed-stage-title">Phase 1 : Le protocole des 3 jours</div>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="wed-tabs">
-        <button type="button" class="nbx-tab on" data-p="0">Opposé (90 %)</button>
-        <button type="button" class="nbx-tab" data-p="1">Proche (40 %)</button>
-        <button type="button" class="nbx-tab" data-p="2">Identique (15 %)</button>
+      <div class="inc-clean-tabs" id="wed-tabs">
+        <button type="button" class="inc-clean-tab nbx-tab on" data-p="0">Opposé (90 %)</button>
+        <button type="button" class="inc-clean-tab nbx-tab" data-p="1">Proche (40 %)</button>
+        <button type="button" class="inc-clean-tab nbx-tab" data-p="2">Identique (15 %)</button>
       </div>
     </div>
 
-    <canvas id="wed-cv" style="width:100%;height:440px;display:block;"></canvas>
+    <div class="wed-stage-wrap">
+      <div id="nb3d-wed-mount"></div>
 
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:rgba(5,12,22,0.8);" id="wed-phases">
-      <div style="display:flex;flex-wrap:wrap;gap:6px;">
-        <button type="button" class="wed-ph on" data-ph="0">1. Port 3 jours</button>
-        <button type="button" class="wed-ph" data-ph="1">2. Odeur &amp; Instinct</button>
-        <button type="button" class="wed-ph" data-ph="2">3. Diversité immunitaire</button>
-        <button type="button" class="wed-ph" data-ph="3">4. Illusion de liberté</button>
+      <div class="wed-shirt-labels" id="wed-shirt-tags">
+        <div class="wed-shirt-tag on" data-p="0" style="--wed-col:#10b981;">
+          <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.06em;color:var(--nb-text-muted);">HLA-1</div>
+          <div style="font-size:0.88rem;font-weight:800;color:var(--nb-text);">Opposé (90 %)</div>
+        </div>
+        <div class="wed-shirt-tag" data-p="1" style="--wed-col:#f59e0b;">
+          <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.06em;color:var(--nb-text-muted);">HLA-2</div>
+          <div style="font-size:0.88rem;font-weight:800;color:var(--nb-text);">Proche (40 %)</div>
+        </div>
+        <div class="wed-shirt-tag" data-p="2" style="--wed-col:#f43f5e;">
+          <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.06em;color:var(--nb-text-muted);">HLA-3</div>
+          <div style="font-size:0.88rem;font-weight:800;color:var(--nb-text);">Identique (15 %)</div>
+        </div>
       </div>
-      <button type="button" id="wed-auto" style="cursor:pointer;padding:5px 11px;border-radius:999px;border:1px solid #10b981;background:#10b981;color:#052e22;font:inherit;font-size:12px;font-weight:800;">
-        <i class="fas fa-pause" style="margin-right:4px;"></i> Lecture auto
+
+      <div class="wed-overlay-info wed-overlay-illusion" id="wed-ov-ill">
+        <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--nb-gold-ink, var(--nb-gold));">Conscience (après coup)</div>
+        <div style="font-size:0.94rem;font-weight:800;color:var(--nb-text);">« C'est mon choix libre ! »</div>
+        <div style="font-size:0.76rem;color:var(--nb-text-muted);font-style:italic;" id="wed-ov-delay">Rationalisation de l'impulsion</div>
+      </div>
+
+      <div class="wed-overlay-info wed-overlay-instinct">
+        <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;" id="wed-ov-kicker">Vouloir-vivre (inconscient)</div>
+        <div style="font-size:1.85rem;font-weight:800;line-height:1.1;color:var(--nb-text);" id="wed-ov-pct">90 %</div>
+        <div style="font-size:0.78rem;color:var(--nb-text-muted);" id="wed-ov-verdict">Attirance maximale · diversité HLA</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem 1.2rem;padding-top:0.55rem;border-top:1px solid var(--inc-divider);" id="wed-phases">
+      <div class="inc-clean-tabs">
+        <button type="button" class="inc-clean-tab wed-ph on" data-ph="0">1. Port 3 jours</button>
+        <button type="button" class="inc-clean-tab wed-ph" data-ph="1">2. Odeur &amp; Instinct</button>
+        <button type="button" class="inc-clean-tab wed-ph" data-ph="2">3. Diversité immunitaire</button>
+        <button type="button" class="inc-clean-tab wed-ph" data-ph="3">4. Illusion de liberté</button>
+      </div>
+      <button type="button" id="wed-auto" style="cursor:pointer;border:none;background:transparent;color:var(--nb-gold-ink, var(--nb-gold));font:inherit;font-size:0.78rem;font-weight:800;padding:0.25rem 0;">
+        <i class="fas fa-pause" style="margin-right:4px;"></i> Animation continue
       </button>
     </div>
   </div>
@@ -49,7 +143,7 @@
     </div>
 
     <div class="inc-note">
-      <h4><i class="fas fa-flask c-blue"></i> Profil sélectionné : <span id="wed-prof-lbl" style="color:var(--nb-gold);">Opposé</span></h4>
+      <h4><i class="fas fa-flask c-blue"></i> Profil sélectionné : <span id="wed-prof-lbl" style="color:var(--nb-gold-ink, var(--nb-gold));">Opposé</span></h4>
       <p id="wed-real"></p>
       <p style="margin-top:0.5rem;padding-top:0.45rem;border-top:1px dashed var(--inc-divider);font-style:italic;" id="wed-ill"></p>
     </div>
@@ -61,46 +155,21 @@
   </div>
 </div>
 
-<style>
-  #nbx-wedekind-tshirt-vouloir-vivre .nbx-tab,
-  #nbx-wedekind-tshirt-vouloir-vivre .wed-ph {
-    cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #e2e8f0;
-    background: transparent;
-    border-radius: 999px;
-    padding: 5px 11px;
-    font: inherit;
-    font-weight: 700;
-    font-size: 11.5px;
-    transition: all 0.16s ease;
-    white-space: nowrap;
-  }
-  #nbx-wedekind-tshirt-vouloir-vivre .nbx-tab.on {
-    background: #10b981;
-    border-color: #10b981;
-    color: #052e22;
-  }
-  #nbx-wedekind-tshirt-vouloir-vivre .wed-ph.on {
-    background: #38bdf8;
-    border-color: #38bdf8;
-    color: #082f49;
-  }
-</style>
-
-<script>
-(function () {
-  var root = document.getElementById("nbx-wedekind-tshirt-vouloir-vivre");
-  if (!root || root.dataset.on) return;
+<script type="module">
+(async function () {
+  const root = document.getElementById("nbx-wedekind-tshirt-vouloir-vivre");
+  const mount = document.getElementById("nb3d-wed-mount");
+  if (!root || !mount || root.dataset.on) return;
   root.dataset.on = "1";
 
-  var PROFILES = [
+  const PROFILES = [
     {
       lbl: "Système immunitaire opposé (90 %)",
       short: "Opposé",
       att: 90,
+      hex: 0x10b981,
       col: "#10b981",
-      glow: "rgba(16, 185, 129, 0.36)",
+      verdict: "Attirance maximale · diversité HLA",
       ill: "Illusion consciente : « J'aime cette odeur spontanément, c'est une affinité libre et spirituelle. »",
       real: "Les molécules signalent une forte complémentarité immunitaire (HLA opposés) : le vouloir-vivre maximise la résistance biologique de la descendance."
     },
@@ -108,8 +177,9 @@
       lbl: "Système immunitaire proche (40 %)",
       short: "Proche",
       att: 40,
-      col: "#f59e0b",
-      glow: "rgba(245, 158, 11, 0.3)",
+      hex: 0xf59e0b,
+      col: "#d97706",
+      verdict: "Attirance tiède · signal modéré",
       ill: "Illusion consciente : « Je ne ressens rien de particulier, c'est juste une affaire de goût personnel. »",
       real: "Complémentarité génétique faible : le vouloir-vivre ne déclenche qu'une attirance tiède, sans avantage fort pour l'espèce."
     },
@@ -117,28 +187,29 @@
       lbl: "Système immunitaire quasi identique (15 %)",
       short: "Identique",
       att: 15,
-      col: "#f43f5e",
-      glow: "rgba(244, 63, 94, 0.34)",
+      hex: 0xf43f5e,
+      col: "#e11d48",
+      verdict: "Rejet instinctif · proximité HLA",
       ill: "Illusion consciente : « Cette odeur m'indispose par simple préférence personnelle. »",
       real: "Proximité immunitaire élevée : le vouloir-vivre déclenche un rejet instinctif pour éviter l'appauvrissement génétique."
     }
   ];
 
-  var PHASES = [
+  const PHASES = [
     { h: "1. Des hommes portent un T-shirt 3 jours", p: "Pendant 72 h, chaque T-shirt s'imprègne de l'odeur corporelle naturelle de son porteur — porteuse d'informations sur son système immunitaire." },
     { h: "2. Des femmes sentent les T-shirts à l'aveugle", p: "Sans voir les hommes ni connaître les profils, elles choisissent l'odeur la plus attirante : l'instinct olfactif agit avant toute réflexion consciente." },
     { h: "3. L'inconscient sélectionne la complémentarité", p: "Statistiquement, c'est presque toujours le profil immunitaire le plus opposé qui est choisi — optimisant la santé de l'espèce." },
     { h: "4. L'illusion de la conscience libre", p: "La conscience arrive après coup et rationalise cette impulsion biologique en croyant à un choix purement libre ou spirituel." }
   ];
 
-  var profIdx = 0, phIdx = 0, autoPlay = true, autoTimer = 0, vis = true;
-  var cv = document.getElementById("wed-cv");
-  var phBtns = root.querySelectorAll(".wed-ph");
-  var tabBtns = root.querySelectorAll(".nbx-tab");
-  var autoBtn = document.getElementById("wed-auto");
+  let profIdx = 0, phIdx = 0, autoPlay = true, autoTimer = 0;
+  const phBtns = root.querySelectorAll(".wed-ph");
+  const tabBtns = root.querySelectorAll(".nbx-tab");
+  const shirtTags = root.querySelectorAll(".wed-shirt-tag");
+  const autoBtn = document.getElementById("wed-auto");
 
   function syncUI() {
-    var pr = PROFILES[profIdx], ph = PHASES[phIdx];
+    const pr = PROFILES[profIdx], ph = PHASES[phIdx];
     document.getElementById("wed-stage-title").textContent = "Phase " + (phIdx + 1) + " : " + ph.h.replace(/^\d+\.\s*/, "");
     document.getElementById("wed-ph-h").innerHTML = '<i class="fas fa-shirt c-emerald"></i> ' + ph.h;
     document.getElementById("wed-ph-p").textContent = ph.p;
@@ -146,210 +217,314 @@
     document.getElementById("wed-prof-lbl").style.color = pr.col;
     document.getElementById("wed-real").textContent = pr.real;
     document.getElementById("wed-ill").textContent = pr.ill;
-    phBtns.forEach(function (b, i) { b.classList.toggle("on", i === phIdx); });
-    tabBtns.forEach(function (b, i) { b.classList.toggle("on", i === profIdx); });
+    document.getElementById("wed-ov-pct").textContent = pr.att + " %";
+    document.getElementById("wed-ov-verdict").textContent = pr.verdict;
+    document.getElementById("wed-ov-kicker").style.color = pr.col;
+    document.getElementById("wed-ov-ill").style.opacity = phIdx === 3 ? "1" : "0.62";
+    phBtns.forEach((b, i) => b.classList.toggle("on", i === phIdx));
+    tabBtns.forEach((b, i) => b.classList.toggle("on", i === profIdx));
+    shirtTags.forEach((b, i) => b.classList.toggle("on", i === profIdx));
   }
 
-  tabBtns.forEach(function (b) { b.addEventListener("click", function () { profIdx = +b.dataset.p; syncUI(); }); });
-  phBtns.forEach(function (b) { b.addEventListener("click", function () { autoPlay = false; updateAutoBtn(); phIdx = +b.dataset.ph; syncUI(); }); });
+  tabBtns.forEach((b) => b.addEventListener("click", () => { profIdx = +b.dataset.p; syncUI(); }));
+  shirtTags.forEach((b) => b.addEventListener("click", () => { profIdx = +b.dataset.p; syncUI(); }));
+  phBtns.forEach((b) => b.addEventListener("click", () => { autoPlay = false; updateAutoBtn(); phIdx = +b.dataset.ph; syncUI(); }));
 
   function updateAutoBtn() {
-    autoBtn.style.background = autoPlay ? "#10b981" : "transparent";
-    autoBtn.style.color = autoPlay ? "#052e22" : "#6ee7b7";
-    autoBtn.innerHTML = autoPlay ? '<i class="fas fa-pause" style="margin-right:4px;"></i> Lecture auto' : '<i class="fas fa-play" style="margin-right:4px;"></i> Lecture auto';
+    autoBtn.innerHTML = autoPlay
+      ? '<i class="fas fa-pause" style="margin-right:4px;"></i> Animation continue'
+      : '<i class="fas fa-play" style="margin-right:4px;"></i> Relancer animation';
   }
-  autoBtn.addEventListener("click", function () { autoPlay = !autoPlay; autoTimer = 0; updateAutoBtn(); });
+  autoBtn.addEventListener("click", () => { autoPlay = !autoPlay; autoTimer = 0; updateAutoBtn(); });
   syncUI();
 
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.05 }).observe(root);
+  const loadThree = async () => {
+    if (window.__NB_THREE__) return window.__NB_THREE__;
+    if (window.parent && window.parent !== window && window.parent.__NB_THREE__) return window.parent.__NB_THREE__;
+    const [THREE, , { RoomEnvironment }] = await Promise.all([
+      import("https://esm.sh/three@0.170.0"),
+      Promise.resolve(null),
+      import("https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js"),
+    ]);
+    return { THREE, RoomEnvironment };
+  };
+
+  let lib;
+  try { lib = await loadThree(); } catch (e) { return; }
+  const { THREE, RoomEnvironment } = lib;
+
+  const isSoftwareGl = (() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+  })();
+
+  const w = Math.max(320, mount.clientWidth || 720), h = Math.max(340, mount.clientHeight || 490);
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, powerPreference: "high-performance", preserveDrawingBuffer: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h);
+  mount.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  if (RoomEnvironment) {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
   }
 
-  var particles = [];
-  for (var i = 0; i < 84; i++) particles.push({ p: (i * 0.0119) % 1, lane: (i % 7) - 3, sz: 2 + (i % 3) * 1.1, sp: 0.22 + (i % 5) * 0.045 });
+  const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 40);
+  camera.position.set(0.2, 0.15, 8.6);
 
-  function drawTShirt(g, cx, cy, sway, scale, col, active, tag, sub) {
-    g.save();
-    g.translate(cx, cy);
-    g.rotate(sway);
-    g.scale(scale, scale);
+  scene.add(new THREE.HemisphereLight(0xfffbeb, 0x1e293b, 1.15));
+  const key = new THREE.DirectionalLight(0xffffff, 1.85);
+  key.position.set(4, 6, 7);
+  scene.add(key);
+  const rim = new THREE.PointLight(0xd4a359, 2.2, 16);
+  rim.position.set(2.8, 1.8, 2.5);
+  scene.add(rim);
 
-    // Cintre métallique fin
-    g.strokeStyle = active ? "#e2e8f0" : "rgba(148,163,184,0.45)";
-    g.lineWidth = 2;
-    g.beginPath(); g.arc(0, -48, 5, Math.PI, 0); g.stroke();
-    g.beginPath(); g.moveTo(0, -43); g.lineTo(-22, -31); g.lineTo(22, -31); g.closePath(); g.stroke();
+  // Texture coton réaliste procédurale
+  function makeCottonTex(darkCloth) {
+    const cv = document.createElement("canvas");
+    cv.width = 128; cv.height = 128;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = darkCloth ? "#1f2937" : "#f5f0e6";
+    ctx.fillRect(0, 0, 128, 128);
+    ctx.fillStyle = darkCloth ? "rgba(255,255,255,0.04)" : "rgba(44,38,32,0.045)";
+    for (let y = 0; y < 128; y += 2) ctx.fillRect(0, y, 128, 1);
+    for (let x = 0; x < 128; x += 2) ctx.fillRect(x, 0, 1, 128);
+    const tx = new THREE.CanvasTexture(cv);
+    tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+    tx.repeat.set(3, 3);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    return tx;
+  }
 
-    if (active) {
-      var halo = g.createRadialGradient(0, 0, 8, 0, 0, 58);
-      halo.addColorStop(0, col + "44");
-      halo.addColorStop(1, "transparent");
-      g.fillStyle = halo;
-      g.beginPath(); g.arc(0, 0, 58, 0, Math.PI * 2); g.fill();
+  // Sculpted 3D T-shirt silhouette + cintre laiton
+  const shirtShape = new THREE.Shape();
+  shirtShape.moveTo(-0.24, 0.56);
+  shirtShape.quadraticCurveTo(0, 0.42, 0.24, 0.56);
+  shirtShape.lineTo(0.64, 0.36);
+  shirtShape.lineTo(0.84, -0.04);
+  shirtShape.lineTo(0.52, -0.14);
+  shirtShape.lineTo(0.46, -0.68);
+  shirtShape.quadraticCurveTo(0, -0.73, -0.46, -0.68);
+  shirtShape.lineTo(-0.52, -0.14);
+  shirtShape.lineTo(-0.84, -0.04);
+  shirtShape.lineTo(-0.64, 0.36);
+  shirtShape.closePath();
+
+  const shirtGeo = new THREE.ExtrudeGeometry(shirtShape, {
+    depth: 0.16, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 4, curveSegments: 16
+  });
+  shirtGeo.translate(0, 0, -0.08);
+  // Légère courbure anatomique du torse
+  const sPos = shirtGeo.attributes.position;
+  for (let i = 0; i < sPos.count; i++) {
+    const x = sPos.getX(i), y = sPos.getY(i), z = sPos.getZ(i);
+    sPos.setZ(i, z + Math.cos(x * 1.9) * 0.07 + Math.sin(y * 3.5) * 0.025);
+  }
+  shirtGeo.computeVertexNormals();
+
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a359, roughness: 0.25, metalness: 0.85 });
+  const shirtNodes = PROFILES.map((pr, idx) => {
+    const grp = new THREE.Group();
+    const clothMat = new THREE.MeshStandardMaterial({
+      map: makeCottonTex(idx === 0 ? false : true),
+      color: idx === 0 ? 0xf8fafc : idx === 1 ? 0x334155 : 0x1e293b,
+      roughness: 0.82,
+      metalness: 0.04,
+      emissive: pr.hex,
+      emissiveIntensity: idx === 0 ? 0.18 : 0.05
+    });
+    const mesh = new THREE.Mesh(shirtGeo, clothMat);
+    mesh.userData.profileIndex = idx;
+    grp.add(mesh);
+
+    // Collerette & cintre sculptés
+    const hookCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0.88, 0),
+      new THREE.Vector3(0.08, 0.94, 0),
+      new THREE.Vector3(0.06, 0.78, 0),
+      new THREE.Vector3(0, 0.72, 0),
+      new THREE.Vector3(-0.42, 0.44, 0),
+      new THREE.Vector3(0.42, 0.44, 0),
+      new THREE.Vector3(0, 0.72, 0),
+    ]);
+    grp.add(new THREE.Mesh(new THREE.TubeGeometry(hookCurve, 28, 0.018, 8, false), brassMat));
+
+    grp.position.set(-1.35, 1.52 - idx * 1.52, idx === 0 ? 0.2 : -0.1);
+    scene.add(grp);
+    return { grp, mesh, clothMat, baseY: 1.52 - idx * 1.52 };
+  });
+
+  // Sphère Fresnel "Vouloir-vivre" à droite
+  const instinctPos = new THREE.Vector3(2.05, -0.32, 0.0);
+  const instinctMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: { uTime: { value: 0 }, uCol: { value: new THREE.Color(PROFILES[0].hex) }, uPower: { value: 0.9 } },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uPower;
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        vec3 p = position + normal * sin(position.x * 4.0 + uTime * 2.4) * cos(position.y * 4.0 - uTime * 1.8) * (0.03 + uPower * 0.035);
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vView = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uCol;
+      uniform float uPower;
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        float fresnel = pow(1.0 - max(dot(normalize(vNormal), normalize(vView)), 0.0), 2.1);
+        float pulse = 0.55 + 0.45 * sin(uTime * 3.0);
+        vec3 c = mix(uCol * 0.55, uCol * 1.45, fresnel);
+        gl_FragColor = vec4(c, clamp(0.22 + fresnel * (0.62 + pulse * 0.14), 0.18, 0.92));
+      }
+    `
+  });
+  const instinctOrb = new THREE.Mesh(new THREE.SphereGeometry(0.76, 36, 28), instinctMat);
+  instinctOrb.position.copy(instinctPos);
+  scene.add(instinctOrb);
+
+  // Anneau supérieur "Illusion consciente" qui s'éveille après coup
+  const illusionPos = new THREE.Vector3(2.05, 1.45, 0.0);
+  const illusionRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.78, 0.03, 10, 48),
+    new THREE.MeshBasicMaterial({ color: 0xd97706, transparent: true, opacity: 0.78 })
+  );
+  illusionRing.position.copy(illusionPos);
+  illusionRing.rotation.x = Math.PI * 0.32;
+  scene.add(illusionRing);
+
+  // Courants de molécules olfactives (InstancedMesh) reliant le T-shirt actif -> Vouloir-vivre -> Illusion
+  const MOL_COUNT = 54;
+  const molMesh = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.055, 8, 8),
+    new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.85 }),
+    MOL_COUNT
+  );
+  molMesh.frustumCulled = false;
+  scene.add(molMesh);
+
+  // Interaction clic directe sur les T-shirts 3D
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  renderer.domElement.addEventListener("click", (e) => {
+    const r = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(shirtNodes.map((s) => s.mesh));
+    if (hits.length > 0 && hits[0].object.userData.profileIndex !== undefined) {
+      profIdx = hits[0].object.userData.profileIndex;
+      syncUI();
     }
+  });
 
-    // Silhouette de T-shirt sculptée
-    g.beginPath();
-    g.moveTo(-14, -30);
-    g.quadraticCurveTo(0, -22, 14, -30);
-    g.lineTo(36, -18);
-    g.lineTo(44, 4);
-    g.lineTo(26, 10);
-    g.lineTo(24, 38);
-    g.lineTo(-24, 38);
-    g.lineTo(-26, 10);
-    g.lineTo(-44, 4);
-    g.lineTo(-36, -18);
-    g.closePath();
+  new ResizeObserver(() => {
+    const nw = mount.clientWidth, nh = mount.clientHeight;
+    if (nw > 40 && nh > 40) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); }
+  }).observe(mount);
 
-    var grad = g.createLinearGradient(-24, -30, 24, 38);
-    grad.addColorStop(0, active ? "rgba(30, 41, 59, 0.96)" : "rgba(15, 23, 42, 0.84)");
-    grad.addColorStop(1, active ? "rgba(15, 23, 42, 0.96)" : "rgba(9, 15, 28, 0.84)");
-    g.fillStyle = grad;
-    g.fill();
-    g.strokeStyle = active ? col : "rgba(148, 163, 184, 0.35)";
-    g.lineWidth = active ? 2.4 : 1.3;
-    g.stroke();
+  let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now();
+  new IntersectionObserver((es) => {
+    vis = es[0].isIntersecting;
+    if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
+  }, { threshold: 0.02 }).observe(root);
 
-    // Plis de tissu subtils
-    g.strokeStyle = active ? col + "55" : "rgba(148,163,184,0.14)";
-    g.lineWidth = 1;
-    g.beginPath(); g.moveTo(-10, -14); g.quadraticCurveTo(-6, 8, -11, 32); g.stroke();
-    g.beginPath(); g.moveTo(10, -14); g.quadraticCurveTo(6, 8, 11, 32); g.stroke();
-
-    g.fillStyle = active ? "#f8fafc" : "#94a3b8";
-    g.font = "800 10.5px sans-serif";
-    g.textAlign = "center";
-    g.fillText(tag, 0, 5);
-    g.restore();
-
-    g.fillStyle = active ? "#f8fafc" : "#64748b";
-    g.font = (active ? "800 " : "600 ") + "11px sans-serif";
-    g.textAlign = "center";
-    g.fillText(sub, cx, cy + 54);
+  function afterDraw(cb) {
+    const gl = renderer.getContext();
+    const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+    gl.flush();
+    if (!sync) { frameId = window.setTimeout(cb, 70); return; }
+    const poll = () => {
+      if (disposed) { gl.deleteSync(sync); return; }
+      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+      else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 70); }
+    };
+    frameId = window.setTimeout(poll, 5);
   }
 
-  function fitText(g, txt, cx, y, maxW) {
-    g.fillText(txt, cx, y, maxW);
-  }
+  const _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3();
+  const targetCol = new THREE.Color(PROFILES[0].hex);
 
-  var lastMs = performance.now();
-  function draw(now) {
-    var dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+  function tick() {
+    frameId = 0;
+    if (disposed || !vis) return;
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
     lastMs = now;
-    if (autoPlay && vis) {
+    t += dt;
+
+    if (autoPlay) {
       autoTimer += dt;
       if (autoTimer > 4.2) { autoTimer = 0; phIdx = (phIdx + 1) % PHASES.length; syncUI(); }
     }
-    if (vis) {
-      var t = now * 0.001;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = Math.max(320, cv.clientWidth || 680), h = 440;
-      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
-        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+
+    const pr = PROFILES[profIdx];
+    targetCol.setHex(pr.hex);
+    instinctMat.uniforms.uTime.value = t;
+    instinctMat.uniforms.uCol.value.lerp(targetCol, 0.12);
+    instinctMat.uniforms.uPower.value = pr.att / 100;
+    molMesh.material.color.lerp(targetCol, 0.12);
+
+    shirtNodes.forEach((s, i) => {
+      const on = i === profIdx;
+      const targetScale = on ? 1.05 : 0.78;
+      s.grp.scale.lerp(_v.set(targetScale, targetScale, targetScale), 0.12);
+      s.grp.rotation.y = Math.sin(t * 1.1 + i * 1.8) * (on ? 0.22 : 0.1) + (on ? 0.16 : 0.05);
+      s.grp.rotation.z = Math.sin(t * 0.85 + i) * 0.03;
+      s.grp.position.y = s.baseY + Math.sin(t * 1.3 + i) * 0.05;
+      s.clothMat.emissiveIntensity = THREE.MathUtils.lerp(s.clothMat.emissiveIntensity, on ? 0.28 : 0.04, 0.12);
+    });
+
+    const src = shirtNodes[profIdx].grp.position;
+    const speedBoost = 0.28 + (pr.att / 100) * 0.35;
+    for (let i = 0; i < MOL_COUNT; i++) {
+      const prog = (t * speedBoost + i / MOL_COUNT) % 1;
+      if (i < 38) {
+        // Flux T-shirt actif -> Vouloir-vivre (instinct)
+        const u = prog;
+        const px = THREE.MathUtils.lerp(src.x + 0.6, instinctPos.x - 0.3, u);
+        const py = THREE.MathUtils.lerp(src.y, instinctPos.y, u) + Math.sin(u * Math.PI) * 0.55 + Math.sin(t * 3 + i) * 0.12;
+        const pz = Math.sin(u * Math.PI * 2 + i) * 0.35;
+        _v.set(px, py, pz);
+        _s.setScalar(Math.sin(u * Math.PI) * (0.55 + pr.att / 150));
+      } else {
+        // Onde montante retardée : Vouloir-vivre -> Illusion consciente
+        const u = prog;
+        _v.set(instinctPos.x + Math.sin(u * Math.PI * 2 + i) * 0.22, THREE.MathUtils.lerp(instinctPos.y + 0.7, illusionPos.y - 0.15, u), Math.cos(u * Math.PI * 2 + i) * 0.22);
+        _s.setScalar(Math.sin(u * Math.PI) * (phIdx === 3 ? 1.1 : 0.6));
       }
-      var g = cv.getContext("2d");
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.clearRect(0, 0, w, h);
-
-      var pr = PROFILES[profIdx];
-      var col1X = Math.max(76, w * 0.16);
-      var col2X = Math.min(w - 132, w * 0.75);
-      var boxW = Math.min(230, Math.max(180, w * 0.34));
-      var ys = [92, 224, 356];
-
-      // 3 T-shirts suspendus à gauche
-      PROFILES.forEach(function (p, idx) {
-        var on = idx === profIdx;
-        var sway = Math.sin(t * (1.2 + idx * 0.25) + idx) * (on ? 0.05 : 0.025);
-        var tag = on && phIdx === 0 ? "Jour " + (1 + Math.floor((t * 0.7) % 3)) + "/3" : "HLA-" + (idx + 1);
-        drawTShirt(g, col1X, ys[idx], sway, on ? 1.06 : 0.85, p.col, on, tag, p.short);
-      });
-
-      var srcY = ys[profIdx];
-      var unconsciousY = 318;
-      var consciousY = 122;
-
-      // Flux de molécules vers le Vouloir-vivre (en bas à droite)
-      var flowBoost = phIdx >= 1 ? 1.0 : 0.45;
-      var streamAlpha = (pr.att / 100) * 0.82 * flowBoost;
-      g.strokeStyle = pr.col;
-      g.globalAlpha = 0.2 + streamAlpha * 0.35;
-      g.lineWidth = 1.6 + (pr.att / 100) * 2.2;
-      g.beginPath();
-      g.moveTo(col1X + 46, srcY);
-      g.bezierCurveTo(w * 0.42, srcY - 14, w * 0.48, unconsciousY + 12, col2X - boxW * 0.5, unconsciousY);
-      g.stroke();
-      g.globalAlpha = 1;
-
-      particles.forEach(function (pt) {
-        var prog = (pt.p + t * pt.sp * (0.65 + pr.att / 140) * flowBoost) % 1;
-        var u = 1 - prog;
-        var sx = col1X + 46, sy = srcY;
-        var c1x = w * 0.42, c1y = srcY - 14 + pt.lane * 8;
-        var c2x = w * 0.48, c2y = unconsciousY + 14 + pt.lane * 6;
-        var ex = col2X - boxW * 0.5, ey = unconsciousY + pt.lane * 4;
-        var px = u*u*u*sx + 3*u*u*prog*c1x + 3*u*prog*prog*c2x + prog*prog*prog*ex;
-        var py = u*u*u*sy + 3*u*u*prog*c1y + 3*u*prog*prog*c2y + prog*prog*prog*ey;
-        g.beginPath();
-        g.arc(px, py, pt.sz * (0.55 + (pr.att / 100) * 0.7), 0, Math.PI * 2);
-        g.fillStyle = pr.col;
-        g.globalAlpha = Math.sin(prog * Math.PI) * (0.25 + streamAlpha * 0.8);
-        g.fill();
-      });
-      g.globalAlpha = 1;
-
-      // Liaisons montantes : l'inconscient pilote l'illusion consciente
-      for (var k = -1; k <= 1; k++) {
-        g.beginPath();
-        g.moveTo(col2X + k * 28, unconsciousY - 54);
-        g.quadraticCurveTo(col2X + k * 42 + Math.sin(t * 2 + k) * 9, (unconsciousY + consciousY) * 0.5, col2X + k * 22, consciousY + 50);
-        g.strokeStyle = phIdx === 3 ? "#fbbf24" : "rgba(125, 211, 252, 0.48)";
-        g.lineWidth = phIdx === 3 ? 2.4 : 1.5;
-        g.stroke();
-      }
-
-      // Zone Conscience (en haut à droite)
-      g.fillStyle = phIdx === 3 ? "rgba(245, 158, 11, 0.14)" : "rgba(15, 23, 42, 0.78)";
-      g.strokeStyle = phIdx === 3 ? "#fbbf24" : "rgba(148, 163, 184, 0.35)";
-      g.lineWidth = phIdx === 3 ? 2.2 : 1.3;
-      g.beginPath(); g.roundRect(col2X - boxW * 0.5, consciousY - 48, boxW, 96, 14); g.fill(); g.stroke();
-      g.fillStyle = "#fde68a"; g.font = "800 10.5px sans-serif"; g.textAlign = "center";
-      fitText(g, "CONSCIENCE (ILLUSION)", col2X, consciousY - 22, boxW - 22);
-      g.fillStyle = "#f8fafc"; g.font = "700 12.5px sans-serif";
-      fitText(g, "« C'est mon choix libre ! »", col2X, consciousY + 2, boxW - 22);
-      g.fillStyle = "#94a3b8"; g.font = "italic 11px sans-serif";
-      fitText(g, "Rationalisation après coup", col2X, consciousY + 24, boxW - 22);
-
-      // Zone Vouloir-vivre (en bas à droite)
-      var pulse = 1 + Math.sin(t * 2.8) * 0.02;
-      var rw = boxW * pulse, rh = 104 * pulse;
-      g.fillStyle = "rgba(8, 22, 34, 0.88)";
-      g.strokeStyle = pr.col;
-      g.lineWidth = 2.4;
-      g.beginPath(); g.roundRect(col2X - rw * 0.5, unconsciousY - rh * 0.5, rw, rh, 16); g.fill(); g.stroke();
-      g.fillStyle = pr.col; g.font = "800 10.5px sans-serif";
-      fitText(g, "VOULOIR-VIVRE (INCONSCIENT)", col2X, unconsciousY - 28, boxW - 22);
-      g.fillStyle = "#ffffff"; g.font = "800 28px sans-serif";
-      g.fillText(pr.att + " %", col2X, unconsciousY + 8);
-      g.fillStyle = "#cbd5e1"; g.font = "600 11px sans-serif";
-      var verdict = profIdx === 0 ? "Attirance maximale (diversité)" : profIdx === 1 ? "Attirance tiède" : "Rejet instinctif";
-      fitText(g, verdict, col2X, unconsciousY + 32, boxW - 22);
-
-      // Badge protocole en haut au centre
-      var bw = Math.min(200, w * 0.32), bx = w * 0.45 - bw * 0.5;
-      g.fillStyle = "rgba(8, 20, 38, 0.85)";
-      g.strokeStyle = "rgba(56, 189, 248, 0.45)";
-      g.lineWidth = 1.4;
-      g.beginPath(); g.roundRect(bx, 22, bw, 46, 11); g.fill(); g.stroke();
-      g.fillStyle = "#7dd3fc"; g.font = "800 10px sans-serif";
-      fitText(g, "IMPRÉGNATION OLFACTIVE", w * 0.45, 40, bw - 16);
-      g.fillStyle = "#f8fafc"; g.font = "700 11.5px sans-serif";
-      var stTxt = phIdx === 0 ? "Jour " + (1 + Math.floor((t * 0.7) % 3)) + " / 3 · T-shirt porté" : phIdx === 1 ? "Test à l'aveugle" : phIdx === 2 ? "Signal HLA capté" : "Impulsion rationalisée";
-      fitText(g, stTxt, w * 0.45, 57, bw - 16);
+      _m.compose(_v, _q, _s);
+      molMesh.setMatrixAt(i, _m);
     }
-    requestAnimationFrame(draw);
+    molMesh.instanceMatrix.needsUpdate = true;
+
+    illusionRing.rotation.z = t * 0.5;
+    illusionRing.material.opacity = phIdx === 3 ? 0.85 : 0.42;
+
+    renderer.render(scene, camera);
+    if (isSoftwareGl) afterDraw(tick);
+    else frameId = requestAnimationFrame(tick);
   }
-  requestAnimationFrame(draw);
+  tick();
 })();
 </script>
