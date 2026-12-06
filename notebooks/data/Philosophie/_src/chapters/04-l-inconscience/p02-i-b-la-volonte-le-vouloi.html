@@ -1,82 +1,211 @@
-<header class="inc-part-header">
+<header class="inc-part-header" data-inc-reveal>
   <div>
     <span class="inc-kicker"><i class="fas fa-dna"></i> I. B — Schopenhauer &amp; Nature</span>
     <h2>La Volonté, le vouloir-vivre et la Nature</h2>
   </div>
-  <p>L'expérience des T-shirts (3 jours) de Claus Wedekind : comment le vouloir-vivre oriente nos désirs à l'insu de notre conscience.</p>
+  <p>Faites défiler les étapes de la leçon ou survolez les T-shirts : la caméra 3D suit votre lecture du protocole des 3 jours jusqu'à l'illusion consciente.</p>
 </header>
 
 <style id="inc-p02-styles">
+  .wed-scrolly {
+    position: relative;
+    max-width: 1440px;
+    margin: 0.75rem auto 3rem;
+    padding: 0 clamp(1rem, 3vw, 2.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.52fr) minmax(300px, 0.96fr);
+    gap: 2.2rem;
+    align-items: start;
+  }
+
+  .wed-stage-col {
+    position: sticky;
+    top: 62px;
+    height: clamp(470px, calc(100vh - 100px), 680px);
+    display: flex;
+    flex-direction: column;
+  }
+
   #nbx-wedekind-tshirt-vouloir-vivre .wed-stage-wrap {
     position: relative;
+    flex: 1;
     width: 100%;
-    height: 490px;
+    min-height: 410px;
     background: transparent;
   }
+
   #nb3d-wed-mount {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
   }
+
   #nb3d-wed-mount canvas {
     display: block;
     touch-action: pan-y !important;
   }
-  .wed-overlay-info {
+
+  /* Etiquettes placées proprement au-dessus du portant sans masquer les T-shirts */
+  .wed-shirt-hud {
     position: absolute;
-    right: 6%;
-    width: min(260px, 44%);
-    text-align: center;
-    pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
-  .wed-overlay-illusion {
-    top: 18px;
-  }
-  .wed-overlay-instinct {
-    bottom: 6px;
-  }
-  .wed-shirt-labels {
-    position: absolute;
+    top: 2px;
     left: 2%;
-    top: 24px;
-    bottom: 28px;
-    width: 34%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
+    right: 2%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
     pointer-events: none;
+    z-index: 4;
   }
+
   .wed-shirt-tag {
     pointer-events: auto;
     cursor: pointer;
-    padding-left: 0.55rem;
-    border-left: 2px solid transparent;
-    transition: border-color 0.2s ease, opacity 0.2s ease;
-    opacity: 0.68;
+    padding: 0.45rem 0.65rem;
+    border-radius: 10px;
+    border: 1px solid var(--inc-divider);
+    border-top: 2.5px solid var(--wed-col, var(--nb-gold));
+    background: rgba(255, 255, 255, 0.52);
+    text-align: center;
+    opacity: 0.72;
+    transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
   }
-  .wed-shirt-tag.on {
+
+  html.dark .wed-shirt-tag {
+    background: rgba(20, 18, 16, 0.56);
+  }
+
+  .wed-shirt-tag.on,
+  .wed-shirt-tag:hover {
     opacity: 1;
-    border-left-color: var(--wed-col, var(--nb-gold));
+    transform: translateY(-2px);
+    border-color: var(--wed-col, var(--nb-gold));
   }
-  @media (max-width: 680px) {
-    #nbx-wedekind-tshirt-vouloir-vivre .wed-stage-wrap {
-      height: 410px;
+
+  .wed-hud-bottom {
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    bottom: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.4rem;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .wed-overlay-stat {
+    border-left: 3px solid var(--wed-active-col, #10b981);
+    padding-left: 0.7rem;
+    transition: border-color 0.25s ease, opacity 0.25s ease;
+  }
+
+  .wed-overlay-illusion {
+    text-align: right;
+    border-right: 3px solid var(--nb-gold);
+    padding-right: 0.7rem;
+    max-width: 270px;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  /* Colonne de lecture scrollytelling à droite */
+  .wed-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .wed-beat {
+    padding: 0.9rem 0.85rem 1rem 1.15rem;
+    border-left: 2px solid var(--inc-divider);
+    border-bottom: 1px solid rgba(120, 113, 108, 0.14);
+    cursor: pointer;
+    opacity: 0.68;
+    transition: border-color 0.25s ease, opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  }
+
+  .wed-beat.is-active,
+  .wed-beat:hover {
+    opacity: 1;
+    border-left-color: var(--wed-beat-col, var(--nb-gold));
+    border-left-width: 3px;
+    background: linear-gradient(90deg, rgba(184, 144, 90, 0.1) 0%, transparent 100%);
+    transform: translateX(3px);
+  }
+
+  .wed-beat-kicker {
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wed-beat-col, var(--nb-gold-ink, var(--nb-gold)));
+    margin-bottom: 0.28rem;
+  }
+
+  .wed-beat h4 {
+    margin: 0 0 0.38rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--nb-text);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .wed-beat p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--nb-text-muted);
+  }
+
+  .wed-beat p + p {
+    margin-top: 0.45rem;
+  }
+
+  .wed-beat strong {
+    color: var(--nb-text);
+  }
+
+  .wed-profile-card {
+    padding: 0.75rem 0.85rem 0.85rem 1.1rem;
+    border-left: 3px solid var(--wed-active-col, #10b981);
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.08) 0%, transparent 100%);
+  }
+
+  @media (max-width: 1023px) {
+    .wed-scrolly {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
     }
-    .wed-overlay-info {
-      right: 2%;
-      width: 48%;
+    .wed-stage-col {
+      position: relative;
+      top: 0;
+      height: auto;
+    }
+    #nbx-wedekind-tshirt-vouloir-vivre .wed-stage-wrap {
+      height: 390px;
+      min-height: 360px;
+    }
+    .wed-rail {
+      padding-bottom: 0.4rem;
+    }
+    .wed-beat {
+      opacity: 1;
     }
   }
 </style>
 
-<div class="inc-split" id="nbx-wedekind-tshirt-vouloir-vivre">
-  <!-- SCENE 3D SANS BORD NI FOND : 3 T-SHIRTS DRAPES + FLUX OLFACTIF GLSL + SPHERE FRESNEL -->
-  <div class="inc-open-stage">
+<div class="wed-scrolly" id="nbx-wedekind-tshirt-vouloir-vivre" data-testid="scene-3d-wedekind">
+  <!-- SCENE 3D COLLANTE SYNCHRONISEE AU SCROLL ET AU SURVOL -->
+  <div class="wed-stage-col">
     <div class="inc-open-head">
       <div>
-        <div class="inc-open-kicker">Expérience 3D &amp; Shaders · Claus Wedekind (1995)</div>
+        <div class="inc-open-kicker">Expérience 3D &amp; ADN · Claus Wedekind (1995)</div>
         <div class="inc-open-title" id="wed-stage-title">Phase 1 : Le protocole des 3 jours</div>
       </div>
       <div class="inc-clean-tabs" id="wed-tabs">
@@ -89,74 +218,92 @@
     <div class="wed-stage-wrap">
       <div id="nb3d-wed-mount"></div>
 
-      <div class="wed-shirt-labels" id="wed-shirt-tags">
-        <div class="wed-shirt-tag on" data-p="0" style="--wed-col:#10b981;">
-          <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.06em;color:var(--nb-text-muted);">HLA-1</div>
-          <div style="font-size:0.88rem;font-weight:800;color:var(--nb-text);">Opposé (90 %)</div>
-        </div>
-        <div class="wed-shirt-tag" data-p="1" style="--wed-col:#f59e0b;">
-          <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.06em;color:var(--nb-text-muted);">HLA-2</div>
-          <div style="font-size:0.88rem;font-weight:800;color:var(--nb-text);">Proche (40 %)</div>
-        </div>
-        <div class="wed-shirt-tag" data-p="2" style="--wed-col:#f43f5e;">
-          <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.06em;color:var(--nb-text-muted);">HLA-3</div>
-          <div style="font-size:0.88rem;font-weight:800;color:var(--nb-text);">Identique (15 %)</div>
-        </div>
+      <div class="wed-shirt-hud" id="wed-shirt-tags">
+        <button type="button" class="wed-shirt-tag on" data-p="0" style="--wed-col:#10b981;">
+          <div style="font-size:0.66rem;font-weight:800;letter-spacing:0.08em;color:#10b981;">HLA-1 · OPPOSÉ</div>
+          <div style="font-size:0.86rem;font-weight:800;color:var(--nb-text);">90 % d'attirance</div>
+        </button>
+        <button type="button" class="wed-shirt-tag" data-p="1" style="--wed-col:#f59e0b;">
+          <div style="font-size:0.66rem;font-weight:800;letter-spacing:0.08em;color:#d97706;">HLA-2 · PROCHE</div>
+          <div style="font-size:0.86rem;font-weight:800;color:var(--nb-text);">40 % · Neutre</div>
+        </button>
+        <button type="button" class="wed-shirt-tag" data-p="2" style="--wed-col:#f43f5e;">
+          <div style="font-size:0.66rem;font-weight:800;letter-spacing:0.08em;color:#e11d48;">HLA-3 · IDENTIQUE</div>
+          <div style="font-size:0.86rem;font-weight:800;color:var(--nb-text);">15 % · Rejet</div>
+        </button>
       </div>
 
-      <div class="wed-overlay-info wed-overlay-illusion" id="wed-ov-ill">
-        <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--nb-gold-ink, var(--nb-gold));">Conscience (après coup)</div>
-        <div style="font-size:0.94rem;font-weight:800;color:var(--nb-text);">« C'est mon choix libre ! »</div>
-        <div style="font-size:0.76rem;color:var(--nb-text-muted);font-style:italic;" id="wed-ov-delay">Rationalisation de l'impulsion</div>
-      </div>
+      <div class="wed-hud-bottom">
+        <div class="wed-overlay-stat" id="wed-ov-stat">
+          <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;" id="wed-ov-kicker">Vouloir-vivre (inconscient)</div>
+          <div style="font-size:1.75rem;font-weight:800;line-height:1.05;color:var(--nb-text);" id="wed-ov-pct">90 %</div>
+          <div style="font-size:0.78rem;color:var(--nb-text-muted);" id="wed-ov-verdict">Attirance maximale · diversité HLA</div>
+        </div>
 
-      <div class="wed-overlay-info wed-overlay-instinct">
-        <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;" id="wed-ov-kicker">Vouloir-vivre (inconscient)</div>
-        <div style="font-size:1.85rem;font-weight:800;line-height:1.1;color:var(--nb-text);" id="wed-ov-pct">90 %</div>
-        <div style="font-size:0.78rem;color:var(--nb-text-muted);" id="wed-ov-verdict">Attirance maximale · diversité HLA</div>
+        <div class="wed-overlay-illusion" id="wed-ov-ill">
+          <div style="font-size:0.67rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--nb-gold-ink, var(--nb-gold));">Prisme conscient (après coup)</div>
+          <div style="font-size:0.9rem;font-weight:800;color:var(--nb-text);">« C'est mon choix libre ! »</div>
+          <div style="font-size:0.74rem;color:var(--nb-text-muted);font-style:italic;">Rationalisation de l'impulsion biologique</div>
+        </div>
       </div>
     </div>
 
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem 1.2rem;padding-top:0.55rem;border-top:1px solid var(--inc-divider);" id="wed-phases">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem 1.2rem;padding-top:0.45rem;border-top:1px solid var(--inc-divider);" id="wed-phases">
       <div class="inc-clean-tabs">
-        <button type="button" class="inc-clean-tab wed-ph on" data-ph="0">1. Port 3 jours</button>
-        <button type="button" class="inc-clean-tab wed-ph" data-ph="1">2. Odeur &amp; Instinct</button>
-        <button type="button" class="inc-clean-tab wed-ph" data-ph="2">3. Diversité immunitaire</button>
-        <button type="button" class="inc-clean-tab wed-ph" data-ph="3">4. Illusion de liberté</button>
+        <button type="button" class="inc-clean-tab wed-ph on" data-ph="0">1. Protocole 72 h</button>
+        <button type="button" class="inc-clean-tab wed-ph" data-ph="1">2. Signal olfactif</button>
+        <button type="button" class="inc-clean-tab wed-ph" data-ph="2">3. Double hélice HLA</button>
+        <button type="button" class="inc-clean-tab wed-ph" data-ph="3">4. Illusion consciente</button>
       </div>
-      <button type="button" id="wed-auto" style="cursor:pointer;border:none;background:transparent;color:var(--nb-gold-ink, var(--nb-gold));font:inherit;font-size:0.78rem;font-weight:800;padding:0.25rem 0;">
-        <i class="fas fa-pause" style="margin-right:4px;"></i> Animation continue
+      <button type="button" id="wed-auto" style="cursor:pointer;border:none;background:transparent;color:var(--nb-gold-ink, var(--nb-gold));font:inherit;font-size:0.76rem;font-weight:800;padding:0.25rem 0;">
+        <i class="fas fa-sync-alt" style="margin-right:4px;"></i> Synchro lecture &amp; auto
       </button>
     </div>
   </div>
 
-  <!-- EXPLICATION OUVERTE SYNCHRONISEE SUR LE COTE -->
-  <div class="inc-side-notes">
-    <div class="inc-note highlight">
-      <h4><i class="fas fa-dna c-emerald"></i> Le cœur de tout vivant : la Volonté</h4>
-      <p>Chez Schopenhauer, la <strong>Volonté</strong> (<span class="def-term" data-term="vouloir-vivre" data-def="Chez Schopenhauer, puissance dynamique et aveugle présente en chaque vivant, orientée vers la seule perpétuation de l'espèce.">vouloir-vivre</span>) est une <strong>puissance aveugle</strong> dont l'unique but est la <strong>perpétuation de l'espèce</strong>. Elle dirige nos actes et nos désirs dans l'ombre.</p>
-    </div>
+  <!-- COLONNE DROITE : BEATS DE LECTURE SYNCHRONISES AU SCROLL & HOVER -->
+  <div class="wed-rail" id="wed-reading-rail">
+    <article class="wed-beat is-active" data-ph="0" style="--wed-beat-col:#10b981;" data-inc-reveal>
+      <div class="wed-beat-kicker">Étape 01 · Le cœur du vivant &amp; le protocole</div>
+      <h4><i class="fas fa-shirt c-emerald"></i> 1. La Volonté et le protocole des 3 jours</h4>
+      <p>Chez Schopenhauer, la <strong>Volonté</strong> (<span class="def-term" data-term="vouloir-vivre" data-def="Chez Schopenhauer, puissance dynamique et aveugle présente en chaque vivant, orientée vers la seule perpétuation de l'espèce.">vouloir-vivre</span>) est une <strong>puissance aveugle</strong> dont l'unique but est la perpétuation de l'espèce.</p>
+      <p>Pour l'éprouver scientifiquement, des hommes portent chacun un T-shirt blanc pendant <strong>72 heures</strong> sans parfum afin d'y déposer leur empreinte olfactive naturelle.</p>
+    </article>
 
-    <div class="inc-note" id="wed-phase-box" style="border-left-color: #10b981;">
-      <h4 id="wed-ph-h"><i class="fas fa-shirt c-emerald"></i> 1. Des hommes portent un T-shirt 3 jours</h4>
-      <p id="wed-ph-p"></p>
-    </div>
+    <article class="wed-beat" data-ph="1" style="--wed-beat-col:#38bdf8;" data-inc-reveal>
+      <div class="wed-beat-kicker">Étape 02 · L'attraction avant le regard</div>
+      <h4><i class="fas fa-wind c-blue"></i> 2. Sentir à l'aveugle : l'instinct opère</h4>
+      <p>Sans jamais voir les hommes ni connaître les profils, des femmes évaluent les T-shirts. Bien avant tout jugement esthétique ou intellectuel, les molécules olfactives atteignent directement la sphère du désir.</p>
+      <p><em>Survolez chacun des 3 T-shirts dans la vitrine</em> pour observer comment le flux olfactif s'intensifie ou s'éteint selon la compatibilité génétique.</p>
+    </article>
 
-    <div class="inc-note">
-      <h4><i class="fas fa-flask c-blue"></i> Profil sélectionné : <span id="wed-prof-lbl" style="color:var(--nb-gold-ink, var(--nb-gold));">Opposé</span></h4>
-      <p id="wed-real"></p>
-      <p style="margin-top:0.5rem;padding-top:0.45rem;border-top:1px dashed var(--inc-divider);font-style:italic;" id="wed-ill"></p>
-    </div>
+    <article class="wed-beat" data-ph="2" style="--wed-beat-col:#34d399;" data-inc-reveal>
+      <div class="wed-beat-kicker">Étape 03 · La sélection biologique</div>
+      <h4><i class="fas fa-dna c-emerald"></i> 3. L'inconscient choisit la diversité HLA</h4>
+      <p>Statistiquement, c'est presque toujours le profil immunitaire le plus <strong>opposé (90 %)</strong> qui attire, tandis que le profil quasi identique (15 %) provoque un rejet instinctif.</p>
+      <p>La double hélice du vouloir-vivre optimise ainsi la robustesse immunitaire de la future descendance sans jamais consulter la raison.</p>
+    </article>
 
-    <div class="inc-note">
-      <h4><i class="fas fa-masks-theater c-rose"></i> Conclusion : des « jouets aveugles »</h4>
-      <p>Nos choix sentimentaux ne sont ni purement libres ni purement spirituels : croire décider librement est une <strong>illusion</strong> qui rationalise l'impulsion biologique du vouloir-vivre.</p>
+    <article class="wed-beat" data-ph="3" style="--wed-beat-col:#d97706;" data-inc-reveal>
+      <div class="wed-beat-kicker">Étape 04 · Le renversement final</div>
+      <h4><i class="fas fa-masks-theater c-amber"></i> 4. Des « jouets aveugles » : l'illusion de liberté</h4>
+      <p>Observez le prisme doré s'illuminer au-dessus de l'ADN : notre <strong>conscience</strong> arrive toujours <strong>après coup</strong> et invente une explication (« coup de foudre spirituel », « goût personnel »).</p>
+      <p>Croire que nos choix sentimentaux sont purement libres est une <strong>illusion</strong> qui rationalise l'impulsion sourde de la Nature.</p>
+    </article>
+
+    <div class="wed-profile-card" id="wed-profile-box" data-inc-reveal>
+      <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--nb-text-muted);margin-bottom:0.2rem;">
+        Analyse en direct · <span id="wed-prof-lbl" style="color:#10b981;">Opposé</span>
+      </div>
+      <p id="wed-real" style="margin:0;font-size:0.88rem;line-height:1.52;color:var(--nb-text);"></p>
+      <p id="wed-ill" style="margin:0.45rem 0 0;padding-top:0.4rem;border-top:1px dashed var(--inc-divider);font-size:0.84rem;font-style:italic;color:var(--nb-text-muted);"></p>
     </div>
   </div>
 </div>
 
 <script type="module">
 (async function () {
+  if (window.__INC_OBSERVE_REVEALS__) window.__INC_OBSERVE_REVEALS__();
   const root = document.getElementById("nbx-wedekind-tshirt-vouloir-vivre");
   const mount = document.getElementById("nb3d-wed-mount");
   if (!root || !mount || root.dataset.on) return;
@@ -196,23 +343,22 @@
   ];
 
   const PHASES = [
-    { h: "1. Des hommes portent un T-shirt 3 jours", p: "Pendant 72 h, chaque T-shirt s'imprègne de l'odeur corporelle naturelle de son porteur — porteuse d'informations sur son système immunitaire." },
-    { h: "2. Des femmes sentent les T-shirts à l'aveugle", p: "Sans voir les hommes ni connaître les profils, elles choisissent l'odeur la plus attirante : l'instinct olfactif agit avant toute réflexion consciente." },
-    { h: "3. L'inconscient sélectionne la complémentarité", p: "Statistiquement, c'est presque toujours le profil immunitaire le plus opposé qui est choisi — optimisant la santé de l'espèce." },
-    { h: "4. L'illusion de la conscience libre", p: "La conscience arrive après coup et rationalise cette impulsion biologique en croyant à un choix purement libre ou spirituel." }
+    { name: "Le protocole des 3 jours", cam: [0, 0.35, 9.2], look: [0, 0.15, 0] },
+    { name: "Signal olfactif à l'aveugle", cam: [-0.65, 0.2, 8.6], look: [-0.1, 0.05, 0] },
+    { name: "Double hélice HLA & Vouloir-vivre", cam: [0.35, -0.35, 8.2], look: [0, -0.35, 0] },
+    { name: "Prisme de l'illusion consciente", cam: [0.45, 0.65, 8.9], look: [0.05, 0.45, 0] }
   ];
 
-  let profIdx = 0, phIdx = 0, autoPlay = true, autoTimer = 0;
+  let profIdx = 0, phIdx = 0, autoPlay = false, autoTimer = 0;
   const phBtns = root.querySelectorAll(".wed-ph");
   const tabBtns = root.querySelectorAll(".nbx-tab");
   const shirtTags = root.querySelectorAll(".wed-shirt-tag");
+  const beats = Array.from(root.querySelectorAll(".wed-beat"));
   const autoBtn = document.getElementById("wed-auto");
 
   function syncUI() {
     const pr = PROFILES[profIdx], ph = PHASES[phIdx];
-    document.getElementById("wed-stage-title").textContent = "Phase " + (phIdx + 1) + " : " + ph.h.replace(/^\d+\.\s*/, "");
-    document.getElementById("wed-ph-h").innerHTML = '<i class="fas fa-shirt c-emerald"></i> ' + ph.h;
-    document.getElementById("wed-ph-p").textContent = ph.p;
+    document.getElementById("wed-stage-title").textContent = "Phase " + (phIdx + 1) + " : " + ph.name;
     document.getElementById("wed-prof-lbl").textContent = pr.lbl;
     document.getElementById("wed-prof-lbl").style.color = pr.col;
     document.getElementById("wed-real").textContent = pr.real;
@@ -220,23 +366,59 @@
     document.getElementById("wed-ov-pct").textContent = pr.att + " %";
     document.getElementById("wed-ov-verdict").textContent = pr.verdict;
     document.getElementById("wed-ov-kicker").style.color = pr.col;
-    document.getElementById("wed-ov-ill").style.opacity = phIdx === 3 ? "1" : "0.62";
+    document.getElementById("wed-ov-stat").style.setProperty("--wed-active-col", pr.col);
+    document.getElementById("wed-profile-box").style.setProperty("--wed-active-col", pr.col);
+    const ovIll = document.getElementById("wed-ov-ill");
+    ovIll.style.opacity = phIdx === 3 ? "1" : "0.42";
+    ovIll.style.transform = phIdx === 3 ? "translateY(-3px)" : "translateY(0)";
+
     phBtns.forEach((b, i) => b.classList.toggle("on", i === phIdx));
+    beats.forEach((b, i) => b.classList.toggle("is-active", i === phIdx));
     tabBtns.forEach((b, i) => b.classList.toggle("on", i === profIdx));
     shirtTags.forEach((b, i) => b.classList.toggle("on", i === profIdx));
   }
 
   tabBtns.forEach((b) => b.addEventListener("click", () => { profIdx = +b.dataset.p; syncUI(); }));
-  shirtTags.forEach((b) => b.addEventListener("click", () => { profIdx = +b.dataset.p; syncUI(); }));
-  phBtns.forEach((b) => b.addEventListener("click", () => { autoPlay = false; updateAutoBtn(); phIdx = +b.dataset.ph; syncUI(); }));
+  shirtTags.forEach((b) => {
+    b.addEventListener("mouseenter", () => { profIdx = +b.dataset.p; syncUI(); });
+    b.addEventListener("click", () => { profIdx = +b.dataset.p; syncUI(); });
+  });
+  phBtns.forEach((b) => b.addEventListener("click", () => {
+    autoPlay = false; updateAutoBtn();
+    phIdx = +b.dataset.ph; syncUI();
+    beats[phIdx]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
+  beats.forEach((b, i) => {
+    b.addEventListener("mouseenter", () => { autoPlay = false; updateAutoBtn(); phIdx = i; syncUI(); });
+    b.addEventListener("click", () => { autoPlay = false; updateAutoBtn(); phIdx = i; syncUI(); });
+  });
 
   function updateAutoBtn() {
     autoBtn.innerHTML = autoPlay
-      ? '<i class="fas fa-pause" style="margin-right:4px;"></i> Animation continue'
-      : '<i class="fas fa-play" style="margin-right:4px;"></i> Relancer animation';
+      ? '<i class="fas fa-pause" style="margin-right:4px;"></i> Lecture auto active'
+      : '<i class="fas fa-sync-alt" style="margin-right:4px;"></i> Synchro au scroll · Auto';
   }
   autoBtn.addEventListener("click", () => { autoPlay = !autoPlay; autoTimer = 0; updateAutoBtn(); });
+  updateAutoBtn();
   syncUI();
+
+  // Synchronisation au défilement sur les beats de lecture (illustre exactement le paragraphe lu)
+  let scrollRaf = 0;
+  function syncFromScroll() {
+    scrollRaf = 0;
+    if (autoPlay || window.innerWidth < 1024) return;
+    const anchor = window.innerHeight * 0.44;
+    let best = phIdx, bestD = Infinity;
+    beats.forEach((b, i) => {
+      const r = b.getBoundingClientRect();
+      if (r.bottom > 60 && r.top < window.innerHeight - 60) {
+        const d = Math.abs((r.top + r.bottom) * 0.5 - anchor);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+    });
+    if (best !== phIdx) { phIdx = best; syncUI(); }
+  }
+  window.addEventListener("scroll", () => { if (!scrollRaf) scrollRaf = requestAnimationFrame(syncFromScroll); }, { passive: true });
 
   const loadThree = async () => {
     if (window.__NB_THREE__) return window.__NB_THREE__;
@@ -263,14 +445,16 @@
     return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
   })();
 
-  const w = Math.max(320, mount.clientWidth || 720), h = Math.max(340, mount.clientHeight || 490);
+  const w = Math.max(320, mount.clientWidth || 720), h = Math.max(360, mount.clientHeight || 480);
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, powerPreference: "high-performance", preserveDrawingBuffer: true });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.15;
   renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h);
+  renderer.shadowMap.enabled = !isSoftwareGl;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   mount.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -280,163 +464,253 @@
     pmrem.dispose();
   }
 
-  const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 40);
-  camera.position.set(0.2, 0.15, 8.6);
+  const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 45);
+  camera.position.set(0, 0.35, 9.2);
+  const camLook = new THREE.Vector3(0, 0.15, 0);
 
   scene.add(new THREE.HemisphereLight(0xfffbeb, 0x1e293b, 1.15));
-  const key = new THREE.DirectionalLight(0xffffff, 1.85);
-  key.position.set(4, 6, 7);
+  const key = new THREE.DirectionalLight(0xfff7ed, 2.0);
+  key.position.set(4.5, 6.5, 6.5);
+  key.castShadow = !isSoftwareGl;
   scene.add(key);
-  const rim = new THREE.PointLight(0xd4a359, 2.2, 16);
-  rim.position.set(2.8, 1.8, 2.5);
+  const rim = new THREE.PointLight(0xd4a359, 2.6, 16);
+  rim.position.set(-2.5, 2.2, 3.0);
   scene.add(rim);
+  const dnaPoint = new THREE.PointLight(0x10b981, 2.4, 10);
+  dnaPoint.position.set(0, -1.35, 1.4);
+  scene.add(dnaPoint);
 
-  // Texture coton réaliste procédurale
-  function makeCottonTex(darkCloth) {
+  // Texture de coton tissé haute précision
+  function makeCottonTex(bgHex, weaveCol) {
     const cv = document.createElement("canvas");
-    cv.width = 128; cv.height = 128;
+    cv.width = 256; cv.height = 256;
     const ctx = cv.getContext("2d");
-    ctx.fillStyle = darkCloth ? "#1f2937" : "#f5f0e6";
-    ctx.fillRect(0, 0, 128, 128);
-    ctx.fillStyle = darkCloth ? "rgba(255,255,255,0.04)" : "rgba(44,38,32,0.045)";
-    for (let y = 0; y < 128; y += 2) ctx.fillRect(0, y, 128, 1);
-    for (let x = 0; x < 128; x += 2) ctx.fillRect(x, 0, 1, 128);
+    ctx.fillStyle = bgHex;
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.fillStyle = weaveCol;
+    for (let y = 0; y < 256; y += 3) ctx.fillRect(0, y, 256, 1);
+    for (let x = 0; x < 256; x += 3) ctx.fillRect(x, 0, 1, 256);
     const tx = new THREE.CanvasTexture(cv);
     tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
-    tx.repeat.set(3, 3);
+    tx.repeat.set(3.5, 3.5);
     tx.colorSpace = THREE.SRGBColorSpace;
+    tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return tx;
   }
 
-  // Sculpted 3D T-shirt silhouette + cintre laiton
+  // Portant muséal en laiton brossé et noyer (ancrant les 3 T-shirts sans flottement)
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a359, roughness: 0.22, metalness: 0.9 });
+  const walnutMat = new THREE.MeshStandardMaterial({ color: 0x452715, roughness: 0.45, metalness: 0.08 });
+  const rackGroup = new THREE.Group();
+  const railBar = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 5.4, 16), brassMat);
+  railBar.rotation.z = Math.PI / 2;
+  railBar.position.set(0, 1.72, 0);
+  rackGroup.add(railBar);
+  [-2.7, 2.7].forEach((rx) => {
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 12), walnutMat);
+    cap.position.set(rx, 1.72, 0);
+    rackGroup.add(cap);
+    const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1.8, 8), brassMat);
+    cable.position.set(rx * 0.95, 2.62, 0);
+    rackGroup.add(cable);
+  });
+  scene.add(rackGroup);
+
+  // Géométrie sculptée de T-shirt drapé (torse galbé, col côtelé, manches ourlées)
   const shirtShape = new THREE.Shape();
-  shirtShape.moveTo(-0.24, 0.56);
-  shirtShape.quadraticCurveTo(0, 0.42, 0.24, 0.56);
-  shirtShape.lineTo(0.64, 0.36);
-  shirtShape.lineTo(0.84, -0.04);
-  shirtShape.lineTo(0.52, -0.14);
-  shirtShape.lineTo(0.46, -0.68);
-  shirtShape.quadraticCurveTo(0, -0.73, -0.46, -0.68);
-  shirtShape.lineTo(-0.52, -0.14);
-  shirtShape.lineTo(-0.84, -0.04);
-  shirtShape.lineTo(-0.64, 0.36);
+  shirtShape.moveTo(-0.22, 0.54);
+  shirtShape.quadraticCurveTo(0, 0.37, 0.22, 0.54);
+  shirtShape.lineTo(0.62, 0.36);
+  shirtShape.lineTo(0.84, -0.02);
+  shirtShape.lineTo(0.54, -0.14);
+  shirtShape.lineTo(0.47, -0.72);
+  shirtShape.quadraticCurveTo(0, -0.78, -0.47, -0.72);
+  shirtShape.lineTo(-0.54, -0.14);
+  shirtShape.lineTo(-0.84, -0.02);
+  shirtShape.lineTo(-0.62, 0.36);
   shirtShape.closePath();
 
   const shirtGeo = new THREE.ExtrudeGeometry(shirtShape, {
-    depth: 0.16, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 4, curveSegments: 16
+    depth: 0.17, bevelEnabled: true, bevelThickness: 0.055, bevelSize: 0.042, bevelSegments: 5, curveSegments: 20
   });
-  shirtGeo.translate(0, 0, -0.08);
-  // Légère courbure anatomique du torse
+  shirtGeo.translate(0, 0, -0.085);
   const sPos = shirtGeo.attributes.position;
   for (let i = 0; i < sPos.count; i++) {
     const x = sPos.getX(i), y = sPos.getY(i), z = sPos.getZ(i);
-    sPos.setZ(i, z + Math.cos(x * 1.9) * 0.07 + Math.sin(y * 3.5) * 0.025);
+    // Galbe pectoral & plis naturels verticaux du coton
+    const fold = Math.sin(x * 7.5 + y * 2.0) * 0.022 * Math.max(0, -y + 0.3);
+    sPos.setZ(i, z + Math.cos(x * 1.9) * 0.085 + fold);
   }
   shirtGeo.computeVertexNormals();
 
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a359, roughness: 0.25, metalness: 0.85 });
+  const shirtPickables = [];
   const shirtNodes = PROFILES.map((pr, idx) => {
     const grp = new THREE.Group();
+    const bg = idx === 0 ? "#f8f4eb" : idx === 1 ? "#3e4c5e" : "#222938";
+    const wv = idx === 0 ? "rgba(44,38,32,0.06)" : "rgba(255,255,255,0.05)";
     const clothMat = new THREE.MeshStandardMaterial({
-      map: makeCottonTex(idx === 0 ? false : true),
-      color: idx === 0 ? 0xf8fafc : idx === 1 ? 0x334155 : 0x1e293b,
-      roughness: 0.82,
-      metalness: 0.04,
+      map: makeCottonTex(bg, wv),
+      color: 0xffffff,
+      roughness: 0.85,
+      metalness: 0.02,
       emissive: pr.hex,
-      emissiveIntensity: idx === 0 ? 0.18 : 0.05
+      emissiveIntensity: idx === 0 ? 0.16 : 0.04
     });
-    const mesh = new THREE.Mesh(shirtGeo, clothMat);
-    mesh.userData.profileIndex = idx;
-    grp.add(mesh);
+    const body = new THREE.Mesh(shirtGeo, clothMat);
+    body.castShadow = !isSoftwareGl;
+    body.userData.profileIndex = idx;
+    grp.add(body);
+    shirtPickables.push(body);
 
-    // Collerette & cintre sculptés
-    const hookCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 0.88, 0),
-      new THREE.Vector3(0.08, 0.94, 0),
-      new THREE.Vector3(0.06, 0.78, 0),
-      new THREE.Vector3(0, 0.72, 0),
-      new THREE.Vector3(-0.42, 0.44, 0),
-      new THREE.Vector3(0.42, 0.44, 0),
-      new THREE.Vector3(0, 0.72, 0),
-    ]);
-    grp.add(new THREE.Mesh(new THREE.TubeGeometry(hookCurve, 28, 0.018, 8, false), brassMat));
+    // Collerette côtelée
+    const collar = new THREE.Mesh(
+      new THREE.TorusGeometry(0.21, 0.026, 8, 24, Math.PI * 1.1),
+      new THREE.MeshStandardMaterial({ color: idx === 0 ? 0xe7e0d2 : 0x475569, roughness: 0.7 })
+    );
+    collar.position.set(0, 0.48, 0.02);
+    collar.rotation.z = Math.PI * 0.95;
+    collar.rotation.x = 0.25;
+    grp.add(collar);
 
-    grp.position.set(-1.35, 1.52 - idx * 1.52, idx === 0 ? 0.2 : -0.1);
+    // Cintre noyer + crochet laiton relié à la barre
+    const woodBar = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.46, 0.43, 0),
+        new THREE.Vector3(0, 0.64, 0.02),
+        new THREE.Vector3(0.46, 0.43, 0),
+      ]), 18, 0.026, 8, false),
+      walnutMat
+    );
+    grp.add(woodBar);
+
+    const hook = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.64, 0),
+        new THREE.Vector3(0, 0.95, 0),
+        new THREE.Vector3(0.06, 1.03, 0),
+      ]), 14, 0.014, 8, false),
+      brassMat
+    );
+    grp.add(hook);
+
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.012, 8, 18), brassMat);
+    ring.position.set(0, 1.03, 0);
+    ring.rotation.y = Math.PI / 2;
+    grp.add(ring);
+
+    const px = -1.9 + idx * 1.9;
+    grp.position.set(px, 0.69, 0);
     scene.add(grp);
-    return { grp, mesh, clothMat, baseY: 1.52 - idx * 1.52 };
+    return { grp, clothMat, px };
   });
 
-  // Sphère Fresnel "Vouloir-vivre" à droite
-  const instinctPos = new THREE.Vector3(2.05, -0.32, 0.0);
+  // Noyau double-hélice ADN + Membrane Fresnel "Vouloir-vivre" en dessous
+  const dnaGroup = new THREE.Group();
+  dnaGroup.position.set(0, -1.16, 0.15);
+
   const instinctMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     uniforms: { uTime: { value: 0 }, uCol: { value: new THREE.Color(PROFILES[0].hex) }, uPower: { value: 0.9 } },
     vertexShader: `
-      uniform float uTime;
-      uniform float uPower;
-      varying vec3 vNormal;
-      varying vec3 vView;
+      uniform float uTime; uniform float uPower;
+      varying vec3 vN; varying vec3 vV;
       void main() {
-        vec3 p = position + normal * sin(position.x * 4.0 + uTime * 2.4) * cos(position.y * 4.0 - uTime * 1.8) * (0.03 + uPower * 0.035);
+        vec3 p = position + normal * sin(position.x * 4.5 + uTime * 2.5) * cos(position.y * 4.2 - uTime * 2.0) * (0.025 + uPower * 0.032);
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vView = normalize(-mv.xyz);
+        vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);
         gl_Position = projectionMatrix * mv;
       }
     `,
     fragmentShader: `
-      uniform float uTime;
-      uniform vec3 uCol;
-      uniform float uPower;
-      varying vec3 vNormal;
-      varying vec3 vView;
+      uniform float uTime; uniform vec3 uCol;
+      varying vec3 vN; varying vec3 vV;
       void main() {
-        float fresnel = pow(1.0 - max(dot(normalize(vNormal), normalize(vView)), 0.0), 2.1);
-        float pulse = 0.55 + 0.45 * sin(uTime * 3.0);
-        vec3 c = mix(uCol * 0.55, uCol * 1.45, fresnel);
-        gl_FragColor = vec4(c, clamp(0.22 + fresnel * (0.62 + pulse * 0.14), 0.18, 0.92));
+        float fr = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.1);
+        float wave = 0.55 + 0.45 * sin(uTime * 2.8);
+        vec3 col = mix(uCol * 0.45, uCol * 1.5, fr);
+        gl_FragColor = vec4(col, clamp(0.16 + fr * (0.58 + wave * 0.14), 0.14, 0.88));
       }
     `
   });
-  const instinctOrb = new THREE.Mesh(new THREE.SphereGeometry(0.76, 36, 28), instinctMat);
-  instinctOrb.position.copy(instinctPos);
-  scene.add(instinctOrb);
+  const dnaMembrane = new THREE.Mesh(new THREE.SphereGeometry(0.82, 32, 24), instinctMat);
+  dnaMembrane.scale.set(1.55, 0.72, 0.85);
+  dnaGroup.add(dnaMembrane);
 
-  // Anneau supérieur "Illusion consciente" qui s'éveille après coup
-  const illusionPos = new THREE.Vector3(2.05, 1.45, 0.0);
-  const illusionRing = new THREE.Mesh(
-    new THREE.TorusGeometry(0.78, 0.03, 10, 48),
-    new THREE.MeshBasicMaterial({ color: 0xd97706, transparent: true, opacity: 0.78 })
-  );
-  illusionRing.position.copy(illusionPos);
-  illusionRing.rotation.x = Math.PI * 0.32;
-  scene.add(illusionRing);
+  // Double hélice horizontale sculptée à l'intérieur
+  const strandA = [], strandB = [];
+  for (let i = 0; i <= 32; i++) {
+    const u = i / 32;
+    const x = (u - 0.5) * 2.1;
+    const ang = u * Math.PI * 4.2;
+    strandA.push(new THREE.Vector3(x, Math.sin(ang) * 0.34, Math.cos(ang) * 0.34));
+    strandB.push(new THREE.Vector3(x, Math.sin(ang + Math.PI) * 0.34, Math.cos(ang + Math.PI) * 0.34));
+  }
+  const helixMatA = new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.55, roughness: 0.25, metalness: 0.4 });
+  const helixMatB = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.5, roughness: 0.25, metalness: 0.4 });
+  dnaGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strandA), 48, 0.032, 8, false), helixMatA));
+  dnaGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strandB), 48, 0.032, 8, false), helixMatB));
 
-  // Courants de molécules olfactives (InstancedMesh) reliant le T-shirt actif -> Vouloir-vivre -> Illusion
-  const MOL_COUNT = 54;
+  const rungMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.35, metalness: 0.5 });
+  for (let r = 2; r < 30; r += 3) {
+    const a = strandA[r], b = strandB[r];
+    const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, a.distanceTo(b), 6), rungMat);
+    rung.position.copy(a).lerp(b, 0.5);
+    rung.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+    dnaGroup.add(rung);
+  }
+  scene.add(dnaGroup);
+
+  // Prisme supérieur de "L'Illusion consciente" (qui s'éveille en Phase 4)
+  const prismGroup = new THREE.Group();
+  prismGroup.position.set(0, 2.28, -0.3);
+  const prismMat = new THREE.MeshStandardMaterial({
+    color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.3,
+    roughness: 0.14, metalness: 0.85, transparent: true, opacity: 0.55
+  });
+  const prismCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), prismMat);
+  prismGroup.add(prismCore);
+  const prismRingMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.45 });
+  const prismRing = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.018, 8, 44), prismRingMat);
+  prismRing.rotation.x = Math.PI * 0.38;
+  prismGroup.add(prismRing);
+  scene.add(prismGroup);
+
+  // Flux olfactif d'InstancedMesh reliant le T-shirt sélectionné -> Double Hélice -> Prisme
+  const MOL_COUNT = 60;
   const molMesh = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(0.055, 8, 8),
+    new THREE.SphereGeometry(0.05, 8, 8),
     new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.85 }),
     MOL_COUNT
   );
   molMesh.frustumCulled = false;
   scene.add(molMesh);
 
-  // Interaction clic directe sur les T-shirts 3D
+  // Survol + clic directement sur les T-shirts 3D (raycasting throttlé 50 ms)
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
-  renderer.domElement.addEventListener("click", (e) => {
+  let lastRay = 0;
+  function pickShirt(e, isClick) {
     const r = renderer.domElement.getBoundingClientRect();
     pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(shirtNodes.map((s) => s.mesh));
+    const hits = raycaster.intersectObjects(shirtPickables, false);
     if (hits.length > 0 && hits[0].object.userData.profileIndex !== undefined) {
-      profIdx = hits[0].object.userData.profileIndex;
-      syncUI();
+      const idx = hits[0].object.userData.profileIndex;
+      if (idx !== profIdx) { profIdx = idx; syncUI(); }
+      renderer.domElement.style.cursor = "pointer";
+    } else if (!isClick) {
+      renderer.domElement.style.cursor = "default";
     }
+  }
+  renderer.domElement.addEventListener("pointermove", (e) => {
+    const now = performance.now();
+    if (now - lastRay < 50) return;
+    lastRay = now;
+    pickShirt(e, false);
   });
+  renderer.domElement.addEventListener("click", (e) => pickShirt(e, true));
 
   new ResizeObserver(() => {
     const nw = mount.clientWidth, nh = mount.clientHeight;
@@ -463,63 +737,84 @@
   }
 
   const _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3();
-  const targetCol = new THREE.Color(PROFILES[0].hex);
+  const targetCol = new THREE.Color(PROFILES[0].hex), _camTarget = new THREE.Vector3(), _lookTarget = new THREE.Vector3();
 
   function tick() {
     frameId = 0;
     if (disposed || !vis) return;
     const now = performance.now();
     const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
-    lastMs = now;
-    t += dt;
+    lastMs = now; t += dt;
 
     if (autoPlay) {
       autoTimer += dt;
       if (autoTimer > 4.2) { autoTimer = 0; phIdx = (phIdx + 1) % PHASES.length; syncUI(); }
     }
 
-    const pr = PROFILES[profIdx];
+    const pr = PROFILES[profIdx], ph = PHASES[phIdx];
     targetCol.setHex(pr.hex);
     instinctMat.uniforms.uTime.value = t;
     instinctMat.uniforms.uCol.value.lerp(targetCol, 0.12);
     instinctMat.uniforms.uPower.value = pr.att / 100;
     molMesh.material.color.lerp(targetCol, 0.12);
+    dnaPoint.color.lerp(targetCol, 0.12);
+
+    // Damping caméra fluide vers la phase de lecture active + léger décalage vers le T-shirt actif
+    const focusBiasX = (profIdx - 1) * 0.35;
+    _camTarget.set(ph.cam[0] + focusBiasX, ph.cam[1], ph.cam[2]);
+    _lookTarget.set(ph.look[0] + focusBiasX * 0.5, ph.look[1], ph.look[2]);
+    const dampK = isSoftwareGl ? 7 : 4.2;
+    camera.position.x = THREE.MathUtils.damp(camera.position.x, _camTarget.x, dampK, dt);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, _camTarget.y, dampK, dt);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, _camTarget.z, dampK, dt);
+    camLook.x = THREE.MathUtils.damp(camLook.x, _lookTarget.x, dampK, dt);
+    camLook.y = THREE.MathUtils.damp(camLook.y, _lookTarget.y, dampK, dt);
+    camera.lookAt(camLook);
 
     shirtNodes.forEach((s, i) => {
       const on = i === profIdx;
-      const targetScale = on ? 1.05 : 0.78;
-      s.grp.scale.lerp(_v.set(targetScale, targetScale, targetScale), 0.12);
-      s.grp.rotation.y = Math.sin(t * 1.1 + i * 1.8) * (on ? 0.22 : 0.1) + (on ? 0.16 : 0.05);
-      s.grp.rotation.z = Math.sin(t * 0.85 + i) * 0.03;
-      s.grp.position.y = s.baseY + Math.sin(t * 1.3 + i) * 0.05;
-      s.clothMat.emissiveIntensity = THREE.MathUtils.lerp(s.clothMat.emissiveIntensity, on ? 0.28 : 0.04, 0.12);
+      const sc = on ? 1.08 : 0.86;
+      s.grp.scale.lerp(_v.set(sc, sc, sc), 0.12);
+      s.grp.position.z = THREE.MathUtils.damp(s.grp.position.z, on ? 0.58 : -0.15, 6, dt);
+      s.grp.rotation.y = Math.sin(t * 1.15 + i * 1.9) * (on ? 0.22 : 0.08);
+      s.grp.rotation.z = Math.sin(t * 0.9 + i) * 0.025;
+      s.clothMat.emissiveIntensity = THREE.MathUtils.lerp(s.clothMat.emissiveIntensity, on ? 0.28 : 0.03, 0.12);
     });
 
+    dnaGroup.rotation.y = Math.sin(t * 0.55) * 0.25;
+    dnaGroup.rotation.z = Math.sin(t * 0.8) * 0.04;
+
+    const illOn = phIdx === 3;
+    prismCore.rotation.y = t * (illOn ? 1.4 : 0.45);
+    prismRing.rotation.z = -t * 0.7;
+    prismMat.opacity = THREE.MathUtils.damp(prismMat.opacity, illOn ? 0.94 : 0.34, 5, dt);
+    prismMat.emissiveIntensity = THREE.MathUtils.damp(prismMat.emissiveIntensity, illOn ? 0.9 : 0.18, 5, dt);
+    prismRingMat.opacity = THREE.MathUtils.damp(prismRingMat.opacity, illOn ? 0.9 : 0.26, 5, dt);
+
     const src = shirtNodes[profIdx].grp.position;
-    const speedBoost = 0.28 + (pr.att / 100) * 0.35;
+    const speedBoost = 0.26 + (pr.att / 100) * 0.36 + (phIdx === 1 ? 0.16 : 0);
     for (let i = 0; i < MOL_COUNT; i++) {
       const prog = (t * speedBoost + i / MOL_COUNT) % 1;
-      if (i < 38) {
-        // Flux T-shirt actif -> Vouloir-vivre (instinct)
+      if (i < 42) {
         const u = prog;
-        const px = THREE.MathUtils.lerp(src.x + 0.6, instinctPos.x - 0.3, u);
-        const py = THREE.MathUtils.lerp(src.y, instinctPos.y, u) + Math.sin(u * Math.PI) * 0.55 + Math.sin(t * 3 + i) * 0.12;
-        const pz = Math.sin(u * Math.PI * 2 + i) * 0.35;
+        const px = THREE.MathUtils.lerp(src.x, Math.sin(u * Math.PI * 2 + i) * 0.4, u);
+        const py = THREE.MathUtils.lerp(src.y - 0.52, dnaGroup.position.y + 0.12, u) + Math.sin(u * Math.PI) * 0.22;
+        const pz = THREE.MathUtils.lerp(src.z, dnaGroup.position.z, u) + Math.cos(u * Math.PI * 3 + i) * 0.22;
         _v.set(px, py, pz);
-        _s.setScalar(Math.sin(u * Math.PI) * (0.55 + pr.att / 150));
+        _s.setScalar(Math.sin(u * Math.PI) * (0.65 + pr.att / 140));
       } else {
-        // Onde montante retardée : Vouloir-vivre -> Illusion consciente
         const u = prog;
-        _v.set(instinctPos.x + Math.sin(u * Math.PI * 2 + i) * 0.22, THREE.MathUtils.lerp(instinctPos.y + 0.7, illusionPos.y - 0.15, u), Math.cos(u * Math.PI * 2 + i) * 0.22);
-        _s.setScalar(Math.sin(u * Math.PI) * (phIdx === 3 ? 1.1 : 0.6));
+        _v.set(
+          Math.sin(u * Math.PI * 2 + i) * 0.28,
+          THREE.MathUtils.lerp(dnaGroup.position.y + 0.35, prismGroup.position.y - 0.18, u),
+          THREE.MathUtils.lerp(0.15, -0.3, u) + Math.cos(u * Math.PI * 2 + i) * 0.22
+        );
+        _s.setScalar(Math.sin(u * Math.PI) * (illOn ? 1.25 : 0.45));
       }
       _m.compose(_v, _q, _s);
       molMesh.setMatrixAt(i, _m);
     }
     molMesh.instanceMatrix.needsUpdate = true;
-
-    illusionRing.rotation.z = t * 0.5;
-    illusionRing.material.opacity = phIdx === 3 ? 0.85 : 0.42;
 
     renderer.render(scene, camera);
     if (isSoftwareGl) afterDraw(tick);

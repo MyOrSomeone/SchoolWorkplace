@@ -1,17 +1,64 @@
-<header class="inc-part-header">
+<header class="inc-part-header" data-inc-reveal>
   <div>
     <span class="inc-kicker"><i class="fas fa-couch"></i> II. e — Cinquième leçon sur la psychanalyse</span>
     <h2>La cure analytique : prise de conscience et transfert</h2>
   </div>
-  <p>Comment la parole sur le divan surmonte les résistances, mobilise le transfert et renforce le Moi.</p>
+  <p>Entrez dans le cabinet 3D : survolez chaque temps de la cure pour voir la résistance s'élever puis se dissoudre par la parole et le transfert.</p>
 </header>
 
-<div class="inc-split" id="nbx-cure-divan">
-  <!-- FRESQUE ARCHITECTURALE LUMINEUSE SANS BORD NI FOND SOMBRE -->
+<style id="inc-p06-styles">
+  #nb3d-cu-wrap {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    background: transparent;
+  }
+  #nb3d-cu-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #nb3d-cu-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+  .cu-hud-bars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1.25rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--inc-divider);
+  }
+  .cu-bar-item {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--nb-text);
+  }
+  .cu-bar-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(120, 113, 108, 0.2);
+    margin-top: 4px;
+    overflow: hidden;
+  }
+  .cu-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  @media (max-width: 680px) {
+    #nb3d-cu-wrap { height: 340px; }
+    .cu-hud-bars { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
+
+<div class="inc-split" id="nbx-cure-divan" data-testid="scene-3d-cure" data-inc-reveal>
+  <!-- CABINET ANALYTIQUE 3D INTERACTIF (DIVAN + FAUTEUIL + RIDEAU DE RESISTANCE + FLUX PAROLE) -->
   <div class="inc-open-stage">
     <div class="inc-open-head">
       <div>
-        <div class="inc-open-kicker">Cabinet analytique · Fresque fluide animée</div>
+        <div class="inc-open-kicker">Cabinet analytique 3D · Divan &amp; Écoute flottante</div>
         <div class="inc-open-title" id="cu-stage-lbl">1. Cadre régulier &amp; Libre association</div>
       </div>
       <div class="inc-clean-tabs" id="cu-btns">
@@ -23,168 +70,366 @@
       </div>
     </div>
 
-    <canvas id="cu-cv" style="width:100%;height:390px;display:block;"></canvas>
+    <div id="nb3d-cu-wrap">
+      <div id="nb3d-cu-mount"></div>
+    </div>
+
+    <div class="cu-hud-bars">
+      <div class="cu-bar-item">
+        <div style="display:flex;justify-content:space-between;">
+          <span>Résistance</span><b id="cu-res-v" style="color:#e11d48;">40 %</b>
+        </div>
+        <div class="cu-bar-track"><div class="cu-bar-fill" id="cu-res-f" style="width:40%;background:#e11d48;"></div></div>
+      </div>
+      <div class="cu-bar-item">
+        <div style="display:flex;justify-content:space-between;">
+          <span>Transfert</span><b id="cu-tr-v" style="color:#d97706;">15 %</b>
+        </div>
+        <div class="cu-bar-track"><div class="cu-bar-fill" id="cu-tr-f" style="width:15%;background:#d97706;"></div></div>
+      </div>
+      <div class="cu-bar-item">
+        <div style="display:flex;justify-content:space-between;">
+          <span>Lucidité du Moi</span><b id="cu-moi-v" style="color:#10b981;">35 %</b>
+        </div>
+        <div class="cu-bar-track"><div class="cu-bar-fill" id="cu-moi-f" style="width:35%;background:#10b981;"></div></div>
+      </div>
+    </div>
   </div>
 
-  <!-- EXPLICATION LATERALE OUVERTE -->
+  <!-- EXPLICATION LATERALE OUVERTE RELIEE AU SURVOL -->
   <div class="inc-side-notes">
-    <div class="inc-note highlight">
+    <div class="inc-note highlight interactive" data-link="moi" data-cu-step="4">
       <h4><i class="fas fa-bullseye c-blue"></i> Double objectif de la cure</h4>
       <p>Un symptôme névrotique disparaît lorsque son origine refoulée devient consciente : la cure vise à <strong>surmonter les résistances</strong> et à <strong>renforcer le Moi</strong> pour supporter cette lucidité.</p>
     </div>
 
     <div class="inc-note" id="cu-info"></div>
 
-    <div class="inc-note">
+    <div class="inc-note interactive" data-link="assoc" data-cu-step="0">
       <h4><i class="fas fa-comment-medical c-emerald"></i> Règle fondamentale &amp; écoute</h4>
       <p>Séances régulières (45 min) : <span class="def-term" data-term="libre-association" data-def="Règle fondamentale de la cure : laisser son esprit vagabonder librement en disant tout ce qui vient à l'esprit, sans aucune censure volontaire.">libre association</span> sans censure volontaire, fondée sur le <span class="def-term" data-term="determinisme-psychique" data-def="Postulat psychanalytique selon lequel aucune idée ne surgit par hasard : nos associations expriment des liens profonds et inconscients.">déterminisme psychique</span>. L'analyste adopte une <strong>écoute flottante</strong>.</p>
     </div>
 
-    <div class="inc-note">
+    <div class="inc-note interactive" data-link="transfert" data-cu-step="2">
       <h4><i class="fas fa-shield c-amber"></i> <span class="def-term" data-term="transfert" data-def="Concentration de l'affectivité du patient (amour ou haine) sur la personne du thérapeute, rejouant les situations infantiles au cœur de la cure.">Transfert</span> &amp; contre-transfert</h4>
       <p>Le patient rejoue son affectivité (transfert <strong>positif</strong> puis <strong>négatif</strong>) sur l'analyste. Celui-ci garde <strong>neutralité et distance bienveillante</strong> (jamais « gourou »), maîtrisant son <strong>contre-transfert</strong> par sa propre <em>analyse didactique</em> et la <em>supervision</em>.</p>
     </div>
   </div>
 </div>
 
-<script>
-(function () {
-  function fitText(g, text, x, y, maxW, align) {
-    g.textAlign = align || "left";
-    g.fillText(text, x, y, Math.max(24, maxW));
-  }
-  function th() {
-    return window.__INC_THEME__ ? window.__INC_THEME__() : { dark: false, text: "#2c2620", muted: "#6b6257", cyan: "#0369a1", amber: "#b45309", rose: "#be123c", violet: "#6d28d9", emerald: "#047857", gold: "#8c6422", hairline: "rgba(44,38,32,0.16)", subtleFill: "rgba(44,38,32,0.06)" };
-  }
-
-  var r = document.getElementById("nbx-cure-divan");
-  if (!r || r.dataset.on) return;
+<script type="module">
+(async function () {
+  if (window.__INC_OBSERVE_REVEALS__) window.__INC_OBSERVE_REVEALS__();
+  const r = document.getElementById("nbx-cure-divan");
+  const mount = document.getElementById("nb3d-cu-mount");
+  if (!r || !mount || r.dataset.on) return;
   r.dataset.on = "1";
-  var idx = 0, cv = r.querySelector("#cu-cv"), vis = true;
-  var steps = [
-    { res: 40, tr: 15, moi: 35, t: "1. Cadre régulier & Libre association", d: "Le patient laisse son esprit vagabonder librement sans rien taire ; l'analyste pratique une écoute flottante derrière le divan." },
-    { res: 92, tr: 35, moi: 40, t: "2. Montée de la résistance", d: "À l'approche du noyau traumatique refoulé, la résistance redouble : silences, oublis de séance, déni de progrès." },
-    { res: 65, tr: 94, moi: 55, t: "3. Névrose de transfert & neutralité", d: "Le patient concentre amour ou haine sur le thérapeute. L'analyste accueille ce transfert avec une distance bienveillante." },
-    { res: 25, tr: 55, moi: 82, t: "4. Percée de la censure & prise de conscience", d: "Le patient relie lui-même son symptôme actuel au conflit infantile refoulé : la vérité cachée devient lucide." },
-    { res: 10, tr: 20, moi: 96, t: "5. Moi renforcé & disparition du symptôme", d: "Le Moi supporte la réalité sans devoir maintenir le refoulement névrotique." }
+
+  const steps = [
+    { res: 40, tr: 15, moi: 35, cam: [-0.4, 2.55, 6.2], t: "1. Cadre régulier & Libre association", d: "Le patient laisse son esprit vagabonder librement sans rien taire ; l'analyste pratique une écoute flottante derrière le divan." },
+    { res: 92, tr: 35, moi: 40, cam: [0.3, 2.2, 5.4], t: "2. Montée de la résistance", d: "À l'approche du noyau traumatique refoulé, la résistance redouble : silences, oublis de séance, déni de progrès." },
+    { res: 65, tr: 94, moi: 55, cam: [0.95, 2.45, 5.8], t: "3. Névrose de transfert & neutralité", d: "Le patient concentre amour ou haine sur le thérapeute. L'analyste accueille ce transfert avec une distance bienveillante." },
+    { res: 25, tr: 55, moi: 82, cam: [-0.2, 2.65, 5.9], t: "4. Percée de la censure & prise de conscience", d: "Le patient relie lui-même son symptôme actuel au conflit infantile refoulé : la vérité cachée devient lucide." },
+    { res: 10, tr: 20, moi: 96, cam: [-0.8, 2.75, 6.4], t: "5. Moi renforcé & disparition du symptôme", d: "Le Moi supporte la réalité sans devoir maintenir le refoulement névrotique." }
   ];
 
-  function upd() {
-    var s = steps[idx];
+  let idx = 0;
+  function upd(next) {
+    if (typeof next === "number") idx = next;
+    const s = steps[idx];
     r.querySelector("#cu-stage-lbl").textContent = s.t;
     r.querySelector("#cu-info").innerHTML = '<h4><i class="fas fa-couch c-blue"></i> Étape active : ' + s.t + '</h4><p>' + s.d + '</p>';
+    r.querySelector("#cu-res-v").textContent = s.res + " %";
+    r.querySelector("#cu-res-f").style.width = s.res + "%";
+    r.querySelector("#cu-tr-v").textContent = s.tr + " %";
+    r.querySelector("#cu-tr-f").style.width = s.tr + "%";
+    r.querySelector("#cu-moi-v").textContent = s.moi + " %";
+    r.querySelector("#cu-moi-f").style.width = s.moi + "%";
+    r.querySelectorAll(".cu-b").forEach((x) => x.classList.toggle("on", +x.dataset.i === idx));
   }
-  r.querySelectorAll(".cu-b").forEach(function (b) {
-    b.addEventListener("click", function () {
-      idx = +b.dataset.i;
-      r.querySelectorAll(".cu-b").forEach(function (x) { x.classList.toggle("on", x === b); });
-      upd();
-    });
+  r.querySelectorAll(".cu-b").forEach((b) => {
+    b.addEventListener("mouseenter", () => upd(+b.dataset.i));
+    b.addEventListener("click", () => upd(+b.dataset.i));
+  });
+  r.querySelectorAll("[data-cu-step]").forEach((el) => {
+    el.addEventListener("mouseenter", () => upd(+el.dataset.cuStep));
+    el.addEventListener("click", () => upd(+el.dataset.cuStep));
+  });
+  upd(0);
+
+  const loadThree = async () => {
+    if (window.__NB_THREE__) return window.__NB_THREE__;
+    if (window.parent && window.parent !== window && window.parent.__NB_THREE__) return window.parent.__NB_THREE__;
+    const [THREE, , { RoomEnvironment }] = await Promise.all([
+      import("https://esm.sh/three@0.170.0"),
+      Promise.resolve(null),
+      import("https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js"),
+    ]);
+    return { THREE, RoomEnvironment };
+  };
+  let lib;
+  try { lib = await loadThree(); } catch (e) { return; }
+  const { THREE, RoomEnvironment } = lib;
+
+  const isSoftwareGl = (() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+  })();
+
+  const mountCure = () => {
+    const w = Math.max(300, mount.clientWidth || 660), h = 410;
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, preserveDrawingBuffer: true });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h);
+    renderer.shadowMap.enabled = !isSoftwareGl;
+    mount.innerHTML = "";
+    mount.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  if (RoomEnvironment) {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+  }
+
+  const camera = new THREE.PerspectiveCamera(37, w / h, 0.1, 45);
+  camera.position.set(-0.4, 2.55, 6.2);
+
+  scene.add(new THREE.HemisphereLight(0xfffbeb, 0x1e293b, 1.1));
+  const key = new THREE.DirectionalLight(0xfff7ed, 1.85);
+  key.position.set(4, 7, 5);
+  key.castShadow = !isSoftwareGl;
+  scene.add(key);
+  const lampLight = new THREE.PointLight(0xfbbf24, 3.0, 9);
+  lampLight.position.set(2.35, 2.2, -0.8);
+  scene.add(lampLight);
+
+  function makeParquetTex() {
+    const cv = document.createElement("canvas");
+    cv.width = 256; cv.height = 256;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#6c4121";
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.strokeStyle = "rgba(254,243,199,0.18)";
+    ctx.lineWidth = 2;
+    for (let y = 0; y < 256; y += 32) {
+      for (let x = 0; x < 256; x += 64) ctx.strokeRect(x + ((y / 32) % 2) * 16, y, 64, 32);
+    }
+    const tx = new THREE.CanvasTexture(cv);
+    tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+    tx.repeat.set(2.5, 2);
+    tx.colorSpace = THREE.SRGBColorSpace;
+    tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return tx;
+  }
+
+  // Plancher parquet & tapis persan viennois
+  const floor = new THREE.Mesh(
+    new THREE.BoxGeometry(6.8, 0.18, 3.8),
+    new THREE.MeshStandardMaterial({ map: makeParquetTex(), roughness: 0.42, metalness: 0.08 })
+  );
+  floor.position.set(0, -0.09, 0);
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const rug = new THREE.Mesh(
+    new THREE.BoxGeometry(4.9, 0.028, 2.5),
+    new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.9 })
+  );
+  rug.position.set(0, 0.015, 0.1);
+  scene.add(rug);
+
+  const walnutMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.42, metalness: 0.08 });
+  const velvetMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.72 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a359, roughness: 0.22, metalness: 0.85 });
+
+  // Divan analytique sculpté + patient allongé (gauche)
+  const divan = new THREE.Group();
+  const baseFrame = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.24, 0.95), walnutMat);
+  baseFrame.position.y = 0.24; divan.add(baseFrame);
+  const mattress = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.18, 0.9), velvetMat);
+  mattress.position.y = 0.45; divan.add(mattress);
+  const bolster = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.86, 14), new THREE.MeshStandardMaterial({ color: 0x14b8a6, roughness: 0.65 }));
+  bolster.rotation.x = Math.PI / 2;
+  bolster.position.set(0.92, 0.6, 0); divan.add(bolster);
+  [[-1.0, -0.38], [1.0, -0.38], [-1.0, 0.38], [1.0, 0.38]].forEach(([lx, lz]) => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.03, 0.22, 8), walnutMat);
+    leg.position.set(lx, 0.11, lz); divan.add(leg);
+  });
+  // Silhouette du patient allongé face au plafond
+  const patBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 1.05, 8, 12), new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.4 }));
+  patBody.rotation.z = Math.PI / 2;
+  patBody.position.set(-0.18, 0.72, 0); divan.add(patBody);
+  const patHead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 14), new THREE.MeshStandardMaterial({ color: 0xbae6fd, roughness: 0.35 }));
+  patHead.position.set(0.68, 0.82, 0); divan.add(patHead);
+  divan.position.set(-1.35, 0, 0.15);
+  scene.add(divan);
+
+  // Fauteuil cuir & analyste en retrait hors du champ visuel direct + lampadaire laiton (droite)
+  const chair = new THREE.Group();
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.36, 0.85), new THREE.MeshStandardMaterial({ color: 0x312e81, roughness: 0.55 }));
+  seat.position.y = 0.22; chair.add(seat);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.75, 0.85), new THREE.MeshStandardMaterial({ color: 0x312e81, roughness: 0.55 }));
+  back.position.set(0.36, 0.65, 0); chair.add(back);
+  const anaTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.72, 12), new THREE.MeshStandardMaterial({ color: 0xa78bfa, roughness: 0.42 }));
+  anaTorso.position.set(-0.02, 0.72, 0); chair.add(anaTorso);
+  const anaHead = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 14), new THREE.MeshStandardMaterial({ color: 0xede9fe, roughness: 0.35 }));
+  anaHead.position.set(-0.02, 1.24, 0); chair.add(anaHead);
+  chair.position.set(1.85, 0, 0.1);
+  scene.add(chair);
+
+  const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 1.95, 10), brassMat);
+  lampPole.position.set(2.35, 0.98, -0.85); scene.add(lampPole);
+  const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.34, 16, 1, true), new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf59e0b, emissiveIntensity: 0.85, side: THREE.DoubleSide }));
+  lampShade.position.set(2.35, 1.98, -0.85); scene.add(lampShade);
+
+  // Rideau shader translucide de "Résistance" au milieu du cabinet
+  const resMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    uniforms: { uTime: { value: 0 }, uRes: { value: 0.4 } },
+    vertexShader: `
+      uniform float uTime; uniform float uRes;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec3 p = position;
+        p.x += sin(p.y * 5.0 + uTime * 3.2) * (0.04 + uRes * 0.08);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uRes;
+      varying vec2 vUv;
+      void main() {
+        float edge = 1.0 - abs(vUv.y - 0.5) * 2.0;
+        vec3 col = mix(vec3(0.06, 0.72, 0.5), vec3(0.88, 0.11, 0.28), uRes);
+        gl_FragColor = vec4(col, edge * (0.12 + uRes * 0.65));
+      }
+    `
+  });
+  const resCurtain = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.85, 12, 16), resMat);
+  resCurtain.rotation.y = Math.PI / 2;
+  resCurtain.position.set(0.38, 0.96, 0.12);
+  scene.add(resCurtain);
+
+  // Ondes acoustiques d'écoute flottante autour de l'analyste
+  const waveRings = [0, 1, 2].map(() => {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.015, 8, 32), new THREE.MeshBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.5 }));
+    m.position.set(1.83, 1.24, 0.1);
+    m.rotation.y = Math.PI / 2;
+    scene.add(m);
+    return m;
   });
 
-  function draw(t) {
-    var T = th(), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, cv.clientWidth || 640), h = 390;
-    if (cv.width !== Math.round(w*d) || cv.height !== Math.round(h*d)) { cv.width = Math.round(w*d); cv.height = Math.round(h*d); }
-    var g = cv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
-    var s = steps[idx];
+  // Flux de parole & transfert (InstancedMesh) Patient -> Analyste
+  const STREAM_COUNT = 26;
+  const stream = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.055, 8, 8),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 }),
+    STREAM_COUNT
+  );
+  stream.frustumCulled = false;
+  scene.add(stream);
 
-    var px = Math.max(105, w * 0.27);
-    var ax = Math.min(w - 72, w * 0.76);
-    var baseY = 232;
-
-    // Lueur discrète autour de l'analyste
-    var lamp = g.createRadialGradient(ax + 12, baseY - 96, 8, ax + 12, baseY - 96, 150);
-    lamp.addColorStop(0, "rgba(217, 119, 6, 0.16)");
-    lamp.addColorStop(1, "rgba(0, 0, 0, 0)");
-    g.fillStyle = lamp;
-    g.beginPath(); g.arc(ax + 12, baseY - 96, 150, 0, Math.PI * 2); g.fill();
-
-    // Ligne d'horizon du cabinet posée à même le papier
-    g.strokeStyle = T.hairline; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(20, baseY + 12); g.lineTo(w - 20, baseY + 12); g.stroke();
-
-    // Ondes acoustiques d'écoute flottante
-    for (var ew = 0; ew < 3; ew++) {
-      var ep = (t * 0.28 + ew * 0.33) % 1;
-      g.beginPath();
-      g.arc(ax, baseY - 82, 22 + ep * 42, Math.PI * 0.72, Math.PI * 1.45);
-      g.strokeStyle = T.violet; g.globalAlpha = (1 - ep) * 0.55;
-      g.lineWidth = 1.7; g.stroke();
-    }
-    g.globalAlpha = 1;
-
-    // Épure du divan (gauche)
-    var couchW = Math.min(188, Math.max(120, px * 1.45));
-    g.fillStyle = T.dark ? "rgba(56,189,248,0.14)" : "rgba(3,105,161,0.1)";
-    g.strokeStyle = T.cyan; g.lineWidth = 2;
-    g.beginPath(); g.roundRect(px - couchW * 0.5, baseY - 22, couchW, 32, 12); g.fill(); g.stroke();
-
-    g.fillStyle = T.cyan;
-    g.beginPath(); g.arc(px + couchW * 0.26, baseY - 40, 16, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.roundRect(px - couchW * 0.4, baseY - 42, couchW * 0.56, 18, 9); g.fill();
-    g.fillStyle = T.text; g.font = "800 11px sans-serif";
-    fitText(g, "Patient (sur le divan)", px, baseY + 30, couchW + 24, "center");
-
-    // Analyste en retrait (droite)
-    g.fillStyle = T.dark ? "rgba(167,139,250,0.16)" : "rgba(109,40,217,0.11)";
-    g.strokeStyle = T.violet; g.lineWidth = 2;
-    g.beginPath(); g.roundRect(ax - 26, baseY - 62, 52, 72, 14); g.fill(); g.stroke();
-    g.beginPath(); g.arc(ax, baseY - 82, 16, 0, Math.PI * 2); g.fillStyle = T.violet; g.fill();
-    g.fillStyle = T.text; g.font = "800 11px sans-serif";
-    fitText(g, "Analyste (écoute flottante)", ax, baseY + 30, 155, "center");
-
-    // Rideau ondulant de résistance centrale
-    var wallX = (px + ax) * 0.52;
-    var wallH = (s.res / 100) * 116;
-    g.strokeStyle = s.res > 50 ? T.rose : T.emerald;
-    g.lineWidth = 2.6;
-    g.beginPath();
-    for (var wy = 178 - wallH; wy <= 178; wy += 5) {
-      var wx = wallX + Math.sin(wy * 0.14 + t * 4) * (s.res > 50 ? 4.5 : 1.5);
-      if (wy === 178 - wallH) g.moveTo(wx, wy); else g.lineTo(wx, wy);
-    }
-    g.stroke();
-    g.fillStyle = s.res > 50 ? T.rose : T.emerald; g.font = "700 10.5px sans-serif";
-    fitText(g, "Résistance (" + s.res + "%)", wallX, 198, 125, "center");
-
-    // Flux de parole & transfert en ruban ouvert
-    for (var i = 0; i < 16; i++) {
-      var p = ((t * 0.32) + i / 16) % 1;
-      var startArc = px + couchW * 0.25;
-      var arcX = startArc + p * (ax - 18 - startArc);
-      var arcY = 128 - Math.sin(p * Math.PI) * (62 + Math.sin(t * 2 + i) * 5);
-      g.beginPath(); g.arc(arcX, arcY, idx === 2 ? 5.2 : 4, 0, Math.PI * 2);
-      g.fillStyle = idx === 2 ? T.amber : idx >= 3 ? T.emerald : T.cyan;
-      g.globalAlpha = Math.sin(p * Math.PI);
-      g.fill();
-    }
-    g.globalAlpha = 1;
-    g.fillStyle = idx === 2 ? T.amber : idx >= 3 ? T.emerald : T.cyan;
-    g.font = "800 12px sans-serif";
-    fitText(g, idx === 2 ? "Névrose de transfert (amour / haine rejoués)" : "Libre association sans censure volontaire", w * 0.5, 38, w - 40, "center");
-
-    // 3 jauges fines posées à nu sur le papier
-    var bars = [
-      { lbl: "Résistance", v: s.res, col: T.rose },
-      { lbl: "Transfert", v: s.tr, col: T.amber },
-      { lbl: "Lucidité du Moi", v: s.moi, col: T.emerald }
-    ];
-    var gap = 18;
-    var bw = Math.min(185, (w - 48 - gap * 2) / 3);
-    var startX = (w - (bw * 3 + gap * 2)) * 0.5;
-    bars.forEach(function (b, k) {
-      var bx = startX + k * (bw + gap), by = 328;
-      g.fillStyle = T.text; g.font = "700 11px sans-serif";
-      fitText(g, b.lbl + " · " + b.v + "%", bx, by - 9, bw, "left");
-      g.fillStyle = T.subtleFill;
-      g.beginPath(); g.roundRect(bx, by, bw, 7, 3.5); g.fill();
-      g.fillStyle = b.col;
-      g.beginPath(); g.roundRect(bx, by, Math.max(6, bw * (b.v / 100)), 7, 3.5); g.fill();
+    const ro = new ResizeObserver(() => {
+      const nw = mount.clientWidth, nh = mount.clientHeight;
+      if (nw > 40 && nh > 40) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); renderer.render(scene, camera); }
     });
+    ro.observe(mount);
+
+    let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now();
+    const io = new IntersectionObserver((es) => {
+      vis = es[0].isIntersecting;
+      if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
+    }, { threshold: 0.02 });
+    io.observe(r);
+
+  function afterDraw(cb) {
+    const gl = renderer.getContext();
+    const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+    gl.flush();
+    if (!sync) { frameId = window.setTimeout(cb, 70); return; }
+    const poll = () => {
+      if (disposed) { gl.deleteSync(sync); return; }
+      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+      else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 70); }
+    };
+    frameId = window.setTimeout(poll, 5);
   }
 
-  upd();
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(r);
-  (function loop(now) { if (vis) draw(now * 0.001); requestAnimationFrame(loop); })(performance.now());
+  const _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3();
+  const targetCol = new THREE.Color();
+
+  function tick() {
+    frameId = 0;
+    if (disposed || !vis) return;
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+    lastMs = now; t += dt;
+
+    const cur = steps[idx];
+    const dampK = isSoftwareGl ? 7 : 4.2;
+    camera.position.x = THREE.MathUtils.damp(camera.position.x, cur.cam[0], dampK, dt);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, cur.cam[1], dampK, dt);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, cur.cam[2], dampK, dt);
+    camera.lookAt(0.15, 0.72, 0.08);
+
+    const resF = cur.res / 100;
+    resMat.uniforms.uTime.value = t;
+    resMat.uniforms.uRes.value = THREE.MathUtils.damp(resMat.uniforms.uRes.value, resF, 4, dt);
+    resCurtain.scale.y = 0.25 + resMat.uniforms.uRes.value * 0.9;
+
+    targetCol.setHex(idx === 2 ? 0xf59e0b : idx >= 3 ? 0x10b981 : 0x38bdf8);
+    stream.material.color.lerp(targetCol, 0.14);
+
+    for (let i = 0; i < STREAM_COUNT; i++) {
+      const p = (t * 0.34 + i / STREAM_COUNT) % 1;
+      const x = THREE.MathUtils.lerp(-0.68, 1.72, p);
+      const y = 1.0 + Math.sin(p * Math.PI) * (0.75 - resF * 0.28) + Math.sin(t * 2.4 + i) * 0.05;
+      const z = 0.12 + Math.cos(p * Math.PI * 2 + i) * 0.08;
+      _v.set(x, y, z);
+      _s.setScalar(Math.sin(p * Math.PI) * (idx === 2 ? 1.25 : 0.85));
+      _m.compose(_v, _q, _s);
+      stream.setMatrixAt(i, _m);
+    }
+    stream.instanceMatrix.needsUpdate = true;
+
+    waveRings.forEach((wr, i) => {
+      const ep = (t * 0.32 + i / 3) % 1;
+      wr.scale.setScalar(0.75 + ep * 1.6);
+      wr.material.opacity = (1 - ep) * 0.55;
+    });
+
+    renderer.render(scene, camera);
+    if (isSoftwareGl) afterDraw(tick);
+    else frameId = requestAnimationFrame(tick);
+  }
+  tick();
+
+  return () => {
+    disposed = true;
+    clearTimeout(frameId);
+    cancelAnimationFrame(frameId);
+    ro.disconnect();
+    io.disconnect();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    mount.innerHTML = "";
+  };
+  };
+
+  if (window.__INC_STAGE__) window.__INC_STAGE__(r, mountCure);
+  else mountCure();
 })();
 </script>

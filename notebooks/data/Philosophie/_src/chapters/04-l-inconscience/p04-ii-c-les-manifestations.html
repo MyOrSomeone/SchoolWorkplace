@@ -1,4 +1,4 @@
-<header class="inc-part-header">
+<header class="inc-part-header" data-inc-reveal>
   <div>
     <span class="inc-kicker"><i class="fas fa-masks-theater"></i> II. c — Manifestations de l'inconscient</span>
     <h2>Actes manqués, rêves dévoilés et névroses</h2>
@@ -7,23 +7,102 @@
 </header>
 
 <style id="inc-p04-styles">
+  .p04-spec-stage {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin-top: 0.4rem;
+  }
+  #p04-spec-gl-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #p04-spec-gl-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+  .p04-orb-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .p04-orb-badge {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(176px, 22vw);
+    text-align: center;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .p04-orb-badge[data-orb="0"] { left: 12.5%; top: 52%; }
+  .p04-orb-badge[data-orb="1"] { left: 37.5%; top: 47%; }
+  .p04-orb-badge[data-orb="2"] { left: 62.5%; top: 52%; }
+  .p04-orb-badge[data-orb="3"] { left: 87.5%; top: 47%; }
+  .p04-orb-badge.active,
+  .p04-orb-badge:hover {
+    transform: translate(-50%, -54%) scale(1.06);
+  }
+  .p04-orb-chip {
+    display: inline-block;
+    padding: 0.35rem 0.62rem;
+    border-radius: 10px;
+    background: rgba(12, 16, 28, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f8fafc;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .p04-orb-badge.active .p04-orb-chip,
+  .p04-orb-badge:hover .p04-orb-chip {
+    background: rgba(12, 16, 28, 0.82);
+    border-color: var(--orb-col, #e3c68c);
+  }
+
   .inc-spectrum {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0 1.6rem;
-    margin: 0.25rem 0 2rem;
+    gap: 0 1.45rem;
+    margin: -0.35rem 0 2.2rem;
     border-bottom: 1px solid var(--inc-divider);
   }
   .inc-spec-col {
-    padding: 0.75rem 0.2rem 1.25rem;
+    padding: 0.85rem 0.65rem 1.25rem;
     position: relative;
+    cursor: pointer;
     border-top: 2px solid var(--spec-col, var(--inc-divider));
+    transition: transform 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+  }
+  .inc-spec-col::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -32px;
+    width: 1.5px;
+    height: 32px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, transparent, var(--spec-col, var(--nb-gold)));
+    opacity: 0.45;
+    transition: opacity 0.24s ease, height 0.24s ease;
+  }
+  .inc-spec-col.active,
+  .inc-spec-col:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(180deg, rgba(184, 144, 90, 0.09) 0%, transparent 100%);
+  }
+  .inc-spec-col.active::after,
+  .inc-spec-col:hover::after {
+    opacity: 1;
+    height: 38px;
   }
   .inc-spec-col + .inc-spec-col::before {
     content: "";
     position: absolute;
-    left: -0.8rem;
-    top: 0.85rem;
+    left: -0.72rem;
+    top: 0.9rem;
     bottom: 1.15rem;
     width: 1px;
     background: var(--inc-divider);
@@ -51,8 +130,43 @@
   .inc-spec-col p + p { margin-top: 0.42rem; }
   .inc-spec-col strong { color: var(--nb-text); }
 
+  .rv-proc-line {
+    padding: 0.35rem 0.5rem;
+    margin: 0.25rem -0.5rem;
+    border-left: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .rv-proc-line.on,
+  .rv-proc-line:hover {
+    border-left-color: #8b5cf6;
+    background: rgba(139, 92, 246, 0.08);
+  }
+
+  #nb3d-nv-wrap {
+    position: relative;
+    width: 100%;
+    height: 365px;
+    background: transparent;
+  }
+  #nb3d-nv-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #nb3d-nv-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+
   @media (max-width: 1023px) {
-    .inc-spectrum { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
+    .p04-spec-stage { height: 225px; }
+    .p04-orb-badge { width: 22vw; }
+    .p04-orb-chip { padding: 0.22rem 0.35rem; font-size: 0.7rem; }
+    .p04-orb-sub { display: none; }
+    .inc-spectrum { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1.2rem; margin-top: 0.4rem; }
+    .inc-spec-col::after { display: none; }
     .inc-spec-col:nth-child(odd)::before { display: none; }
   }
   @media (max-width: 639px) {
@@ -61,8 +175,8 @@
   }
 </style>
 
-<!-- 1. ACTES MANQUES : COLLISION CINETIQUE TRANSPARENTE SUR LE PAPIER -->
-<div class="inc-split" id="nbx-actes-manques">
+<!-- 1. ACTES MANQUES : COLLISION CINETIQUE RELIEE AU SURVOL -->
+<div class="inc-split" id="nbx-actes-manques" data-inc-reveal>
   <div class="inc-open-stage">
     <div class="inc-open-head">
       <div>
@@ -84,26 +198,26 @@
       <p>Loin d'être un hasard sans valeur, l'<span class="def-term" data-term="acte-manque" data-def="Acte de la vie quotidienne (lapsus, oubli, maladresse, perte) qui manque son but conscient mais réussit à exprimer un désir inconscient refoulé.">acte manqué</span> échoue vis-à-vis de la <strong>volonté consciente</strong>, mais <strong>réussit</strong> à exprimer un <strong>désir inconscient refoulé</strong>.</p>
       <p style="font-size:0.84rem;"><em>Nuance :</em> un oubli peut aussi résulter du simple télescopage de deux intentions conscientes.</p>
     </div>
-    <div class="inc-note" id="am-card"></div>
+    <div class="inc-note interactive" id="am-card"></div>
   </div>
 </div>
 
-<!-- 2. LE REVE : PRISME ONIRIQUE TRANSPARENT SUR LE PAPIER -->
-<div class="inc-split rev" id="nbx-reve-atelier">
+<!-- 2. LE REVE : PRISME ONIRIQUE RELIE AU SURVOL DES 3 PROCEDES -->
+<div class="inc-split rev" id="nbx-reve-atelier" data-inc-reveal>
   <div class="inc-side-notes">
     <div class="inc-note highlight">
       <h4><i class="fas fa-moon c-violet"></i> 2) Le rêve : « gardien du sommeil »</h4>
       <p>Contre Descartes (qui y voyait une folie absurde), Freud voit dans le rêve la <strong>voie royale vers l'inconscient</strong>. Il protège le sommeil en offrant aux désirs refoulés une <strong>satisfaction symbolique</strong>.</p>
     </div>
-    <div class="inc-note">
+    <div class="inc-note interactive" data-s="0">
       <h4><i class="fas fa-wand-magic-sparkles c-violet"></i> Contenu latent → <span class="def-term" data-term="contenu-manifeste" data-def="Récit apparent du rêve (images, scénario, émotions éprouvées consciemment), produit par le déguisement du contenu latent.">Contenu manifeste</span></h4>
       <p id="rv-desc">Sous sa forme brute, le désir choque la censure et réveillerait le dormeur.</p>
     </div>
     <div class="inc-note">
-      <h4><i class="fas fa-layer-group c-blue"></i> Les 3 procédés du travail du rêve</h4>
-      <p><strong>Déplacement :</strong> déporter l'importance sur un détail ou projeter sur autrui.</p>
-      <p><strong>Condensation :</strong> fusionner plusieurs désirs en une seule figure hybride.</p>
-      <p><strong>Symbolisation :</strong> traduire par des symboles collectifs (contes, mythes) ou personnels.</p>
+      <h4><i class="fas fa-layer-group c-blue"></i> Les 3 procédés du travail du rêve (survolez)</h4>
+      <p class="rv-proc-line" data-s="1"><strong>Déplacement :</strong> déporter l'importance sur un détail ou projeter sur autrui.</p>
+      <p class="rv-proc-line" data-s="2"><strong>Condensation :</strong> fusionner plusieurs désirs en une seule figure hybride.</p>
+      <p class="rv-proc-line" data-s="3"><strong>Symbolisation :</strong> traduire par des symboles collectifs (contes, mythes) ou personnels.</p>
     </div>
   </div>
 
@@ -124,37 +238,67 @@
   </div>
 </div>
 
-<!-- 3. CONTINUUM CLINIQUE EN BULLES SHADER + SPIRALE DU LAVAGE COMPULSIF (SANS BOITES) -->
-<div class="inc-wrap" style="margin-top:2.2rem;">
+<!-- 3. 4 GRANDES BULLES CLINIQUE SCULPTEES PERSONNALISEES (TITRE INTERNE + SURVOL + FILAMENTS) -->
+<div class="inc-wrap" style="margin-top:2.4rem;" id="p04-spectrum-root" data-inc-reveal>
   <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;margin-bottom:0.25rem;">
     <h3 style="margin:0;font-size:1.25rem;font-weight:800;"><i class="fas fa-notes-medical c-rose" style="margin-right:0.45rem;"></i> 3) Psychoses, pathologies intermédiaires et névroses</h3>
-    <span style="font-size:0.84rem;color:var(--nb-text-muted);font-style:italic;">La cure freudienne traite les névroses (conscientes de leur excès), non les psychoses.</span>
+    <span style="font-size:0.84rem;color:var(--nb-text-muted);font-style:italic;">Survolez chaque bulle-monde : sa structure 3D interne traduit son mécanisme psychique.</span>
   </div>
 
-  <div id="p04-spec-gl-wrap" style="width:100%;height:185px;position:relative;margin-top:0.35rem;">
-    <div id="p04-spec-gl-mount" style="position:absolute;inset:0;"></div>
+  <div class="p04-spec-stage" id="p04-spec-gl-wrap">
+    <div id="p04-spec-gl-mount"></div>
+    <div class="p04-orb-hud">
+      <div class="p04-orb-badge" data-orb="0" style="--orb-col:#fb7185;">
+        <div class="p04-orb-chip">
+          <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.1em;color:#fb7185;text-transform:uppercase;">Hors cure</div>
+          <div style="font-size:0.88rem;font-weight:800;">Psychoses</div>
+          <div class="p04-orb-sub" style="font-size:0.68rem;color:#cbd5e1;">Cristal brisé</div>
+        </div>
+      </div>
+      <div class="p04-orb-badge" data-orb="1" style="--orb-col:#fbbf24;">
+        <div class="p04-orb-chip">
+          <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.1em;color:#fbbf24;text-transform:uppercase;">Déni de loi</div>
+          <div style="font-size:0.88rem;font-weight:800;">Perversions</div>
+          <div class="p04-orb-sub" style="font-size:0.68rem;color:#cbd5e1;">Anneaux froids</div>
+        </div>
+      </div>
+      <div class="p04-orb-badge" data-orb="2" style="--orb-col:#c4b5fd;">
+        <div class="p04-orb-chip">
+          <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.1em;color:#c4b5fd;text-transform:uppercase;">Frontière</div>
+          <div style="font-size:0.88rem;font-weight:800;">États limites</div>
+          <div class="p04-orb-sub" style="font-size:0.68rem;color:#cbd5e1;">Faille instable</div>
+        </div>
+      </div>
+      <div class="p04-orb-badge" data-orb="3" style="--orb-col:#34d399;">
+        <div class="p04-orb-chip">
+          <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.1em;color:#34d399;text-transform:uppercase;">Cure possible</div>
+          <div style="font-size:0.88rem;font-weight:800;">Névroses</div>
+          <div class="p04-orb-sub" style="font-size:0.68rem;color:#cbd5e1;">Soupape tendue</div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="inc-spectrum">
-    <div class="inc-spec-col" style="--spec-col:#e11d48;">
+    <div class="inc-spec-col" data-orb="0" style="--spec-col:#e11d48;">
       <div class="inc-spec-tag">Hors champ analytique</div>
       <h4>Psychoses</h4>
       <p>Trouble grave : le sujet ignore le plus souvent qu'il est malade (délire, perte du réel).</p>
       <p><strong>Exemples :</strong> autisme, schizophrénie, paranoïa.</p>
     </div>
-    <div class="inc-spec-col" style="--spec-col:#d97706;">
+    <div class="inc-spec-col" data-orb="1" style="--spec-col:#d97706;">
       <div class="inc-spec-tag">Pathologie intermédiaire</div>
       <h4>Perversions</h4>
       <p>Déni de la loi et réduction d'autrui au statut d'objet manipulable.</p>
       <p><strong>Exemples :</strong> manipulation, torture / sadisme.</p>
     </div>
-    <div class="inc-spec-col" style="--spec-col:#8b5cf6;">
+    <div class="inc-spec-col" data-orb="2" style="--spec-col:#8b5cf6;">
       <div class="inc-spec-tag">Pathologie intermédiaire</div>
       <h4>États limites</h4>
       <p>À la frontière entre névrose et psychose ; forte instabilité et passages à l'acte.</p>
       <p><strong>Exemples :</strong> boulimies, addictions, dépression.</p>
     </div>
-    <div class="inc-spec-col" style="--spec-col:#10b981;">
+    <div class="inc-spec-col" data-orb="3" style="--spec-col:#10b981;">
       <div class="inc-spec-tag">Domaine de la cure</div>
       <h4>Névroses</h4>
       <p><strong>Le névrosé sait</strong> que ses actes sont excessifs, mais reste impuissant (« soupape » après traumatisme refoulé).</p>
@@ -163,11 +307,12 @@
   </div>
 </div>
 
-<div class="inc-split" id="nbx-nevrose-lavage">
+<!-- 4. SPIRALE 3D DE LA NEVROSE DE LAVAGE (EAU DE JAVEL) -->
+<div class="inc-split" id="nbx-nevrose-lavage" data-inc-reveal>
   <div class="inc-open-stage">
     <div class="inc-open-head">
       <div>
-        <div class="inc-open-kicker">Cas clinique du cours · Escalade obsessionnelle</div>
+        <div class="inc-open-kicker">Cas clinique 3D · Escalade obsessionnelle</div>
         <div class="inc-open-title" id="nv-stage-lbl">Origine : traumatisme refoulé</div>
       </div>
       <div class="inc-clean-tabs" id="nv-steps">
@@ -178,7 +323,9 @@
         <button type="button" class="inc-clean-tab nv-b" data-k="4">4. Eau de Javel</button>
       </div>
     </div>
-    <canvas id="nv-cv" style="width:100%;height:345px;display:block;"></canvas>
+    <div id="nb3d-nv-wrap">
+      <div id="nb3d-nv-mount"></div>
+    </div>
   </div>
 
   <div class="inc-side-notes">
@@ -201,12 +348,14 @@
 
 <script type="module">
 // ============================================================================
-// 4 ORBES SHADER DU CONTINUUM CLINIQUE FLOTTANTS SUR LA PAGE
+// 1. 4 GRANDES BULLES CLINIQUE SCULPTEES PERSONNALISEES (RAYCASTING + HOVER)
 // ============================================================================
 (async function () {
+  if (window.__INC_OBSERVE_REVEALS__) window.__INC_OBSERVE_REVEALS__();
+  const root = document.getElementById("p04-spectrum-root");
   const wrap = document.getElementById("p04-spec-gl-wrap");
   const mount = document.getElementById("p04-spec-gl-mount");
-  if (!wrap || !mount || wrap.dataset.ready) return;
+  if (!root || !wrap || !mount || wrap.dataset.ready) return;
   wrap.dataset.ready = "1";
 
   const loadThree = async () => {
@@ -228,105 +377,446 @@
     return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
   })();
 
-  const w = Math.max(300, mount.clientWidth || 960), h = Math.max(150, mount.clientHeight || 185);
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, preserveDrawingBuffer: true });
-  renderer.setClearColor(0x000000, 0);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(w, h);
-  mount.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, w / h, 0.1, 40);
-  camera.position.set(0, 0, 6.4);
-
-  const specs = [
-    { x: -4.45, c1: 0x881337, c2: 0xf43f5e, mode: 0.0 },
-    { x: -1.48, c1: 0x78350f, c2: 0xf59e0b, mode: 1.0 },
-    { x: 1.48, c1: 0x4c1d95, c2: 0xa78bfa, mode: 2.0 },
-    { x: 4.45, c1: 0x065f46, c2: 0x34d399, mode: 3.0 },
-  ];
-  const meshes = specs.map((sp) => {
-    const mat = new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      uniforms: { uTime: { value: 0 }, uC1: { value: new THREE.Color(sp.c1) }, uC2: { value: new THREE.Color(sp.c2) }, uMode: { value: sp.mode } },
-      vertexShader: `
-        uniform float uTime; uniform float uMode;
-        varying vec3 vN; varying vec3 vV; varying vec3 vP;
-        void main() {
-          float amp = uMode == 0.0 ? 0.09 : uMode == 2.0 ? 0.065 : 0.025;
-          vec3 p = position + normal * sin(position.x * 5.0 + uTime * 2.2 + uMode) * cos(position.y * 5.0 - uTime * 1.7) * amp;
-          vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vP = p;
-          gl_Position = projectionMatrix * mv;
-        }
-      `,
-      fragmentShader: `
-        uniform float uTime; uniform vec3 uC1; uniform vec3 uC2; uniform float uMode;
-        varying vec3 vN; varying vec3 vV; varying vec3 vP;
-        void main() {
-          float fr = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.1);
-          float w = 0.5 + 0.5 * sin(vP.y * 8.0 - uTime * 2.6 + uMode * 2.0);
-          vec3 col = mix(uC1, uC2, clamp(fr * 0.8 + w * 0.35, 0.0, 1.0));
-          gl_FragColor = vec4(col, clamp(0.28 + fr * 0.65, 0.24, 0.94));
-        }
-      `
-    });
-    const grp = new THREE.Group();
-    const geo = sp.mode === 1.0 ? new THREE.OctahedronGeometry(0.76, 1) : new THREE.SphereGeometry(0.76, 28, 22);
-    grp.add(new THREE.Mesh(geo, mat));
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(0.98, 0.018, 8, 44, sp.mode === 0.0 ? Math.PI * 1.35 : Math.PI * 2),
-      new THREE.MeshBasicMaterial({ color: sp.c2, transparent: true, opacity: 0.58 })
-    );
-    ring.rotation.x = Math.PI * 0.38;
-    grp.add(ring);
-    grp.position.set(sp.x, 0, 0);
-    scene.add(grp);
-    return { grp, mat, ring };
+  const cols = Array.from(root.querySelectorAll(".inc-spec-col"));
+  const badges = Array.from(root.querySelectorAll(".p04-orb-badge"));
+  let hoveredIdx = -1;
+  function setActiveOrb(idx) {
+    hoveredIdx = idx;
+    cols.forEach((c, j) => c.classList.toggle("active", j === idx));
+    badges.forEach((b, j) => b.classList.toggle("active", j === idx));
+  }
+  cols.forEach((c, idx) => {
+    c.addEventListener("mouseenter", () => setActiveOrb(idx));
+    c.addEventListener("mouseleave", () => setActiveOrb(-1));
+  });
+  badges.forEach((b, idx) => {
+    b.addEventListener("mouseenter", () => setActiveOrb(idx));
+    b.addEventListener("mouseleave", () => setActiveOrb(-1));
   });
 
-  new ResizeObserver(() => {
-    const nw = mount.clientWidth, nh = mount.clientHeight;
-    if (nw > 40 && nh > 20) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); }
-  }).observe(mount);
+  const mountStage = () => {
+    const w = Math.max(300, mount.clientWidth || 960), h = Math.max(200, mount.clientHeight || 300);
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, preserveDrawingBuffer: true });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h);
+    mount.innerHTML = "";
+    mount.appendChild(renderer.domElement);
 
-  let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now();
-  new IntersectionObserver((es) => {
-    vis = es[0].isIntersecting;
-    if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
-  }, { threshold: 0.02 }).observe(wrap);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, w / h, 0.1, 45);
+    camera.position.set(0, 0.05, 8.6);
 
-  function afterDraw(cb) {
-    const gl = renderer.getContext();
-    const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
-    gl.flush();
-    if (!sync) { frameId = window.setTimeout(cb, 75); return; }
-    const poll = () => {
-      if (disposed) { gl.deleteSync(sync); return; }
-      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
-      else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 75); }
-    };
-    frameId = window.setTimeout(poll, 5);
-  }
+    scene.add(new THREE.HemisphereLight(0xfffbeb, 0x1e1b4b, 1.25));
+    const key = new THREE.DirectionalLight(0xffffff, 1.85);
+    key.position.set(4, 6, 6);
+    scene.add(key);
 
-  function tick() {
-    frameId = 0;
-    if (disposed || !vis) return;
-    const now = performance.now();
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
-    lastMs = now; t += dt;
-    meshes.forEach((m, i) => {
-      m.mat.uniforms.uTime.value = t;
-      m.grp.position.y = Math.sin(t * 1.4 + i * 1.6) * 0.08;
-      m.ring.rotation.z = t * (i % 2 === 0 ? 0.55 : -0.45);
+    const specs = [
+      { x: -3.95, y: -0.06, c1: 0x881337, c2: 0xf43f5e, mode: 0.0 },
+      { x: -1.32, y: 0.14, c1: 0x78350f, c2: 0xf59e0b, mode: 1.0 },
+      { x: 1.32, y: -0.06, c1: 0x4c1d95, c2: 0xa78bfa, mode: 2.0 },
+      { x: 3.95, y: 0.14, c1: 0x065f46, c2: 0x34d399, mode: 3.0 },
+    ];
+
+    const pickables = [];
+    const meshes = specs.map((sp, idx) => {
+      const mat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: { uTime: { value: 0 }, uC1: { value: new THREE.Color(sp.c1) }, uC2: { value: new THREE.Color(sp.c2) }, uMode: { value: sp.mode }, uHover: { value: 0 } },
+        vertexShader: `
+          uniform float uTime; uniform float uMode; uniform float uHover;
+          varying vec3 vN; varying vec3 vV; varying vec3 vP;
+          void main() {
+            float amp = (uMode == 0.0 ? 0.055 : uMode == 2.0 ? 0.045 : 0.024) + uHover * 0.035;
+            vec3 p = position + normal * sin(position.x * 4.2 + uTime * 2.0 + uMode) * cos(position.y * 4.0 - uTime * 1.5) * amp;
+            vec4 mv = modelViewMatrix * vec4(p, 1.0);
+            vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vP = p;
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime; uniform vec3 uC1; uniform vec3 uC2; uniform float uMode; uniform float uHover;
+          varying vec3 vN; varying vec3 vV; varying vec3 vP;
+          void main() {
+            float fr = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.1);
+            float w = 0.5 + 0.5 * sin(vP.y * 6.0 - uTime * 2.2 + uMode * 2.0);
+            vec3 col = mix(uC1, uC2, clamp(fr * 0.82 + w * 0.3, 0.0, 1.0));
+            gl_FragColor = vec4(col, clamp(0.18 + fr * (0.64 + uHover * 0.18), 0.16, 0.92));
+          }
+        `
+      });
+      const grp = new THREE.Group();
+      const shell = new THREE.Mesh(new THREE.SphereGeometry(1.12, isSoftwareGl ? 24 : 36, isSoftwareGl ? 18 : 28), mat);
+      shell.userData.orbIdx = idx;
+      grp.add(shell);
+      pickables.push(shell);
+
+      const core = new THREE.Group();
+      if (idx === 0) {
+        core.add(new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.42, 0),
+          new THREE.MeshStandardMaterial({ color: 0xfb7185, emissive: 0xbe123c, emissiveIntensity: 0.55, wireframe: true, roughness: 0.2 })
+        ));
+        const shardMat = new THREE.MeshStandardMaterial({ color: 0xfda4af, roughness: 0.2, metalness: 0.7 });
+        for (let s = 0; s < 5; s++) {
+          const a = (s / 5) * Math.PI * 2;
+          const sh = new THREE.Mesh(new THREE.TetrahedronGeometry(0.15, 0), shardMat);
+          sh.position.set(Math.cos(a) * 0.68, Math.sin(a * 2) * 0.25, Math.sin(a) * 0.68);
+          core.add(sh);
+        }
+      } else if (idx === 1) {
+        const brass = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.18, metalness: 0.88 });
+        const r1 = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.04, 8, 32), brass);
+        const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.035, 8, 32), brass);
+        r2.rotation.y = Math.PI * 0.5;
+        const lens = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.12, metalness: 0.9 }));
+        core.add(r1, r2, lens);
+      } else if (idx === 2) {
+        const topHemi = new THREE.Mesh(
+          new THREE.SphereGeometry(0.46, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.45),
+          new THREE.MeshStandardMaterial({ color: 0xc4b5fd, emissive: 0x7c3aed, emissiveIntensity: 0.5, roughness: 0.3 })
+        );
+        topHemi.position.y = 0.09;
+        const botHemi = new THREE.Mesh(
+          new THREE.SphereGeometry(0.46, 18, 12, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45),
+          new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe123c, emissiveIntensity: 0.5, roughness: 0.3 })
+        );
+        botHemi.position.y = -0.09;
+        core.add(topHemi, botHemi);
+      } else {
+        const pts = [];
+        for (let i = 0; i <= 36; i++) {
+          const u = i / 36, a = u * Math.PI * 8;
+          pts.push(new THREE.Vector3(Math.cos(a) * 0.32, (u - 0.5) * 0.82, Math.sin(a) * 0.32));
+        }
+        const spring = new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 44, 0.042, 8, false),
+          new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.55, metalness: 0.65, roughness: 0.22 })
+        );
+        const valve = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.032, 8, 32), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.22 }));
+        valve.rotation.x = Math.PI * 0.5;
+        core.add(spring, valve);
+      }
+      grp.add(core);
+
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.28, 0.014, 8, 48, sp.mode === 0.0 ? Math.PI * 1.4 : Math.PI * 2),
+        new THREE.MeshBasicMaterial({ color: sp.c2, transparent: true, opacity: 0.48 })
+      );
+      ring.rotation.x = Math.PI * 0.38;
+      grp.add(ring);
+      grp.position.set(sp.x, sp.y, 0);
+      scene.add(grp);
+      return { grp, mat, ring, core, baseY: sp.y, hover: 0 };
     });
-    renderer.render(scene, camera);
-    if (isSoftwareGl) afterDraw(tick);
-    else frameId = requestAnimationFrame(tick);
+
+    const filMat = new THREE.MeshBasicMaterial({ color: 0xc59b52, transparent: true, opacity: 0.48 });
+    const filGroup = new THREE.Group();
+    scene.add(filGroup);
+    const rebuildFils = () => {
+      while (filGroup.children.length) { const m = filGroup.children.pop(); m.geometry?.dispose(); }
+      for (let i = 0; i < 3; i++) {
+        const a = new THREE.Vector3(meshes[i].grp.position.x, meshes[i].baseY, 0);
+        const b = new THREE.Vector3(meshes[i + 1].grp.position.x, meshes[i + 1].baseY, 0);
+        const mid = a.clone().lerp(b, 0.5).add(new THREE.Vector3(0, -0.28, -0.1));
+        filGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, mid, b]), 24, 0.012, 6, false), filMat));
+      }
+    };
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let lastRay = 0;
+    const onMove = (e) => {
+      const now = performance.now();
+      if (now - lastRay < 50) return;
+      lastRay = now;
+      const r = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      pointer.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(pickables, false);
+      if (hits.length > 0 && hits[0].object.userData.orbIdx !== undefined) setActiveOrb(hits[0].object.userData.orbIdx);
+    };
+    const onLeave = () => setActiveOrb(-1);
+    renderer.domElement.addEventListener("pointermove", onMove);
+    renderer.domElement.addEventListener("pointerleave", onLeave);
+
+    const _proj = new THREE.Vector3();
+    function syncSpecPositions() {
+      const nw = mount.clientWidth || 960, nh = mount.clientHeight || 300;
+      const aspect = nw / Math.max(1, nh);
+      const halfSpan = aspect * (camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
+      const step = Math.min(6.0, halfSpan * 0.5);
+      meshes.forEach((m, i) => { m.grp.position.x = (i - 1.5) * step; });
+      rebuildFils();
+    }
+    syncSpecPositions();
+
+    const ro = new ResizeObserver(() => {
+      const nw = mount.clientWidth, nh = mount.clientHeight;
+      if (nw > 40 && nh > 20) {
+        camera.aspect = nw / nh;
+        camera.position.z = nw < 720 ? 10.6 : 8.6;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh);
+        syncSpecPositions();
+        renderer.render(scene, camera);
+      }
+    });
+    ro.observe(mount);
+
+    let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now();
+    const io = new IntersectionObserver((es) => {
+      vis = es[0].isIntersecting;
+      if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
+    }, { threshold: 0.02 });
+    io.observe(wrap);
+
+    function afterDraw(cb) {
+      const gl = renderer.getContext();
+      const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+      gl.flush();
+      if (!sync) { frameId = window.setTimeout(cb, 75); return; }
+      const poll = () => {
+        if (disposed) { gl.deleteSync(sync); return; }
+        if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+        else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 75); }
+      };
+      frameId = window.setTimeout(poll, 5);
+    }
+
+    function tick() {
+      frameId = 0;
+      if (disposed || !vis) return;
+      const now = performance.now();
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+      lastMs = now; t += dt;
+      meshes.forEach((m, i) => {
+        const targetH = hoveredIdx === i ? 1 : 0;
+        m.hover += (targetH - m.hover) * 0.14;
+        m.mat.uniforms.uTime.value = t;
+        m.mat.uniforms.uHover.value = m.hover;
+        m.grp.position.y = m.baseY + Math.sin(t * 1.4 + i * 1.6) * 0.08;
+        m.core.rotation.y = t * (i === 1 ? 0.9 : 0.55) * (i === 2 ? -1 : 1);
+        m.core.rotation.x = Math.sin(t * 1.1 + i) * 0.25;
+        m.ring.rotation.z = t * (i % 2 === 0 ? 0.55 : -0.45);
+        m.grp.scale.setScalar(1 + m.hover * 0.12);
+
+        _proj.copy(m.grp.position).project(camera);
+        if (badges[i]) {
+          badges[i].style.left = ((_proj.x * 0.5 + 0.5) * 100).toFixed(2) + "%";
+          badges[i].style.top = ((-_proj.y * 0.5 + 0.5) * 100).toFixed(2) + "%";
+        }
+      });
+      renderer.render(scene, camera);
+      if (isSoftwareGl) afterDraw(tick);
+      else frameId = requestAnimationFrame(tick);
+    }
+    tick();
+
+    return () => {
+      disposed = true;
+      clearTimeout(frameId);
+      cancelAnimationFrame(frameId);
+      ro.disconnect();
+      io.disconnect();
+      renderer.domElement.removeEventListener("pointermove", onMove);
+      renderer.domElement.removeEventListener("pointerleave", onLeave);
+      renderer.dispose();
+      renderer.forceContextLoss();
+      mount.innerHTML = "";
+    };
+  };
+
+  if (window.__INC_STAGE__) window.__INC_STAGE__(wrap, mountStage);
+  else mountStage();
+})();
+
+// ============================================================================
+// 2. SPIRALE 3D DE LA NEVROSE DE LAVAGE (EAU DE JAVEL)
+// ============================================================================
+(async function () {
+  const nv = document.getElementById("nbx-nevrose-lavage");
+  const mount = document.getElementById("nb3d-nv-mount");
+  if (!nv || !mount || nv.dataset.glReady) return;
+  nv.dataset.glReady = "1";
+
+  const nvStages = [
+    { pct: 20, hex: 0x8b5cf6, lbl: "Origine : traumatisme refoulé", t: "Agressions subies dans la jeunesse", d: "Des agressions subies plus jeune sont enfouies dans l'inconscient. Le traumatisme n'est plus conscient, mais la tension reste active." },
+    { pct: 40, hex: 0x06b6d4, lbl: "Stade 1 : lavage excessif des mains", t: "Stade 1 : se laver les mains excessivement", d: "Le traumatisme se déplace sur un rituel de purification : elle commence par se laver les mains de manière compulsive." },
+    { pct: 62, hex: 0xf59e0b, lbl: "Stade 2 : enfants (chaussures & mains)", t: "Stade 2 : protocole imposé aux enfants", d: "Le symptôme s'étend à sa famille : ses enfants doivent retirer leurs chaussures et se laver les mains dès l'entrée." },
+    { pct: 84, hex: 0xf97316, lbl: "Stade 3 : déshabillage complet avant lavage", t: "Stade 3 : se laver et se déshabiller entièrement", d: "Le rituel se rigidifie : les enfants doivent se laver puis se déshabiller entièrement avant d'aller se laver." },
+    { pct: 100, hex: 0xe11d48, lbl: "Stade 4 : lavage des enfants à l'eau de Javel", t: "Stade 4 : lavage à l'eau de Javel (avant soin)", d: "Dernier stade avant prise en charge : elle lave ses enfants à l'eau de Javel. Consciente de l'excès mais impuissante, elle relève pleinement de la névrose obsessionnelle." }
+  ];
+
+  let nvIdx = 0;
+  function showNv(k) {
+    nvIdx = k;
+    const s = nvStages[k], col = "#" + s.hex.toString(16).padStart(6, "0");
+    nv.querySelector("#nv-stage-lbl").textContent = s.lbl;
+    nv.querySelector("#nv-bar").style.width = s.pct + "%";
+    nv.querySelector("#nv-bar").style.background = col;
+    nv.querySelector("#nv-pct").textContent = s.pct + " %";
+    nv.querySelector("#nv-pct").style.color = col;
+    nv.querySelector("#nv-box").innerHTML = '<h4>' + s.t + '</h4><p style="margin-top:0.35rem;">' + s.d + '</p>';
+    nv.querySelectorAll(".nv-b").forEach((x) => x.classList.toggle("on", +x.dataset.k === k));
   }
-  tick();
+  nv.querySelectorAll(".nv-b").forEach((b) => {
+    b.addEventListener("mouseenter", () => showNv(+b.dataset.k));
+    b.addEventListener("click", () => showNv(+b.dataset.k));
+  });
+  showNv(0);
+
+  const loadThree = async () => {
+    if (window.__NB_THREE__) return window.__NB_THREE__;
+    if (window.parent && window.parent !== window && window.parent.__NB_THREE__) return window.parent.__NB_THREE__;
+    const THREE = await import("https://esm.sh/three@0.170.0");
+    return { THREE };
+  };
+  let THREE;
+  try { ({ THREE } = await loadThree()); } catch (e) { return; }
+
+  const isSoftwareGl = (() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+  })();
+
+  const mountStage = () => {
+    const w = Math.max(300, mount.clientWidth || 640), h = 365;
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, preserveDrawingBuffer: true });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h);
+    mount.innerHTML = "";
+    mount.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 40);
+    camera.position.set(0, 3.2, 6.2);
+    camera.lookAt(0, -0.1, 0);
+
+    scene.add(new THREE.HemisphereLight(0xfef2f2, 0x3b0764, 1.15));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6);
+    key.position.set(4, 7, 5);
+    scene.add(key);
+
+    const coreMat = new THREE.MeshStandardMaterial({ color: 0x8b5cf6, emissive: 0x6d28d9, emissiveIntensity: 0.72, roughness: 0.25 });
+    const traumaCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.48, 1), coreMat);
+    traumaCore.position.y = -0.35;
+    scene.add(traumaCore);
+
+    const rings = nvStages.map((st, idx) => {
+      const rMat = new THREE.MeshStandardMaterial({
+        color: st.hex, emissive: st.hex, emissiveIntensity: 0.38,
+        roughness: 0.28, metalness: 0.55, transparent: true, opacity: 0.78
+      });
+      const mesh = new THREE.Mesh(new THREE.TorusGeometry(0.85 + idx * 0.44, 0.045, 10, 52), rMat);
+      mesh.rotation.x = Math.PI * 0.48;
+      mesh.position.y = -0.28 + idx * 0.14;
+      scene.add(mesh);
+      return { mesh, rMat, baseY: mesh.position.y };
+    });
+
+    const DROP_COUNT = 40;
+    const drops = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.055, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 }),
+      DROP_COUNT
+    );
+    drops.frustumCulled = false;
+    scene.add(drops);
+
+    const ro = new ResizeObserver(() => {
+      const nw = mount.clientWidth, nh = mount.clientHeight;
+      if (nw > 40 && nh > 40) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); renderer.render(scene, camera); }
+    });
+    ro.observe(mount);
+
+    let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now();
+    const io = new IntersectionObserver((es) => {
+      vis = es[0].isIntersecting;
+      if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
+    }, { threshold: 0.02 });
+    io.observe(nv);
+
+    function afterDraw(cb) {
+      const gl = renderer.getContext();
+      const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+      gl.flush();
+      if (!sync) { frameId = window.setTimeout(cb, 75); return; }
+      const poll = () => {
+        if (disposed) { gl.deleteSync(sync); return; }
+        if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+        else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 75); }
+      };
+      frameId = window.setTimeout(poll, 5);
+    }
+
+    const _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3();
+    const targetCol = new THREE.Color(nvStages[0].hex);
+
+    function tick() {
+      frameId = 0;
+      if (disposed || !vis) return;
+      const now = performance.now();
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+      lastMs = now; t += dt;
+
+      targetCol.setHex(nvStages[nvIdx].hex);
+      drops.material.color.lerp(targetCol, 0.14);
+
+      traumaCore.rotation.y = t * (0.9 + nvIdx * 0.35);
+      traumaCore.scale.setScalar(1 + Math.sin(t * (3.2 + nvIdx)) * 0.1);
+
+      rings.forEach((r, idx) => {
+        const active = idx <= nvIdx;
+        const isCur = idx === nvIdx;
+        r.rMat.opacity = THREE.MathUtils.damp(r.rMat.opacity, isCur ? 0.96 : active ? 0.5 : 0.15, 6, dt);
+        r.mesh.rotation.z = t * (0.5 + idx * 0.25) * (idx % 2 === 0 ? 1 : -1);
+        r.mesh.position.y = r.baseY + Math.sin(t * 2.2 - idx) * 0.06;
+      });
+
+      const orbitR = 0.85 + nvIdx * 0.44;
+      const speed = 1.1 + nvIdx * 0.4;
+      for (let i = 0; i < DROP_COUNT; i++) {
+        const ang = t * speed + (i / DROP_COUNT) * Math.PI * 2;
+        const rr = THREE.MathUtils.lerp(0.65, orbitR, (i % 5) / 4);
+        _v.set(Math.cos(ang) * rr, -0.25 + (i % 5) * 0.14 + Math.sin(t * 3 + i) * 0.08, Math.sin(ang) * rr * 0.82);
+        _s.setScalar(i <= 12 + nvIdx * 7 ? 1.0 : 0.35);
+        _m.compose(_v, _q, _s);
+        drops.setMatrixAt(i, _m);
+      }
+      drops.instanceMatrix.needsUpdate = true;
+
+      renderer.render(scene, camera);
+      if (isSoftwareGl) afterDraw(tick);
+      else frameId = requestAnimationFrame(tick);
+    }
+    tick();
+
+    return () => {
+      disposed = true;
+      clearTimeout(frameId);
+      cancelAnimationFrame(frameId);
+      ro.disconnect();
+      io.disconnect();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      mount.innerHTML = "";
+    };
+  };
+
+  if (window.__INC_STAGE__) window.__INC_STAGE__(nv, mountStage);
+  else mountStage();
 })();
 </script>
 
@@ -340,7 +830,7 @@
     return window.__INC_THEME__ ? window.__INC_THEME__() : { dark: false, text: "#2c2620", muted: "#6b6257", cyan: "#0369a1", amber: "#b45309", rose: "#be123c", violet: "#6d28d9", emerald: "#047857", gold: "#8c6422", hairline: "rgba(44,38,32,0.16)" };
   }
 
-  // 1) ACTES MANQUES CINETIQUES TRANSPARENTS
+  // 1) ACTES MANQUES CINETIQUES TRANSPARENTS RELIES AU SURVOL
   var am = document.getElementById("nbx-actes-manques");
   if (am && !am.dataset.on) {
     am.dataset.on = "1";
@@ -383,12 +873,11 @@
         '<p style="font-style:italic;color:var(--nb-text);">' + d.quote + '</p>' +
         '<p style="margin-top:0.5rem;"><strong>Volonté consciente (manquée) :</strong> ' + d.c + '</p>' +
         '<p><strong>Désir inconscient (réussi) :</strong> ' + d.u + '</p>';
+      am.querySelectorAll(".am-b").forEach(function (x) { x.classList.toggle("on", +x.dataset.i === i); });
     }
     am.querySelectorAll(".am-b").forEach(function (b) {
-      b.addEventListener("click", function () {
-        am.querySelectorAll(".am-b").forEach(function (x) { x.classList.toggle("on", x === b); });
-        showAm(+b.dataset.i);
-      });
+      b.addEventListener("mouseenter", function () { showAm(+b.dataset.i); });
+      b.addEventListener("click", function () { showAm(+b.dataset.i); });
     });
     showAm(0);
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { amVis = es[0].isIntersecting; }).observe(am);
@@ -404,7 +893,6 @@
         var midX = (leftW + 20 + rightX) * 0.5;
         var midY = h * 0.5;
 
-        // Deux trajectoires lumineuses ouvertes (aucun rectangle autour des textes)
         g.lineCap = "round";
         g.strokeStyle = T.cyan; g.globalAlpha = 0.25; g.lineWidth = 7;
         g.beginPath(); g.moveTo(16 + leftW, 66); g.bezierCurveTo(midX - 24, 66, midX - 22, midY - 8, midX, midY); g.stroke();
@@ -414,12 +902,10 @@
         g.beginPath(); g.moveTo(16 + leftW, h - 66); g.bezierCurveTo(midX - 24, h - 66, midX - 22, midY + 8, midX, midY); g.stroke();
         g.globalAlpha = 0.92; g.lineWidth = 2.4; g.stroke();
 
-        // Faisceau résultant vers la droite
         g.strokeStyle = T.rose; g.globalAlpha = 0.9; g.lineWidth = 3.5;
         g.beginPath(); g.moveTo(midX, midY); g.lineTo(rightX - 10, midY); g.stroke();
         g.globalAlpha = 1;
 
-        // Filets fins à gauche pour les 2 intentions (sans boîtes fermées)
         g.fillStyle = T.cyan; g.fillRect(10, 42, 3, 42);
         g.font = "800 10px sans-serif";
         fitText(g, "INTENTION CONSCIENTE", 22, 56, leftW - 14, "left");
@@ -432,7 +918,6 @@
         g.fillStyle = T.text; g.font = "700 13px sans-serif";
         fitText(g, cur.botWord, 22, h - 53, leftW - 14, "left");
 
-        // Particules d'impulsion le long des courbes
         var easeP = Math.min(1, prog * 1.45);
         var sx = 16 + leftW, ix = sx + easeP * (midX - sx);
         var iyTop = 66 + (midY - 66) * Math.pow(easeP, 1.25);
@@ -440,7 +925,6 @@
         g.beginPath(); g.arc(ix, iyTop, 5.5, 0, Math.PI * 2); g.fillStyle = T.cyan; g.fill();
         g.beginPath(); g.arc(ix, iyBot, 7, 0, Math.PI * 2); g.fillStyle = T.amber; g.fill();
 
-        // Point focal + double onde de choc shader
         g.beginPath(); g.arc(midX, midY, 6.5 + Math.sin(t * 5) * 1.4, 0, Math.PI * 2);
         g.fillStyle = T.rose; g.fill();
         if (prog > 0.62) {
@@ -450,7 +934,6 @@
           g.lineWidth = 2.4; g.stroke(); g.globalAlpha = 1;
         }
 
-        // Typographie finale libre à droite (soulignement discret au lieu d'une boîte)
         var rw = Math.max(115, w - rightX - 10);
         g.fillStyle = T.rose; g.font = "800 10px sans-serif";
         fitText(g, "ACTE MANQUÉ = DÉSIR RÉUSSI", rightX, midY - 14, rw, "left");
@@ -464,7 +947,7 @@
     })(performance.now());
   }
 
-  // 2) PRISME ONIRIQUE TRANSPARENT DU REVE
+  // 2) PRISME ONIRIQUE DU REVE RELIE AU SURVOL DES PROCEDES
   var rv = document.getElementById("nbx-reve-atelier");
   if (rv && !rv.dataset.on) {
     rv.dataset.on = "1";
@@ -475,18 +958,18 @@
       { lbl: "2. Condensation : fusion en une image composite", colKey: "cyan", pass: true, txt: "Plusieurs désirs et souvenirs fusionnent en un unique personnage ou objet chimérique." },
       { lbl: "3. Symbolisation : mise en images poétiques", colKey: "violet", pass: true, txt: "Le désir s'habille de symboles (mythes, contes, métaphores) : le contenu manifeste protège le sommeil !" }
     ];
-    function updRv() {
+    function updRv(next) {
+      st = next;
       rv.querySelector("#rv-stage-lbl").textContent = rvInfo[st].lbl;
       rv.querySelector("#rv-desc").textContent = rvInfo[st].txt;
+      rv.querySelectorAll(".rv-b").forEach(function (x) { x.classList.toggle("on", +x.dataset.s === st); });
+      rv.querySelectorAll(".rv-proc-line").forEach(function (x) { x.classList.toggle("on", +x.dataset.s === st); });
     }
-    rv.querySelectorAll(".rv-b").forEach(function (b) {
-      b.addEventListener("click", function () {
-        st = +b.dataset.s;
-        rv.querySelectorAll(".rv-b").forEach(function (x) { x.classList.toggle("on", x === b); });
-        updRv();
-      });
+    rv.querySelectorAll(".rv-b, .rv-proc-line, .inc-note[data-s]").forEach(function (b) {
+      b.addEventListener("mouseenter", function () { updRv(+b.dataset.s); });
+      b.addEventListener("click", function () { updRv(+b.dataset.s); });
     });
-    updRv();
+    updRv(0);
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { rvVis = es[0].isIntersecting; }).observe(rv);
     (function loopRv(now) {
       if (rvVis) {
@@ -495,7 +978,6 @@
         var g = rvCv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
         var cur = rvInfo[st], col = T[cur.colKey], cx = w * 0.5, gateY = h * 0.55;
 
-        // Ligne ondulante du seuil de censure nocturne
         g.strokeStyle = cur.pass ? T.violet : T.rose;
         g.globalAlpha = cur.pass ? 0.55 : 0.9;
         g.lineWidth = 2; g.setLineDash([7, 6]); g.lineDashOffset = -t * 18;
@@ -503,7 +985,6 @@
         g.fillStyle = cur.pass ? T.violet : T.rose; g.font = "800 10.5px sans-serif";
         fitText(g, "SEUIL DE CENSURE NOCTURNE", w - 16, gateY - 8, w - 32, "right");
 
-        // Prisme central transparent
         if (cur.pass) {
           g.save(); g.translate(cx, gateY); g.rotate(Math.sin(t) * 0.06);
           g.beginPath(); g.moveTo(0, -24); g.lineTo(24, 0); g.lineTo(0, 24); g.lineTo(-24, 0); g.closePath();
@@ -512,7 +993,6 @@
           g.restore();
         }
 
-        // Haut : Onde EEG du sommeil préservé (sans boîte)
         g.fillStyle = T.violet; g.font = "800 10.5px sans-serif";
         fitText(g, "CONTENU MANIFESTE (SCÉNARIO DU RÊVE)", cx, 26, w - 36, "center");
         g.fillStyle = T.text; g.font = "700 13px sans-serif";
@@ -528,20 +1008,17 @@
         }
         g.strokeStyle = cur.pass ? T.emerald : T.rose; g.lineWidth = 2.6; g.stroke();
 
-        // Bas : Source latente ouverte
         g.fillStyle = T.rose; g.font = "800 10.5px sans-serif";
         fitText(g, "CONTENU LATENT (INCONSCIENT)", cx, h - 42, w - 36, "center");
         g.fillStyle = T.muted; g.font = "600 12px sans-serif";
         fitText(g, "Désir refoulé cherchant satisfaction", cx, h - 22, w - 36, "center");
 
-        // Halo souterrain discret
         var botHalo = g.createRadialGradient(cx, h - 56, 4, cx, h - 56, 130);
         botHalo.addColorStop(0, "rgba(225, 29, 72, 0.22)");
         botHalo.addColorStop(1, "rgba(225, 29, 72, 0)");
         g.fillStyle = botHalo;
         g.beginPath(); g.arc(cx, h - 56, 130, 0, Math.PI * 2); g.fill();
 
-        // Particules en métamorphose ascendante
         for (var k = 0; k < 5; k++) {
           var prog = ((t * 0.34) + k * 0.2) % 1;
           var py = cur.pass
@@ -566,79 +1043,6 @@
         }
       }
       requestAnimationFrame(loopRv);
-    })(performance.now());
-  }
-
-  // 3) SPIRALE FLUIDE DU LAVAGE COMPULSIF (EAU DE JAVEL) SANS FOND SOMBRE
-  var nv = document.getElementById("nbx-nevrose-lavage");
-  if (nv && !nv.dataset.on) {
-    nv.dataset.on = "1";
-    var nvIdx = 0, nvCv = nv.querySelector("#nv-cv"), nvVis = true;
-    var nvStages = [
-      { pct: 20, colKey: "violet", lbl: "Origine : traumatisme refoulé", t: "Agressions subies dans la jeunesse", d: "Des agressions subies plus jeune sont enfouies dans l'inconscient. Le traumatisme n'est plus conscient, mais la tension reste active." },
-      { pct: 40, colKey: "cyan", lbl: "Stade 1 : lavage excessif des mains", t: "Stade 1 : se laver les mains excessivement", d: "Le traumatisme se déplace sur un rituel de purification : elle commence par se laver les mains de manière compulsive." },
-      { pct: 62, colKey: "amber", lbl: "Stade 2 : enfants (chaussures & mains)", t: "Stade 2 : protocole imposé aux enfants", d: "Le symptôme s'étend à sa famille : ses enfants doivent retirer leurs chaussures et se laver les mains dès l'entrée." },
-      { pct: 84, colKey: "amber", lbl: "Stade 3 : déshabillage complet avant lavage", t: "Stade 3 : se laver et se déshabiller entièrement", d: "Le rituel se rigidifie : les enfants doivent se laver puis se déshabiller entièrement avant d'aller se laver." },
-      { pct: 100, colKey: "rose", lbl: "Stade 4 : lavage des enfants à l'eau de Javel", t: "Stade 4 : lavage à l'eau de Javel (avant soin)", d: "Dernier stade avant prise en charge : elle lave ses enfants à l'eau de Javel. Consciente de l'excès mais impuissante, elle relève pleinement de la névrose obsessionnelle." }
-    ];
-    function showNv(k) {
-      nvIdx = k;
-      var s = nvStages[k], T = th(), col = T[s.colKey];
-      nv.querySelector("#nv-stage-lbl").textContent = s.lbl;
-      nv.querySelector("#nv-bar").style.width = s.pct + "%";
-      nv.querySelector("#nv-bar").style.background = col;
-      nv.querySelector("#nv-pct").textContent = s.pct + " %";
-      nv.querySelector("#nv-pct").style.color = col;
-      nv.querySelector("#nv-box").innerHTML = '<h4>' + s.t + '</h4><p style="margin-top:0.35rem;">' + s.d + '</p>';
-    }
-    nv.querySelectorAll(".nv-b").forEach(function (b) {
-      b.addEventListener("click", function () {
-        nv.querySelectorAll(".nv-b").forEach(function (x) { x.classList.toggle("on", x === b); });
-        showNv(+b.dataset.k);
-      });
-    });
-    showNv(0);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { nvVis = es[0].isIntersecting; }).observe(nv);
-    (function loopNv(now) {
-      if (nvVis) {
-        var T = th(), t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, nvCv.clientWidth || 640), h = 345;
-        if (nvCv.width !== Math.round(w*d) || nvCv.height !== Math.round(h*d)) { nvCv.width = Math.round(w*d); nvCv.height = Math.round(h*d); }
-        var g = nvCv.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
-        var s = nvStages[nvIdx], col = T[s.colKey], cx = w * 0.5, cy = h * 0.46;
-        var maxRingR = Math.min(136, Math.min(w, h) * 0.41);
-        var stepR = (maxRingR - 36) / 4;
-
-        // Ondes aquatiques concentriques sur fond transparent
-        for (var r = 0; r <= 4; r++) {
-          var rad = 36 + r * stepR + Math.sin(t * 2.2 - r) * 2.2;
-          var active = r <= nvIdx;
-          g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2);
-          g.strokeStyle = active ? T[nvStages[r].colKey] : T.hairline;
-          g.globalAlpha = active ? (r === nvIdx ? 0.95 : 0.42) : 0.5;
-          g.lineWidth = r === nvIdx ? 3.4 : 1.5;
-          g.stroke();
-        }
-        g.globalAlpha = 1;
-
-        var pulse = 1 + Math.sin(t * 4) * 0.08;
-        g.beginPath(); g.arc(cx, cy, 26 * pulse, 0, Math.PI * 2);
-        g.fillStyle = T.violet; g.fill();
-        g.fillStyle = "#ffffff"; g.font = "800 9px sans-serif";
-        fitText(g, "TRAUMA", cx, cy - 2, 44, "center");
-        fitText(g, "REFOULÉ", cx, cy + 10, 44, "center");
-
-        var orbitR = 36 + nvIdx * stepR;
-        var count = 3 + nvIdx * 2;
-        for (var j = 0; j < count; j++) {
-          var ang = t * (1.2 + nvIdx * 0.35) + (j / count) * Math.PI * 2;
-          g.beginPath();
-          g.arc(cx + Math.cos(ang) * orbitR, cy + Math.sin(ang) * orbitR, 6, 0, Math.PI * 2);
-          g.fillStyle = col; g.fill();
-        }
-        g.fillStyle = T.muted; g.font = "700 12px sans-serif";
-        fitText(g, "Boucle de répétition (stade " + nvIdx + "/4) — le conflit refoulé reste actif", cx, h - 16, w - 36, "center");
-      }
-      requestAnimationFrame(loopNv);
     })(performance.now());
   }
 })();

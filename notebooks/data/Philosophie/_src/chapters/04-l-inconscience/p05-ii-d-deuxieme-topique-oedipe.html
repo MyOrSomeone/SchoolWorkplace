@@ -1,27 +1,35 @@
-<header class="inc-part-header">
+<header class="inc-part-header" data-inc-reveal>
   <div>
     <span class="inc-kicker"><i class="fas fa-scale-balanced"></i> II. d — 2<sup>e</sup> Topique (1920), Pulsions, Stades &amp; Œdipe</span>
     <h2>De la <em>talking cure</em> aux trois instances (Ça, Moi, Surmoi)</h2>
   </div>
-  <p>Sculpture psychodynamique 3D : observez la sphère vivante du Moi arbitrer entre poussée du Ça et couronne du Surmoi / Idéal du Moi.</p>
+  <p>Astrolabe psychodynamique 3D : survolez chaque instance à droite ou ajustez les curseurs pour voir le Moi arbitrer entre Ça et Surmoi / Idéal du Moi.</p>
 </header>
 
 <style id="inc-p05-styles">
   #nb3d-f2-wrap {
     position: relative;
-    height: 460px;
+    height: 470px;
     width: 100%;
     background: transparent;
   }
-  #nb3d-f2-mount {
+  #nb3d-f2-mount,
+  #nb3d-oe-mount {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
   }
-  #nb3d-f2-mount canvas {
+  #nb3d-f2-mount canvas,
+  #nb3d-oe-mount canvas {
     display: block;
     touch-action: pan-y !important;
+  }
+  #nb3d-oe-wrap {
+    position: relative;
+    height: 390px;
+    width: 100%;
+    background: transparent;
   }
   .f2-pole-tag {
     position: absolute;
@@ -33,6 +41,23 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .oe-node-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .oe-node-tag {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.68);
+    color: #f8fafc;
+    font-size: 0.75rem;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.22);
     white-space: nowrap;
   }
   .f2-controls-open {
@@ -59,7 +84,15 @@
     border-top: 1px solid var(--inc-divider);
     border-bottom: 1px solid var(--inc-divider);
   }
-  .inc-trieb-col { padding: 1rem 0.2rem 1.15rem; position: relative; }
+  .inc-trieb-col {
+    padding: 1rem 0.5rem 1.15rem;
+    position: relative;
+    transition: background 0.22s ease, transform 0.22s ease;
+  }
+  .inc-trieb-col:hover {
+    background: linear-gradient(180deg, rgba(184, 144, 90, 0.08) 0%, transparent 100%);
+    transform: translateY(-2px);
+  }
   .inc-trieb-col + .inc-trieb-col::before {
     content: ""; position: absolute; left: -0.8rem; top: 0.9rem; bottom: 0.9rem; width: 1px; background: var(--inc-divider);
   }
@@ -71,7 +104,8 @@
     .inc-trieb-col:nth-child(odd)::before { display: none; }
   }
   @media (max-width: 680px) {
-    #nb3d-f2-wrap { height: 380px; }
+    #nb3d-f2-wrap { height: 390px; }
+    #nb3d-oe-wrap { height: 330px; }
   }
   @media (max-width: 580px) {
     .inc-trieb-bar { grid-template-columns: 1fr; }
@@ -79,12 +113,12 @@
   }
 </style>
 
-<!-- 1. SCULPTURE 3D & SHADERS : 2E TOPIQUE SANS FOND SOMBRE -->
-<div class="inc-split" data-testid="scene-3d-deuxieme-topique">
+<!-- 1. ASTROLABE 3D & SHADERS : 2E TOPIQUE RELIE AU SURVOL -->
+<div class="inc-split" data-testid="scene-3d-deuxieme-topique" id="nbx-f2-root" data-inc-reveal>
   <div class="inc-open-stage">
     <div class="inc-open-head">
       <div>
-        <div class="inc-open-kicker">Sculpture 3D &amp; GLSL · 2<sup>e</sup> Topique (1920)</div>
+        <div class="inc-open-kicker">Astrolabe 3D &amp; GLSL · 2<sup>e</sup> Topique (1920)</div>
         <div class="inc-open-title" id="f2-status-title">Équilibre dynamique du Moi</div>
       </div>
       <div style="font-size:0.78rem;font-weight:700;color:var(--nb-text-muted);">
@@ -93,7 +127,7 @@
     </div>
 
     <p id="f2-status-desc" style="margin:0 0 0.2rem;font-size:0.86rem;color:var(--nb-text-muted);">
-      Le Moi arbitre entre le Ça (en bas) et le Surmoi / Idéal du Moi (en haut).
+      Le gyroscope du Moi arbitre entre poussée du Ça (en bas) et couronne du Surmoi / Idéal du Moi (en haut).
     </p>
 
     <div id="nb3d-f2-wrap">
@@ -120,22 +154,22 @@
   </div>
 
   <div class="inc-side-notes">
-    <div class="inc-note highlight">
+    <div class="inc-note highlight interactive" data-link="talk" data-f2focus="talk">
       <h4><i class="fas fa-comments c-emerald"></i> Anna O. &amp; <em>talking cure</em></h4>
       <p>Avec <strong>Anna O.</strong>, la <span class="def-term" data-term="talking-cure" data-def="Méthode thérapeutique par la parole (« cure par la parole »), associée au cas d'Anna O., permettant de ramener à la conscience et de dénouer les tensions inconscientes."><em>talking cure</em></span> (« cure par la parole ») montre que mettre les tensions en mots dénoue le symptôme. En 1920, face aux <strong>pulsions auto-agressives</strong>, Freud propose 3 instances (<em>Es, Ich, Überich</em>) :</p>
     </div>
 
-    <div class="inc-note" style="border-left-color:#f43f5e;">
+    <div class="inc-note interactive" data-link="ca" data-f2focus="ca" style="border-left-color:#f43f5e;">
       <h4><i class="fas fa-fire c-rose"></i> <span class="def-term" data-term="ca" data-def="Instance psychique innée et entièrement inconsciente (ICS), réservoir des pulsions (Libido, Éros, Thanatos) régi par le principe de plaisir.">Ça</span> (Inné · ICS)</h4>
       <p>Réservoir pulsionnel régi par le <span class="def-term" data-term="principe-de-plaisir" data-def="Principe régissant le Ça : rechercher la satisfaction immédiate des pulsions sans tenir compte de la morale ni de la réalité.">principe de plaisir</span> (ignore Bien/Mal) : <strong>Libido</strong>, <span class="def-term" data-term="eros" data-def="Pulsion de vie, d'amour, d'union et de création dans la théorie freudienne.">Éros</span> (vie) et <span class="def-term" data-term="thanatos" data-def="Pulsion de mort, d'agressivité et de destruction dans la théorie freudienne.">Thanatos</span> (mort).</p>
     </div>
 
-    <div class="inc-note" style="border-left-color:#3b82f6;">
+    <div class="inc-note interactive" data-link="surmoi" data-f2focus="surmoi" style="border-left-color:#3b82f6;">
       <h4><i class="fas fa-gavel c-blue"></i> <span class="def-term" data-term="surmoi" data-def="Instance acquise (CS et ICS), héritière du complexe d'Œdipe, qui intériorise les interdits parentaux et sociaux et génère la culpabilité.">Surmoi</span> &amp; <span class="def-term" data-term="ideal-du-moi" data-def="Représentation intérieure de ce que l'on imagine inconsciemment que les autres attendent de nous dès la petite enfance.">Idéal du Moi</span> (Acquis · CS &amp; ICS)</h4>
       <p>Héritier du complexe d'Œdipe : intériorise les interdits parentaux et sociaux, juge impitoyable (frustration, culpabilité). L'<strong>Idéal du Moi</strong> figure ce qu'on imagine que les autres attendent de nous.</p>
     </div>
 
-    <div class="inc-note" style="border-left-color:#10b981;">
+    <div class="inc-note interactive" data-link="moi" data-f2focus="moi" style="border-left-color:#10b981;">
       <h4><i class="fas fa-compass c-emerald"></i> <span class="def-term" data-term="moi" data-def="Instance issue du Ça (en partie consciente et en partie inconsciente), centre d'adaptation régi par le principe de réalité, médiateur entre Ça, Surmoi et Monde.">Moi</span> (CS &amp; en partie ICS)</h4>
       <p>Issu du Ça, régi par le <strong>principe de réalité</strong> : médiateur qui concilie pulsions du Ça, exigences du Surmoi et monde réel.</p>
     </div>
@@ -143,7 +177,7 @@
 </div>
 
 <!-- 2. ANATOMIE DE LA PULSION (TRIEB) EN RUBAN OUVERT -->
-<div class="inc-wrap" style="margin-bottom:2.3rem;">
+<div class="inc-wrap" style="margin-bottom:2.3rem;" data-inc-reveal>
   <h3 style="margin:0 0 0.25rem;font-size:1.22rem;font-weight:800;"><i class="fas fa-bolt c-amber" style="margin-right:0.45rem;"></i> Anatomie de la <span class="def-term" data-term="pulsion" data-def="Force dynamique (Trieb) poussant l'organisme vers un but, composée d'une source corporelle, d'une poussée, d'un objet et d'un but.">pulsion</span> (<em>Trieb</em>)</h3>
   <div class="inc-trieb-bar">
     <div class="inc-trieb-col">
@@ -169,8 +203,8 @@
   </div>
 </div>
 
-<!-- 3. SPLIT INVERSE : 5 STADES + MYTHE D'OEDIPE (GAUCHE) & CONSTELLATION TRIANGULAIRE TRANSPARENTE (DROITE) -->
-<div class="inc-split rev" id="nbx-oedipe-triangle">
+<!-- 3. SPLIT INVERSE : 5 STADES + MYTHE D'OEDIPE (GAUCHE) & TRIANGLE 3D ORBITAL (DROITE) -->
+<div class="inc-split rev" id="nbx-oedipe-triangle" data-inc-reveal>
   <div class="inc-side-notes">
     <div class="inc-note highlight" id="nbx-stades-oedipe">
       <h4><i class="fas fa-timeline c-violet"></i> Les 5 stades psychosexuels</h4>
@@ -196,7 +230,7 @@
   <div class="inc-open-stage">
     <div class="inc-open-head">
       <div>
-        <div class="inc-open-kicker">Constellation orbitale · Relation triangulaire</div>
+        <div class="inc-open-kicker">Constellation 3D · Relation triangulaire d'Œdipe</div>
         <div class="inc-open-title" id="oe-lbl">1. Attachement premier (relation fusionnelle)</div>
       </div>
       <div class="inc-clean-tabs" id="oe-btns">
@@ -205,21 +239,31 @@
         <button type="button" class="inc-clean-tab oe-b" data-k="2">3. Loi &amp; Surmoi</button>
       </div>
     </div>
-    <canvas id="oe-cv" style="width:100%;height:390px;display:block;"></canvas>
+
+    <div id="nb3d-oe-wrap">
+      <div id="nb3d-oe-mount"></div>
+      <div class="oe-node-hud">
+        <div class="oe-node-tag" style="left:23%;top:22%;border-color:#f43f5e;">Mère · Objet premier</div>
+        <div class="oe-node-tag" style="left:77%;top:22%;border-color:#38bdf8;" id="oe-tag-pere">Père · Tiers &amp; Rival</div>
+        <div class="oe-node-tag" style="left:50%;top:84%;border-color:#a78bfa;" id="oe-tag-enf">Enfant · Désir fusionnel</div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script type="module">
 // ============================================================================
-// 1. SCULPTURE 3D & SHADERS DE LA 2E TOPIQUE (ALPHA TRANSPARENT)
+// 1. ASTROLABE 3D & SHADERS DE LA 2E TOPIQUE (COUPLAGE AU SURVOL)
 // ============================================================================
 (async function () {
+  if (window.__INC_OBSERVE_REVEALS__) window.__INC_OBSERVE_REVEALS__();
+  const root = document.getElementById("nbx-f2-root");
   const wrap = document.getElementById("nb3d-f2-wrap");
   const mount = document.getElementById("nb3d-f2-mount");
-  if (!wrap || !mount || wrap.dataset.ready) return;
+  if (!root || !wrap || !mount || wrap.dataset.ready) return;
   wrap.dataset.ready = "1";
 
-  let caVal = 50, smVal = 50, talkingCure = false;
+  let caVal = 50, smVal = 50, talkingCure = false, focusKey = null;
   const caSlider = document.getElementById("f2-ca");
   const smSlider = document.getElementById("f2-sm");
   const talkBtn = document.getElementById("f2-talk");
@@ -238,13 +282,13 @@
       dEl.textContent = "Les interdits et l'Idéal du Moi écrasent les pulsions sous une autocritique sévère.";
     } else if (caVal > smVal + 20) {
       tEl.textContent = "Domination du Ça : principe de plaisir";
-      dEl.textContent = "Libido, Éros et Thanatos soulèvent la sphère du Moi vers la satisfaction immédiate.";
+      dEl.textContent = "Libido, Éros et Thanatos soulèvent le gyroscope du Moi vers la satisfaction immédiate.";
     } else if (ten >= 65) {
       tEl.textContent = "Conflit intrapsychique intense";
       dEl.textContent = "Pulsions et interdits s'affrontent violemment : le Moi risque le refoulement névrotique.";
     } else {
       tEl.textContent = "Équilibre dynamique du Moi";
-      dEl.textContent = "Le Moi concilie avec souplesse le Ça, le Surmoi et le principe de réalité.";
+      dEl.textContent = "Le gyroscope du Moi concilie avec souplesse le Ça, le Surmoi et le principe de réalité.";
     }
   }
   caSlider.addEventListener("input", () => { caVal = +caSlider.value; refreshUI(); });
@@ -255,16 +299,28 @@
     talkBtn.style.color = talkingCure ? "#052e1e" : "#10b981";
     refreshUI();
   });
+  root.querySelectorAll("[data-f2focus]").forEach((el) => {
+    el.addEventListener("mouseenter", () => { focusKey = el.dataset.f2focus; });
+    el.addEventListener("mouseleave", () => { focusKey = null; });
+    el.addEventListener("click", () => {
+      if (el.dataset.f2focus === "talk") talkBtn.click();
+    });
+  });
   refreshUI();
 
   const loadThree = async () => {
     if (window.__NB_THREE__) return window.__NB_THREE__;
     if (window.parent && window.parent !== window && window.parent.__NB_THREE__) return window.parent.__NB_THREE__;
-    const THREE = await import("https://esm.sh/three@0.170.0");
-    return { THREE };
+    const [THREE, , { RoomEnvironment }] = await Promise.all([
+      import("https://esm.sh/three@0.170.0"),
+      Promise.resolve(null),
+      import("https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js"),
+    ]);
+    return { THREE, RoomEnvironment };
   };
-  let THREE;
-  try { ({ THREE } = await loadThree()); } catch (e) { return; }
+  let lib;
+  try { lib = await loadThree(); } catch (e) { return; }
+  const { THREE, RoomEnvironment } = lib;
 
   const isSoftwareGl = (() => {
     const c = document.createElement("canvas");
@@ -276,32 +332,40 @@
     return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
   })();
 
-  const w = Math.max(320, mount.clientWidth || 720), h = Math.max(320, mount.clientHeight || 460);
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, preserveDrawingBuffer: true });
-  renderer.setClearColor(0x000000, 0);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(w, h);
-  mount.appendChild(renderer.domElement);
+  const mountAstro = () => {
+    const w = Math.max(320, mount.clientWidth || 720), h = Math.max(320, mount.clientHeight || 470);
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, preserveDrawingBuffer: true });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h);
+    mount.innerHTML = "";
+    mount.appendChild(renderer.domElement);
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 40);
-  camera.position.set(0, 0.22, 8.2);
+    const scene = new THREE.Scene();
+    if (RoomEnvironment) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+    }
 
-  scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x3b0764, 1.1));
-  const key = new THREE.DirectionalLight(0xffffff, 1.5);
+    const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 45);
+    camera.position.set(0, 0.25, 8.2);
+
+  scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x3b0764, 1.15));
+  const key = new THREE.DirectionalLight(0xffffff, 1.85);
   key.position.set(4, 6, 5);
   scene.add(key);
 
-  // 1) MOI (Centre) : Sphère shader liquide Fresnel déformable
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a359, roughness: 0.2, metalness: 0.88 });
+
+  // 1) MOI (Centre) : Gyroscope laiton à cardans encadrant la sphère liquide Fresnel
   const moiMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: {
-      uTime: { value: 0 },
-      uTurb: { value: 0.5 },
-      uTalk: { value: 0 },
-    },
+    uniforms: { uTime: { value: 0 }, uTurb: { value: 0.5 }, uTalk: { value: 0 } },
     vertexShader: `
       uniform float uTime; uniform float uTurb; uniform float uTalk;
       varying vec3 vN; varying vec3 vV; varying float vDisp;
@@ -322,58 +386,74 @@
         vec3 baseCol = mix(vec3(0.06, 0.72, 0.50), vec3(0.96, 0.62, 0.04), clamp(uTurb * 0.65 - uTalk * 0.5, 0.0, 1.0));
         vec3 rimCol = mix(vec3(0.22, 0.86, 0.68), vec3(0.42, 0.95, 0.76), uTalk);
         vec3 col = mix(baseCol, rimCol, clamp(fr + vDisp * 0.25, 0.0, 1.0));
-        gl_FragColor = vec4(col, clamp(0.28 + fr * 0.68, 0.25, 0.94));
+        gl_FragColor = vec4(col, clamp(0.26 + fr * 0.68, 0.24, 0.94));
       }
     `
   });
   const moiGroup = new THREE.Group();
-  const moiSphere = new THREE.Mesh(new THREE.SphereGeometry(0.84, 36, 28), moiMat);
-  moiGroup.add(moiSphere);
-  // Anneau horizontal du principe de réalité / monde réel
-  const realRing = new THREE.Mesh(
-    new THREE.TorusGeometry(1.42, 0.022, 10, 64),
-    new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.72 })
-  );
-  realRing.rotation.x = Math.PI * 0.44;
-  moiGroup.add(realRing);
+  moiGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.82, 34, 26), moiMat));
+  const gim1 = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.024, 8, 52), brassMat);
+  gim1.rotation.x = Math.PI * 0.44;
+  const gim2 = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.02, 8, 56), new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.72 }));
+  gim2.rotation.x = Math.PI * 0.44;
+  moiGroup.add(gim1, gim2);
   scene.add(moiGroup);
 
-  // 2) SURMOI & IDEAL DU MOI (Haut) : Couronne géométrique cristalline + rayons verticaux
+  // 2) SURMOI & IDEAL DU MOI (Haut) : Couronne architecturale + prisme Idéal + 6 faisceaux
   const surmoiGroup = new THREE.Group();
-  const smMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.48, roughness: 0.18, metalness: 0.75, transparent: true, opacity: 0.88 });
-  const smOuter = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.045, 10, 48), smMat);
+  const smMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.48, roughness: 0.18, metalness: 0.78, transparent: true, opacity: 0.9 });
+  const smOuter = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.05, 10, 48), smMat);
   smOuter.rotation.x = Math.PI * 0.44;
   surmoiGroup.add(smOuter);
-  const smInner = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), new THREE.MeshStandardMaterial({ color: 0x93c5fd, emissive: 0x60a5fa, emissiveIntensity: 0.55, roughness: 0.15, metalness: 0.85 }));
-  surmoiGroup.add(smInner);
+  const idealStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.65, roughness: 0.15, metalness: 0.85 }));
+  idealStar.position.y = 0.25;
+  surmoiGroup.add(idealStar);
   const beamMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.24 });
   for (let i = 0; i < 6; i++) {
     const a = (i / 6) * Math.PI * 2;
-    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.035, 1.45, 8), beamMat);
-    beam.position.set(Math.cos(a) * 0.92, -0.75, Math.sin(a) * 0.55);
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.036, 1.45, 8), beamMat);
+    beam.position.set(Math.cos(a) * 0.94, -0.74, Math.sin(a) * 0.56);
     surmoiGroup.add(beam);
   }
-  surmoiGroup.position.set(0, 1.55, 0);
+  surmoiGroup.position.set(0, 1.56, 0);
   scene.add(surmoiGroup);
 
-  // 3) ÇA (Bas) : Tourbillon volcanique de particules pulsionnelles (Éros / Thanatos)
+  // 3) ÇA (Bas) : Anneau volcanique Éros/Thanatos + rubans entrelacés + essaim pulsionnel
+  const caBaseGroup = new THREE.Group();
+  caBaseGroup.position.set(0, -1.72, 0);
+  const erosPts = [], thanPts = [];
+  for (let i = 0; i <= 36; i++) {
+    const a = (i / 36) * Math.PI * 2;
+    erosPts.push(new THREE.Vector3(Math.cos(a) * 1.15, Math.sin(a * 3) * 0.18, Math.sin(a) * 0.72));
+    thanPts.push(new THREE.Vector3(Math.cos(a + 0.4) * 1.15, -Math.sin(a * 3) * 0.18, Math.sin(a + 0.4) * 0.72));
+  }
+  caBaseGroup.add(new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(erosPts, true), 48, 0.042, 8, true),
+    new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.55, roughness: 0.25 })
+  ));
+  caBaseGroup.add(new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(thanPts, true), 48, 0.042, 8, true),
+    new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe123c, emissiveIntensity: 0.55, roughness: 0.25 })
+  ));
+  scene.add(caBaseGroup);
+
   const CA_COUNT = 44;
   const caMesh = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(0.085, 10, 10),
+    new THREE.SphereGeometry(0.082, 10, 10),
     new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.88 }),
     CA_COUNT
   );
   caMesh.frustumCulled = false;
   const _c = new THREE.Color(), caSeeds = [];
   for (let i = 0; i < CA_COUNT; i++) {
-    caSeeds.push({ r: 0.35 + ((i * 37) % 100) / 100 * 1.15, a: (i / CA_COUNT) * Math.PI * 6, sp: 0.45 + (i % 5) * 0.12, p0: (i * 0.023) % 1 });
+    caSeeds.push({ r: 0.35 + ((i * 37) % 100) / 100 * 1.12, a: (i / CA_COUNT) * Math.PI * 6, sp: 0.45 + (i % 5) * 0.12, p0: (i * 0.023) % 1 });
     _c.setHex(i % 3 === 0 ? 0xf43f5e : i % 3 === 1 ? 0xf59e0b : 0xec4899);
     caMesh.setColorAt(i, _c);
   }
   if (caMesh.instanceColor) caMesh.instanceColor.needsUpdate = true;
   scene.add(caMesh);
 
-  // 4) Anneaux harmoniques de la Talking Cure (Anna O.)
+  // 4) Anneaux harmoniques Talking Cure (Anna O.)
   const TALK_RINGS = 3;
   const talkMeshes = [];
   for (let i = 0; i < TALK_RINGS; i++) {
@@ -386,16 +466,18 @@
     talkMeshes.push(tr);
   }
 
-  new ResizeObserver(() => {
-    const nw = mount.clientWidth, nh = mount.clientHeight;
-    if (nw > 40 && nh > 40) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); }
-  }).observe(mount);
+    const ro = new ResizeObserver(() => {
+      const nw = mount.clientWidth, nh = mount.clientHeight;
+      if (nw > 40 && nh > 40) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); renderer.render(scene, camera); }
+    });
+    ro.observe(mount);
 
-  let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now(), curOffsetY = 0;
-  new IntersectionObserver((es) => {
-    vis = es[0].isIntersecting;
-    if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
-  }, { threshold: 0.02 }).observe(wrap);
+    let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now(), curOffsetY = 0;
+    const io = new IntersectionObserver((es) => {
+      vis = es[0].isIntersecting;
+      if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
+    }, { threshold: 0.02 });
+    io.observe(wrap);
 
   function afterDraw(cb) {
     const gl = renderer.getContext();
@@ -419,26 +501,37 @@
     const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
     lastMs = now; t += dt;
 
-    const caF = caVal / 100, smF = smVal / 100, talkF = talkingCure ? 1 : 0;
-    const targetY = (caF - smF) * 0.55 * (1 - talkF * 0.65);
+    const caF = caVal / 100, smF = smVal / 100, talkF = talkingCure || focusKey === "talk" ? 1 : 0;
+    const targetY = (caF - smF) * 0.52 * (1 - talkF * 0.65);
     curOffsetY += (targetY - curOffsetY) * 0.1;
 
+    // Spotlight camera focus quand on survole une instance à droite
+    const camYTarget = focusKey === "surmoi" ? 0.9 : focusKey === "ca" ? -0.55 : 0.25;
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, camYTarget, 5, dt);
+    camera.lookAt(0, camYTarget * 0.55, 0);
+
     moiGroup.position.y = curOffsetY;
-    realRing.rotation.z = t * 0.35;
+    moiGroup.scale.setScalar(focusKey === "moi" ? 1.12 : 1.0);
+    gim1.rotation.y = t * 0.55;
+    gim2.rotation.z = -t * 0.35;
     moiMat.uniforms.uTime.value = t;
     moiMat.uniforms.uTurb.value = (caF + smF) * 0.55;
     moiMat.uniforms.uTalk.value = talkF;
 
-    surmoiGroup.rotation.y = t * (0.28 + smF * 0.4);
-    surmoiGroup.position.y = 1.52 - smF * 0.32;
+    surmoiGroup.rotation.y = t * (0.3 + smF * 0.42);
+    surmoiGroup.position.y = 1.54 - smF * 0.28;
+    surmoiGroup.scale.setScalar(focusKey === "surmoi" ? 1.14 : 1.0);
     smOuter.scale.setScalar(0.88 + smF * 0.25);
-    beamMat.opacity = 0.12 + smF * 0.32;
+    beamMat.opacity = (focusKey === "surmoi" ? 0.45 : 0.12) + smF * 0.3;
+
+    caBaseGroup.rotation.y = t * (0.45 + caF * 0.5);
+    caBaseGroup.scale.setScalar(focusKey === "ca" ? 1.15 : 1.0);
 
     for (let i = 0; i < CA_COUNT; i++) {
       const sd = caSeeds[i];
       const prog = (t * sd.sp * (0.55 + caF * 0.85) + sd.p0) % 1;
       const ang = sd.a + t * (1.2 + caF);
-      const y = THREE.MathUtils.lerp(-1.95, talkF ? 1.35 : curOffsetY - 0.15, prog);
+      const y = THREE.MathUtils.lerp(-1.9, talkF ? 1.35 : curOffsetY - 0.15, prog);
       const rad = sd.r * (0.75 + Math.sin(prog * Math.PI) * 0.45);
       _v.set(Math.cos(ang) * rad, y, Math.sin(ang) * rad * 0.65);
       _s.setScalar(Math.sin(prog * Math.PI) * (0.65 + caF * 0.7));
@@ -448,7 +541,7 @@
     caMesh.instanceMatrix.needsUpdate = true;
 
     talkMeshes.forEach((tr, i) => {
-      if (!talkingCure) { tr.material.opacity = 0; return; }
+      if (!talkF) { tr.material.opacity = 0; return; }
       const p = (t * 0.45 + i / TALK_RINGS) % 1;
       tr.position.y = THREE.MathUtils.lerp(-1.7, 1.65, p);
       tr.scale.setScalar(0.55 + p * 0.95);
@@ -460,130 +553,232 @@
     else frameId = requestAnimationFrame(tick);
   }
   tick();
+
+  return () => {
+    disposed = true;
+    clearTimeout(frameId);
+    cancelAnimationFrame(frameId);
+    ro.disconnect();
+    io.disconnect();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    mount.innerHTML = "";
+  };
+  };
+
+  if (window.__INC_STAGE__) window.__INC_STAGE__(wrap, mountAstro);
+  else mountAstro();
 })();
-</script>
 
-<script>
-(function () {
-  function fitText(g, text, x, y, maxW, align) {
-    g.textAlign = align || "left";
-    g.fillText(text, x, y, Math.max(24, maxW));
-  }
-  function th() {
-    return window.__INC_THEME__ ? window.__INC_THEME__() : { dark: false, text: "#2c2620", muted: "#6b6257", cyan: "#0369a1", amber: "#b45309", rose: "#be123c", violet: "#6d28d9", emerald: "#047857", gold: "#8c6422", hairline: "rgba(44,38,32,0.16)" };
-  }
-
-  // 2) 5 Stades psychosexuels
+// ============================================================================
+// 2. 5 STADES + CONSTELLATION 3D DU TRIANGLE D'OEDIPE
+// ============================================================================
+(async function () {
   var stBox = document.getElementById("nbx-stades-oedipe");
-  if (stBox && !stBox.dataset.on) {
-    stBox.dataset.on = "1";
-    var stades = [
-      { t: "1. Stade oral (0–1 an)", p: "Plaisir centré sur la bouche (succion). Relation fusionnelle au sein maternel ; détermine le rapport au manque." },
-      { t: "2. Stade anal (1–3 ans)", p: "Contrôle des sphincters (retenir ou donner). Premier apprentissage de l'autonomie face à l'exigence parentale." },
-      { t: "3. Stade phallique (3–5 ans) — Complexe d'Œdipe", p: "Prise de conscience de la différence des sexes et du triangle parental. Naissance du Surmoi." },
-      { t: "4. Période de latence (6 ans–puberté)", p: "Mise en veille relative des pulsions sexuelles ; énergie orientée vers la scolarité et la socialisation." },
-      { t: "5. Stade génital (puberté et âge adulte)", p: "Organisation mature de la sexualité dirigée vers un partenaire extérieur au cercle familial." }
-    ];
-    function showSt(i) {
-      stBox.querySelector("#st-card").innerHTML = '<strong>' + stades[i].t + '</strong><p style="margin:0.25rem 0 0;">' + stades[i].p + '</p>';
-    }
-    stBox.querySelectorAll(".st-b").forEach(function (b) {
-      b.addEventListener("click", function () {
-        stBox.querySelectorAll(".st-b").forEach(function (x) { x.classList.toggle("on", x === b); });
-        showSt(+b.dataset.s);
-      });
-    });
-    showSt(0);
-  }
-
-  // 3) CONSTELLATION TRIANGULAIRE D'OEDIPE TRANSPARENTE
   var oe = document.getElementById("nbx-oedipe-triangle");
-  if (oe && !oe.dataset.on) {
-    oe.dataset.on = "1";
-    var k = 0, cvOe = oe.querySelector("#oe-cv"), visOe = true;
-    var phases = [
-      { lbl: "1. Attachement premier (relation fusionnelle)", t: "Le premier objet d'amour et de plaisir du nourrisson est la mère. L'enfant vit dans une relation fusionnelle exclusive (chez la fille, l'attirance pour le père reste contrebalancée par cet amour premier)." },
-      { lbl: "2. Rivalité, interdit & angoisse de castration", t: "L'enfant perçoit le père comme un rival gérant la loi et veut s'unir au parent de sexe opposé. L'interdit parental suscite l'angoisse de castration." },
-      { lbl: "3. Dénouement : identification & naissance du Surmoi", t: "L'enfant renonce à la possession exclusive, s'identifie au parent du même sexe, accepte la différence des générations et intériorise la loi (Surmoi)." }
-    ];
-    function updOe() {
-      oe.querySelector("#oe-lbl").textContent = phases[k].lbl;
-      oe.querySelector("#oe-txt").innerHTML = '<h4><i class="fas fa-diagram-project c-violet"></i> Étape œdipienne active</h4><p>' + phases[k].t + '</p>';
-    }
-    oe.querySelectorAll(".oe-b").forEach(function (b) {
-      b.addEventListener("click", function () {
-        k = +b.dataset.k;
-        oe.querySelectorAll(".oe-b").forEach(function (x) { x.classList.toggle("on", x === b); });
-        updOe();
-      });
-    });
-    updOe();
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visOe = es[0].isIntersecting; }).observe(oe);
-    (function loopOe(now) {
-      if (visOe) {
-        var T = th(), t = now * 0.001, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(300, cvOe.clientWidth || 640), h = 390;
-        if (cvOe.width !== Math.round(w*d) || cvOe.height !== Math.round(h*d)) { cvOe.width = Math.round(w*d); cvOe.height = Math.round(h*d); }
-        var g = cvOe.getContext("2d"); g.setTransform(d,0,0,d,0,0); g.clearRect(0,0,w,h);
+  var mount = document.getElementById("nb3d-oe-mount");
+  if (!stBox || !oe || !mount || oe.dataset.on) return;
+  oe.dataset.on = "1";
 
-        var mx = Math.max(82, w * 0.27), my = 96;
-        var px = Math.min(w - 82, w * 0.73), py = 96;
-        var ex = w * 0.50, ey = 286;
+  var stades = [
+    { t: "1. Stade oral (0–1 an)", p: "Plaisir centré sur la bouche (succion). Relation fusionnelle au sein maternel ; détermine le rapport au manque." },
+    { t: "2. Stade anal (1–3 ans)", p: "Contrôle des sphincters (retenir ou donner). Premier apprentissage de l'autonomie face à l'exigence parentale." },
+    { t: "3. Stade phallique (3–5 ans) — Complexe d'Œdipe", p: "Prise de conscience de la différence des sexes et du triangle parental. Naissance du Surmoi." },
+    { t: "4. Période de latence (6 ans–puberté)", p: "Mise en veille relative des pulsions sexuelles ; énergie orientée vers la scolarité et la socialisation." },
+    { t: "5. Stade génital (puberté et âge adulte)", p: "Organisation mature de la sexualité dirigée vers un partenaire extérieur au cercle familial." }
+  ];
 
-        // Liens lumineux ouverts sur fond transparent
-        g.lineWidth = k === 0 ? 4.5 : 2;
-        g.strokeStyle = k === 0 ? T.rose : T.hairline;
-        g.beginPath(); g.moveTo(ex, ey); g.lineTo(mx, my); g.stroke();
+  var phases = [
+    { lbl: "1. Attachement premier (relation fusionnelle)", t: "Le premier objet d'amour et de plaisir du nourrisson est la mère. L'enfant vit dans une relation fusionnelle exclusive (chez la fille, l'attirance pour le père reste contrebalancée par cet amour premier)." },
+    { lbl: "2. Rivalité, interdit & angoisse de castration", t: "L'enfant perçoit le père comme un rival gérant la loi et veut s'unir au parent de sexe opposé. L'interdit parental suscite l'angoisse de castration." },
+    { lbl: "3. Dénouement : identification & naissance du Surmoi", t: "L'enfant renonce à la possession exclusive, s'identifie au parent du même sexe, accepte la différence des générations et intériorise la loi (Surmoi)." }
+  ];
 
-        g.lineWidth = k === 1 || k === 2 ? 4 : 2;
-        g.strokeStyle = k === 1 ? T.amber : k === 2 ? T.emerald : T.hairline;
-        if (k === 1) g.setLineDash([7, 6]);
-        g.beginPath(); g.moveTo(ex, ey); g.lineTo(px, py); g.stroke();
-        g.setLineDash([]);
-
-        g.lineWidth = k === 2 ? 4 : 1.6;
-        g.strokeStyle = k === 2 ? T.cyan : T.hairline;
-        g.beginPath(); g.moveTo(mx, my); g.lineTo(px, py); g.stroke();
-
-        g.fillStyle = k === 0 ? T.rose : k === 1 ? T.amber : T.emerald;
-        g.font = "800 11px sans-serif";
-        if (k === 0) fitText(g, "Fusion affective", (ex + mx) * 0.5 - 48, (ey + my) * 0.5 + 4, 120, "center");
-        else if (k === 1) fitText(g, "Rivalité & Interdit", (ex + px) * 0.5 + 52, (ey + py) * 0.5 + 4, 130, "center");
-        else fitText(g, "Identification & Loi", (ex + px) * 0.5 + 54, (ey + py) * 0.5 + 4, 140, "center");
-
-        var p = (t * 0.5) % 1;
-        g.beginPath();
-        if (k === 0) g.arc(ex + (mx - ex) * p, ey + (my - ey) * p, 6.5, 0, Math.PI * 2);
-        else if (k === 1) g.arc(ex + (px - ex) * p, ey + (py - ey) * p, 6.5, 0, Math.PI * 2);
-        else g.arc(px + (ex - px) * p, py + (ey - py) * p, 6.5, 0, Math.PI * 2);
-        g.fillStyle = k === 0 ? T.rose : k === 1 ? T.amber : T.emerald;
-        g.fill();
-
-        if (k === 2) {
-          // Anneau doré du Surmoi acquis autour de l'Enfant
-          g.beginPath(); g.arc(ex, ey, 46 + Math.sin(t * 2.5) * 3, 0, Math.PI * 2);
-          g.strokeStyle = T.gold; g.lineWidth = 2; g.stroke();
-        }
-
-        function node(x, y, col, label, sub) {
-          var halo = g.createRadialGradient(x, y, 8, x, y, 48);
-          halo.addColorStop(0, col);
-          halo.addColorStop(1, "rgba(0,0,0,0)");
-          g.save(); g.globalAlpha = 0.22; g.fillStyle = halo;
-          g.beginPath(); g.arc(x, y, 48, 0, Math.PI * 2); g.fill(); g.restore();
-
-          g.beginPath(); g.arc(x, y, 34, 0, Math.PI * 2);
-          g.fillStyle = col; g.fill();
-          g.fillStyle = "#ffffff"; g.font = "800 13px sans-serif";
-          fitText(g, label, x, y + 4, 62, "center");
-          g.fillStyle = T.muted; g.font = "700 11px sans-serif";
-          fitText(g, sub, x, y + 52, 148, "center");
-        }
-        node(mx, my, T.rose, "Mère", "Objet d'amour premier");
-        node(px, py, T.cyan, "Père", k === 2 ? "Modèle & Loi (Surmoi)" : "Tiers & Rival");
-        node(ex, ey, T.violet, "Enfant", k === 2 ? "Identifié · Surmoi acquis" : "Désir fusionnel");
-      }
-      requestAnimationFrame(loopOe);
-    })(performance.now());
+  let k = 0;
+  function updOe(next) {
+    k = next;
+    oe.querySelector("#oe-lbl").textContent = phases[k].lbl;
+    oe.querySelector("#oe-txt").innerHTML = '<h4><i class="fas fa-diagram-project c-violet"></i> Étape œdipienne active</h4><p>' + phases[k].t + '</p>';
+    oe.querySelector("#oe-tag-pere").textContent = k === 2 ? "Père · Modèle & Loi (Surmoi)" : "Père · Tiers & Rival";
+    oe.querySelector("#oe-tag-enf").textContent = k === 2 ? "Enfant · Surmoi acquis" : "Enfant · Désir fusionnel";
+    oe.querySelectorAll(".oe-b").forEach(function (x) { x.classList.toggle("on", +x.dataset.k === k); });
   }
+  oe.querySelectorAll(".oe-b").forEach(function (b) {
+    b.addEventListener("mouseenter", function () { updOe(+b.dataset.k); });
+    b.addEventListener("click", function () { updOe(+b.dataset.k); });
+  });
+  updOe(0);
+
+  function showSt(i) {
+    stBox.querySelector("#st-card").innerHTML = '<strong>' + stades[i].t + '</strong><p style="margin:0.25rem 0 0;">' + stades[i].p + '</p>';
+    stBox.querySelectorAll(".st-b").forEach(function (x) { x.classList.toggle("on", +x.dataset.s === i); });
+    if (i === 2) updOe(1);
+  }
+  stBox.querySelectorAll(".st-b").forEach(function (b) {
+    b.addEventListener("mouseenter", function () { showSt(+b.dataset.s); });
+    b.addEventListener("click", function () { showSt(+b.dataset.s); });
+  });
+  showSt(0);
+
+  const loadThree = async () => {
+    if (window.__NB_THREE__) return window.__NB_THREE__;
+    if (window.parent && window.parent !== window && window.parent.__NB_THREE__) return window.parent.__NB_THREE__;
+    const THREE = await import("https://esm.sh/three@0.170.0");
+    return { THREE };
+  };
+  let THREE;
+  try { ({ THREE } = await loadThree()); } catch (e) { return; }
+
+  const isSoftwareGl = (() => {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") || c.getContext("webgl");
+    if (!gl) return true;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+  })();
+
+  const mountOe = () => {
+    const w = Math.max(300, mount.clientWidth || 640), h = 390;
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isSoftwareGl, preserveDrawingBuffer: true });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h);
+    mount.innerHTML = "";
+    mount.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, w / h, 0.1, 40);
+    camera.position.set(0, 0.4, 7.6);
+
+  scene.add(new THREE.HemisphereLight(0xfef3c7, 0x1e1b4b, 1.25));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.75);
+  dl.position.set(4, 6, 5);
+  scene.add(dl);
+
+  const pMere = new THREE.Vector3(-1.95, 1.05, 0);
+  const pPere = new THREE.Vector3(1.95, 1.05, 0);
+  const pEnf = new THREE.Vector3(0, -1.2, 0.35);
+
+  function makeNode(pos, col, em) {
+    const g = new THREE.Group();
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 20), new THREE.MeshStandardMaterial({ color: col, emissive: em, emissiveIntensity: 0.48, roughness: 0.25, metalness: 0.3 }));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.022, 8, 36), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.6 }));
+    ring.rotation.x = Math.PI * 0.42;
+    g.add(core, ring);
+    g.position.copy(pos);
+    scene.add(g);
+    return { g, ring };
+  }
+  const nMere = makeNode(pMere, 0xf43f5e, 0xbe123c);
+  const nPere = makeNode(pPere, 0x38bdf8, 0x0284c7);
+  const nEnf = makeNode(pEnf, 0xa78bfa, 0x6d28d9);
+
+  function makeLink(a, b, col) {
+    const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.45 });
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a, a.clone().lerp(b, 0.5).add(new THREE.Vector3(0, 0, -0.15)), b]), 20, 0.032, 8, false), mat);
+    scene.add(mesh);
+    return mat;
+  }
+  const linkEM = makeLink(pEnf, pMere, 0xf43f5e);
+  const linkEP = makeLink(pEnf, pPere, 0xf59e0b);
+  const linkMP = makeLink(pMere, pPere, 0x38bdf8);
+
+  // Anneau doré du Surmoi acquis autour de l'Enfant en stade 3
+  const surmoiCrown = new THREE.Mesh(
+    new THREE.TorusGeometry(0.84, 0.036, 10, 44),
+    new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.65, metalness: 0.8, roughness: 0.2, transparent: true, opacity: 0 })
+  );
+  surmoiCrown.position.copy(pEnf);
+  surmoiCrown.rotation.x = Math.PI * 0.42;
+  scene.add(surmoiCrown);
+
+  const pulseOrb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.14, 14, 14),
+    new THREE.MeshBasicMaterial({ color: 0xfef08a })
+  );
+  scene.add(pulseOrb);
+
+    const ro = new ResizeObserver(() => {
+      const nw = mount.clientWidth, nh = mount.clientHeight;
+      if (nw > 40 && nh > 40) { camera.aspect = nw / nh; camera.updateProjectionMatrix(); renderer.setSize(nw, nh); renderer.render(scene, camera); }
+    });
+    ro.observe(mount);
+
+    let vis = true, frameId = 0, disposed = false, t = 0, lastMs = performance.now();
+    const io = new IntersectionObserver((es) => {
+      vis = es[0].isIntersecting;
+      if (vis && !disposed) { if (frameId) { clearTimeout(frameId); cancelAnimationFrame(frameId); frameId = 0; } tick(); }
+    }, { threshold: 0.02 });
+    io.observe(oe);
+
+  function afterDraw(cb) {
+    const gl = renderer.getContext();
+    const sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+    gl.flush();
+    if (!sync) { frameId = window.setTimeout(cb, 75); return; }
+    const poll = () => {
+      if (disposed) { gl.deleteSync(sync); return; }
+      if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+      else { gl.deleteSync(sync); frameId = window.setTimeout(cb, 75); }
+    };
+    frameId = window.setTimeout(poll, 5);
+  }
+
+  function tick() {
+    frameId = 0;
+    if (disposed || !vis) return;
+    const now = performance.now();
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastMs) * 0.001));
+    lastMs = now; t += dt;
+
+    linkEM.opacity = k === 0 ? 0.92 : 0.25;
+    linkEP.opacity = k >= 1 ? 0.92 : 0.22;
+    linkEP.color.setHex(k === 1 ? 0xf59e0b : 0x10b981);
+    linkMP.opacity = k === 2 ? 0.85 : 0.25;
+
+    surmoiCrown.material.opacity = THREE.MathUtils.damp(surmoiCrown.material.opacity, k === 2 ? 0.92 : 0.0, 6, dt);
+    surmoiCrown.rotation.z = t * 0.8;
+    surmoiCrown.position.y = pEnf.y + Math.sin(t * 2) * 0.06;
+
+    const p = (t * 0.55) % 1;
+    if (k === 0) {
+      pulseOrb.position.lerpVectors(pEnf, pMere, p);
+      pulseOrb.material.color.setHex(0xf43f5e);
+    } else if (k === 1) {
+      pulseOrb.position.lerpVectors(pEnf, pPere, p);
+      pulseOrb.material.color.setHex(0xf59e0b);
+    } else {
+      pulseOrb.position.lerpVectors(pPere, pEnf, p);
+      pulseOrb.material.color.setHex(0x10b981);
+    }
+
+    [nMere, nPere, nEnf].forEach((n, idx) => {
+      n.ring.rotation.z = t * (0.5 + idx * 0.18);
+      n.g.position.y += Math.sin(t * 1.8 + idx * 2) * 0.0012;
+    });
+
+    renderer.render(scene, camera);
+    if (isSoftwareGl) afterDraw(tick);
+    else frameId = requestAnimationFrame(tick);
+  }
+  tick();
+
+  return () => {
+    disposed = true;
+    clearTimeout(frameId);
+    cancelAnimationFrame(frameId);
+    ro.disconnect();
+    io.disconnect();
+    renderer.dispose();
+    renderer.forceContextLoss();
+    mount.innerHTML = "";
+  };
+  };
+
+  if (window.__INC_STAGE__) window.__INC_STAGE__(oe, mountOe);
+  else mountOe();
 })();
 </script>
