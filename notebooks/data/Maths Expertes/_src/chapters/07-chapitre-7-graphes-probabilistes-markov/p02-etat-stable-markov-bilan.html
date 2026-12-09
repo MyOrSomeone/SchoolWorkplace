@@ -1,0 +1,90 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">Π</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 7 · Convergence, Concours Général &amp; Bilan Formules</div>
+        <h2>II. État stable \(\Pi M = \Pi\), Convergence &amp; Chaînes à 3 états</h2>
+      </div>
+    </div>
+    <p>Quand un système évolue longtemps (\(n \to +\infty\)), il se stabilise presque toujours vers un état limite \(\Pi\) qui ne dépend plus du passé. Apprends les deux méthodes du Bac pour trouver \(\Pi\) (système linéaire direct ou suite géométrique auxiliaire) et les cas limites du Concours Général.</p>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · État stable \(\Pi\)</div>
+      <h4>Équation caractéristique d’un état invariant</h4>
+      <p>Un état probabiliste \(\Pi = (\pi_1, \dots, \pi_k)\) est dit <dfn data-def="État probabiliste Π vérifiant Π·M = Π et Σ πᵢ = 1 : une fois atteint, le système ne bouge plus.">stable</dfn> (ou invariant) s’il reste inchangé après une transition :</p>
+      <div class="pm-formula-big">\[\begin{cases} \Pi M = \Pi \\ \pi_1 + \pi_2 + \dots + \pi_k = 1 \end{cases}\]</div>
+      <p><strong>Théorème de convergence (2 états) :</strong> Pour un graphe à 2 états dont la matrice de transition \(M = \begin{pmatrix}1-p & p \\ q & 1-q\end{pmatrix}\) ne comporte aucun \(0\) (soit \(0 &lt; p, q &lt; 1\)), quel que soit \(P_0\), la suite \(P_n\) converge vers l’unique état stable :</p>
+      <div class="pm-formula-big">\[\Pi = \left(\frac{q}{p + q},\ \frac{p}{p + q}\right)\]</div>
+    </article>
+
+    <article class="pm-exo">
+      <div class="pm-exo-head">
+        <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Méthode Bac complète · Démontrer la convergence de \(a_n\)</span>
+        <span>Suite géométrique \(v_n = a_n - \pi_A\)</span>
+      </div>
+      <h4>Soit \(p = 0{,}3\) et \(q = 0{,}2\). Exprimer \(a_n\) en fonction de \(n\) et déterminer sa limite.</h4>
+      <details>
+        <summary>Voir la démonstration rigoureuse</summary>
+        <div class="pm-exo-sol">
+          <p><strong>1. Relation de récurrence :</strong> Comme \(b_n = 1 - a_n\), la relation \(P_{n+1} = P_n M\) donne :<br>
+          \(a_{n+1} = 0{,}7\,a_n + 0{,}2\,b_n = 0{,}7\,a_n + 0{,}2(1 - a_n) = \mathbf{0{,}5\,a_n + 0{,}2}\).</p>
+          <p><strong>2. Point fixe \(\pi_A\) :</strong> \(\ell = 0{,}5\ell + 0{,}2 \iff 0{,}5\ell = 0{,}2 \iff \ell = 0{,}4 = \frac{0{,}2}{0{,}3+0{,}2}\).</p>
+          <p><strong>3. Suite auxiliaire géométrique :</strong> Posons \(v_n = a_n - 0{,}4\). Alors \(v_{n+1} = 0{,}5\,v_n\), donc :<br>
+          \(a_n = 0{,}4 + (a_0 - 0{,}4)\cdot (0{,}5)^n \xrightarrow[n \to +\infty]{} \mathbf{0{,}4}\).</p>
+        </div>
+      </details>
+    </article>
+  </div>
+
+  <!-- Pour aller plus loin : Chaînes à 3 états & matrices stochastiques (CG) -->
+  <section class="pm-beyond" data-status="pas vu">
+    <div class="pm-beyond-head">
+      <span class="pm-beyond-kicker"><i class="fa-solid fa-trophy"></i> Pour aller plus loin · Chaînes à 3 états &amp; Convergence (Concours Général)</span>
+      <span class="pm-beyond-state">Complément avancé</span>
+    </div>
+
+    <div class="pm-grid-2">
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Méthode générale en dimension \(k \ge 3\)</div>
+        <h4>Pourquoi l’une des \(k\) équations de \(\Pi M = \Pi\) est redondante !</h4>
+        <p>Dans \(\Pi(M - I_k) = 0\), la somme des colonnes de \(M - I_k\) vaut toujours \(0\) (car chaque ligne de \(M\) somme à \(1\)). Une des équations est donc combinaison des \(k - 1\) autres : on la <strong>remplace</strong> par la condition \(\pi_1 + \dots + \pi_k = 1\) pour résoudre un système \(k \times k\) inversible !</p>
+      </article>
+
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Critère d’ergodicité (Perron-Frobenius)</div>
+        <h4>Quand est-ce que la convergence échoue ?</h4>
+        <ul>
+          <li><strong>Graphe périodique :</strong> Ex. \(M = \begin{pmatrix}0&1\\1&0\end{pmatrix}\) oscille à l’infini entre \((1, 0)\) et \((0, 1)\) sans jamais converger (même si \((0{,}5,\ 0{,}5)\) est stable !).</li>
+          <li><strong>Condition suffisante :</strong> Si une puissance \(M^r\) n’a que des coefficients <strong>strictement positifs</strong>, alors la convergence vers un unique \(\Pi\) est garantie pour tout \(P_0\).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Bilan Formules -->
+  <section id="pm-bilan-formules" class="pm-bilan is-cours">
+    <h3><i class="fa-solid fa-square-root-variable"></i> Bilan &amp; Compétences attendues — Chapitre 7</h3>
+    <div class="pm-bilan-grid">
+      <div class="pm-bilan-item">
+        <h4>Formules Markov clés</h4>
+        <ul>
+          <li>Matrice de transition \(M\) : chaque <strong>ligne</strong> somme à \(1\).</li>
+          <li>Évolution : \(P_{n+1} = P_n M \implies P_n = P_0 M^n\).</li>
+          <li>État stable : \(\Pi M = \Pi\) et \(\sum \pi_i = 1\).</li>
+          <li>Cas \(2\times 2\) : \(\Pi = \left(\frac{q}{p+q},\ \frac{p}{p+q}\right)\) et raison géométrique \(r = 1 - p - q\).</li>
+        </ul>
+      </div>
+      <div class="pm-bilan-item">
+        <h4>Compétences attendues</h4>
+        <ul>
+          <li>Traduire un énoncé en graphe probabiliste puis en matrice \(M\).</li>
+          <li>Calculer \(P_1, P_2\) et exprimer \(a_{n+1}\) en fonction de \(a_n\) via \(b_n = 1 - a_n\).</li>
+          <li>Déterminer l’état stable \(\Pi\) à 2 ou 3 états et prouver la convergence géométrique.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

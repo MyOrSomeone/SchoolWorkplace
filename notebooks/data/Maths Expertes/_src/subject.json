@@ -1,0 +1,15 @@
+{
+  "matiere": "Maths Expertes",
+  "chapters": [
+    "00-chapitre-0-raisonnement",
+    "01-chapitre-1-divisibilite-et-congruences",
+    "02-chapitre-2-pgcd-bezout-gauss",
+    "03-chapitre-3-nombres-premiers-fermat",
+    "04-chapitre-4-complexes-algebriques",
+    "05-chapitre-5-complexes-geometriques",
+    "06-chapitre-6-matrices-et-graphes",
+    "07-chapitre-7-graphes-probabilistes-markov"
+  ],
+  "widgets": [],
+  "updated_at": "2026-12-09T08:20:00"
+}

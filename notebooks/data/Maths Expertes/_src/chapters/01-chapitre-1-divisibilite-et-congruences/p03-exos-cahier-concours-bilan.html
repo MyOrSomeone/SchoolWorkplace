@@ -1,0 +1,149 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">∑</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 1 · Applications, Concours Général &amp; Bilan</div>
+        <h2>III. Exercices p.158, Critères &amp; Fiche Formules</h2>
+      </div>
+    </div>
+    <p>Tu retrouves ici tous les exercices faits sur ton cahier (équations modulo \(7\), puissances géantes \(35^{13785329}\), exercices 60–62 p.158), suivis des compléments « Pour aller plus loin » indispensables au Concours Général (critères de divisibilité et restes quadratiques).</p>
+  </div>
+
+  <!-- Exercices du cahier (photos 11-13) -->
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercice du cahier 1 · Équation modulo 7</span>
+      <span>Congruences par disjonction</span>
+    </div>
+    <h4>1) Résoudre dans \(\mathbb{Z}\) : \(x^6 + 6 \equiv 0\ [7]\).<br>2) En déduire que pour tout \(n \in \mathbb{Z}\), \(7 \mid (n^7 + 6n)\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p><strong>1) Tableau des restes modulo \(7\) :</strong></p>
+        <div class="pm-table-wrap">
+          <table class="pm-table">
+            <thead><tr><th>\(x \pmod 7\)</th><th>\(0\)</th><th>\(1\)</th><th>\(2\)</th><th>\(3\)</th><th>\(4 \equiv -3\)</th><th>\(5 \equiv -2\)</th><th>\(6 \equiv -1\)</th></tr></thead>
+            <tbody>
+              <tr><td>\(x^2 \pmod 7\)</td><td>\(0\)</td><td>\(1\)</td><td>\(4\)</td><td>\(2\)</td><td>\(2\)</td><td>\(4\)</td><td>\(1\)</td></tr>
+              <tr><td>\(x^6 = (x^2)^3 \pmod 7\)</td><td>\(0\)</td><td>\(1\)</td><td>\(64 \equiv 1\)</td><td>\(8 \equiv 1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td></tr>
+              <tr><td>\(x^6 + 6 \pmod 7\)</td><td>\(6\)</td><td><strong>\(0\)</strong></td><td><strong>\(0\)</strong></td><td><strong>\(0\)</strong></td><td><strong>\(0\)</strong></td><td><strong>\(0\)</strong></td><td><strong>\(0\)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Les solutions sont donc tous les entiers <strong>non multiples de \(7\)</strong> : \(x \not\equiv 0\ [7]\).</p>
+        <p><strong>2) Déduction :</strong> \(n^7 + 6n = n(n^6 + 6)\).<br>
+        • Si \(7 \mid n\), alors \(7 \mid n(n^6 + 6)\).<br>
+        • Si \(7 \nmid n\), d’après le 1), \(n^6 + 6 \equiv 0\ [7]\), donc \(7 \mid (n^6+6)\), d’où \(7 \mid n(n^6 + 6)\).<br>
+        <em>(C’est un avant-goût du Petit théorème de Fermat, vu au Chapitre 3 !)</em></p>
+      </div>
+    </details>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercice du cahier 2 · Puissance géante</span>
+      <span>Astuce du \(-1\)</span>
+    </div>
+    <h4>Déterminer le reste de la division euclidienne de \(35^{13785329}\) par \(9\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p>On commence par réduire la base \(35\) modulo \(9\) :<br>
+        \(35 = 4 \times 9 - 1 \implies 35 \equiv -1\ [9]\).</p>
+        <p>On élève à la puissance impaire \(13\,785\,329\) :</p>
+        \[35^{13785329} \equiv (-1)^{13785329} = -1 \equiv 8\ [9].\]
+        <p>Comme \(0 \le 8 &lt; 9\), le reste cherché vaut exactement <strong>\(8\)</strong> !</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercices du manuel (60–62 p.158)</span>
+      <span>Série du cahier</span>
+    </div>
+    <h4>• Ex. 60 : Vérifier \(10 \equiv 1\ [9]\) et en déduire la divisibilité par \(9\) via la somme des chiffres.<br>• Ex. 61 : Déterminer les restes des puissances de \(2\) modulo \(7\) (\(2^n \pmod 7\)).<br>• Ex. 62 : Résoudre \(3x \equiv 4\ [7]\) et \(2x \equiv 3\ [6]\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p><strong>Ex. 60 :</strong> \(10 = 9 + 1 \equiv 1\ [9]\), donc \(\forall k \in \mathbb{N},\ 10^k \equiv 1^k = 1\ [9]\). Un entier \(N = \sum a_k 10^k\) vérifie \(N \equiv \sum a_k\ [9]\).</p>
+        <p><strong>Ex. 61 :</strong> \(2^0 \equiv 1\), \(2^1 \equiv 2\), \(2^2 \equiv 4\), \(2^3 = 8 \equiv 1\ [7]\). Le cycle est de longueur \(3\) : selon \(n = 3q+r\), le reste vaut \(1\) (si \(r=0\)), \(2\) (si \(r=1\)) ou \(4\) (si \(r=2\)).</p>
+        <p><strong>Ex. 62 :</strong> Pour \(3x \equiv 4\ [7]\), multiplions par l’inverse de \(3\) modulo \(7\) qui est \(5\) (car \(3\times 5 = 15 \equiv 1\ [7]\)) : \(x \equiv 20 \equiv 6\ [7]\).<br>
+        Pour \(2x \equiv 3\ [6]\) : \(2x - 6k = 3 \implies 2(x - 3k) = 3\), impossible car le membre de gauche est pair et \(3\) est impair ! Aucune solution.</p>
+      </div>
+    </details>
+  </article>
+
+  <!-- Pour aller plus loin : Concours Général -->
+  <section class="pm-beyond" data-status="pas vu">
+    <div class="pm-beyond-head">
+      <span class="pm-beyond-kicker"><i class="fa-solid fa-trophy"></i> Pour aller plus loin · Critères &amp; Restes quadratiques (Concours Général)</span>
+      <span class="pm-beyond-state">Hors cours actuel</span>
+    </div>
+
+    <div class="pm-grid-2">
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Critères de divisibilité par \(3, 9\) et \(11\)</div>
+        <h4>Écrire \(N = \sum_{k=0}^m a_k 10^k\)</h4>
+        <ul>
+          <li><strong>Mod \(3\) et Mod \(9\) :</strong> \(10 \equiv 1\ [9]\) et \([3]\), donc \(N \equiv \sum a_k\ [9]\).</li>
+          <li><strong>Mod \(11\) :</strong> \(10 \equiv -1\ [11]\), donc \(10^k \equiv (-1)^k\ [11]\) :
+          \[N \equiv a_0 - a_1 + a_2 - a_3 + \dots\ [11]\]
+          (somme alternée des chiffres en partant des unités).</li>
+        </ul>
+      </article>
+
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Arme fatale CG · Restes quadratiques</div>
+        <h4>Que peut valoir un carré \(x^2\) modulo \(3, 4, 8\) ?</h4>
+        <ul>
+          <li><strong>Modulo \(3\) :</strong> \(x^2 \equiv 0 \text{ ou } 1\ [3]\) (jamais \(2\)).</li>
+          <li><strong>Modulo \(4\) :</strong> \(x^2 \equiv 0 \text{ ou } 1\ [4]\) (jamais \(2\) ni \(3\)).</li>
+          <li><strong>Modulo \(8\) :</strong> \(x^2 \equiv 0, 1 \text{ ou } 4\ [8]\) ! (Un carré impair vaut <strong>toujours \(1 \pmod 8\)</strong>).</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="pm-exo">
+      <div class="pm-exo-head">
+        <span class="pm-exo-kicker"><i class="fa-solid fa-medal"></i> Défi Concours Général · Somme de 3 carrés</span>
+        <span>Utilisation de modulo 8</span>
+      </div>
+      <h4>Lien avec l’exemple du Ch. 0 : montrer qu’aucun entier \(N \equiv 7\ [8]\) (comme \(7, 15, 23, \dots\)) ne peut s’écrire \(x^2 + y^2 + z^2\).</h4>
+      <details>
+        <summary>Voir la preuve par modulo 8</summary>
+        <div class="pm-exo-sol">
+          <p>D’après la fiche ci-dessus, tout carré \(c^2\) vaut \(0, 1\) ou \(4\) modulo \(8\).</p>
+          <p>Additionnons 3 restes pris dans \(\{0, 1, 4\}\) modulo \(8\) : les seules valeurs atteignables sont \(0, 1, 2, 3, 4, 5, 6\) (par exemple \(4+1+1=6\), \(1+1+1=3\), \(4+4+1 = 9 \equiv 1\)).</p>
+          <p><strong>Il est impossible d’obtenir \(7 \pmod 8\) !</strong> Donc aucun entier de la forme \(8k + 7\) n’est somme de 3 carrés.</p>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <!-- Bilan Formules & Compétences attendues -->
+  <section id="pm-bilan-formules" class="pm-bilan is-cours">
+    <h3><i class="fa-solid fa-square-root-variable"></i> Bilan &amp; Compétences attendues — Chapitre 1</h3>
+    <div class="pm-bilan-grid">
+      <div class="pm-bilan-item">
+        <h4>Formules essentielles</h4>
+        <ul>
+          <li>\(a \mid b \iff \exists k \in \mathbb{Z},\ b = ka\).</li>
+          <li>Combinaison linéaire : \((a \mid b \land a \mid c) \implies a \mid (kb + k'c)\).</li>
+          <li>Division euclidienne : \(a = qb + r\) avec \(0 \le r &lt; |b|\).</li>
+          <li>Congruence : \(a \equiv b\ [n] \iff n \mid (a - b)\).</li>
+        </ul>
+      </div>
+      <div class="pm-bilan-item">
+        <h4>Savoir-faire du contrôle</h4>
+        <ul>
+          <li>Éliminer \(n\) entre \(a \mid (\alpha n + \beta)\) et \(a \mid (\gamma n + \delta)\) par combinaison linéaire.</li>
+          <li>Résoudre \(x^2 - y^2 = C\) en factorisant \((x-y)(x+y)\) dans \(\mathbb{Z}\).</li>
+          <li>Réduire de grandes puissances \(a^N \pmod n\) en cherchant un cycle (\(a^d \equiv 1\)) ou \(-1\).</li>
+          <li>Ne <strong>jamais</strong> simplifier \(ka \equiv kb\ [n]\) par \(k\) sans précaution !</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

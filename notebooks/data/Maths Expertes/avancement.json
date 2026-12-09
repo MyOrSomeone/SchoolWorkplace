@@ -1,0 +1,93 @@
+{
+  "matiere": "Maths Expertes",
+  "description": "Modifiez librement le statut de chaque chapitre ou notion ci-dessous : \"fait\", \"en cours\" ou \"pas vu\".",
+  "chapitres": {
+    "00-chapitre-0-raisonnement": {
+      "statut": "fait",
+      "titre": "Chapitre 0 — Logique & Modes de raisonnement",
+      "notes": "Vu en classe (implication, contraposée, 6 raisonnements, exos 1–4).",
+      "notions": {
+        "Logique, implication, réciproque et contraposée": "fait",
+        "Les 6 types de raisonnement (direct, absurde, contraposée, récurrence, disjonction, contre-exemple)": "fait",
+        "Quantificateurs universels/existentiels, récurrence forte et analyse-synthèse (Concours Général)": "pas vu"
+      }
+    },
+    "01-chapitre-1-divisibilite-et-congruences": {
+      "statut": "fait",
+      "titre": "Chapitre 1 — Divisibilité & Congruences dans Z",
+      "notes": "Vu en classe (divisibilité, combinaison linéaire, division euclidienne, congruences, exos p.158).",
+      "notions": {
+        "Divisibilité dans Z et combinaisons linéaires": "fait",
+        "Division euclidienne dans Z (quotient et reste positif)": "fait",
+        "Congruences modulo n et piège de la simplification": "fait",
+        "Critères de divisibilité et restes quadratiques (Concours Général)": "pas vu"
+      }
+    },
+    "02-chapitre-2-pgcd-bezout-gauss": {
+      "statut": "pas vu",
+      "titre": "Chapitre 2 — PGCD, Algorithme d'Euclide, Bézout & Gauss",
+      "notes": "Chapitre complet à venir (Terminale + Concours Général).",
+      "notions": {
+        "PGCD et algorithme d'Euclide": "pas vu",
+        "Théorème de Bézout et nombres premiers entre eux": "pas vu",
+        "Théorème de Gauss et équations diophantiennes ax + by = c": "pas vu",
+        "Théorème des restes chinois (Concours Général)": "pas vu"
+      }
+    },
+    "03-chapitre-3-nombres-premiers-fermat": {
+      "statut": "pas vu",
+      "titre": "Chapitre 3 — Nombres premiers & Petit théorème de Fermat",
+      "notes": "Chapitre complet à venir (Terminale + Concours Général).",
+      "notions": {
+        "Infinité des nombres premiers et crible d'Ératosthène": "pas vu",
+        "Théorème fondamental de l'arithmétique et nombre de diviseurs": "pas vu",
+        "Petit théorème de Fermat et inverse modulaire": "pas vu",
+        "Valuation p-adique (Legendre), Wilson et indicatrice d'Euler (Concours Général)": "pas vu"
+      }
+    },
+    "04-chapitre-4-complexes-algebriques": {
+      "statut": "en cours",
+      "titre": "Chapitre 4 — Nombres complexes : point de vue algébrique",
+      "notes": "Fiche historique NC1 vue en classe ; forme algébrique, conjugué, module et équations complétés.",
+      "notions": {
+        "Histoire : Cardan, Bombelli, Descartes, Euler et Gauss (NC1)": "fait",
+        "Forme algébrique z = a + ib, conjugué et module": "en cours",
+        "Équations du second degré à coefficients réels et formule du binôme": "en cours",
+        "Factorisation de z^n - a^n, relations de Viète et inégalité triangulaire (Concours Général)": "pas vu"
+      }
+    },
+    "05-chapitre-5-complexes-geometriques": {
+      "statut": "pas vu",
+      "titre": "Chapitre 5 — Nombres complexes : géométrie, Euler & Racines de l'unité",
+      "notes": "Chapitre complet ajouté pour couvrir l'intégralité du programme et du Concours Général.",
+      "notions": {
+        "Affixe, module, argument et forme trigonométrique": "pas vu",
+        "Forme exponentielle, formules de Moivre et d'Euler, linéarisation": "pas vu",
+        "Transformations géométriques (angles orientés, alignement, orthogonalité)": "pas vu",
+        "Racines n-ièmes de l'unité U_n et applications olympiques (Concours Général)": "pas vu"
+      }
+    },
+    "06-chapitre-6-matrices-et-graphes": {
+      "statut": "en cours",
+      "titre": "Chapitre 6 — Matrices & Théorie des graphes (MG1 + Königsberg)",
+      "notes": "Polycopié MG1 (matrices jusqu'aux graphes & pistes de ski), matrices 3x3 (Sarrus/Gauss) et Königsberg.",
+      "notions": {
+        "Calcul matriciel, transposée, puissances et matrices diagonales/triangulaires": "en cours",
+        "Inverse 2x2, pivot de Gauss et règle de Sarrus 3x3, systèmes AX = B": "en cours",
+        "Graphes non orientés/orientés, degrés, matrice d'adjacence M^p et Königsberg": "en cours",
+        "Suites récurrentes U_{n+1} = AU_n + B et théorème eulérien d'Euler (Concours Général)": "pas vu"
+      }
+    },
+    "07-chapitre-7-graphes-probabilistes-markov": {
+      "statut": "pas vu",
+      "titre": "Chapitre 7 — Graphes probabilistes & Chaînes de Markov",
+      "notes": "Chapitre complet à venir (suite naturelle de MG1 sur les graphes et matrices).",
+      "notions": {
+        "Graphe probabiliste et matrice de transition stochastique": "pas vu",
+        "Évolution de l'état probabiliste P_n = P_0 M^n": "pas vu",
+        "État stable Pi M = Pi et théorème de convergence": "pas vu",
+        "Chaînes à 3 états et temps d'absorption (Concours Général)": "pas vu"
+      }
+    }
+  }
+}

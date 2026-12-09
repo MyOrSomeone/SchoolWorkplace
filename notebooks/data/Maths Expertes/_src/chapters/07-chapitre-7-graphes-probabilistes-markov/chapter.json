@@ -1,0 +1,23 @@
+{
+  "slug": "07-chapitre-7-graphes-probabilistes-markov",
+  "title": "Chapitre 7 — Graphes probabilistes & Chaînes de Markov",
+  "group": "Matrices & Graphes",
+  "parent": "",
+  "status": "complete",
+  "summary": "Graphes probabilistes, matrices de transition stochastiques, loi Pn = P0 M^n, état stable Pi M = Pi, convergence et chaînes à 3 états (Concours Général).",
+  "parts": [
+    {
+      "id": "p01-graphes-probabilistes-transition",
+      "title": "I. Graphes probabilistes & Matrice de transition M",
+      "level": 1,
+      "summary": "Définition d'un graphe probabiliste, matrice stochastique, formule Pn = P0 M^n et visualiseur paraMath des flux A ↔ B."
+    },
+    {
+      "id": "p02-etat-stable-markov-bilan",
+      "title": "II. État stable ΠM = Π, Convergence (CG) & Bilan Formules",
+      "level": 1,
+      "summary": "Calcul de l'état stable par système linéaire, convergence géométrique de raison 1-p-q, chaînes à 3 états et fiche formules."
+    }
+  ],
+  "created_at": "2026-12-09T08:20:00"
+}

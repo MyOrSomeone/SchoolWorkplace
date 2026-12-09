@@ -1,0 +1,35 @@
+{
+  "slug": "06-chapitre-6-matrices-et-graphes",
+  "title": "Chapitre 6 — Matrices & Théorie des graphes (MG1)",
+  "group": "Matrices & Graphes",
+  "parent": "",
+  "status": "complete",
+  "summary": "Polycopié MG1 complet : calcul matriciel, puissances, diagonales/triangulaires, inverse 2x2 et 3x3 (Sarrus & Gauss), systèmes AX=B, graphes, matrice d'adjacence et Königsberg.",
+  "parts": [
+    {
+      "id": "p01-matrices-operations-puissances",
+      "title": "I. Matrices, Opérations, Puissances & Transposée",
+      "level": 1,
+      "summary": "Généralités MG1, produit AB et non-commutativité, transposée, matrices diagonales, triangulaires, nilpotentes et lab paraMath aire det(A)."
+    },
+    {
+      "id": "p02-inverse-sarrus-gauss-systemes",
+      "title": "II. Inverse 2×2 & 3×3 (Sarrus, Gauss), Diagonalisation & Systèmes",
+      "level": 1,
+      "summary": "Matrice inverse 2x2, règle de Sarrus et pivot de Gauss augmenté pour 3x3, diagonalisation A=PDP^-1, systèmes AX=B et réaction chimique."
+    },
+    {
+      "id": "p03-graphes-matrice-adjacence-konigsberg",
+      "title": "III. Graphes, Matrice d’adjacence Mᵖ & Ponts de Königsberg",
+      "level": 1,
+      "summary": "Vocabulaire des graphes, somme des degrés, théorème de M^p par récurrence, exercice pistes de ski, Königsberg et lab interactif."
+    },
+    {
+      "id": "p04-pour-aller-plus-loin-bilan",
+      "title": "IV. Suites matricielles Uₙ₊₁ = AUₙ + B (CG) & Fiche Bilan",
+      "level": 1,
+      "summary": "Suites arithmético-géométriques matricielles, formule du binôme nilpotente, théorème d'Euler sur graphes eulériens et fiche formules."
+    }
+  ],
+  "created_at": "2026-12-09T08:20:00"
+}

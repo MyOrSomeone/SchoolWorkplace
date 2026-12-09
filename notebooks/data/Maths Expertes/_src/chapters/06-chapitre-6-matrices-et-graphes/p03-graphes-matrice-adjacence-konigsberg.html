@@ -1,0 +1,289 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">G</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 6 · Polycopié MG1 (p. 9–13) + Activité Königsberg</div>
+        <h2>III. Théorie des graphes, Matrice d’adjacence \(M^p\) &amp; Ponts de Königsberg</h2>
+      </div>
+    </div>
+    <p>En 1736, Leonhard Euler résout l’énigme des 7 ponts de Königsberg et invente la théorie des graphes : il suffit de compter les degrés des sommets ! Et quand on traduit un graphe en matrice d’adjacence \(M\), élever \(M\) à la puissance \(p\) compte automatiquement tous les chemins de longueur \(p\).</p>
+  </div>
+
+  <!-- Visualiseur paraMath Graphes : Comptage M^p & 7 ponts de Königsberg -->
+  <div id="pm-lab-graph" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir la visualisation de graphe">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="chemins" aria-pressed="true">1. Chemins &amp; \(M^p\)</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="konigsberg" aria-pressed="false">2. Les 7 ponts de Königsberg</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="360"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item">
+              <label for="pm-gr-p">Longueur \(p =\) <span class="pm-slider-val" data-pm-val="pLen">2</span></label>
+              <input id="pm-gr-p" type="range" min="1" max="3" step="1" value="2" data-pm-param="pLen">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">Les deux théorèmes d’or des graphes :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Cours MG1 p.9-13 -->
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours MG1 · Vocabulaire des graphes</div>
+      <h4>Degrés, boucles, connexité et somme des degrés</h4>
+      <ul>
+        <li><strong>Ordre \(n\) :</strong> nombre de sommets du graphe.</li>
+        <li><strong>Arête (non orientée) / Arc (orienté) :</strong> relie deux sommets (dits <em>adjacents</em>). Un sommet sans arête est dit <em>isolé</em>.</li>
+        <li><strong>Degré \(d(s)\) :</strong> nombre d’arêtes incidentes au sommet \(s\). <strong>Attention : une boucle compte pour 2 !</strong></li>
+        <li><strong>Graphe complet \(K_n\) :</strong> tous les sommets sont reliés deux à deux ; il possède \(\frac{n(n-1)}{2}\) arêtes.</li>
+        <li><strong>Chaîne / Cycle (non orienté) ; Chemin / Circuit (orienté) :</strong> suite d’arêtes consécutives (cycle = chaîne fermée).</li>
+        <li><strong>Graphe connexe :</strong> deux sommets quelconques sont toujours reliés par une chaîne.</li>
+      </ul>
+      <div class="pm-formula-big">\[\sum_{s \in S} d(s) = 2 \times |\text{Arêtes}| \quad (\text{toujours pair !})\]</div>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours MG1 · Matrice d’adjacence \(M\) &amp; Puissances \(M^p\)</div>
+      <h4>Compter les chaînes de longueur \(p\) sans erreur</h4>
+      <p>Pour un graphe d’ordre \(n\) à sommets \(s_1,\dots,s_n\), la <dfn data-def="Matrice carrée M d'ordre n où m_ij vaut le nombre d'arêtes (ou d'arcs) allant de s_i à s_j. Pour un graphe non orienté, M est symétrique.">matrice d’adjacence</dfn> \(M = (m_{i,j})\) contient le nombre d’arêtes/arcs reliant \(s_i\) à \(s_j\).</p>
+      <div class="pm-formula-big">\[(M^p)_{i,j} = \text{nombre de chaînes (ou chemins) de longueur } p \text{ allant de } s_i \text{ à } s_j\]</div>
+      <p><strong>Preuve par récurrence (MG1) :</strong> Vrai pour \(p=1\) par définition de \(M\). Si vrai au rang \(p\), une chaîne de longueur \(p+1\) de \(s_i\) à \(s_j\) passe par un avant-dernier sommet \(s_k\) : il y a \((M^p)_{i,k}\) façons d’aller de \(s_i\) à \(s_k\) en \(p\) pas, puis \(m_{k,j}\) arêtes vers \(s_j\), soit \(\sum_{k=1}^n (M^p)_{i,k} m_{k,j} = (M^{p+1})_{i,j}\).</p>
+    </article>
+  </div>
+
+  <!-- Activité Königsberg (photo 16) + Ski de fond (MG1 p.13) -->
+  <div class="pm-grid-2">
+    <article class="pm-exo">
+      <div class="pm-exo-head">
+        <span class="pm-exo-kicker"><i class="fa-solid fa-bridge"></i> Activité du cours · Les 7 ponts de Königsberg (Euler, 1736)</span>
+        <span>Multigraphe</span>
+      </div>
+      <h4>Dans la ville de Königsberg (quartiers \(B, C, L, M\) et île \(P\) reliés par 7 ponts), peut-on effectuer une promenade traversant chaque pont exactement une seule fois ?</h4>
+      <details>
+        <summary>Voir la démonstration d’Euler</summary>
+        <div class="pm-exo-sol">
+          <p>Modélisons les 4 masses terrestres par 4 sommets reliés par 7 arêtes (les 7 ponts). On relève les degrés :</p>
+          <ul>
+            <li>Île centrale : degré \(5\) (impair) ;</li>
+            <li>Rive nord, rive sud, presqu’île est : chacune de degré \(3\) (impairs).</li>
+          </ul>
+          <p>À chaque fois qu’on <em>traverse</em> un sommet intermédiaire en promenade, on y entre par un pont et on en sort par un autre pont (\(2\) ponts utilisés) : tout sommet intermédiaire doit avoir un <strong>degré pair</strong> ! Seuls le départ et l’arrivée peuvent avoir un degré impair (au maximum \(2\) sommets de degré impair).</p>
+          <p>Ici les <strong>4 sommets sont de degré impair</strong> : la promenade est <strong>impossible</strong> !</p>
+        </div>
+      </details>
+    </article>
+
+    <article class="pm-exo">
+      <div class="pm-exo-head">
+        <span class="pm-exo-kicker"><i class="fa-solid fa-person-skiing-nordic"></i> Exercice final MG1 · Pistes de ski de fond (2 km)</span>
+        <span>Matrice d’adjacence \(M^p\)</span>
+      </div>
+      <h4>Un domaine relié par des pistes de \(1\text{ km}\) possède une matrice d’adjacence \(M\) entre \(5\) points \((A, B, C, D, E)\). Comment trouver le nombre de parcours de \(2\text{ km}\) allant du chalet \(A\) au sommet \(D\) sans repasser deux fois ?</h4>
+      <details>
+        <summary>Voir la méthode du polycopié MG1</summary>
+        <div class="pm-exo-sol">
+          <p>Chaque piste mesurant \(1\text{ km}\), un parcours de \(2\text{ km}\) correspond exactement à une <strong>chaîne de longueur \(p = 2\)</strong>.</p>
+          <p>On calcule \(M^2\) : le coefficient \((M^2)_{1,4}\) (ligne \(A\), colonne \(D\)) donne le nombre total de chaînes de longueur \(2\) entre \(A\) et \(D\).</p>
+          <p>Si on demande un parcours de \(3\text{ km}\), on lit \((M^3)_{1,4}\).</p>
+        </div>
+      </details>
+    </article>
+  </div>
+</div>
+
+<script>
+(function () {
+  NB_PM.mountLab("pm-lab-graph", {
+    height: 360,
+    defaultMode: "chemins",
+    defaultParams: { pLen: 2 },
+    formatParam: function (k, v) { return String(v); },
+    modes: {
+      chemins: {
+        universal: "\\[(M^p)_{i,j} = \\text{Nombre de chaînes de longueur } p \\text{ de } i \\text{ vers } j\\]",
+        mnemonic: "Calculer le produit matriciel <strong>M × M</strong> revient à compter toutes les étapes intermédiaires <strong>k</strong> : nombre de trajets <em>i → k</em> fois nombre de trajets <em>k → j</em> ! C’est littéralement la formule du produit matriciel.",
+        steps: [
+          {
+            badge: "Étape 1 : Graphe & Matrice M (p = 1)",
+            title: "Chaque arête vaut 1 dans M",
+            formula: "\\[M = \\begin{pmatrix}0&1&1&0\\\\1&0&1&1\\\\1&1&0&1\\\\0&1&1&0\\end{pmatrix}\\]",
+            body: "<p>Voici un graphe à 4 sommets \\((1, 2, 3, 4)\\).</p><p>Règle le curseur <strong>Longueur p</strong> pour voir les coefficients de \\(M^p\\) calculés en direct !</p>",
+            btnText: "Compter les chemins de 1 → 4 →"
+          },
+          {
+            badge: "Étape 2 : Lecture de Mᵖ en (1, 4)",
+            title: "Passer par les sommets intermédiaires",
+            formula: "\\[(M^2)_{1,4} = m_{1,2}m_{2,4} + m_{1,3}m_{3,4} = 1 + 1 = 2\\]",
+            body: "<p>De \\(1\\) vers \\(4\\) en 2 pas, il y a exactement 2 chemins : \\(1 \\to 2 \\to 4\\) et \\(1 \\to 3 \\to 4\\). Et en 3 pas ? Monte \\(p = 3\\) !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      },
+      konigsberg: {
+        universal: "\\[\\text{Chaîne eulérienne} \\iff 0 \\text{ ou } 2 \\text{ sommets de degré impair}\\]",
+        mnemonic: "Chaque fois qu’un chemin <strong>traverse</strong> un quartier sans s’y arrêter, il consomme <strong>2 ponts</strong> (un pour entrer, un pour sortir). Tout quartier intermédiaire doit donc avoir un nombre <strong>pair</strong> de ponts !",
+        steps: [
+          {
+            badge: "Étape 1 : Les 4 terres et 7 ponts",
+            title: "Plan schématique de la Pregel à Königsberg",
+            formula: "\\[4\\text{ zones (Nord, Sud, Île } P\\text{, Est)} \\quad ; \\quad 7\\text{ ponts}\\]",
+            body: "<p>Euler remplace chaque berge ou île par un simple point, et chaque pont par une arête.</p>",
+            btnText: "Compter les degrés de chaque sommet →"
+          },
+          {
+            badge: "Étape 2 : 4 sommets de degré impair !",
+            title: "Degrés (3, 5, 3, 3) → Promenade impossible",
+            formula: "\\[d(\\text{Nord})=3,\\ d(\\text{Sud})=3,\\ d(\\text{Est})=3,\\ d(P)=5\\]",
+            body: "<p>Tous les 4 sommets ont un degré impair ! Or un parcours continu ne peut tolérer au plus que 2 sommets impairs (départ et arrivée). C’est mathématiquement impossible.</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      H.drawGrid(g, w, h);
+      if (st.mode === "konigsberg") {
+        // 4 sommets: N (top), P (center), S (bottom), E (right)
+        var pos = {
+          N: [w * 0.28, h * 0.22],
+          P: [w * 0.28, h * 0.52],
+          S: [w * 0.28, h * 0.82],
+          E: [w * 0.54, h * 0.52]
+        };
+        function curveEdge(a, b, bend, col) {
+          var mx = (a[0] + b[0]) / 2 + bend[0], my = (a[1] + b[1]) / 2 + bend[1];
+          g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(mx, my, b[0], b[1]);
+          g.strokeStyle = col; g.lineWidth = 2.6; g.stroke();
+        }
+        // 7 ponts
+        curveEdge(pos.N, pos.P, [-32, 0], "#38bdf8");
+        curveEdge(pos.N, pos.P, [32, 0], "#38bdf8");
+        curveEdge(pos.S, pos.P, [-32, 0], "#38bdf8");
+        curveEdge(pos.S, pos.P, [32, 0], "#38bdf8");
+        curveEdge(pos.N, pos.E, [18, -18], "#fbbf24");
+        curveEdge(pos.S, pos.E, [18, 18], "#fbbf24");
+        curveEdge(pos.P, pos.E, [0, 0], "#fbbf24");
+
+        var degs = { N: ["Nord", 3], P: ["Île P", 5], S: ["Sud", 3], E: ["Est", 3] };
+        Object.keys(pos).forEach(function (k) {
+          var pt = pos[k];
+          g.beginPath(); g.arc(pt[0], pt[1], 19, 0, Math.PI * 2);
+          g.fillStyle = st.step >= 1 ? "#be123c" : "#0f172a";
+          g.fill();
+          g.strokeStyle = st.step >= 1 ? "#fda4af" : "#38bdf8";
+          g.lineWidth = 2.2; g.stroke();
+          g.fillStyle = "#ffffff"; g.font = '800 11.5px "JetBrains Mono", monospace'; g.textAlign = "center";
+          g.fillText(degs[k][0], pt[0], pt[1] + 4);
+          if (st.step >= 1) {
+            g.fillStyle = "#fde68a"; g.font = '800 12px "JetBrains Mono", monospace';
+            g.fillText("deg=" + degs[k][1], pt[0], pt[1] - 25);
+          }
+        });
+
+        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+        H.roundRect(g, w * 0.64, 48, w * 0.32, 200, 12); g.fill(); g.stroke();
+        g.textAlign = "left";
+        g.fillStyle = "#38bdf8"; g.font = '700 13px "JetBrains Mono", monospace';
+        g.fillText("Bilan des degrés :", w * 0.66, 78);
+        g.fillStyle = "#e2e8f0"; g.font = '600 12px "JetBrains Mono", monospace';
+        g.fillText("• Nord : 3 (impair)", w * 0.66, 108);
+        g.fillText("• Sud  : 3 (impair)", w * 0.66, 130);
+        g.fillText("• Est  : 3 (impair)", w * 0.66, 152);
+        g.fillText("• Île P: 5 (impair)", w * 0.66, 174);
+        g.fillStyle = st.step >= 1 ? "#fb7185" : "#94a3b8";
+        g.fillText("4 impairs > 2 ⇒ IMPOSSIBLE", w * 0.66, 212);
+        return;
+      }
+
+      // Mode Chemins & M^p
+      var p = st.params.pLen;
+      var M = [[0,1,1,0],[1,0,1,1],[1,1,0,1],[0,1,1,0]];
+      function mul(A, B) {
+        var C = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+        for (var i=0;i<4;i++) for (var j=0;j<4;j++) for (var k=0;k<4;k++) C[i][j]+=A[i][k]*B[k][j];
+        return C;
+      }
+      var Mp = M;
+      for (var t=1;t<p;t++) Mp = mul(Mp, M);
+
+      var nodes = [
+        [w * 0.16, h * 0.50],
+        [w * 0.33, h * 0.25],
+        [w * 0.33, h * 0.75],
+        [w * 0.50, h * 0.50]
+      ];
+      var edges = [[0,1],[0,2],[1,2],[1,3],[2,3]];
+      edges.forEach(function (e) {
+        var a = nodes[e[0]], b = nodes[e[1]];
+        g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]);
+        g.strokeStyle = st.step >= 1 && p === 2 && (e[0] === 0 || e[1] === 3) && !(e[0] === 1 && e[1] === 2) ? "#fbbf24" : "#38bdf8";
+        g.lineWidth = 2.6; g.stroke();
+      });
+      nodes.forEach(function (pt, idx) {
+        g.beginPath(); g.arc(pt[0], pt[1], 18, 0, Math.PI * 2);
+        g.fillStyle = (idx === 0 || idx === 3) ? "#0284c7" : "#0f172a"; g.fill();
+        g.strokeStyle = (idx === 0 || idx === 3) ? "#ffffff" : "#38bdf8"; g.lineWidth = 2; g.stroke();
+        g.fillStyle = "#ffffff"; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "center";
+        g.fillText(String(idx + 1), pt[0], pt[1] + 5);
+      });
+
+      // Matrice M^p affichée à droite
+      var mx = w * 0.56, my = 44, mw = w - mx - 20;
+      g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+      H.roundRect(g, mx, my, mw, 244, 12); g.fill(); g.stroke();
+      g.fillStyle = "#38bdf8"; g.font = '800 14px "JetBrains Mono", monospace'; g.textAlign = "left";
+      g.fillText("Matrice M^" + p + " :", mx + 18, my + 32);
+      var colSpan = (mw - 76) / 3;
+      for (var r = 0; r < 4; r++) {
+        for (var c = 0; c < 4; c++) {
+          var isTarget = (r === 0 && c === 3);
+          g.fillStyle = isTarget ? "#fbbf24" : "#e2e8f0";
+          g.font = (isTarget ? "800" : "600") + ' 15px "JetBrains Mono", monospace';
+          g.textAlign = "center";
+          g.fillText(String(Mp[r][c]), mx + 38 + c * colSpan, my + 78 + r * 34);
+        }
+      }
+      g.fillStyle = "#34d399"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+      g.fillText("Chemins 1 → 4 (p = " + p + ") : " + Mp[0][3], mx + mw / 2, my + 222, mw - 24);
+    }
+  });
+})();
+</script>

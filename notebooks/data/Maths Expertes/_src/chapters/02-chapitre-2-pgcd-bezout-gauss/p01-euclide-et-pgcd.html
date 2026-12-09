@@ -1,0 +1,283 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">⊞</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 2 · Programme complet (pas encore vu en classe)</div>
+        <h2>I. PGCD &amp; Algorithme d’Euclide géométrique</h2>
+      </div>
+    </div>
+    <p>L’algorithme d’Euclide ne sort pas d’un chapeau : géométriquement, chercher le PGCD de \(a\) et \(b\) revient à trouver le plus grand carreau carré qui pave exactement un rectangle \(a \times b\). À chaque étape, on retire autant de grands carrés que possible, jusqu’à ce qu’il ne reste plus rien.</p>
+  </div>
+
+  <!-- Visualiseur paraMath : Pavage géométrique d'Euclide & Réseau Bézout -->
+  <div id="pm-lab-ch2" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir le mode">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="pavage" aria-pressed="true">1. Pavage d’Euclide</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="reseau" aria-pressed="false">2. Droite \(ax + by = c\) dans \(\mathbb{Z}^2\)</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="360"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item">
+              <label for="pm-ch2-a">\(a =\) <span class="pm-slider-val" data-pm-val="aVal">42</span></label>
+              <input id="pm-ch2-a" type="range" min="18" max="60" step="1" value="42" data-pm-param="aVal">
+            </div>
+            <div class="pm-slider-item">
+              <label for="pm-ch2-b">\(b =\) <span class="pm-slider-val" data-pm-val="bVal">18</span></label>
+              <input id="pm-ch2-b" type="range" min="9" max="30" step="1" value="18" data-pm-param="bVal">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">Invariance clé de l’algorithme d’Euclide :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · PGCD</div>
+      <h4>Définition et propriétés fondamentales</h4>
+      <p>Soient \(a, b \in \mathbb{Z}\) non tous deux nuls. Le <dfn data-def="Plus Grand Commun Diviseur de a et b, noté PGCD(a,b) ou a ∧ b. C'est l'unique entier naturel d tel que les diviseurs communs à a et b soient exactement les diviseurs de d.">PGCD</dfn> de \(a\) et \(b\), noté \(\text{PGCD}(a, b)\) ou \(a \wedge b\), est le plus grand entier naturel qui divise à la fois \(a\) et \(b\).</p>
+      <ul>
+        <li>\(\text{PGCD}(a, b) = \text{PGCD}(|a|, |b|) = \text{PGCD}(b, a)\).</li>
+        <li>\(\text{PGCD}(a, 0) = |a|\) et \(\text{PGCD}(a, 1) = 1\).</li>
+        <li><strong>Homogénéité :</strong> Pour tout \(k \in \mathbb{N}^*\), \(\text{PGCD}(ka, kb) = k \cdot \text{PGCD}(a, b)\).</li>
+        <li><strong>Universalité :</strong> \(d \mid a \text{ et } d \mid b \iff d \mid \text{PGCD}(a, b)\).</li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Algorithme d’Euclide</div>
+      <h4>Principe d’invariance &amp; dernier reste non nul</h4>
+      <p>Si \(a = qb + r\) est la division euclidienne de \(a\) par \(b \neq 0\), alors :</p>
+      <div class="pm-formula-big">\[\text{PGCD}(a, b) = \text{PGCD}(b, r)\]</div>
+      <p><strong>Conséquence :</strong> En enchaînant les divisions euclidiennes successives, la suite des restes est strictement décroissante dans \(\mathbb{N}\) et finit par atteindre \(0\). Le PGCD est <strong>le dernier reste non nul</strong>.</p>
+    </article>
+  </div>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Méthode clé · Euclide étendu (remontée)</span>
+      <span>Trouver \((u, v)\) tel que \(au + bv = d\)</span>
+    </div>
+    <h4>Calculer \(\text{PGCD}(85, 36)\) et déterminer un couple d’entiers \((u, v) \in \mathbb{Z}^2\) tel que \(85u + 36v = 1\).</h4>
+    <details>
+      <summary>Voir la descente et la remontée pas à pas</summary>
+      <div class="pm-exo-sol">
+        <p><strong>1. Descente (divisions euclidiennes) :</strong><br>
+        \(85 = 2 \times 36 + 13 \implies 13 = 85 - 2\times 36\)<br>
+        \(36 = 2 \times 13 + 10 \implies 10 = 36 - 2\times 13\)<br>
+        \(13 = 1 \times 10 + 3 \implies 3 = 13 - 10\)<br>
+        \(10 = 3 \times 3 + 1 \implies 1 = 10 - 3\times 3\)<br>
+        \(3 = 3 \times 1 + 0\). Le dernier reste non nul est \(1\), donc \(\text{PGCD}(85, 36) = 1\).</p>
+        <p><strong>2. Remontée (substitution des restes) :</strong><br>
+        \(1 = 10 - 3\times 3 = 10 - 3(13 - 10) = 4\times 10 - 3\times 13\)<br>
+        \(= 4(36 - 2\times 13) - 3\times 13 = 4\times 36 - 11\times 13\)<br>
+        \(= 4\times 36 - 11(85 - 2\times 36) = \mathbf{-11\times 85 + 26\times 36}\).<br>
+        Vérification : \(-11 \times 85 + 26 \times 36 = -935 + 936 = 1\). Couple solution : \((u, v) = (-11, 26)\).</p>
+      </div>
+    </details>
+  </article>
+</div>
+
+<script>
+(function () {
+  function gcd(x, y) { x = Math.abs(x); y = Math.abs(y); while (y) { var t = x % y; x = y; y = t; } return x; }
+  NB_PM.mountLab("pm-lab-ch2", {
+    height: 360,
+    defaultMode: "pavage",
+    defaultParams: { aVal: 42, bVal: 18 },
+    formatParam: function (k, v) { return String(v); },
+    modes: {
+      pavage: {
+        universal: "\\[\\text{PGCD}(a, b) = \\text{PGCD}(b, r) = \\text{dernier reste non nul}\\]",
+        mnemonic: "Paver un rectangle <strong>a × b</strong> avec les plus grands carrés possibles : le premier côté vaut <strong>b</strong>, ce qui laisse un petit rectangle de largeur <strong>r</strong>. Tout carré qui pave le petit morceau pave aussi les grands : le plus petit carré final est exactement le <strong>PGCD(a, b)</strong> !",
+        steps: [
+          {
+            badge: "Étape 1 : Le rectangle initial a × b",
+            title: "Chercher la taille du plus grand carreau",
+            formula: "\\[\\text{Rectangle de dimensions } a \\times b\\]",
+            body: "<p>On veut carreler ce rectangle \\(a \\times b\\) sans découpe avec des carrés tous identiques de côté \\(d\\) le plus grand possible.</p><p>Règle les curseurs \\(a\\) et \\(b\\) pour voir les étapes changer en direct !</p>",
+            btnText: "Poser les premiers carrés b × b →"
+          },
+          {
+            badge: "Étape 2 : Retirer q carrés b × b",
+            title: "Il ne reste qu’un petit rectangle b × r",
+            formula: "\\[a = q\\,b + r \\quad\\implies\\quad \\text{reste un rectangle } b \\times r\\]",
+            body: "<p>On place \\(q = \\lfloor a/b \\rfloor\\) grands carrés bleus de côté \\(b\\). Si \\(r = 0\\), c’est fini : \\(b\\) est le PGCD !</p><p>Sinon, tout carreau qui pave le rectangle restant \\(b \\times r\\) pave forcément les carrés \\(b \\times b\\).</p>",
+            btnText: "Itérer jusqu’au PGCD →"
+          },
+          {
+            badge: "Étape 3 : Le carré final d × d",
+            title: "Le dernier rectangle se pave exactement",
+            formula: "\\[d = \\text{PGCD}(a, b) \\text{ est le côté du plus petit carré}\\]",
+            body: "<p>En découpant chaque reste successif en carrés, le dernier carré vert qui tombe juste donne le \\(\\text{PGCD}(a, b)\\).</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      },
+      reseau: {
+        universal: "\\[(x, y) = (x_0 + k\\,\\tfrac{b}{d},\\ y_0 - k\\,\\tfrac{a}{d}), \\quad k \\in \\mathbb{Z}\\]",
+        mnemonic: "L’équation <strong>ax + by = d</strong> trace une droite dans le plan. Ses solutions entières sont tous les <strong>nœuds du quadrillage</strong> que la droite traverse à intervalle régulier !",
+        steps: [
+          {
+            badge: "Étape 1 : Quadrillage Z² et droite",
+            title: "Trouver un nœud de la grille sur la droite",
+            formula: "\\[a x + b y = \\text{PGCD}(a, b) = d\\]",
+            body: "<p>Le théorème de Bézout assure qu’il existe au moins un point entier \\((x_0, y_0)\\) sur cette droite.</p>",
+            btnText: "Sauter d’un vecteur directeur →"
+          },
+          {
+            badge: "Étape 2 : Famille infinie de solutions",
+            title: "Translation périodique sur la droite",
+            formula: "\\[(x_k, y_k) = (x_0 + k\\,b',\\ y_0 - k\\,a')\\quad \\text{avec } a' = \\frac{a}{d},\\ b' = \\frac{b}{d}\\]",
+            body: "<p>Dès qu’on connaît un point entier (bleu), on atteint tous les autres points entiers (ambre) en ajoutant le vecteur minimal \\((-b', a')\\) ou \\((b', -a')\\).</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      H.drawGrid(g, w, h);
+      var a = st.params.aVal, b = st.params.bVal;
+      var big = Math.max(a, b), small = Math.min(a, b);
+      var d = gcd(big, small);
+
+      if (st.mode === "reseau") {
+        // Mini représentation de droite diophantienne simplifiée (a/d)x + (b/d)y = 1
+        var ap = Math.max(1, Math.round(big / d)), bp = Math.max(1, Math.round(small / d));
+        // Borner pour visibilité sur le repère [-6..6]
+        ap = Math.min(ap, 5); bp = Math.min(bp, 4);
+        var dg = gcd(ap, bp); ap /= dg; bp /= dg;
+        var ox = w * 0.5, oy = h * 0.52, sc = 28;
+
+        for (var ix = -7; ix <= 7; ix++) {
+          for (var iy = -4; iy <= 4; iy++) {
+            var px = ox + ix * sc, py = oy - iy * sc;
+            var isSol = (ap * ix + bp * iy) === 1;
+            g.beginPath(); g.arc(px, py, isSol ? (st.step >= 1 || Math.abs(ix) <= 2 ? 6 : 2.5) : 2.2, 0, Math.PI * 2);
+            if (isSol) {
+              g.fillStyle = (Math.abs(ix) <= bp && Math.abs(iy) <= ap) ? "#38bdf8" : (st.step >= 1 ? "#fbbf24" : "#334155");
+            } else {
+              g.fillStyle = "#334155";
+            }
+            g.fill();
+          }
+        }
+        // Axes
+        g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(40, oy); g.lineTo(w - 40, oy); g.stroke();
+        g.beginPath(); g.moveTo(ox, 28); g.lineTo(ox, h - 28); g.stroke();
+
+        // Droite ap*x + bp*y = 1 -> y = (1 - ap*x)/bp
+        g.strokeStyle = "#38bdf8"; g.lineWidth = 2.2;
+        g.beginPath();
+        g.moveTo(ox - 7 * sc, oy - ((1 - ap * (-7)) / bp) * sc);
+        g.lineTo(ox + 7 * sc, oy - ((1 - ap * 7) / bp) * sc);
+        g.stroke();
+
+        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+        H.roundRect(g, 24, 18, 250, 42, 9); g.fill(); g.stroke();
+        g.fillStyle = "#fde68a"; g.font = '700 13px "JetBrains Mono", monospace'; g.textAlign = "left";
+        g.fillText("Droite : " + ap + "x + " + bp + "y = 1", 36, 44);
+        return;
+      }
+
+      // Pavage géométrique d'Euclide sur rectangle big x small
+      var maxW = w - 80, maxH = h - 88;
+      var sc2 = Math.min(maxW / big, maxH / small);
+      var rectW = big * sc2, rectH = small * sc2;
+      var sx = (w - rectW) / 2, sy = (h - rectH) / 2 - 12;
+
+      // Contour du rectangle complet
+      g.fillStyle = "rgba(15, 23, 42, 0.85)";
+      g.strokeStyle = "#475569"; g.lineWidth = 2;
+      g.fillRect(sx, sy, rectW, rectH);
+      g.strokeRect(sx, sy, rectW, rectH);
+
+      // Découpage itératif
+      var curX = sx, curY = sy, rw = big, rh = small, iter = 0;
+      var palette = ["#38bdf8", "#fbbf24", "#34d399", "#a78bfa", "#fb7185"];
+      var maxIter = st.step === 0 ? 0 : st.step === 1 ? 1 : 20;
+
+      while (rw > 0 && rh > 0 && iter < maxIter) {
+        var col = palette[iter % palette.length];
+        if (rw >= rh) {
+          var q = Math.floor(rw / rh);
+          for (var k = 0; k < q; k++) {
+            var sidePx = rh * sc2;
+            g.fillStyle = col;
+            g.globalAlpha = 0.28;
+            g.fillRect(curX, curY, sidePx, sidePx);
+            g.globalAlpha = 1;
+            g.strokeStyle = col; g.lineWidth = 2;
+            g.strokeRect(curX, curY, sidePx, sidePx);
+            if (sidePx > 26) {
+              g.fillStyle = "#f8fafc"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+              g.fillText(rh + "×" + rh, curX + sidePx / 2, curY + sidePx / 2 + 4);
+            }
+            curX += sidePx;
+          }
+          rw = rw % rh;
+        } else {
+          var q2 = Math.floor(rh / rw);
+          for (var k2 = 0; k2 < q2; k2++) {
+            var sidePx2 = rw * sc2;
+            g.fillStyle = col;
+            g.globalAlpha = 0.28;
+            g.fillRect(curX, curY, sidePx2, sidePx2);
+            g.globalAlpha = 1;
+            g.strokeStyle = col; g.lineWidth = 2;
+            g.strokeRect(curX, curY, sidePx2, sidePx2);
+            if (sidePx2 > 26) {
+              g.fillStyle = "#f8fafc"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+              g.fillText(rw + "×" + rw, curX + sidePx2 / 2, curY + sidePx2 / 2 + 4);
+            }
+            curY += sidePx2;
+          }
+          rh = rh % rw;
+        }
+        iter++;
+      }
+
+      g.fillStyle = "#fde68a"; g.font = '700 14px "JetBrains Mono", monospace'; g.textAlign = "center";
+      g.fillText("Rectangle " + big + " × " + small + "   →   PGCD(" + big + ", " + small + ") = " + d, w / 2, h - 22);
+    }
+  });
+})();
+</script>

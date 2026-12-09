@@ -1,0 +1,284 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">∀n</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 0 · Outils de démonstration</div>
+        <h2>II. Les six modes de raisonnement</h2>
+      </div>
+    </div>
+    <p>Face à un théorème ou un exercice d’arithmétique, il existe six grandes architectures de preuve. Savoir choisir immédiatement la bonne — déductive, par l’absurde, contraposée, récurrence, disjonction des cas ou contre-exemple — fait gagner un temps décisif.</p>
+  </div>
+
+  <!-- Visualiseur paraMath : L'effet domino de la récurrence & la disjonction -->
+  <div id="pm-lab-ch0-rec" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir la démonstration">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="recurrence" aria-pressed="true">1. Récurrence (Dominos)</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="disjonction" aria-pressed="false">2. Disjonction \(x^2 - x + 1 > |x - 1|\)</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="350"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item">
+              <label for="pm-ch0-n">Dominos \(n =\) <span class="pm-slider-val" data-pm-val="nDom">6</span></label>
+              <input id="pm-ch0-n" type="range" min="3" max="8" step="1" value="6" data-pm-param="nDom">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">Structure universelle à rédiger sur ta copie :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 6 modes de raisonnement : Cours + Exemples du cahier -->
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-1"></i> Raisonnement déductif (direct)</div>
+      <h4>Partir de \(P\) pour arriver à \(Q\)</h4>
+      <p><strong>Principe :</strong> On suppose l’hypothèse \(P\) vraie et on enchaîne des déductions rigoureuses (\(P \Rightarrow P_1 \Rightarrow \dots \Rightarrow Q\)).</p>
+      <p><strong>Exemple du cours :</strong> Soit \(x \in \mathbb{R}\). Si \(x > 2\), alors \(x + 1 > 3\) puis \(2(x + 1) > 6\).</p>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-2"></i> Raisonnement par l’absurde</div>
+      <h4>Supposer \(\neg P\) pour obtenir une contradiction</h4>
+      <p><strong>Principe :</strong> Pour prouver qu’une propriété \(P\) est vraie, on suppose qu’elle est fausse (\(\neg P\)) et on aboutit à une contradiction (ex. \(0 = 1\)).</p>
+      <p><strong>Preuve du cours (\(\forall a \in \mathbb{R},\ a \times 0 = 0\)) :</strong><br>
+      Supposons par l’absurde que \(0\) ait un inverse, c’est-à-dire \(\exists a \in \mathbb{R},\ a \times 0 = 1\).<br>
+      Or \(a \times 0 = a \times (0 + 0) = a \times 0 + a \times 0 = 1 + 1 = 2\), donc \(1 = 2\). <strong>Contradiction !</strong></p>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-3"></i> Raisonnement par contraposée</div>
+      <h4>Prouver \(\neg Q \Rightarrow \neg P\) au lieu de \(P \Rightarrow Q\)</h4>
+      <p><strong>Principe :</strong> On utilise \((P \Rightarrow Q) \iff (\neg Q \Rightarrow \neg P)\).</p>
+      <p><strong>Exemple du cours :</strong> Montrer que pour \(m, n \in \mathbb{Z}\), si \(mn = 1\) alors \(m = n = 1\) ou \(m = n = -1\) ; ou encore montrer que si \(n^2\) est pair alors \(n\) est pair : par contraposée, si \(n = 2k+1\) est impair, alors \(n^2 = 2(2k^2+2k)+1\) est impair.</p>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-4"></i> Raisonnement par récurrence</div>
+      <h4>Prouver \(\forall n \ge n_0,\ P(n)\)</h4>
+      <ol>
+        <li><strong>Initialisation :</strong> Vérifier que \(P(n_0)\) est vraie.</li>
+        <li><strong>Hérédité :</strong> Fixer un entier \(k \ge n_0\), supposer \(P(k)\) vraie (HR), et démontrer \(P(k+1)\).</li>
+        <li><strong>Conclusion :</strong> Par le principe de récurrence, \(\forall n \ge n_0,\ P(n)\) est vraie.</li>
+      </ol>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-5"></i> Disjonction des cas</div>
+      <h4>Découper l’ensemble d’étude en cas exhaustifs</h4>
+      <p><strong>Principe :</strong> Étudier séparément plusieurs cas dont la réunion couvre tout l’ensemble (ex. \(x \ge 1\) vs \(x &lt; 1\), ou \(n\) pair vs \(n\) impair).</p>
+      <p><strong>Exemple du cours :</strong> Montrer que \(\forall x \in \mathbb{R},\ x^2 - x + 1 > |x - 1|\).</p>
+      <ul>
+        <li>Si \(x \ge 1\) : \(|x-1| = x-1\). Alors \((x^2-x+1)-(x-1) = x^2 - 2x + 2 = (x-1)^2 + 1 \ge 1 > 0\).</li>
+        <li>Si \(x &lt; 1\) : \(|x-1| = -x+1\). Alors \((x^2-x+1)-(-x+1) = x^2\). Pour \(x &lt; 1\), si \(x \neq 0\), \(x^2 > 0\). <em>(Attention en \(x=0\) : \(0^2-0+1 = 1 = |0-1|\), l’inégalité exacte au sens large est \(\ge\))</em>.</li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-6"></i> Raisonnement par contre-exemple</div>
+      <h4>Réfuter un énoncé universel « Pour tout \(x\)… »</h4>
+      <p><strong>Principe :</strong> Pour montrer qu’une affirmation de la forme « \(\forall x \in E,\ P(x)\) » est fausse, il suffit de trouver <strong>un seul</strong> élément \(x_0 \in E\) qui ne vérifie pas \(P(x_0)\).</p>
+      <p><strong>Exemple du cours :</strong> L’affirmation <em>« Tout entier naturel peut s’écrire comme somme d’au plus 3 carrés parfaits »</em> est <strong>fausse</strong>. Contre-exemple : \(n = 7\). Les carrés \(\le 7\) sont \(0, 1, 4\) ; aucune somme de 3 d’entre eux ne dépasse \(4 + 1 + 1 = 6\) ou n’égale \(7\) (\(7 = 2^2 + 1^2 + 1^2 + 1^2\) nécessite 4 carrés).</p>
+    </article>
+  </div>
+
+  <article class="pm-card is-trap">
+    <div class="pm-card-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Piège classique de la récurrence</div>
+    <h4>Ne jamais écrire « Supposons que pour tout \(n\), \(P(n)\) est vraie » !</h4>
+    <p>Dans l’étape d’hérédité, tu dois fixer <strong>un entier \(k \ge n_0\) quelconque</strong> et supposer \(P(k)\) vraie à ce rang \(k\) fixé. Si tu supposais « pour tout \(n\) », tu supposerais déjà ce que tu veux démontrer !</p>
+  </article>
+</div>
+
+<script>
+(function () {
+  NB_PM.mountLab("pm-lab-ch0-rec", {
+    height: 340,
+    defaultMode: "recurrence",
+    defaultParams: { nDom: 6 },
+    formatParam: function (k, v) { return String(v); },
+    modes: {
+      recurrence: {
+        universal: "\\[\\bigl(P(n_0) \\text{ vraie}\\bigr) \\;\\land\\; \\bigl(\\forall k \\ge n_0,\\ P(k) \\Rightarrow P(k+1)\\bigr) \\;\\Longrightarrow\\; \\forall n \\ge n_0,\\ P(n)\\]",
+        mnemonic: "Imagine une file infinie de dominos. Pour qu’ils tombent tous, deux choses suffisent : <strong>pousser le premier</strong> (Initialisation) et s’assurer que <strong>chacun renverse le suivant</strong> (Hérédité).",
+        steps: [
+          {
+            badge: "Étape 1 : Initialisation P(0)",
+            title: "Pousser le tout premier domino",
+            formula: "\\[\\text{Initialisation : vérifier } P(n_0)\\]",
+            body: "<p>Sans initialisation, l’hérédité tourne dans le vide (ex. la propriété fausse « \\(10^n + 1\\) divisible par \\(9\\) » est héréditaire, mais jamais initialisée !).</p><p>Le domino bleu \\(n_0\\) bascule en premier.</p>",
+            btnText: "Vérifier l’hérédité →"
+          },
+          {
+            badge: "Étape 2 : Hérédité P(k) ⇒ P(k+1)",
+            title: "Le relais d’un domino au suivant",
+            formula: "\\[P(k) \\text{ vraie } \\Longrightarrow \\text{ le domino } k \\text{ pousse } k+1\\]",
+            body: "<p>On suppose qu’un domino \\(k\\) quelconque tombe (hypothèse de récurrence) et on montre que son espacement garantit la chute de \\(k+1\\).</p>",
+            btnText: "Déclencher la cascade →"
+          },
+          {
+            badge: "Étape 3 : Cascade complète ∀n ≥ n₀",
+            title: "Tous les dominos tombent sans exception",
+            formula: "\\[P(n_0) \\Rightarrow P(n_0+1) \\Rightarrow P(n_0+2) \\Rightarrow \\dots \\Rightarrow P(n)\\]",
+            body: "<p>En combinant l’initialisation et l’hérédité, chaque entier naturel est atteint de proche en proche jusqu’à l’infini.</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      },
+      disjonction: {
+        universal: "\\[E = E_1 \\cup E_2 \\;\\Longrightarrow\\; \\text{prouver sur } E_1 \\text{ et sur } E_2\\]",
+        mnemonic: "Quand une valeur absolue <strong>|x − 1|</strong> ou une parité change de forme selon les cas, coupe la droite en deux morceaux propres et conclue sur chaque morceau.",
+        steps: [
+          {
+            badge: "Étape 1 : La courbe et l’angle en x = 1",
+            title: "Comparer y = x² − x + 1 et y = |x − 1|",
+            formula: "\\[x^2 - x + 1 \\ge |x - 1|\\]",
+            body: "<p>La valeur absolue \\(|x - 1|\\) change d’expression en \\(x = 1\\) (pointe jaune en \\(V\\)).</p><p>On sépare donc naturellement la droite réelle en \\(x &lt; 1\\) et \\(x \\ge 1\\).</p>",
+            btnText: "Étudier les deux demi-droites →"
+          },
+          {
+            badge: "Étape 2 : Positivité sur chaque domaine",
+            title: "Deux expressions algébriques simples",
+            formula: "\\[x \\ge 1 \\Rightarrow (x-1)^2 + 1 > 0 \\quad ; \\quad x < 1 \\Rightarrow x^2 \\ge 0\\]",
+            body: "<p>À droite de \\(1\\), l’écart vaut \\((x-1)^2+1 \\ge 1\\) (inégalité stricte).</p><p>À gauche de \\(1\\), l’écart vaut \\(x^2\\) : positif strictement partout sauf au point tangent \\(x = 0\\) où les deux courbes valent \\(1\\).</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      H.drawGrid(g, w, h);
+      if (st.mode === "disjonction") {
+        var ox = w * 0.45, oy = h * 0.78, sc = 56;
+        g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(30, oy); g.lineTo(w - 30, oy); g.stroke();
+        g.beginPath(); g.moveTo(ox, 20); g.lineTo(ox, h - 20); g.stroke();
+        // Ligne x = 1
+        var x1 = ox + 1 * sc;
+        g.save();
+        g.setLineDash([5, 5]);
+        g.strokeStyle = st.step >= 1 ? "#a78bfa" : "#334155";
+        g.beginPath(); g.moveTo(x1, 24); g.lineTo(x1, h - 24); g.stroke();
+        g.restore();
+
+        // Courbe bleue : x^2 - x + 1
+        g.beginPath();
+        g.strokeStyle = "#38bdf8"; g.lineWidth = 3;
+        for (var px = 30; px <= w - 30; px += 3) {
+          var xv = (px - ox) / sc;
+          var yv = xv * xv - xv + 1;
+          var py = oy - yv * sc;
+          if (px === 30) g.moveTo(px, py); else g.lineTo(px, py);
+        }
+        g.stroke();
+
+        // Courbe ambre : |x - 1|
+        g.beginPath();
+        g.strokeStyle = "#fbbf24"; g.lineWidth = 2.6;
+        for (var px2 = 30; px2 <= w - 30; px2 += 3) {
+          var xv2 = (px2 - ox) / sc;
+          var yv2 = Math.abs(xv2 - 1);
+          var py2 = oy - yv2 * sc;
+          if (px2 === 30) g.moveTo(px2, py2); else g.lineTo(px2, py2);
+        }
+        g.stroke();
+
+        g.font = '700 12px "JetBrains Mono", monospace';
+        g.fillStyle = "#38bdf8"; g.textAlign = "left";
+        g.fillText("y = x² - x + 1", 40, 42);
+        g.fillStyle = "#fbbf24";
+        g.fillText("y = |x - 1|", 40, 62);
+        g.fillStyle = "#a78bfa";
+        g.fillText("Coupure x = 1", x1 + 8, 42);
+        // Point de contact (0, 1)
+        g.beginPath(); g.arc(ox, oy - sc, 5.5, 0, Math.PI * 2);
+        g.fillStyle = "#f43f5e"; g.fill();
+        g.fillStyle = "#fda4af";
+        g.fillText("(0, 1) égalité", ox + 8, oy - sc + 4);
+        return;
+      }
+
+      // Mode Dominos
+      var N = st.params.nDom;
+      var t = H.ease(st.anim);
+      var baseY = h * 0.78;
+      var spacing = Math.min(72, (w - 120) / N);
+      var startX = (w - (N - 1) * spacing) / 2;
+      var domW = 16, domH = 96;
+
+      g.strokeStyle = "#334155"; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(32, baseY); g.lineTo(w - 32, baseY); g.stroke();
+
+      for (var i = 0; i < N; i++) {
+        var cx = startX + i * spacing;
+        var ang = 0;
+        if (st.step === 0 && i === 0) ang = 0.58 * t;
+        else if (st.step === 1) {
+          if (i < 2) ang = 0.62;
+          else if (i === 2) ang = 0.58 * t;
+        } else if (st.step === 2) {
+          var phase = Math.max(0, Math.min(1, t * N * 0.65 - i * 0.35));
+          ang = 0.65 * phase;
+        }
+        g.save();
+        g.translate(cx, baseY);
+        g.rotate(ang);
+        g.fillStyle = i === 0 ? "rgba(56, 189, 248, 0.9)" : (ang > 0.1 ? "rgba(251, 191, 36, 0.88)" : "rgba(30, 41, 59, 0.95)");
+        g.strokeStyle = i === 0 ? "#7dd3fc" : (ang > 0.1 ? "#fde68a" : "#64748b");
+        g.lineWidth = 1.8;
+        H.roundRect(g, -domW / 2, -domH, domW, domH, 4);
+        g.fill(); g.stroke();
+        g.restore();
+
+        g.fillStyle = i === 0 ? "#38bdf8" : "#94a3b8";
+        g.font = '700 12px "JetBrains Mono", monospace';
+        g.textAlign = "center";
+        g.fillText("P(" + i + ")", cx, baseY + 22);
+      }
+
+      if (st.step === 1) {
+        H.arrow(g, startX + spacing + 10, baseY - domH - 18, startX + 2 * spacing - 6, baseY - domH - 18, "#fbbf24", 2);
+        g.fillStyle = "#fbbf24";
+        g.font = '700 12px "JetBrains Mono", monospace';
+        g.textAlign = "center";
+        g.fillText("P(k) ⇒ P(k+1)", startX + 1.5 * spacing, baseY - domH - 28);
+      }
+    }
+  });
+})();
+</script>

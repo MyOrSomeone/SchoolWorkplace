@@ -1,0 +1,265 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">eⁱᶿ</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 5 · Programme complet (pas encore vu en classe)</div>
+        <h2>I. Forme trigonométrique, Forme exponentielle, Euler &amp; Moivre</h2>
+      </div>
+    </div>
+    <p>C’est ici que les complexes deviennent magiques : la multiplication de deux complexes ne consiste plus à développer laborieusement des \(a+ib\), mais simplement à <strong>multiplier leurs longueurs</strong> et <strong>additionner leurs angles</strong> !</p>
+  </div>
+
+  <!-- Visualiseur paraMath : Rotation polaire e^(iθ) & Racines n-ièmes de l'unité -->
+  <div id="pm-lab-ch5" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir la visualisation complexe géométrique">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="euler" aria-pressed="true">1. Cercle \(e^{i\theta}\) &amp; Produit</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="unite" aria-pressed="false">2. Racines \(\mathbb{U}_n\) (somme = 0)</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="360"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item">
+              <label for="pm-ch5-th">\(\theta =\) <span class="pm-slider-val" data-pm-val="thDeg">45°</span></label>
+              <input id="pm-ch5-th" type="range" min="0" max="360" step="15" value="45" data-pm-param="thDeg">
+            </div>
+            <div class="pm-slider-item">
+              <label for="pm-ch5-n">\(\mathbb{U}_n,\ n =\) <span class="pm-slider-val" data-pm-val="nUn">5</span></label>
+              <input id="pm-ch5-n" type="range" min="3" max="10" step="1" value="5" data-pm-param="nUn">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">Formule exponentielle maîtresse :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Formes polaires</div>
+      <h4>Module, argument et notation \(e^{i\theta}\)</h4>
+      <p>Pour tout complexe non nul \(z \in \mathbb{C}^*\) de module \(r = |z| &gt; 0\) et d’<dfn data-def="Angle orienté (u, OM) défini modulo 2π, noté arg(z). Pour z = r(cos θ + i sin θ), θ est un argument de z.">argument</dfn> \(\theta = \arg(z)\ [2\pi]\) :</p>
+      <div class="pm-formula-big">\[z = r(\cos\theta + i\sin\theta) = r\,e^{i\theta}\]</div>
+      <ul>
+        <li>Passage algébrique \(\to\) polaire : \(r = \sqrt{a^2 + b^2}\), puis \(\cos\theta = \frac{a}{r}\) et \(\sin\theta = \frac{b}{r}\).</li>
+        <li><strong>Règle d’or du produit :</strong> \(r e^{i\theta} \cdot r' e^{i\theta'} = (rr') e^{i(\theta+\theta')}\) et \(\dfrac{r e^{i\theta}}{r' e^{i\theta'}} = \dfrac{r}{r'} e^{i(\theta-\theta')}\).</li>
+        <li>\(\arg(zz') \equiv \arg(z) + \arg(z')\ [2\pi]\) et \(\arg(\bar{z}) \equiv -\arg(z)\ [2\pi]\).</li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Moivre &amp; Euler</div>
+      <h4>Les ponts entre exponentielle et trigonométrie</h4>
+      <ul>
+        <li><strong>Formule de Moivre (\(\forall n \in \mathbb{Z}\)) :</strong>
+          <div class="pm-formula-big">\[(\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta) \iff (e^{i\theta})^n = e^{in\theta}\]</div>
+        </li>
+        <li><strong>Formules d’Euler (\(\forall \theta \in \mathbb{R}\)) :</strong>
+          <div class="pm-formula-big">\[\cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2}, \qquad \sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i}\]</div>
+        </li>
+      </ul>
+    </article>
+  </div>
+
+  <article class="pm-card is-explication">
+    <div class="pm-card-kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> Technique de l’angle moitié (incontournable !)</div>
+    <h4>Factoriser \(1 + e^{i\theta}\) ou \(e^{i\alpha} + e^{i\beta}\) en 1 seconde</h4>
+    <p>Chaque fois que tu vois \(1 \pm e^{i\theta}\) ou \(e^{i\alpha} \pm e^{i\beta}\), mets l’exponentielle de l’<strong>angle moitié</strong> en facteur !</p>
+    <div class="pm-formula-big">\[1 + e^{i\theta} = e^{i\theta/2}\left(e^{-i\theta/2} + e^{i\theta/2}\right) = 2\cos\!\left(\frac{\theta}{2}\right) e^{i\theta/2}\]</div>
+    <p>De même, \(1 - e^{i\theta} = -2i\sin(\theta/2) e^{i\theta/2}\). C’est la clé de presque toutes les sommes trigonométriques et calculs de modules !</p>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Application · Linéariser \(\cos^3\theta\) par Euler</span>
+      <span>Euler + Binôme</span>
+    </div>
+    <h4>Exprimer \(\cos^3\theta\) en fonction de \(\cos(3\theta)\) et \(\cos\theta\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        \[\cos^3\theta = \left(\frac{e^{i\theta} + e^{-i\theta}}{2}\right)^3 = \frac{1}{8}\left(e^{3i\theta} + 3e^{2i\theta}e^{-i\theta} + 3e^{i\theta}e^{-2i\theta} + e^{-3i\theta}\right)\]
+        \[= \frac{1}{8}\bigl((e^{3i\theta} + e^{-3i\theta}) + 3(e^{i\theta} + e^{-i\theta})\bigr) = \frac{1}{4}\cos(3\theta) + \frac{3}{4}\cos\theta.\]
+      </div>
+    </details>
+  </article>
+</div>
+
+<script>
+(function () {
+  NB_PM.mountLab("pm-lab-ch5", {
+    height: 360,
+    defaultMode: "euler",
+    defaultParams: { thDeg: 45, nUn: 5 },
+    formatParam: function (k, v) { return k === "thDeg" ? v + "°" : String(v); },
+    modes: {
+      euler: {
+        universal: "\\[z = r\\,e^{i\\theta} = r(\\cos\\theta + i\\sin\\theta) \\quad ; \\quad e^{i\\alpha}e^{i\\beta} = e^{i(\\alpha+\\beta)}\\]",
+        mnemonic: "Sur le cercle unité, <strong>e<sup>iθ</sup></strong> est simplement l’adresse polaire du point situé à l’angle <strong>θ</strong>. Multiplier deux complexes de module 1 revient à coller leurs angles bout à bout !",
+        steps: [
+          {
+            badge: "Étape 1 : Lecture sur le cercle unité",
+            title: "e^(iθ) = cos θ + i sin θ",
+            formula: "\\[\\text{Re}(e^{i\\theta}) = \\cos\\theta,\\qquad \\text{Im}(e^{i\\theta}) = \\sin\\theta\\]",
+            body: "<p>Fais varier l’angle \\(\\theta\\) avec le curseur.</p><p>Les projections horizontale et verticale sur les axes valent exactement \\(\\cos\\theta\\) et \\(\\sin\\theta\\).</p>",
+            btnText: "Doubler l’angle (e^(iθ))² →"
+          },
+          {
+            badge: "Étape 2 : Élever au carré = Doubler l’angle",
+            title: "Formule de Moivre en action : z² = e^(2iθ)",
+            formula: "\\[(e^{i\\theta})^2 = e^{2i\\theta} = \\cos(2\\theta) + i\\sin(2\\theta)\\]",
+            body: "<p>La flèche jaune est tournée à l’angle \\(2\\theta\\) : son module reste \\(1\\), et son angle a simplement doublé !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      },
+      unite: {
+        universal: "\\[\\mathbb{U}_n = \\left\\{e^{\\frac{2ik\\pi}{n}},\\ k\\in\\{0,\\dots,n-1\\}\\right\\} \\quad \\text{et} \\quad \\sum_{k=0}^{n-1} \\omega^k = 0\\]",
+        mnemonic: "Les n racines de l’unité dessinent un <strong>polygone régulier parfait</strong> centré en 0. Comme il est parfaitement symétrique, la somme de ses sommets (vecteurs bout à bout) revient exactement au point de départ : <strong>0</strong> !",
+        steps: [
+          {
+            badge: "Étape 1 : Le polygone régulier Uₙ",
+            title: "n sommets espacés de 2π/n sur le cercle",
+            formula: "\\[z^n = 1 \\iff z_k = e^{\\frac{2ik\\pi}{n}},\\quad k = 0, 1, \\dots, n-1\\]",
+            body: "<p>Change \\(n\\) (de 3 pour le triangle équilatéral avec \\(j = e^{2i\\pi/3}\\), jusqu’à 10) avec le curseur.</p>",
+            btnText: "Additionner les vecteurs bout à bout →"
+          },
+          {
+            badge: "Étape 2 : Circuit fermé = Somme nulle !",
+            title: "1 + ω + ω² + … + ωⁿ⁻¹ = 0",
+            formula: "\\[\\sum_{k=0}^{n-1} \\omega^k = \\frac{1 - \\omega^n}{1 - \\omega} = \\frac{1 - 1}{1 - \\omega} = 0\\]",
+            body: "<p>En mettant les \\(n\\) vecteurs jaunes bout à bout (chasles), tu parcours les \\(n\\) côtés d’un polygone fermé et tu reviens pile à l’origine !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      H.drawGrid(g, w, h);
+      var t = H.ease(st.anim);
+
+      if (st.mode === "unite") {
+        var n = st.params.nUn;
+        var cx = w * 0.36, cy = h * 0.52, R = Math.min(w * 0.25, h * 0.35);
+        g.strokeStyle = "#334155"; g.lineWidth = 1.5;
+        g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = "#475569";
+        g.beginPath(); g.moveTo(cx - R - 18, cy); g.lineTo(cx + R + 18, cy); g.stroke();
+        g.beginPath(); g.moveTo(cx, cy - R - 18); g.lineTo(cx, cy + R + 18); g.stroke();
+
+        // Polygone régulier
+        g.beginPath();
+        for (var k = 0; k < n; k++) {
+          var a = -(2 * Math.PI * k) / n; // anti-horaire en y descendant
+          var px = cx + Math.cos(a) * R, py = cy + Math.sin(a) * R;
+          if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
+        }
+        g.closePath();
+        g.fillStyle = "rgba(56, 189, 248, 0.12)"; g.fill();
+        g.strokeStyle = "#38bdf8"; g.lineWidth = 2; g.stroke();
+
+        for (var k2 = 0; k2 < n; k2++) {
+          var a2 = -(2 * Math.PI * k2) / n;
+          var px2 = cx + Math.cos(a2) * R, py2 = cy + Math.sin(a2) * R;
+          H.arrow(g, cx, cy, px2, py2, "rgba(125,211,252,0.45)", 1.5);
+          g.beginPath(); g.arc(px2, py2, 6, 0, Math.PI * 2);
+          g.fillStyle = k2 === 0 ? "#fbbf24" : "#38bdf8"; g.fill();
+          g.fillStyle = "#f8fafc"; g.font = '700 11px "JetBrains Mono", monospace'; g.textAlign = "center";
+          g.fillText("ω^" + k2, cx + Math.cos(a2) * (R + 18), cy + Math.sin(a2) * (R + 18) + 4);
+        }
+
+        // À droite : addition bout à bout à l'étape 1
+        var cx2 = w * 0.76, cy2 = h * 0.56, rStep = R * 0.55;
+        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+        H.roundRect(g, w * 0.62, 24, w * 0.35, h - 48, 12); g.fill(); g.stroke();
+        g.fillStyle = "#fde68a"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+        g.fillText(st.step >= 1 ? "Somme bout à bout = 0" : "Polygone U_" + n, w * 0.795, 48);
+
+        if (st.step >= 1) {
+          var sx = cx2 - rStep * 0.5, sy = cy2 + rStep * 0.6;
+          var curX = sx, curY = sy;
+          for (var j = 0; j < n; j++) {
+            var aj = -(2 * Math.PI * j) / n;
+            var nx = curX + Math.cos(aj) * rStep * t;
+            var ny = curY + Math.sin(aj) * rStep * t;
+            H.arrow(g, curX, curY, nx, ny, "#fbbf24", 2.2);
+            curX = nx; curY = ny;
+          }
+          g.beginPath(); g.arc(sx, sy, 5, 0, Math.PI * 2); g.fillStyle = "#34d399"; g.fill();
+        }
+        return;
+      }
+
+      // Mode Cercle e^(iθ)
+      var cx3 = w * 0.44, cy3 = h * 0.52, R3 = Math.min(w * 0.28, h * 0.35);
+      g.strokeStyle = "#334155"; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(cx3, cy3, R3, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = "#475569";
+      g.beginPath(); g.moveTo(cx3 - R3 - 30, cy3); g.lineTo(cx3 + R3 + 30, cy3); g.stroke();
+      g.beginPath(); g.moveTo(cx3, cy3 - R3 - 24); g.lineTo(cx3, cy3 + R3 + 24); g.stroke();
+
+      var rad = -(st.params.thDeg * Math.PI) / 180;
+      var zx = cx3 + Math.cos(rad) * R3, zy = cy3 + Math.sin(rad) * R3;
+
+      // Projections cos / sin
+      g.setLineDash([4, 4]); g.strokeStyle = "#64748b";
+      g.beginPath(); g.moveTo(zx, zy); g.lineTo(zx, cy3); g.stroke();
+      g.beginPath(); g.moveTo(zx, zy); g.lineTo(cx3, zy); g.stroke();
+      g.setLineDash([]);
+
+      H.arrow(g, cx3, cy3, zx, zy, "#38bdf8", 3);
+      g.fillStyle = "#38bdf8"; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "left";
+      g.fillText("e^(i·" + st.params.thDeg + "°)", zx + 8, zy - 6);
+
+      if (st.step >= 1) {
+        var rad2 = rad * (1 + t);
+        var z2x = cx3 + Math.cos(rad2) * R3, z2y = cy3 + Math.sin(rad2) * R3;
+        H.arrow(g, cx3, cy3, z2x, z2y, "#fbbf24", 2.8);
+        g.fillStyle = "#fbbf24";
+        g.fillText("(e^iθ)² = e^(i·" + ((2 * st.params.thDeg) % 360) + "°)", z2x + 8, z2y + 14);
+      }
+
+      var cosV = Math.cos(-rad).toFixed(2), sinV = Math.sin(-rad).toFixed(2);
+      g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+      H.roundRect(g, w - 210, 22, 188, 66, 10); g.fill(); g.stroke();
+      g.fillStyle = "#e2e8f0"; g.font = '600 12px "JetBrains Mono", monospace'; g.textAlign = "left";
+      g.fillText("cos θ = " + cosV, w - 196, 48);
+      g.fillText("sin θ = " + sinV, w - 196, 70);
+    }
+  });
+})();
+</script>

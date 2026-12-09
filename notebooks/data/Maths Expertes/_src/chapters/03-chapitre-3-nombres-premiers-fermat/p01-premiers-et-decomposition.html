@@ -1,0 +1,266 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">ℙ</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 3 · Programme complet (pas encore vu en classe)</div>
+        <h2>I. Nombres premiers &amp; Crible d’Ératosthène</h2>
+      </div>
+    </div>
+    <p>Les nombres premiers sont les « atomes » de l’arithmétique : tout entier \(\ge 2\) se casse de manière unique en produit de briques premières. Voyons visuellement pourquoi il suffit de tester les diviseurs jusqu’à \(\sqrt{n}\) pour filtrer les atomes jusqu’à \(n\).</p>
+  </div>
+
+  <!-- Visualiseur paraMath : Crible d'Ératosthène & Orbite de Fermat -->
+  <div id="pm-lab-ch3" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir la visualisation">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="crible" aria-pressed="true">1. Crible d’Ératosthène (1..49)</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="fermat" aria-pressed="false">2. Orbite \(a^k \bmod p\)</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="360"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item">
+              <label for="pm-ch3-a">Base \(a =\) <span class="pm-slider-val" data-pm-val="aVal">2</span></label>
+              <input id="pm-ch3-a" type="range" min="2" max="6" step="1" value="2" data-pm-param="aVal">
+            </div>
+            <div class="pm-slider-item">
+              <label for="pm-ch3-p">Premier \(p =\) <span class="pm-slider-val" data-pm-val="pVal">7</span></label>
+              <input id="pm-ch3-p" type="range" min="5" max="11" step="2" value="7" data-pm-param="pVal">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">Critère d’arrêt &amp; Décomposition unique :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Primalité &amp; Euclide</div>
+      <h4>Définition, infinité et test à \(\sqrt{n}\)</h4>
+      <ul>
+        <li>Un entier \(p \ge 2\) est <dfn data-def="Entier p ≥ 2 admettant exactement deux diviseurs positifs distincts : 1 et p. (1 n'est pas premier.)">premier</dfn> s’il admet exactement <strong>deux</strong> diviseurs positifs (\(1\) et \(p\)). Ainsi \(1\) n’est pas premier.</li>
+        <li><strong>Critère d’arrêt :</strong> Tout entier \(n \ge 2\) composé admet un diviseur premier \(p \le \sqrt{n}\). Réciproquement, si aucun nombre premier \(p \le \sqrt{n}\) ne divise \(n\), alors \(n\) est premier.</li>
+        <li><strong>Théorème d’Euclide :</strong> Il existe une infinité de nombres premiers.</li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Théorème fondamental de l’arithmétique</div>
+      <h4>Existence, unicité et nombre de diviseurs</h4>
+      <p>Tout entier \(n \ge 2\) s’écrit de façon <strong>unique</strong> (à l’ordre près) sous la forme :</p>
+      <div class="pm-formula-big">\[n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_r^{\alpha_r} \quad (p_i \text{ premiers distincts},\ \alpha_i \ge 1)\]</div>
+      <ul>
+        <li>Les diviseurs positifs de \(n\) sont exactement les \(p_1^{\beta_1}\cdots p_r^{\beta_r}\) avec \(0 \le \beta_i \le \alpha_i\).</li>
+        <li><strong>Nombre de diviseurs positifs :</strong> \(d(n) = (\alpha_1 + 1)(\alpha_2 + 1)\cdots(\alpha_r + 1)\).</li>
+      </ul>
+    </article>
+  </div>
+
+  <article class="pm-card is-explication">
+    <div class="pm-card-kicker"><i class="fa-solid fa-lightbulb"></i> Démonstration éclair · Pourquoi \(\mathbb{P}\) est infini (Euclide) ?</div>
+    <p>Supposons par l’absurde qu’il n’existe qu’un nombre fini de nombres premiers : \(p_1, p_2, \dots, p_k\). Posons \(N = p_1 p_2 \cdots p_k + 1\). Comme \(N \ge 2\), \(N\) possède au moins un diviseur premier \(q\). Or \(q\) doit être dans la liste \(\{p_1,\dots,p_k\}\), donc \(q \mid p_1\cdots p_k\). Par soustraction, \(q \mid (N - p_1\cdots p_k) = 1\), absurde !</p>
+  </article>
+</div>
+
+<script>
+(function () {
+  function isPrime(n) {
+    if (n < 2) return false;
+    for (var d = 2; d * d <= n; d++) if (n % d === 0) return false;
+    return true;
+  }
+  NB_PM.mountLab("pm-lab-ch3", {
+    height: 360,
+    defaultMode: "crible",
+    defaultParams: { aVal: 2, pVal: 7 },
+    formatParam: function (k, v) {
+      if (k === "pVal") return v === 9 ? "11" : String(v);
+      return String(v);
+    },
+    modes: {
+      crible: {
+        universal: "\\[n \\text{ composé } \\implies \\exists\\, p \\text{ premier tel que } p \\le \\sqrt{n} \\text{ et } p \\mid n\\]",
+        mnemonic: "Si <strong>n = a × b</strong> avec deux facteurs ≥ 2, ils ne peuvent pas être tous les deux strictement plus grands que <strong>√n</strong> (sinon a×b &gt; n !). Il suffit donc de rayer les multiples jusqu’à √49 = 7 : tout ce qui survit est premier.",
+        steps: [
+          {
+            badge: "Étape 1 : Exclure 1 et rayer les multiples de 2",
+            title: "Le filtre du premier nombre premier p = 2",
+            formula: "\\[1 \\notin \\mathbb{P}, \\quad 2 \\in \\mathbb{P} \\implies \\text{on élimine } 4, 6, 8, \\dots\\]",
+            body: "<p>La grille \\(1\\dots 49\\) représente nos candidats. On élimine \\(1\\) (1 seul diviseur), on garde \\(2\\) (vert), et on barre tous les multiples stricts de \\(2\\).</p>",
+            btnText: "Filtrer par 3 et 5 →"
+          },
+          {
+            badge: "Étape 2 : Rayage par p = 3 et p = 5",
+            title: "Chaque survivant élimine ses multiples",
+            formula: "\\[\\text{Multiples de } 3 \\text{ et } 5 \\text{ rayés à partir de } p^2\\]",
+            body: "<p>Les multiples de \\(3\\) inférieurs à \\(3^2=9\\) (soit \\(6\\)) sont déjà barrés par \\(2\\). De même pour \\(5\\), le premier nouveau composé à rayer est \\(5^2 = 25\\).</p>",
+            btnText: "Atteindre √49 = 7 →"
+          },
+          {
+            badge: "Étape 3 : Terminé à √49 = 7 !",
+            title: "Tous les survivants (2 à 47) sont premiers",
+            formula: "\\[7^2 = 49 \\implies \\text{plus aucun composé à rayer entre } 2 \\text{ et } 49\\]",
+            body: "<p>Dès qu’on dépasse \\(\\sqrt{49} = 7\\), le prochain multiple non déjà rayé d’un premier \\(p \\ge 11\\) serait au moins \\(p^2 = 121 > 49\\). Tous les nombres restants sont garantis premiers !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      },
+      fermat: {
+        universal: "\\[\\text{Si } p \\text{ premier et } p \\nmid a,\\quad a^{p-1} \\equiv 1\\ [p]\\]",
+        mnemonic: "Quand tu multiplies sans cesse par <strong>a modulo p</strong>, tu sautes d’heure en heure sur le cadran premier. Comme 0 est interdit, tu es obligé de boucler en un nombre de pas qui divise <strong>p − 1</strong>, donc tu reviens toujours sur <strong>1</strong> au bout de p − 1 pas !",
+        steps: [
+          {
+            badge: "Étape 1 : Les p − 1 restes non nuls",
+            title: "Le cercle des restes inversibles modulo p",
+            formula: "\\[\\{1, 2, \\dots, p-1\\} \\quad (p-1 \\text{ positions non nulles})\\]",
+            body: "<p>Choisis \\(p\\) premier (\\(5, 7\\) ou \\(11\\)) et une base \\(a\\) ci-dessous.</p><p>On part de \\(a^0 = 1\\) en haut du cercle.</p>",
+            btnText: "Lancer les sauts aᵏ mod p →"
+          },
+          {
+            badge: "Étape 2 : Retour garanti à 1 en p − 1 sauts",
+            title: "Orbite fermée & Petit théorème de Fermat",
+            formula: "\\[a^1,\\ a^2,\\ \\dots,\\ a^{p-1} \\equiv 1\\ [p]\\]",
+            body: "<p>Trace les flèches de \\(1 \\to a \\to a^2 \\to \\dots \\to a^{p-1}\\). Quelle que soit la base \\(a\\) non multiple de \\(p\\), le \\((p-1)\\)-ième saut retombe pile sur \\(1\\) !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      H.drawGrid(g, w, h);
+      var pPrime = st.params.pVal === 9 ? 11 : st.params.pVal;
+      var a = st.params.aVal;
+
+      if (st.mode === "fermat") {
+        var cx = w * 0.42, cy = h * 0.52, R = Math.min(w * 0.28, h * 0.35);
+        g.strokeStyle = "#334155"; g.lineWidth = 1.5;
+        g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+
+        var pts = [];
+        for (var k = 0; k < pPrime; k++) {
+          var ang = -Math.PI / 2 + (k / pPrime) * Math.PI * 2;
+          pts.push([cx + Math.cos(ang) * R, cy + Math.sin(ang) * R]);
+        }
+
+        // Tracer l'orbite 1 -> a -> a^2 ... -> a^(p-1)
+        if (st.step >= 1) {
+          var cur = 1;
+          var t = H.ease(st.anim);
+          var stepsToDraw = Math.max(1, Math.floor((pPrime - 1) * t + 0.001));
+          for (var e = 0; e < stepsToDraw; e++) {
+            var nxt = (cur * a) % pPrime;
+            var p1 = pts[cur], p2 = pts[nxt];
+            H.arrow(g, p1[0], p1[1], p2[0], p2[1], e === pPrime - 2 ? "#34d399" : "#38bdf8", 2);
+            cur = nxt;
+          }
+        }
+
+        for (var k2 = 0; k2 < pPrime; k2++) {
+          var pt = pts[k2];
+          var isOne = k2 === 1, isZero = k2 === 0;
+          g.beginPath(); g.arc(pt[0], pt[1], isOne ? 16 : 12.5, 0, Math.PI * 2);
+          g.fillStyle = isZero ? "#1e293b" : isOne ? "#fbbf24" : "#0f172a";
+          g.fill();
+          g.strokeStyle = isZero ? "#475569" : isOne ? "#ffffff" : "#38bdf8";
+          g.lineWidth = isOne ? 2.4 : 1.5;
+          g.stroke();
+          g.fillStyle = isOne ? "#090d16" : (isZero ? "#64748b" : "#f8fafc");
+          g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+          g.fillText(String(k2), pt[0], pt[1] + 4);
+        }
+
+        var bx = w * 0.72, by = h * 0.25;
+        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+        H.roundRect(g, bx, by, w - bx - 22, 178, 12); g.fill(); g.stroke();
+        g.textAlign = "left";
+        g.fillStyle = "#38bdf8"; g.font = '700 13px "JetBrains Mono", monospace';
+        g.fillText("p = " + pPrime + " (premier)", bx + 14, by + 28);
+        g.fillStyle = "#fbbf24";
+        g.fillText("a = " + a + " , p-1 = " + (pPrime - 1), bx + 14, by + 54);
+        var val = 1;
+        for (var j = 1; j <= Math.min(5, pPrime - 1); j++) {
+          val = (val * a) % pPrime;
+          g.fillStyle = "#cbd5e1"; g.font = '600 11.5px "JetBrains Mono", monospace';
+          g.fillText(a + "^" + j + " ≡ " + val + " [" + pPrime + "]", bx + 14, by + 64 + j * 18);
+        }
+        g.fillStyle = "#34d399"; g.font = '800 12.5px "JetBrains Mono", monospace';
+        g.fillText(a + "^" + (pPrime - 1) + " ≡ 1 [" + pPrime + "] !", bx + 14, by + 166);
+        return;
+      }
+
+      // Grille 7x7 de 1 à 49 pour Crible d'Ératosthène
+      var cols = 7, rows = 7;
+      var padX = 48, padY = 24;
+      var cellW = (w - padX * 2) / cols;
+      var cellH = (h - padY * 2 - 22) / rows;
+      for (var num = 1; num <= 49; num++) {
+        var r = Math.floor((num - 1) / 7);
+        var c = (num - 1) % 7;
+        var x = padX + c * cellW + 3;
+        var y = padY + r * cellH + 3;
+        var bw = cellW - 6, bh = cellH - 6;
+
+        var crossed = false, crossCol = "#475569", isP = false;
+        if (num === 1) { crossed = true; }
+        else if (st.step >= 0 && num > 2 && num % 2 === 0) { crossed = true; crossCol = "#38bdf8"; }
+        else if (st.step >= 1 && num > 3 && num % 3 === 0) { crossed = true; crossCol = "#fbbf24"; }
+        else if (st.step >= 1 && num > 5 && num % 5 === 0) { crossed = true; crossCol = "#a78bfa"; }
+        else if (st.step >= 2 && num > 7 && num % 7 === 0) { crossed = true; crossCol = "#fb7185"; }
+        if (isPrime(num) && (st.step === 2 || num <= (st.step === 0 ? 2 : 5))) isP = true;
+
+        g.fillStyle = isP ? "rgba(52, 211, 153, 0.22)" : crossed ? "rgba(15, 23, 42, 0.45)" : "rgba(30, 41, 59, 0.85)";
+        g.strokeStyle = isP ? "#34d399" : crossed ? "#1e293b" : "#475569";
+        g.lineWidth = isP ? 2 : 1;
+        H.roundRect(g, x, y, bw, bh, 6); g.fill(); g.stroke();
+
+        g.fillStyle = isP ? "#34d399" : crossed ? "#475569" : "#f8fafc";
+        g.font = (isP ? "800" : "600") + ' 13px "JetBrains Mono", monospace';
+        g.textAlign = "center";
+        g.fillText(String(num), x + bw / 2, y + bh / 2 + 4.5);
+
+        if (crossed && num > 1) {
+          g.strokeStyle = crossCol; g.lineWidth = 1.6;
+          g.beginPath(); g.moveTo(x + 6, y + bh - 6); g.lineTo(x + bw - 6, y + 6); g.stroke();
+        }
+      }
+      g.fillStyle = "#fde68a"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+      g.fillText("Vert = Nombres premiers · Couleurs = multiples de 2 (bleu), 3 (ambre), 5 (violet), 7 (rose)", w / 2, h - 10);
+    }
+  });
+})();
+</script>

@@ -1,0 +1,29 @@
+{
+  "slug": "02-chapitre-2-pgcd-bezout-gauss",
+  "title": "Chapitre 2 — PGCD, Euclide, Bézout & Gauss",
+  "group": "Logique & Arithmétique",
+  "parent": "",
+  "status": "complete",
+  "summary": "PGCD, pavage géométrique de l'algorithme d'Euclide, théorèmes de Bézout et de Gauss, équations diophantiennes ax+by=c et théorème des restes chinois.",
+  "parts": [
+    {
+      "id": "p01-euclide-et-pgcd",
+      "title": "I. PGCD & Algorithme d’Euclide géométrique",
+      "level": 1,
+      "summary": "Définition du PGCD, propriété d'invariance PGCD(a,b)=PGCD(b,r), pavage en carrés de l'algorithme d'Euclide et remontée d'Euclide étendu."
+    },
+    {
+      "id": "p02-bezout-gauss-diophantiennes",
+      "title": "II. Théorèmes de Bézout, de Gauss & Équations diophantiennes",
+      "level": 1,
+      "summary": "Nombres premiers entre eux, identité de Bézout, théorème de Gauss, simplification des congruences et résolution complète de ax + by = c."
+    },
+    {
+      "id": "p03-concours-general-et-bilan",
+      "title": "III. Restes chinois (Concours Général) & Fiche Bilan",
+      "level": 1,
+      "summary": "Théorème des restes chinois, corollaires de divisibilité et fiche bilan formules Bézout-Gauss."
+    }
+  ],
+  "created_at": "2026-12-09T08:20:00"
+}

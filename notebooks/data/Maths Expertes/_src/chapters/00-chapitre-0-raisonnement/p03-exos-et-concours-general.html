@@ -1,0 +1,159 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">✎</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 0 · Entraînement, Concours Général &amp; Bilan</div>
+        <h2>III. Exercices corrigés, Concours Général &amp; Fiche Formules</h2>
+      </div>
+    </div>
+    <p>Retrouve les 4 exercices complets du cours rédigés proprement, les notions avancées hors cours (quantificateurs \(\forall/\exists\), récurrence forte, analyse-synthèse), puis la fiche bilan à relire la veille du contrôle.</p>
+  </div>
+
+  <!-- 4 exercices du cahier -->
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercice 1 · Récurrence &amp; Inégalité</span>
+      <span>Type : Récurrence</span>
+    </div>
+    <h4>Démontrer par récurrence que pour tout \(n \in \mathbb{N}\) et tout réel \(a \ge -1\), \((1 + a)^n \ge 1 + na\) (Inégalité de Bernoulli).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p>Soit \(a \ge -1\) fixé. Posons \(P(n) : (1+a)^n \ge 1 + na\) pour \(n \in \mathbb{N}\).</p>
+        <ul>
+          <li><strong>Initialisation (\(n = 0\)) :</strong> \((1+a)^0 = 1\) et \(1 + 0\times a = 1\), donc \(1 \ge 1\). \(P(0)\) est vraie.</li>
+          <li><strong>Hérédité :</strong> Fixons \(k \in \mathbb{N}\) et supposons \(P(k)\) vraie : \((1+a)^k \ge 1 + ka\).<br>
+          Comme \(a \ge -1\), on a \(1 + a \ge 0\). On multiplie l’inégalité sans en changer le sens :<br>
+          \((1+a)^{k+1} = (1+a)^k(1+a) \ge (1+ka)(1+a) = 1 + (k+1)a + ka^2\).<br>
+          Or \(ka^2 \ge 0\), d’où \((1+a)^{k+1} \ge 1 + (k+1)a\). Donc \(P(k+1)\) est vraie.</li>
+          <li><strong>Conclusion :</strong> Pour tout \(n \in \mathbb{N}\), \((1+a)^n \ge 1 + na\).</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercice 2 · Absurde &amp; Irrationalité</span>
+      <span>Type : Raisonnement par l’absurde</span>
+    </div>
+    <h4>Montrer que \(\sqrt{2} \notin \mathbb{Q}\) (et variante : si \(a, b \in \mathbb{Q}\) vérifient \(a + b\sqrt{2} = 0\), alors \(a = b = 0\)).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p><strong>Partie A :</strong> Supposons par l’absurde \(\sqrt{2} = \frac{p}{q}\) avec \(p, q \in \mathbb{N}^*\) et la fraction irréductible (\(\text{PGCD}(p,q)=1\)).<br>
+        Alors \(2q^2 = p^2\), donc \(p^2\) est pair, ce qui entraîne par contraposée que \(p\) est pair : \(p = 2k\).<br>
+        En remplaçant : \(2q^2 = 4k^2 \iff q^2 = 2k^2\), donc \(q^2\) et \(q\) sont pairs à leur tour.<br>
+        Mais \(2\) divise alors \(p\) et \(q\), contredisant le caractère irréductible de \(\frac{p}{q}\). Donc \(\sqrt{2} \notin \mathbb{Q}\).</p>
+        <p><strong>Partie B :</strong> Si \(b \neq 0\), alors \(\sqrt{2} = -\frac{a}{b} \in \mathbb{Q}\), absurde ! Donc \(b = 0\), puis \(a = 0\).</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercice 3 · Contraposée</span>
+      <span>Type : Contraposée</span>
+    </div>
+    <h4>Soit \(n \in \mathbb{Z}\). Démontrer que si \(3n + 4\) est pair, alors \(n\) est pair.</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p>Énonçons la contraposée : <em>« Si \(n\) est impair, alors \(3n + 4\) est impair. »</em></p>
+        <p>Supposons \(n\) impair : il existe \(k \in \mathbb{Z}\) tel que \(n = 2k + 1\).<br>
+        Alors \(3n + 4 = 3(2k + 1) + 4 = 6k + 7 = 2(3k + 3) + 1\), qui est bien de la forme \(2K + 1\), donc impair.<br>
+        Par équivalence contraposée, l’implication directe est démontrée.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercice 4 · Somme d’entiers par récurrence</span>
+      <span>Type : Récurrence</span>
+    </div>
+    <h4>Montrer que pour tout \(n \in \mathbb{N}^*\), \(\displaystyle\sum_{k=1}^n k^3 = \left(\frac{n(n+1)}{2}\right)^2\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <ul>
+          <li><strong>Initialisation (\(n=1\)) :</strong> \(\sum_{k=1}^1 k^3 = 1\) et \(\left(\frac{1\times 2}{2}\right)^2 = 1\). Vrai !</li>
+          <li><strong>Hérédité :</strong> Supposons \(\sum_{k=1}^m k^3 = \frac{m^2(m+1)^2}{4}\). Au rang \(m+1\) :<br>
+          \[\sum_{k=1}^{m+1} k^3 = \frac{m^2(m+1)^2}{4} + (m+1)^3 = \frac{(m+1)^2(m^2 + 4m + 4)}{4} = \left(\frac{(m+1)(m+2)}{2}\right)^2.\]</li>
+          <li>C’est exactement la formule au rang \(m+1\) !</li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <!-- Pour aller plus loin : hors cours / Concours Général -->
+  <section class="pm-beyond" data-status="pas vu">
+    <div class="pm-beyond-head">
+      <span class="pm-beyond-kicker"><i class="fa-solid fa-trophy"></i> Pour aller plus loin · Programme complet &amp; Concours Général (pas encore vu)</span>
+      <span class="pm-beyond-state">Complément avancé</span>
+    </div>
+
+    <div class="pm-grid-2">
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Quantificateurs \(\forall, \exists\) &amp; Négation</div>
+        <h4>Inverser l’ordre change tout !</h4>
+        <ul>
+          <li>\(\neg(\forall x \in E,\ P(x)) \iff (\exists x \in E,\ \neg P(x))\).</li>
+          <li>\(\neg(\exists x \in E,\ P(x)) \iff (\forall x \in E,\ \neg P(x))\).</li>
+          <li><strong>Piège d’ordre :</strong> « \(\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y > x\) » est Vrai (\(y = x+1\)), alors que « \(\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ y > x\) » est Faux !</li>
+        </ul>
+      </article>
+
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Méthode Analyse-Synthèse</div>
+        <h4>Trouver TOUTES les solutions sans en oublier</h4>
+        <ol>
+          <li><strong>Analyse :</strong> On suppose qu’une solution \(x\) existe et on en déduit des conditions nécessaires (\(x \in S_{\text{candidats}}\)).</li>
+          <li><strong>Synthèse :</strong> On vérifie réciproquement quels candidats satisfont vraiment l’équation (étape indispensable car l’analyse ne procède souvent que par implications !).</li>
+        </ol>
+      </article>
+    </div>
+
+    <article class="pm-exo">
+      <div class="pm-exo-head">
+        <span class="pm-exo-kicker"><i class="fa-solid fa-medal"></i> Défi Concours Général · Récurrence forte</span>
+        <span>Récurrence forte</span>
+      </div>
+      <h4>Suite de Fibonacci : montrer que tout entier \(n \ge 1\) peut s’écrire comme somme de nombres de Fibonacci distincts (Théorème de Zeckendorf).</h4>
+      <details>
+        <summary>Voir la preuve par récurrence forte</summary>
+        <div class="pm-exo-sol">
+          <p>En <strong>récurrence forte</strong>, l’hypothèse de récurrence porte sur <em>tous</em> les rangs \(1 \le j \le k\) à la fois.</p>
+          <p>Pour un rang \(k+1\), soit \(k+1\) est lui-même un nombre de Fibonacci \(F_m\), soit il vérifie \(F_m &lt; k+1 &lt; F_{m+1}\). Alors \(r = (k+1) - F_m\) vérifie \(1 \le r \le k\) (et même \(r &lt; F_{m-1}\)). Par hypothèse de récurrence forte appliquée à \(r\), \(r\) est somme de termes de Fibonacci distincts \(< F_{m-1}\), donc en ajoutant \(F_m\) on obtient \(k+1\).</p>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <!-- Bilan Formules & Compétences attendues -->
+  <section id="pm-bilan-formules" class="pm-bilan is-cours">
+    <h3><i class="fa-solid fa-square-root-variable"></i> Bilan &amp; Compétences attendues — Chapitre 0</h3>
+    <div class="pm-bilan-grid">
+      <div class="pm-bilan-item">
+        <h4>Formules &amp; Équivalences logiques clés</h4>
+        <ul>
+          <li>Contraposée : \((P \Rightarrow Q) \iff (\neg Q \Rightarrow \neg P)\).</li>
+          <li>Négation d’implication : \(\neg(P \Rightarrow Q) \iff (P \land \neg Q)\).</li>
+          <li>Équivalence : \((P \iff Q) \iff (P \Rightarrow Q) \land (Q \Rightarrow P)\).</li>
+        </ul>
+      </div>
+      <div class="pm-bilan-item">
+        <h4>Les 6 réflexes de rédaction</h4>
+        <ul>
+          <li><strong>Direct :</strong> partir de \(P\) jusqu’à \(Q\).</li>
+          <li><strong>Absurde :</strong> supposer \(\neg P\), trouver une contradiction.</li>
+          <li><strong>Contraposée :</strong> utile quand \(\neg Q\) est simple (ex. « \(n\) impair »).</li>
+          <li><strong>Récurrence :</strong> Initialisation + Hérédité (à rang \(k\) fixé) + Conclusion.</li>
+          <li><strong>Disjonction :</strong> couvrir \(100\%\) des cas (parité, signe, \(|x|\)).</li>
+          <li><strong>Contre-exemple :</strong> un seul cas suffit pour réfuter « \(\forall\) ».</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,111 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">ω</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 5 · Racines de l’unité, Concours Général &amp; Bilan</div>
+        <h2>III. Racines \(n\)-ièmes de l’unité \(\mathbb{U}_n\) &amp; Applications olympiques</h2>
+      </div>
+    </div>
+    <p>Les racines \(n\)-ièmes de l’unité forment un pont magistral entre algèbre (polynômes), géométrie (polygones réguliers) et trigonométrie (sommes de cosinus et sinus). Elles tombent très fréquemment au Concours Général !</p>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · \(\mathbb{U}\) et \(\mathbb{U}_n\)</div>
+      <h4>Ensemble des racines \(n\)-ièmes de l’unité</h4>
+      <ul>
+        <li>\(\mathbb{U} = \{z \in \mathbb{C} \mid |z| = 1\} = \{e^{i\theta},\ \theta \in \mathbb{R}\}\) (cercle unité).</li>
+        <li>\(\mathbb{U}_n = \{z \in \mathbb{C} \mid z^n = 1\}\) contient exactement \(n\) complexes :
+          <div class="pm-formula-big">\[z_k = e^{\frac{2ik\pi}{n}}, \quad k \in \{0, 1, \dots, n-1\}\]</div>
+        </li>
+        <li><strong>Cas \(n = 3\) (nombre \(j\)) :</strong> \(j = e^{2i\pi/3} = -\frac{1}{2} + i\frac{\sqrt{3}}{2}\) vérifie :
+          \[j^3 = 1, \qquad 1 + j + j^2 = 0, \qquad \bar{j} = j^2 = \frac{1}{j}.\]
+        </li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Somme &amp; Factorisation de \(z^n - 1\)</div>
+      <h4>Deux égalités à savoir par cœur</h4>
+      <ul>
+        <li>Pour tout \(n \ge 2\), la somme des racines \(n\)-ièmes de l’unité est nulle :
+          \[\sum_{k=0}^{n-1} e^{\frac{2ik\pi}{n}} = 0.\]
+        </li>
+        <li>Factorisation complète dans \(\mathbb{C}\) :
+          \[z^n - 1 = \prod_{k=0}^{n-1} \left(z - e^{\frac{2ik\pi}{n}}\right).\]
+        </li>
+      </ul>
+    </article>
+  </div>
+
+  <!-- Pour aller plus loin : Concours Général -->
+  <section class="pm-beyond" data-status="pas vu">
+    <div class="pm-beyond-head">
+      <span class="pm-beyond-kicker"><i class="fa-solid fa-trophy"></i> Pour aller plus loin · Techniques Concours Général sur \(\mathbb{C}\)</span>
+      <span class="pm-beyond-state">Niveau Concours Général</span>
+    </div>
+
+    <div class="pm-grid-2">
+      <article class="pm-exo">
+        <div class="pm-exo-head">
+          <span class="pm-exo-kicker"><i class="fa-solid fa-medal"></i> Classique CG n°1 · Somme trigonométrique</span>
+          <span>Euler + Suite géométrique</span>
+        </div>
+        <h4>Calculer \(C_n = \sum_{k=0}^n \cos(k\theta)\) et \(S_n = \sum_{k=0}^n \sin(k\theta)\) pour \(\theta \not\equiv 0\ [2\pi]\).</h4>
+        <details>
+          <summary>Voir la démonstration complète</summary>
+          <div class="pm-exo-sol">
+            <p>On calcule d’abord la somme complexe \(Z_n = C_n + i S_n = \sum_{k=0}^n (e^{i\theta})^k\) :</p>
+            \[Z_n = \frac{1 - e^{i(n+1)\theta}}{1 - e^{i\theta}} = \frac{e^{i\frac{n+1}{2}\theta}\left(-2i\sin\frac{(n+1)\theta}{2}\right)}{e^{i\frac{\theta}{2}}\left(-2i\sin\frac{\theta}{2}\right)} = e^{i\frac{n\theta}{2}}\,\frac{\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}.\]
+            <p>En prenant parties réelle et imaginaire :</p>
+            \[C_n = \cos\!\left(\frac{n\theta}{2}\right)\frac{\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}, \qquad S_n = \sin\!\left(\frac{n\theta}{2}\right)\frac{\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}.\]
+          </div>
+        </details>
+      </article>
+
+      <article class="pm-exo">
+        <div class="pm-exo-head">
+          <span class="pm-exo-kicker"><i class="fa-solid fa-medal"></i> Classique CG n°2 · Produit des distances</span>
+          <span>Factorisation \(z^n - 1\)</span>
+        </div>
+        <h4>Montrer que dans un polygone régulier à \(n\) côtés inscrit dans le cercle unité, le produit des longueurs des \(n - 1\) cordes issues d’un sommet \(A_0(1)\) vaut exactement \(n\).</h4>
+        <details>
+          <summary>Voir la preuve en 3 lignes</summary>
+          <div class="pm-exo-sol">
+            <p>On a \(z^n - 1 = (z - 1)(z - \omega_1)\cdots(z - \omega_{n-1})\), et aussi \(z^n - 1 = (z - 1)(1 + z + z^2 + \dots + z^{n-1})\).<br>
+            Pour \(z \neq 1\), en simplifiant par \((z - 1)\) : \(\prod_{k=1}^{n-1}(z - \omega_k) = 1 + z + \dots + z^{n-1}\).<br>
+            Faisons tendre \(z \to 1\) : \(\prod_{k=1}^{n-1}(1 - \omega_k) = n\). En prenant le module :<br>
+            \(\prod_{k=1}^{n-1} |1 - \omega_k| = \prod_{k=1}^{n-1} A_0 A_k = n\) !</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- Bilan Formules -->
+  <section id="pm-bilan-formules" class="pm-bilan is-cours">
+    <h3><i class="fa-solid fa-square-root-variable"></i> Bilan &amp; Compétences attendues — Chapitre 5</h3>
+    <div class="pm-bilan-grid">
+      <div class="pm-bilan-item">
+        <h4>Formules géométriques clés</h4>
+        <ul>
+          <li>\(z = r(\cos\theta + i\sin\theta) = r e^{i\theta}\).</li>
+          <li>Moivre : \((\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)\).</li>
+          <li>Euler : \(\cos\theta = \frac{e^{i\theta}+e^{-i\theta}}{2}\), \(\sin\theta = \frac{e^{i\theta}-e^{-i\theta}}{2i}\).</li>
+          <li>Angle moitié : \(1 + e^{i\theta} = 2\cos(\theta/2)e^{i\theta/2}\), \(1 - e^{i\theta} = -2i\sin(\theta/2)e^{i\theta/2}\).</li>
+          <li>\(j = e^{2i\pi/3} \implies 1 + j + j^2 = 0\), \(j^3 = 1\).</li>
+        </ul>
+      </div>
+      <div class="pm-bilan-item">
+        <h4>Compétences attendues</h4>
+        <ul>
+          <li>Passer instantanément de la forme algébrique à la forme exponentielle.</li>
+          <li>Linéariser \(\cos^n\theta, \sin^n\theta\) par Euler + Binôme de Newton.</li>
+          <li>Caractériser alignement, orthogonalité, triangle isocèle/équilatéral via \(\frac{z_C-z_A}{z_B-z_A}\).</li>
+          <li>Résoudre \(z^n = 1\) (et \(z^n = w_0\) en posant \(w_0 = r_0 e^{i\alpha}\)).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

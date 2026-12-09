@@ -1,0 +1,112 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">ℤ</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 1 · Arithmétique dans \(\mathbb{Z}\)</div>
+        <h2>I. Ensembles de nombres, divisibilité &amp; combinaisons linéaires</h2>
+      </div>
+    </div>
+    <p>L’arithmétique consiste à travailler sans divisions approchées : on reste dans l’anneau des entiers relatifs \(\mathbb{Z}\). Sa grande arme secrète est la <strong>combinaison linéaire</strong> : si un entier divise deux nombres, il divise n’importe quel mélange de ces deux nombres, ce qui permet d’éliminer l’inconnue \(n\).</p>
+  </div>
+
+  <article class="pm-card is-cours">
+    <div class="pm-card-kicker"><i class="fa-solid fa-layer-group"></i> Rappels · La chaîne des ensembles de nombres</div>
+    <h4>De \(\mathbb{N}\) jusqu’à \(\mathbb{C}\)</h4>
+    <div class="pm-formula-big">\[\mathbb{N} \subset \mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}\]</div>
+    <ul>
+      <li>\(\mathbb{N} = \{0, 1, 2, \dots\}\) (entiers naturels) ; \(\mathbb{Z} = \{\dots, -2, -1, 0, 1, 2, \dots\}\) (entiers relatifs).</li>
+      <li>\(\mathbb{D} = \{\frac{a}{10^k},\ a\in\mathbb{Z},\ k\in\mathbb{N}\}\) (décimaux) ; \(\mathbb{Q} = \{\frac{p}{q},\ p\in\mathbb{Z},\ q\in\mathbb{N}^*\}\) (rationnels).</li>
+      <li>\(\mathbb{R}\) (réels, incluant \(\sqrt{2}, \pi\)) ; \(\mathbb{C} = \{a+ib,\ (a,b)\in\mathbb{R}^2,\ i^2=-1\}\) (complexes).</li>
+    </ul>
+  </article>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Définition fondamentale</div>
+      <h4>Divisibilité dans \(\mathbb{Z}\)</h4>
+      <p>Soient \(a, b \in \mathbb{Z}\). On dit que <dfn data-def="Pour a, b ∈ Z, on écrit a | b s’il existe un entier k ∈ Z tel que b = k·a.">\(a\) divise \(b\)</dfn> (noté \(a \mid b\)) s’il existe \(k \in \mathbb{Z}\) tel que :</p>
+      <div class="pm-formula-big">\[b = k \cdot a\]</div>
+      <p>On dit aussi que \(a\) est un <strong>diviseur</strong> de \(b\), ou que \(b\) est un <strong>multiple</strong> de \(a\).</p>
+      <ul>
+        <li><strong>Cas particuliers :</strong> \(\pm 1 \mid b\) pour tout \(b \in \mathbb{Z}\), et \(a \mid 0\) pour tout \(a \in \mathbb{Z}\) (car \(0 = 0 \cdot a\)). En revanche, \(0 \nmid b\) dès que \(b \neq 0\).</li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Les 5 propriétés du cours</div>
+      <h4>Règles algébriques sur \(a \mid b\)</h4>
+      <ol>
+        <li><strong>Signes :</strong> \(a \mid b \iff (-a) \mid b \iff a \mid (-b) \iff |a| \mid |b|\).</li>
+        <li><strong>Transitivité :</strong> Si \(a \mid b\) et \(b \mid c\), alors \(a \mid c\).</li>
+        <li><strong>Encadrement (si \(b \neq 0\)) :</strong> Si \(a \mid b\) et \(b \neq 0\), alors \(|a| \le |b|\).</li>
+        <li><strong>Antisymétrie :</strong> Si \(a \mid b\) et \(b \mid a\), alors \(|a| = |b|\) (donc \(a = b\) ou \(a = -b\)).</li>
+        <li><strong>Combinaison linéaire :</strong> Si \(a \mid b\) et \(a \mid c\), alors pour tous \(k, k' \in \mathbb{Z}\) :
+        \[a \mid (kb + k'c)\]</li>
+      </ol>
+    </article>
+  </div>
+
+  <article class="pm-card is-explication">
+    <div class="pm-card-kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> Explication &amp; Démonstrations du cours</div>
+    <h4>Comment éliminer l’inconnue \(n\) par combinaison linéaire ?</h4>
+    <p><strong>Preuve de la combinaison linéaire :</strong> Si \(a \mid b\) et \(a \mid c\), il existe \(u, v \in \mathbb{Z}\) tels que \(b = u a\) et \(c = v a\).<br>
+    Alors \(kb + k'c = k(ua) + k'(va) = (ku + k'v)a\). Comme \(ku + k'v \in \mathbb{Z}\), on a bien \(a \mid (kb + k'c)\).</p>
+    <p><strong>Astuce clé :</strong> Quand tu as \(a \mid (\alpha n + \beta)\) et \(a \mid (\gamma n + \delta)\), choisis les coefficients \(k = \gamma\) et \(k' = -\alpha\) pour annuler le terme en \(n\) ! Il reste \(a \mid (\text{constante})\), ce qui ne laisse qu’un nombre fini de diviseurs possibles.</p>
+  </article>
+
+  <!-- Exercices du cahier (photos 6-8) -->
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercice du cours 1 · Éliminer \(n\)</span>
+      <span>Combinaison linéaire</span>
+    </div>
+    <h4>Soit \(n \in \mathbb{Z}\). Montrer que si \(a \mid (n - 3)\) et \(a \mid (2n + 1)\), alors \(a \mid 7\). En déduire les valeurs possibles de \(a\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p>Puisque \(a \mid (2n + 1)\) et \(a \mid (n - 3)\), \(a\) divise toute combinaison linéaire de \(2n + 1\) et \(n - 3\). Prenons \(1\cdot(2n+1) - 2\cdot(n-3)\) pour éliminer \(n\) :</p>
+        \[(2n + 1) - 2(n - 3) = 2n + 1 - 2n + 6 = 7.\]
+        <p>Donc \(a \mid 7\). Les diviseurs de \(7\) dans \(\mathbb{Z}\) étant \(\{-7, -1, 1, 7\}\), on a nécessairement \(a \in \{-7, -1, 1, 7\}\).</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercice du cours 2 · Diviseur dépendant de \(n\)</span>
+      <span>Réflexe : \(d \mid d\)</span>
+    </div>
+    <h4>Déterminer tous les entiers relatifs \(n \in \mathbb{Z}\) tels que \((n + 1) \mid (n + 7)\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p>On remarque que \((n + 1) \mid (n + 1)\) toujours. Par combinaison linéaire (soustraction) :</p>
+        \[(n + 1) \mid \bigl((n + 7) - (n + 1)\bigr) \implies (n + 1) \mid 6.\]
+        <p>Les diviseurs de \(6\) dans \(\mathbb{Z}\) sont \(\{-6, -3, -2, -1, 1, 2, 3, 6\}\).<br>
+        En retranchant \(1\) à chacun, on obtient les solutions : \(n \in \{-7, -4, -3, -2, 0, 1, 2, 5\}\).</p>
+        <p><em>Synthèse :</em> pour chacun de ces 8 entiers, \(n+1 \neq 0\) divise bien \(n+7 = (n+1) + 6\).</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercices du cours 3 &amp; 4 · Factoriser dans \(\mathbb{Z}\)</span>
+      <span>Équations diophantiennes simples</span>
+    </div>
+    <h4>a) Résoudre dans \(\mathbb{Z}^2\) l’équation \(x^2 - y^2 = 5\).<br>b) Montrer que l’équation \(9x^5 - 12x^4 + 6x - 5 = 0\) n’admet aucune solution dans \(\mathbb{Z}\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p><strong>a) Factorisation :</strong> \(x^2 - y^2 = (x - y)(x + y) = 5\).<br>
+        Les couples de facteurs entiers dont le produit vaut \(5\) sont \((1, 5), (5, 1), (-1, -5), (-5, -1)\).<br>
+        En résolvant \(x - y = u\) et \(x + y = v\) (\(x = \frac{u+v}{2}, y = \frac{v-u}{2}\)), on obtient les 4 solutions :<br>
+        \((3, 2), (3, -2), (-3, -2), (-3, 2)\).</p>
+        <p><strong>b) Isoler la constante :</strong> Si \(x \in \mathbb{Z}\) est solution, alors :</p>
+        \[9x^5 - 12x^4 + 6x = 5 \iff 3x(3x^4 - 4x^3 + 2) = 5.\]
+        <p>Ainsi \(3 \mid 5\), ce qui est faux ! L’équation n’a donc aucune solution entière.</p>
+      </div>
+    </details>
+  </article>
+</div>

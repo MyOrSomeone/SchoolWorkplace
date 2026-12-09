@@ -1,0 +1,311 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">≡</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 1 · Restes &amp; Horloge modulaire</div>
+        <h2>II. Division euclidienne dans \(\mathbb{Z}\) &amp; Congruences</h2>
+      </div>
+    </div>
+    <p>Plutôt que de manipuler des entiers géants comme \(35^{13785329}\), la division euclidienne et les congruences permettent de « plier » l’ensemble infini \(\mathbb{Z}\) sur une horloge finie à \(n\) heures : tout devient cyclique et calculable de tête.</p>
+  </div>
+
+  <!-- Visualiseur paraMath : Ruban de division euclidienne & Horloge modulaire -->
+  <div id="pm-lab-ch1" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir la visualisation arithmétique">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="euclide" aria-pressed="true">1. Division euclidienne \(a = qb + r\)</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="horloge" aria-pressed="false">2. Horloge modulaire \(\mathbb{Z}/n\mathbb{Z}\)</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="360"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item">
+              <label for="pm-ch1-a">\(a =\) <span class="pm-slider-val" data-pm-val="aVal">17</span></label>
+              <input id="pm-ch1-a" type="range" min="-15" max="25" step="1" value="17" data-pm-param="aVal">
+            </div>
+            <div class="pm-slider-item">
+              <label for="pm-ch1-b">\(n =\) <span class="pm-slider-val" data-pm-val="bVal">5</span></label>
+              <input id="pm-ch1-b" type="range" min="3" max="12" step="1" value="5" data-pm-param="bVal">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">Condition d’unicité incontournable :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Division euclidienne</div>
+      <h4>Existence et unicité dans \(\mathbb{Z}\)</h4>
+      <p>Soient \(a \in \mathbb{Z}\) (dividende) et \(b \in \mathbb{Z}^*\) (diviseur non nul). Il existe un <strong>unique</strong> couple \((q, r) \in \mathbb{Z}^2\) tel que :</p>
+      <div class="pm-formula-big">\[a = q b + r \quad \text{avec} \quad 0 \le r < |b|\]</div>
+      <ul>
+        <li>\(q\) est le <strong>quotient</strong>, \(r\) est le <strong>reste</strong> (toujours positif ou nul, strictement inférieur à \(|b|\)).</li>
+        <li><strong>Raisonnement par disjonction de restes :</strong> Tout entier \(a \in \mathbb{Z}\) s’écrit sous l’une des \(n\) formes \(nq, nq+1, \dots, nq+(n-1)\). Par exemple modulo \(6\) : \(6q, 6q+1, \dots, 6q+5\).</li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Congruences</div>
+      <h4>Définition et opérations modulo \(n\)</h4>
+      <p>Soit \(n \in \mathbb{N}^*\) (souvent \(n \ge 2\)). On dit que \(a\) et \(b\) sont <dfn data-def="a ≡ b [n] signifie que n divise (a - b), ou de façon équivalente que a et b ont le même reste dans la division euclidienne par n.">congrus modulo \(n\)</dfn>, noté \(a \equiv b\ [n]\) (ou \(a \equiv b \pmod n\)), lorsque :</p>
+      <div class="pm-formula-big">\[n \mid (a - b) \iff a \text{ et } b \text{ ont le même reste par } n\]</div>
+      <ul>
+        <li><strong>Relation d’équivalence :</strong> réflexive (\(a \equiv a\)), symétrique (\(a \equiv b \Rightarrow b \equiv a\)) et transitive (\(a \equiv b \text{ et } b \equiv c \Rightarrow a \equiv c\)).</li>
+        <li><strong>Compatibilité avec \(+, -, \times\) et puissances :</strong> Si \(a \equiv b\ [n]\) et \(c \equiv d\ [n]\), alors pour tout \(p \in \mathbb{N}\) :
+        \[a + c \equiv b + d\ [n], \quad a - c \equiv b - d\ [n], \quad ac \equiv bd\ [n], \quad a^p \equiv b^p\ [n].\]</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-trap">
+      <div class="pm-card-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Piège n°1 · Dividende négatif !</div>
+      <h4>Ne jamais écrire \(-17 = (-3)\times 5 - 2\) comme division euclidienne !</h4>
+      <p>Un reste négatif est interdit (\(0 \le r &lt; |b|\)). Pour diviser \(-17\) par \(5\), on prend le multiple de \(5\) <strong>immédiatement inférieur ou égal</strong> à \(-17\), qui est \(-20 = (-4)\times 5\) :</p>
+      <p>\[-17 = (-4) \times 5 + 3 \quad (q = -4,\ r = 3 \in \{0,1,2,3,4\}).\]</p>
+    </article>
+
+    <article class="pm-card is-trap">
+      <div class="pm-card-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Piège n°2 · On NE DIVISE PAS une congruence !</div>
+      <h4>\(ka \equiv kb\ [n] \;\not\Rightarrow\; a \equiv b\ [n]\) en général !</h4>
+      <p><strong>Contre-exemple :</strong> \(2 \times 3 \equiv 2 \times 0\ [6]\) (car \(6 \equiv 0\ [6]\)), mais en simplifiant par \(2\), on obtiendrait \(3 \equiv 0\ [6]\) qui est <strong>FAUX</strong> !</p>
+      <p><em>Pourquoi ?</em> Car \(6 \mid 2(3-0)\) mais \(6 \nmid 3\). On ne peut simplifier par \(k\) que lorsque \(\text{PGCD}(k, n) = 1\) (Théorème de Gauss, Ch. 2), ou sinon on divise <strong>aussi</strong> le module \(n\) par \(\text{PGCD}(k, n)\).</p>
+    </article>
+  </div>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exemples du cahier · Division euclidienne paramétrée</span>
+      <span>Disjonction des cas</span>
+    </div>
+    <h4>1) Déterminer selon \(n \in \mathbb{N}\) le reste de la division euclidienne de \(9n + 17\) par \(2n + 1\).<br>2) Démontrer que pour tout \(n \in \mathbb{Z}\), \(3 \mid n(n^2 + 11)\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p><strong>1)</strong> On essaie d’exprimer \(9n + 17\) en fonction de \(2n + 1\) :<br>
+        \(9n + 17 = 4(2n + 1) + n + 13\).<br>
+        Est-ce une division euclidienne ? Il faut \(0 \le n + 13 &lt; 2n + 1 \iff n > 12 \iff n \ge 13\).<br>
+        Si \(n \ge 13\), le quotient est \(4\) et le reste est \(n + 13\).<br>
+        Pour \(n \le 12\) (\(n \in \{0, \dots, 12\}\)), \(n + 13 \ge 2n + 1\), on écrit \(5(2n + 1) + (12 - n)\) si \(0 \le 12 - n &lt; 2n + 1 \iff n \ge 4\) (reste \(12 - n\)), puis au cas par cas pour \(n \in \{0, 1, 2, 3\}\) : pour \(n=0 \Rightarrow 17 = 17\cdot 1 + 0\) ; \(n=1 \Rightarrow 26 = 8\cdot 3 + 2\) ; \(n=2 \Rightarrow 35 = 7\cdot 5 + 0\) ; \(n=3 \Rightarrow 44 = 6\cdot 7 + 2\).</p>
+        <p><strong>2)</strong> Par disjonction des restes de \(n\) modulo \(3\) (\(n \equiv 0, 1 \text{ ou } 2\ [3]\)) :<br>
+        • Si \(n \equiv 0\ [3]\), alors \(n(n^2+11) \equiv 0\ [3]\).<br>
+        • Si \(n \equiv 1\ [3]\), alors \(n^2 + 11 \equiv 1 + 11 = 12 \equiv 0\ [3]\).<br>
+        • Si \(n \equiv 2\ [3]\), alors \(n^2 + 11 \equiv 4 + 11 = 15 \equiv 0\ [3]\).<br>
+        Dans les trois cas, \(3 \mid n(n^2 + 11)\).</p>
+      </div>
+    </details>
+  </article>
+</div>
+
+<script>
+(function () {
+  NB_PM.mountLab("pm-lab-ch1", {
+    height: 360,
+    defaultMode: "euclide",
+    defaultParams: { aVal: 17, bVal: 5 },
+    formatParam: function (k, v) { return String(v); },
+    modes: {
+      euclide: {
+        universal: "\\[a = qb + r \\quad \\text{avec} \\quad 0 \\le r < |b|\\]",
+        mnemonic: "Diviser <strong>a</strong> par <strong>n</strong>, c’est faire des bonds de taille <strong>n</strong> depuis 0 jusqu’au multiple <strong>qn</strong> situé juste à gauche de <strong>a</strong> (même si <strong>a</strong> est négatif !). Le petit saut vert restant vers la droite est le reste <strong>r</strong>.",
+        steps: [
+          {
+            badge: "Étape 1 : Placer a sur la droite Z",
+            title: "Le dividende a et la grille des multiples de n",
+            formula: "\\[a = \\text{dividende}, \\qquad n = \\text{pas des sauts}\\quad (0, \\pm n, \\pm 2n, \\dots)\\]",
+            body: "<p>Bouge les curseurs <strong>a</strong> (même vers les négatifs !) et <strong>n</strong>.</p><p>Les graduations bleues découpent la droite des entiers en intervalles réguliers de longueur \\(n\\).</p>",
+            btnText: "Trouver le multiple q·n →"
+          },
+          {
+            badge: "Étape 2 : Le bond q·n ≤ a",
+            title: "Aller au multiple immédiatement à gauche",
+            formula: "\\[q = \\left\\lfloor \\frac{a}{n} \\right\\rfloor \\implies qn \\le a < (q+1)n\\]",
+            body: "<p>Pour que le reste \\(r = a - qn\\) soit positif ou nul (\\(0 \\le r &lt; n\\)), on s’arrête au multiple \\(qn\\) situé juste <strong>à gauche ou sur</strong> \\(a\\).</p><p>Teste par exemple \\(a = -12, n = 5\\) : le multiple juste à gauche est \\(-15 = (-3)\\times 5\\), donc \\(r = +3\\) !</p>",
+            btnText: "Mesurer le reste r →"
+          },
+          {
+            badge: "Étape 3 : Le reste positif r",
+            title: "Décomposition unique a = qn + r",
+            formula: "\\[r = a - qn \\in \\{0, 1, \\dots, n-1\\}\\]",
+            body: "<p>La flèche verte qui complète \\(qn\\) jusqu’à \\(a\\) a pour longueur exacte \\(r\\).</p><p>Comme on a pris le plus grand multiple \\(\\le a\\), cette flèche mesure strictement moins de \\(n\\).</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      },
+      horloge: {
+        universal: "\\[a \\equiv b\\ [n] \\iff a \\text{ et } b \\text{ tombent sur la même heure de l’horloge } \\mathbb{Z}/n\\mathbb{Z}\\]",
+        mnemonic: "Imagine qu’on enroule la droite des entiers autour d’un cadran à <strong>n heures</strong> (de 0 à n − 1). Tous les nombres séparés par un multiple de n atterrissent exactement au même endroit !",
+        steps: [
+          {
+            badge: "Étape 1 : Le cadran à n positions",
+            title: "Enrouler Z autour du cercle modulo n",
+            formula: "\\[\\mathbb{Z}/n\\mathbb{Z} = \\{\\overline{0},\\ \\overline{1},\\ \\dots,\\ \\overline{n-1}\\}\\]",
+            body: "<p>À 0 heure se trouvent tous les multiples de \\(n\\) (\\(0, \\pm n, \\pm 2n, \\dots\\)).</p><p>Avancer de \\(+1\\) fait tourner d’un cran dans le sens horaire ; reculer de \\(-1\\) fait tourner d’un cran en sens inverse.</p>",
+            btnText: "Repérer a et r sur l’horloge →"
+          },
+          {
+            badge: "Étape 2 : Le petit représentant r",
+            title: "Remplacer a par son reste r (ou par un négatif malin !)",
+            formula: "\\[a \\equiv r\\ [n] \\quad \\text{et aussi} \\quad a \\equiv (r - n)\\ [n]\\]",
+            body: "<p>Par exemple modulo \\(9\\), \\(35 = 4\\times 9 - 1 \\equiv 8 \\equiv -1\\ [9]\\).</p><p>Sur l’horloge, \\(8\\) et \\(-1\\) occupent <strong>la même case</strong> juste avant \\(0\\) : calculer \\((-1)^p\\) est infiniment plus rapide que \\(8^p\\) !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      H.drawGrid(g, w, h);
+      var a = st.params.aVal;
+      var n = st.params.bVal;
+      var q = Math.floor(a / n);
+      var r = a - q * n;
+      var t = H.ease(st.anim);
+
+      if (st.mode === "horloge") {
+        var cx = w * 0.42, cy = h * 0.52, R = Math.min(w * 0.28, h * 0.35);
+        g.strokeStyle = "#334155"; g.lineWidth = 2;
+        g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+
+        for (var k = 0; k < n; k++) {
+          var ang = -Math.PI / 2 + (k / n) * Math.PI * 2;
+          var x = cx + Math.cos(ang) * R;
+          var y = cy + Math.sin(ang) * R;
+          var isR = k === r;
+          g.beginPath(); g.arc(x, y, isR ? 18 : 13, 0, Math.PI * 2);
+          g.fillStyle = isR ? "#38bdf8" : "#0f172a";
+          g.fill();
+          g.strokeStyle = isR ? "#ffffff" : "#475569";
+          g.lineWidth = isR ? 2.4 : 1.5;
+          g.stroke();
+          g.fillStyle = isR ? "#090d16" : "#e2e8f0";
+          g.font = (isR ? "800" : "600") + ' 13px "JetBrains Mono", monospace';
+          g.textAlign = "center";
+          g.fillText(String(k), x, y + 4.5);
+        }
+
+        // Flèche du centre vers r
+        var angR = -Math.PI / 2 + (r / n) * Math.PI * 2;
+        H.arrow(g, cx, cy, cx + Math.cos(angR) * (R - 22) * t, cy + Math.sin(angR) * (R - 22) * t, "#fbbf24", 2.5);
+
+        // Cartouche à droite
+        var bx = w * 0.72, by = h * 0.28;
+        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b"; g.lineWidth = 1.5;
+        H.roundRect(g, bx, by, w - bx - 22, 162, 12); g.fill(); g.stroke();
+        g.textAlign = "left";
+        g.fillStyle = "#38bdf8"; g.font = '700 13px "JetBrains Mono", monospace';
+        g.fillText("a = " + a + " , mod " + n, bx + 14, by + 30);
+        g.fillStyle = "#fbbf24"; g.font = '800 15px "JetBrains Mono", monospace';
+        g.fillText("a ≡ " + r + " [" + n + "]", bx + 14, by + 62);
+        if (st.step >= 1) {
+          g.fillStyle = "#34d399"; g.font = '700 13px "JetBrains Mono", monospace';
+          g.fillText("Ou négatif : " + (r - n), bx + 14, by + 92);
+          g.fillStyle = "#94a3b8"; g.font = '600 11.5px "JetBrains Mono", monospace';
+          g.fillText("Tours complets q = " + q, bx + 14, by + 124);
+          g.fillText(a + " = " + q + "×" + n + " + " + r, bx + 14, by + 144);
+        }
+        return;
+      }
+
+      // Mode Droite Z (Division euclidienne)
+      var minV = Math.min(-16, q * n - n);
+      var maxV = Math.max(26, (q + 1) * n + 2);
+      var padX = 36, axisY = h * 0.62;
+      function mapX(v) { return padX + ((v - minV) / (maxV - minV)) * (w - padX * 2); }
+
+      g.strokeStyle = "#475569"; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(padX, axisY); g.lineTo(w - padX, axisY); g.stroke();
+
+      // Graduations & multiples de n
+      for (var v = Math.ceil(minV); v <= Math.floor(maxV); v++) {
+        var vx = mapX(v);
+        var isMult = ((v % n) + n) % n === 0;
+        g.strokeStyle = isMult ? "#38bdf8" : "#334155";
+        g.lineWidth = isMult ? 2 : 1;
+        g.beginPath();
+        g.moveTo(vx, axisY - (isMult ? 11 : 4));
+        g.lineTo(vx, axisY + (isMult ? 11 : 4));
+        g.stroke();
+        if (isMult) {
+          g.fillStyle = v === 0 ? "#ffffff" : "#7dd3fc";
+          g.font = '700 11px "JetBrains Mono", monospace';
+          g.textAlign = "center";
+          g.fillText(String(v), vx, axisY + 28);
+        }
+      }
+
+      // Bond q*n depuis 0
+      var x0 = mapX(0), xqn = mapX(q * n), xa = mapX(a);
+      if (st.step >= 1 && q !== 0) {
+        var curX = x0 + (xqn - x0) * (st.step === 1 ? t : 1);
+        g.strokeStyle = "#fbbf24"; g.lineWidth = 2.6;
+        g.beginPath();
+        g.moveTo(x0, axisY - 14);
+        g.quadraticCurveTo((x0 + curX) / 2, axisY - 82, curX, axisY - 14);
+        g.stroke();
+        g.fillStyle = "#fbbf24"; g.font = '700 12px "JetBrains Mono", monospace';
+        g.textAlign = "center";
+        g.fillText("q·n = " + q + "×" + n + " = " + (q * n), (x0 + curX) / 2, axisY - 62);
+      }
+
+      // Saut vert r depuis q*n vers a
+      if (st.step >= 2 && r > 0) {
+        var endR = xqn + (xa - xqn) * t;
+        H.arrow(g, xqn, axisY - 18, endR, axisY - 18, "#34d399", 3);
+        g.fillStyle = "#34d399"; g.font = '800 12px "JetBrains Mono", monospace';
+        g.textAlign = "center";
+        g.fillText("r = +" + r, (xqn + endR) / 2, axisY - 30);
+      }
+
+      // Point a
+      g.beginPath(); g.arc(xa, axisY, 7.5, 0, Math.PI * 2);
+      g.fillStyle = "#f43f5e"; g.fill();
+      g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.stroke();
+      g.fillStyle = "#ffffff"; g.font = '800 13px "JetBrains Mono", monospace';
+      g.textAlign = "center";
+      g.fillText("a = " + a, xa, axisY + 52);
+
+      // Formule en haut
+      g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+      H.roundRect(g, 36, 22, w - 72, 44, 10); g.fill(); g.stroke();
+      g.fillStyle = "#fde68a"; g.font = '700 15px "JetBrains Mono", monospace';
+      g.fillText(a + "  =  (" + q + ") × " + n + "  +  " + r + "     [ 0 ≤ " + r + " < " + n + " ]", w / 2, 49);
+    }
+  });
+})();
+</script>

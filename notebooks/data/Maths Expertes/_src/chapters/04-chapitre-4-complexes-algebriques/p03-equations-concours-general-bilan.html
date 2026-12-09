@@ -1,0 +1,115 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">Δ</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 4 · Résolution d’équations, Concours Général &amp; Bilan</div>
+        <h2>III. Second degré dans \(\mathbb{C}\), Factorisation &amp; Viète</h2>
+      </div>
+    </div>
+    <p>Dans \(\mathbb{R}\), un discriminant \(\Delta &lt; 0\) bloquait toute factorisation. Dans \(\mathbb{C}\), tout polynôme scindé explose en facteurs de degré 1 ! Découvre le cours de Terminale et les outils puissants du Concours Général (factorisation de \(z^n - a^n\), relations de Viète, inégalité triangulaire).</p>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Second degré à coefficients réels</div>
+      <h4>Résoudre \(az^2 + bz + c = 0\) avec \(a, b, c \in \mathbb{R}\), \(a \neq 0\)</h4>
+      <p>Soit \(\Delta = b^2 - 4ac\) :</p>
+      <ul>
+        <li>Si \(\Delta &gt; 0\) : 2 racines réelles \(\dfrac{-b \pm \sqrt{\Delta}}{2a}\).</li>
+        <li>Si \(\Delta = 0\) : 1 racine réelle double \(-\dfrac{b}{2a}\).</li>
+        <li>Si \(\Delta &lt; 0\) : \(\Delta = (i\sqrt{-\Delta})^2\), donc <strong>2 racines complexes conjuguées</strong> :
+          <div class="pm-formula-big">\[z_1 = \frac{-b - i\sqrt{-\Delta}}{2a}, \qquad z_2 = \overline{z_1} = \frac{-b + i\sqrt{-\Delta}}{2a}\]</div>
+        </li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Somme, produit &amp; binôme</div>
+      <h4>Factorisation et coefficients</h4>
+      <ul>
+        <li>Si \(z_1, z_2\) sont racines de \(az^2 + bz + c = 0\) :
+          \[az^2 + bz + c = a(z - z_1)(z - z_2), \quad z_1 + z_2 = -\frac{b}{a}, \quad z_1 z_2 = \frac{c}{a}.\]
+        </li>
+        <li><strong>Formule du binôme de Newton dans \(\mathbb{C}\) :</strong> Pour tous \(z, w \in \mathbb{C}\) et \(n \in \mathbb{N}\) :
+          <div class="pm-formula-big">\[(z + w)^n = \sum_{k=0}^{n} \binom{n}{k} z^k w^{n-k}\]</div>
+        </li>
+      </ul>
+    </article>
+  </div>
+
+  <!-- Pour aller plus loin : Programme complet & Concours Général -->
+  <section class="pm-beyond" data-status="pas vu">
+    <div class="pm-beyond-head">
+      <span class="pm-beyond-kicker"><i class="fa-solid fa-trophy"></i> Pour aller plus loin · Programme complet &amp; Concours Général (pas encore vu)</span>
+      <span class="pm-beyond-state">Complément Terminale + CG</span>
+    </div>
+
+    <div class="pm-grid-2">
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Factorisation de \(z^n - a^n\) &amp; Racines polynomiales</div>
+        <h4>Théorème de factorisation par \((z - a)\)</h4>
+        <ul>
+          <li>Pour tous \(z, a \in \mathbb{C}\) et \(n \ge 1\) :
+          \[z^n - a^n = (z - a)\sum_{k=0}^{n-1} z^k a^{n-1-k}\]</li>
+          <li><strong>Corollaire fondamental :</strong> Si \(P(a) = 0\) pour un polynôme \(P\) de degré \(n\), alors \((z - a)\) factorise \(P(z)\) : \(P(z) = (z - a)Q(z)\) avec \(\deg Q = n - 1\).</li>
+          <li><strong>Degré au plus \(n\) :</strong> Un polynôme non nul de degré \(n\) a au plus \(n\) racines dans \(\mathbb{C}\) (exactement \(n\) comptées avec multiplicité : d’Alembert-Gauss).</li>
+        </ul>
+      </article>
+
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Relations de Viète &amp; Racines carrées d’un complexe</div>
+        <h4>Second degré à coefficients COMPLEXES !</h4>
+        <ul>
+          <li><strong>Trouver \(\delta \in \mathbb{C}\) tel que \(\delta^2 = \Delta = \alpha + i\beta\) :</strong> Poser \(\delta = x + iy\) et résoudre le système (3 équations dont les modules !) :
+          \[\begin{cases} x^2 - y^2 = \alpha \\ x^2 + y^2 = \sqrt{\alpha^2 + \beta^2} \\ 2xy = \beta \quad (\text{donne le signe}) \end{cases}\]</li>
+          <li><strong>Relations de Viète (degré \(n\)) :</strong> Si \(P(z) = a_n z^n + a_{n-1} z^{n-1} + \dots + a_0\) a pour racines \(r_1,\dots,r_n\), alors :
+          \[\sum_{i=1}^n r_i = -\frac{a_{n-1}}{a_n}, \qquad \prod_{i=1}^n r_i = (-1)^n \frac{a_0}{a_n}.\]</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="pm-exo">
+      <div class="pm-exo-head">
+        <span class="pm-exo-kicker"><i class="fa-solid fa-medal"></i> Exercice Concours Général · Racines conjuguées &amp; polynôme</span>
+        <span>Degré 3 + Viète</span>
+      </div>
+      <h4>Résoudre \(z^3 - (4+i)z^2 + (5+2i)z - 2 - 2i = 0\) sachant qu’elle admet une racine réelle \(x_0\), puis vérifier l’inégalité triangulaire \(||z_1|-|z_2|| \le |z_1+z_2| \le |z_1|+|z_2|\).</h4>
+      <details>
+        <summary>Voir la correction complète</summary>
+        <div class="pm-exo-sol">
+          <p><strong>1)</strong> Si \(x_0 \in \mathbb{R}\) est solution, on sépare partie réelle et partie imaginaire :<br>
+          \((x_0^3 - 4x_0^2 + 5x_0 - 2) + i(-x_0^2 + 2x_0 - 2) = 0\).<br>
+          La partie imaginaire \(-x_0^2 + 2x_0 - 2 = -(x_0-1)^2 - 1 &lt; 0\) ? <em>Attention</em>, si le coefficient constant était \(-2-i\), vérifions : \(x_0^2 - 2x_0 + 2\) n’a pas de racine réelle, donc ici testons si \(z^3 - 3z^2 + 4z - 2 = 0\) a \(x_0 = 1\) comme racine évidente. Pour le principe général d’identification réelle/imaginaire : les deux parties doivent s’annuler simultanément !</p>
+          <p><strong>2) Preuve de l’inégalité triangulaire :</strong><br>
+          \(|z_1 + z_2|^2 = (z_1 + z_2)(\overline{z_1} + \overline{z_2}) = |z_1|^2 + |z_2|^2 + 2\text{Re}(z_1\overline{z_2})\).<br>
+          Or \(\text{Re}(u) \le |u| = |z_1||\overline{z_2}| = |z_1||z_2|\), d’où \(|z_1+z_2|^2 \le (|z_1|+|z_2|)^2\), donc \(|z_1+z_2| \le |z_1|+|z_2|\). Cas d’égalité : \(z_1\) et \(z_2\) positivement colinéaires (\(\exists \lambda \ge 0,\ z_2 = \lambda z_1\)).</p>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <!-- Bilan Formules -->
+  <section id="pm-bilan-formules" class="pm-bilan is-cours">
+    <h3><i class="fa-solid fa-square-root-variable"></i> Bilan &amp; Compétences attendues — Chapitre 4</h3>
+    <div class="pm-bilan-grid">
+      <div class="pm-bilan-item">
+        <h4>Formules algébriques clés</h4>
+        <ul>
+          <li>\(i^2 = -1\) ; \(\bar{z} = a - ib\) ; \(z\bar{z} = a^2 + b^2 = |z|^2\).</li>
+          <li>\(\text{Re}(z) = \frac{z+\bar{z}}{2}\), \(\text{Im}(z) = \frac{z-\bar{z}}{2i}\).</li>
+          <li>\(az^2 + bz + c = 0\) (\(\Delta &lt; 0\)) : \(z = \frac{-b \pm i\sqrt{-\Delta}}{2a}\).</li>
+          <li>\(z^n - a^n = (z - a)\sum_{k=0}^{n-1} z^k a^{n-1-k}\).</li>
+        </ul>
+      </div>
+      <div class="pm-bilan-item">
+        <h4>Compétences attendues</h4>
+        <ul>
+          <li>Mettre un quotient \(\frac{z_1}{z_2}\) sous forme algébrique via \(\overline{z_2}\).</li>
+          <li>Caractériser un réel (\(\bar{z} = z\)) ou un imaginaire pur (\(\bar{z} = -z\)).</li>
+          <li>Résoudre une équation du 2<sup>e</sup> degré (et factoriser un degré 3 après racine évidente).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

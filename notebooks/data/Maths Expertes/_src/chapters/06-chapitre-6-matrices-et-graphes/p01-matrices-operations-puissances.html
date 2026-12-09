@@ -1,0 +1,258 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">[A]</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 6 · Polycopié MG1 (En cours en classe)</div>
+        <h2>I. Calcul matriciel, Transposée &amp; Puissances \(A^n\)</h2>
+      </div>
+    </div>
+    <p>Une matrice n’est pas un simple tableau de chiffres : c’est une <strong>machine qui déforme le plan</strong> en envoyant les vecteurs de base \(\vec{e}_1, \vec{e}_2\) sur ses deux colonnes ! C’est cette vision géométrique qui explique immédiatement pourquoi \(AB \neq BA\) et pourquoi \(\det(A) = 0\) détruit l’inversibilité.</p>
+  </div>
+
+  <!-- Visualiseur paraMath Matrices -->
+  <div id="pm-lab-mat" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir la visualisation matricielle">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="transfo" aria-pressed="true">1. Déformation &amp; \(\det(A)\)</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="commute" aria-pressed="false">2. Pourquoi \(AB \neq BA\)</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="360"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item">
+              <label for="pm-mat-a">\(a =\) <span class="pm-slider-val" data-pm-val="aVal">2</span></label>
+              <input id="pm-mat-a" type="range" min="-2" max="3" step="0.5" value="2" data-pm-param="aVal">
+            </div>
+            <div class="pm-slider-item">
+              <label for="pm-mat-b">\(b =\) <span class="pm-slider-val" data-pm-val="bVal">1</span></label>
+              <input id="pm-mat-b" type="range" min="-2" max="2" step="0.5" value="1" data-pm-param="bVal">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">Produit &amp; Déterminant en dimension 2 :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Cours MG1 p.1-5 -->
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours MG1 · Définitions &amp; Opérations</div>
+      <h4>Matrice de taille \(n \times p\), transposée et symétrie</h4>
+      <ul>
+        <li>Une <dfn data-def="Tableau rectangulaire de nombres à n lignes et p colonnes. Le coefficient a_ij est situé sur la i-ème ligne et la j-ème colonne.">matrice</dfn> \(A = (a_{i,j})\) de taille \(n \times p\) possède \(n\) <strong>lignes</strong> (\(1 \le i \le n\)) et \(p\) <strong>colonnes</strong> (\(1 \le j \le p\)).</li>
+        <li><strong>Égalité :</strong> \(A = B \iff\) même taille et \(\forall (i,j),\ a_{i,j} = b_{i,j}\).</li>
+        <li><strong>Somme &amp; scalaire :</strong> \((A + B)_{i,j} = a_{i,j} + b_{i,j}\) (mêmes dimensions) ; \((kA)_{i,j} = k\,a_{i,j}\).</li>
+        <li><strong>Transposée \(A^T\) (taille \(p \times n\)) :</strong> On échange lignes et colonnes : \((A^T)_{i,j} = a_{j,i}\). On a \((AB)^T = B^T A^T\).</li>
+        <li><strong>Matrice symétrique :</strong> Matrice carrée vérifiant \(A^T = A\) (symétrie par rapport à la diagonale).</li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours MG1 · Produit matriciel \(AB\)</div>
+      <h4>Règle « Ligne de \(A\) \(\times\) Colonne de \(B\) »</h4>
+      <p>Le produit \(C = A \times B\) existe ssi le nombre de <strong>colonnes de \(A\)</strong> égale le nombre de <strong>lignes de \(B\)</strong> :</p>
+      <div class="pm-formula-big">\[(n \times p) \times (p \times q) \longrightarrow (n \times q), \qquad c_{i,j} = \sum_{k=1}^{p} a_{i,k}\,b_{k,j}\]</div>
+      <ul>
+        <li><strong>Identité \(I_n\) :</strong> Diagonale de \(1\), \(0\) ailleurs : \(A I_n = I_n A = A\).</li>
+        <li><strong>Associativité :</strong> \((AB)C = A(BC)\) et distributivité \(A(B+C)=AB+AC\).</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-trap">
+      <div class="pm-card-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Pièges du calcul matriciel (MG1)</div>
+      <h4>Ce qui marche dans \(\mathbb{R}\) mais ÉCHOUE pour les matrices !</h4>
+      <ol>
+        <li><strong>Non-commutativité :</strong> En général \(AB \neq BA\) ! (Même les identités remarquables \((A+B)^2 = A^2 + AB + BA + B^2\) ne fusionnent \(AB+BA\) que si \(A\) et \(B\) commutent !).</li>
+        <li><strong>Diviseurs de zéro :</strong> \(AB = 0_n\) n’implique PAS \(A = 0\) ou \(B = 0\) ! Ex. \(\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}0&0\\0&1\end{pmatrix} = \begin{pmatrix}0&0\\0&0\end{pmatrix}\).</li>
+        <li><strong>Pas de simplification :</strong> \(AB = AC\) et \(A \neq 0 \not\implies B = C\) (sauf si \(A\) est inversible).</li>
+      </ol>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours MG1 · Puissances \(A^p\), Diagonales &amp; Nilpotence</div>
+      <h4>Matrices particulières et puissances</h4>
+      <ul>
+        <li><strong>Matrice diagonale \(D = \text{diag}(d_1,\dots,d_n)\) :</strong> Pour tout \(p \in \mathbb{N}\) (par récurrence) :
+          \[D^p = \text{diag}(d_1^p, d_2^p, \dots, d_n^p).\]</li>
+        <li><strong>Matrice triangulaire supérieure (resp. inférieure) :</strong> Tous les coefficients sous (resp. sur) la diagonale sont nuls ; le produit de deux triangulaires de même sens reste triangulaire, avec pour diagonale le produit des diagonales.</li>
+        <li><strong>Strictement triangulaire (\(T\) de taille \(n \times n\), diagonale nulle) :</strong> Elle est <strong>nilpotente</strong> : \(T^n = 0_n\) (démontré dans MG1 pour \(p\) étapes).</li>
+      </ul>
+    </article>
+  </div>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exemples MG1 · Coefficient \(m_{ij} = 3i - 2j\) &amp; Non-commutativité</span>
+      <span>Polycopié MG1 p.1–4</span>
+    </div>
+    <h4>1) Écrire la matrice \(M\) de taille \(3 \times 4\) définie par \(m_{i,j} = 3i - 2j\).<br>2) Calculer \(AB\) et \(BA\) pour \(A = \begin{pmatrix}1&2\\0&1\end{pmatrix}\) et \(B = \begin{pmatrix}0&1\\1&0\end{pmatrix}\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p><strong>1)</strong> On fait varier \(i \in \{1, 2, 3\}\) (lignes) et \(j \in \{1, 2, 3, 4\}\) (colonnes) :</p>
+        \[M = \begin{pmatrix} 1 & -1 & -3 & -5 \\ 4 & 2 & 0 & -2 \\ 7 & 5 & 3 & 1 \end{pmatrix}.\]
+        <p><strong>2)</strong> \(AB = \begin{pmatrix}2 & 1 \\ 1 & 0\end{pmatrix}\) alors que \(BA = \begin{pmatrix}0 & 1 \\ 1 & 2\end{pmatrix}\) : on constate bien \(AB \neq BA\).</p>
+      </div>
+    </details>
+  </article>
+</div>
+
+<script>
+(function () {
+  NB_PM.mountLab("pm-lab-mat", {
+    height: 360,
+    defaultMode: "transfo",
+    defaultParams: { aVal: 2, bVal: 1 },
+    formatParam: function (k, v) { return String(v); },
+    modes: {
+      transfo: {
+        universal: "\\[\\det\\begin{pmatrix}a & b\\\\ c & d\\end{pmatrix} = ad - bc = \\text{Aire orientée du parallélogramme image}\\]",
+        mnemonic: "Les deux colonnes de la matrice disent simplement <strong>où atterrissent les deux vecteurs de base</strong> e₁=(1,0) et e₂=(0,1) ! Si ces deux flèches images s’écrasent sur la même droite, l’aire tombe à <strong>0</strong> : impossible de revenir en arrière (matrice non inversible) !",
+        steps: [
+          {
+            badge: "Étape 1 : Le carré unité initial",
+            title: "Base canonique (e₁, e₂) d’aire 1",
+            formula: "\\[I_2 = \\begin{pmatrix}1 & 0\\\\ 0 & 1\\end{pmatrix}, \\quad \\text{Aire} = 1\\]",
+            body: "<p>Au départ, \\(\\vec{e}_1\\) (bleu) et \\(\\vec{e}_2\\) (ambre) forment un carré unité de surface \\(1\\).</p><p>On applique la matrice \\(A = \\begin{pmatrix}a & b\\\\ 0.5 & 1.5\\end{pmatrix}\\).</p>",
+            btnText: "Appliquer la matrice A →"
+          },
+          {
+            badge: "Étape 2 : Le parallélogramme image",
+            title: "Aire = |det(A)| = |a·1,5 − 0,5·b|",
+            formula: "\\[A\\vec{e}_1 = \\begin{pmatrix}a\\\\ 0{,}5\\end{pmatrix}, \\qquad A\\vec{e}_2 = \\begin{pmatrix}b\\\\ 1{,}5\\end{pmatrix}\\]",
+            body: "<p>Modifie \\(a\\) et \\(b\\) pour essayer d’obtenir \\(\\det(A) = 0\\) (ex. \\(a = 1, b = 3\\) impossible ici mais essaie \\(a = 0{,}5, b = 1{,}5\\) !).</p><p>Quand \\(\\det(A) = 0\\), le parallélogramme s’aplatit en un segment : \\(A\\) est non inversible !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      },
+      commute: {
+        universal: "\\[A\\text{ puis }B \\;\\longleftrightarrow\\; BA \\qquad (\\text{ordre de composition inversé !})\\]",
+        mnemonic: "Lire un produit matriciel <strong>A × B</strong> se fait de droite à gauche (comme les fonctions f(g(x))) : on applique d’abord <strong>B</strong>, puis <strong>A</strong>. Faire une rotation puis un étirement ne donne pas le même résultat qu’étirer puis tourner !",
+        steps: [
+          {
+            badge: "Étape 1 : Appliquer A puis B (produit BA)",
+            title: "Étirement horizontal puis rotation de 45°",
+            formula: "\\[B A \\vec{v} = R_{45^\\circ}(S(\\vec{v}))\\]",
+            body: "<p>On étire d’abord le carré bleu horizontalement (\\(a = 2\\)), puis on pivote l’ensemble de \\(45^\\circ\\).</p>",
+            btnText: "Inverser l’ordre (faire B puis A) →"
+          },
+          {
+            badge: "Étape 2 : Comparer BA et AB",
+            title: "AB ≠ BA visible immédiatement !",
+            formula: "\\[AB\\vec{v} = S(R_{45^\\circ}(\\vec{v})) \\neq BA\\vec{v}\\]",
+            body: "<p>Le parallélogramme ambre (\\(AB\\)) n’est pas superposable au cyan (\\(BA\\)) : les transformations du plan ne commutent pas en général.</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      H.drawGrid(g, w, h);
+      var ox = w * 0.44, oy = h * 0.62, sc = 48;
+      var t = H.ease(st.anim);
+
+      // Axes
+      g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(30, oy); g.lineTo(w - 30, oy); g.stroke();
+      g.beginPath(); g.moveTo(ox, 20); g.lineTo(ox, h - 20); g.stroke();
+
+      if (st.mode === "commute") {
+        var sq = [[0,0],[1,0],[1,1],[0,1]];
+        var ang = Math.PI / 4, ca = Math.cos(ang), sa = Math.sin(ang);
+        function applyS(p) { return [p[0] * 1.8, p[1] * 0.9]; }
+        function applyR(p) { return [p[0] * ca - p[1] * sa, p[0] * sa + p[1] * ca]; }
+        function drawPoly(pts, fill, stroke) {
+          g.beginPath();
+          pts.forEach(function (p, i) {
+            var x = ox + p[0] * sc, y = oy - p[1] * sc;
+            if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+          });
+          g.closePath();
+          g.fillStyle = fill; g.fill();
+          g.strokeStyle = stroke; g.lineWidth = 2; g.stroke();
+        }
+        drawPoly(sq, "rgba(148,163,184,0.12)", "#475569");
+        drawPoly(sq.map(applyS).map(applyR), "rgba(56,189,248,0.28)", "#38bdf8");
+        if (st.step >= 1) {
+          drawPoly(sq.map(applyR).map(applyS), "rgba(251,191,36,0.25)", "#fbbf24");
+        }
+        g.fillStyle = "#38bdf8"; g.font = '700 12.5px "JetBrains Mono", monospace'; g.textAlign = "left";
+        g.fillText("Cyan : R(S(carré)) = BA", 26, 36);
+        if (st.step >= 1) {
+          g.fillStyle = "#fbbf24";
+          g.fillText("Ambre : S(R(carré)) = AB  (≠ BA !)", 26, 56);
+        }
+        return;
+      }
+
+      var a = st.params.aVal, b = st.params.bVal, c = 0.5, d = 1.5;
+      var k = st.step === 0 ? 0 : t;
+      var v1x = 1 + (a - 1) * k, v1y = 0 + (c - 0) * k;
+      var v2x = 0 + (b - 0) * k, v2y = 1 + (d - 1) * k;
+      var det = a * d - b * c;
+
+      // Parallélogramme
+      var p0 = [ox, oy];
+      var p1 = [ox + v1x * sc, oy - v1y * sc];
+      var p2 = [ox + (v1x + v2x) * sc, oy - (v1y + v2y) * sc];
+      var p3 = [ox + v2x * sc, oy - v2y * sc];
+
+      g.beginPath();
+      g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.lineTo(p3[0], p3[1]);
+      g.closePath();
+      var isSing = st.step >= 1 && Math.abs(det) < 0.05;
+      g.fillStyle = isSing ? "rgba(244,63,94,0.25)" : "rgba(56,189,248,0.2)";
+      g.fill();
+      g.strokeStyle = isSing ? "#fb7185" : "#38bdf8"; g.lineWidth = 2; g.stroke();
+
+      H.arrow(g, p0[0], p0[1], p1[0], p1[1], "#38bdf8", 3);
+      H.arrow(g, p0[0], p0[1], p3[0], p3[1], "#fbbf24", 3);
+
+      g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+      H.roundRect(g, 22, 18, 260, 62, 10); g.fill(); g.stroke();
+      g.textAlign = "left";
+      g.fillStyle = "#e2e8f0"; g.font = '700 12.5px "JetBrains Mono", monospace';
+      g.fillText("A = [[" + a + ", " + b + "], [0.5, 1.5]]", 34, 42);
+      g.fillStyle = isSing ? "#fb7185" : "#34d399";
+      g.fillText("det(A) = " + det.toFixed(2) + (isSing ? " (NON INVERSIBLE !)" : " ≠ 0 (inversible)"), 34, 64);
+    }
+  });
+})();
+</script>

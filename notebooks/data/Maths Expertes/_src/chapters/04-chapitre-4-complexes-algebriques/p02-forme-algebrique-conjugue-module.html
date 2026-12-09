@@ -1,0 +1,81 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">z̄</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 4 · Boîte à outils algébrique</div>
+        <h2>II. Forme algébrique, Conjugué &amp; Module</h2>
+      </div>
+    </div>
+    <p>Dans \(\mathbb{C}\), on additionne et on multiplie exactement comme avec des polynômes en \(i\), en remplaçant chaque \(i^2\) par \(-1\). Pour diviser par un complexe \(z\), on utilise une astuce universelle : multiplier haut et bas par le conjugué \(\bar{z}\).</p>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Opérations algébriques</div>
+      <h4>Addition, produit et quotient dans \(\mathbb{C}\)</h4>
+      <p>Soient \(z = a + ib\) et \(z' = a' + ib'\) (\(a, b, a', b' \in \mathbb{R}\)) :</p>
+      <ul>
+        <li>\(z + z' = (a + a') + i(b + b')\).</li>
+        <li>\(z z' = (aa' - bb') + i(ab' + a'b)\).</li>
+        <li><strong>Inverse (\(z \neq 0\)) :</strong>
+          <div class="pm-formula-big">\[\frac{1}{a + ib} = \frac{a - ib}{a^2 + b^2} = \frac{a}{a^2 + b^2} - i\frac{b}{a^2 + b^2}\]</div>
+        </li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Conjugué \(\bar{z}\)</div>
+      <h4>Définition et propriétés du conjugué</h4>
+      <p>Le <dfn data-def="Le conjugué de z = a + ib est z̄ = a - ib. Géométriquement c'est le symétrique par rapport à l'axe réel.">conjugué</dfn> de \(z = a + ib\) est \(\bar{z} = a - ib\).</p>
+      <ul>
+        <li>\(\text{Re}(z) = \dfrac{z + \bar{z}}{2}\) et \(\text{Im}(z) = \dfrac{z - \bar{z}}{2i}\).</li>
+        <li><strong>Critères précieux :</strong>
+          \[z \in \mathbb{R} \iff \bar{z} = z \quad ; \quad z \in i\mathbb{R} \iff \bar{z} = -z.\]
+        </li>
+        <li><strong>Compatibilité complète :</strong> \(\overline{z + z'} = \bar{z} + \bar{z'}\), \(\overline{z z'} = \bar{z}\,\bar{z'}\), \(\overline{z^n} = (\bar{z})^n\) et \(\overline{\left(\frac{z}{z'}\right)} = \frac{\bar{z}}{\bar{z'}}\).</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Module \(|z|\)</div>
+      <h4>Longueur du vecteur et règles de calcul</h4>
+      <p>Le <dfn data-def="Module de z = a + ib : |z| = √(a² + b²) = √(z·z̄). C’est la distance de l’origine O au point M(z).">module</dfn> de \(z = a + ib\) est \(|z| = \sqrt{a^2 + b^2} = \sqrt{z\bar{z}} \ge 0\).</p>
+      <ul>
+        <li>\(|z| = 0 \iff z = 0\) ; \(|\bar{z}| = |-z| = |z|\).</li>
+        <li>\(|z z'| = |z|\,|z'|\) et \(|z^n| = |z|^n\) (\(n \in \mathbb{Z}\)).</li>
+        <li>\(\left|\dfrac{z}{z'}\right| = \dfrac{|z|}{|z'|}\) (\(z' \neq 0\)).</li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-trap">
+      <div class="pm-card-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Pièges classiques dans \(\mathbb{C}\)</div>
+      <h4>Trois erreurs à bannir à tout prix</h4>
+      <ol>
+        <li><strong>Pas d’ordre dans \(\mathbb{C}\) :</strong> On ne peut jamais écrire \(z_1 &lt; z_2\) pour deux complexes non réels ! (On compare leurs <em>modules</em> \(|z_1| &lt; |z_2|\)).</li>
+        <li><strong>\(\text{Im}(z)\) est RÉEL :</strong> Pour \(z = 3 + 5i\), \(\text{Im}(z) = 5\), jamais \(5i\) !</li>
+        <li><strong>Module d’une somme :</strong> En général \(|z + z'| \neq |z| + |z'|\) ! On a seulement l’inégalité triangulaire \(|z + z'| \le |z| + |z'|\) (avec \(|1 + i| = \sqrt{2} \neq 1 + 1\)).</li>
+      </ol>
+    </article>
+  </div>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercice modèle · Quotient &amp; Lieu géométrique</span>
+      <span>Calcul algébrique</span>
+    </div>
+    <h4>1) Mettre sous forme algébrique \(Z = \dfrac{3 + 2i}{1 - 2i}\).<br>2) Déterminer l’ensemble des points \(M(z)\) tels que \(\left|\dfrac{z - i}{z + 1}\right| = 1\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p><strong>1)</strong> Multiplions haut et bas par le conjugué du dénominateur \(1 + 2i\) :</p>
+        \[Z = \frac{(3+2i)(1+2i)}{1^2 + 2^2} = \frac{3 + 6i + 2i + 4i^2}{5} = \frac{-1 + 8i}{5} = -\frac{1}{5} + \frac{8}{5}i.\]
+        <p><strong>2)</strong> Pour \(z \neq -1\), l’équation équivaut à \(|z - i| = |z - (-1)|\).<br>
+        En posant \(A(i)\) et \(B(-1)\), cela signifie \(AM = BM\) : c’est la <strong>médiatrice</strong> du segment \([AB]\).<br>
+        Algébriquement (\(z = x+iy\)) : \(x^2 + (y-1)^2 = (x+1)^2 + y^2 \iff 2x + 2y = 0 \iff y = -x\).</p>
+      </div>
+    </details>
+  </article>
+</div>

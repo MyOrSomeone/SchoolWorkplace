@@ -1,0 +1,336 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">⇒</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 0 · Logique mathématique</div>
+        <h2>I. Implication, réciproque, équivalence &amp; contraposée</h2>
+      </div>
+    </div>
+    <p>Avant de calculer sur des entiers ou des complexes, il faut maîtriser la grammaire exacte d’une preuve : distinguer une implication de sa réciproque, repérer les conditions nécessaires ou suffisantes, et voir pourquoi une proposition et sa contraposée disent exactement la même chose.</p>
+  </div>
+
+  <!-- Visualiseur paraMath : Ensembles d'Euler-Venn & Table de vérité -->
+  <div id="pm-lab-ch0-log" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir la visualisation logique">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="venn" aria-pressed="true">1. Diagramme d’inclusion</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="verite" aria-pressed="false">2. Table de vérité</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="360"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item">
+              <label for="pm-ch0-x">Test \(x =\) <span class="pm-slider-val" data-pm-val="xVal">4</span></label>
+              <input id="pm-ch0-x" type="range" min="-5" max="5" step="1" value="4" data-pm-param="xVal">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">L’équivalence fondamentale de la contraposée :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Fiches Cours vs Explication -->
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Vocabulaire</div>
+      <h4>Assertion, implication et équivalence</h4>
+      <ul>
+        <li>Une <dfn data-def="Énoncé mathématique complet qui possède une valeur de vérité unique : soit Vrai (V), soit Faux (F), jamais les deux.">assertion</dfn> (ou proposition) est un énoncé dont on peut dire s’il est vrai ou faux (ex. « \(2+2=4\) » est vraie).</li>
+        <li>L’<dfn data-def="Proposition notée P ⇒ Q (« si P alors Q »). Elle n’est fausse que dans le cas où P est vraie et Q est fausse.">implication</dfn> \(P \Rightarrow Q\) se lit « <em>Si \(P\), alors \(Q\)</em> ». Elle est fausse <strong>uniquement</strong> quand \(P\) est vraie et \(Q\) est fausse.</li>
+        <li>La <strong>réciproque</strong> de \(P \Rightarrow Q\) est \(Q \Rightarrow P\).</li>
+        <li>L’<dfn data-def="Proposition notée P ⇔ Q, vraie lorsque P ⇒ Q et Q ⇒ P sont vraies simultanément (même valeur de vérité).">équivalence</dfn> \(P \iff Q\) signifie que \(P \Rightarrow Q\) <strong>et</strong> \(Q \Rightarrow P\) sont toutes les deux vraies (« <em>\(P\) si et seulement si \(Q\)</em> »).</li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Conditions &amp; Contraposée</div>
+      <h4>Condition nécessaire, suffisante &amp; contraposée</h4>
+      <ul>
+        <li>Lorsque \(P \Rightarrow Q\) est vraie :
+          <ul>
+            <li>\(P\) est une <strong>condition suffisante</strong> pour \(Q\) (il suffit d’avoir \(P\) pour avoir \(Q\)).</li>
+            <li>\(Q\) est une <strong>condition nécessaire</strong> pour \(P\) (si on n’a pas \(Q\), on ne peut pas avoir \(P\)).</li>
+          </ul>
+        </li>
+        <li>La <dfn data-def="Pour une implication P ⇒ Q, sa contraposée est non(Q) ⇒ non(P). Elles ont toujours exactement la même table de vérité.">contraposée</dfn> de \(P \Rightarrow Q\) est \(\text{non}(Q) \Rightarrow \text{non}(P)\) (notée \(\overline{Q} \Rightarrow \overline{P}\)).</li>
+      </ul>
+      <div class="pm-formula-big">\[(P \Rightarrow Q) \iff (\overline{Q} \Rightarrow \overline{P})\]</div>
+    </article>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-explication">
+      <div class="pm-card-kicker"><i class="fa-solid fa-compass"></i> Explication intuitive</div>
+      <h4>Pourquoi « Faux implique n’importe quoi » est vrai ?</h4>
+      <p>Pense à une promesse : <em>« S’il pleut (\(P\)), je prends mon parapluie (\(Q\)) »</em>. Quand est-ce que tu as <strong>menti</strong> ? Uniquement s’il pleut (\(P=1\)) et que tu ne prends <strong>pas</strong> ton parapluie (\(Q=0\)).</p>
+      <p>S’il fait beau (\(P=0\)), que tu prennes ou non ton parapluie, tu n’as pas trahi ta promesse : l’implication reste donc <strong>vraie</strong> ! Voilà pourquoi la colonne \(P \Rightarrow Q\) vaut V, F, V, V.</p>
+    </article>
+
+    <article class="pm-card is-trap">
+      <div class="pm-card-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Piège classique du cours</div>
+      <h4>Réciproque vs Contraposée sur \(x > 3 \Rightarrow x^2 > 9\)</h4>
+      <ul>
+        <li><strong>Implication :</strong> \(x > 3 \Rightarrow x^2 > 9\) — <strong>VRAIE</strong>.</li>
+        <li><strong>Réciproque :</strong> \(x^2 > 9 \Rightarrow x > 3\) — <strong>FAUSSE</strong> ! Contre-exemple : pour \(x = -4\), \((-4)^2 = 16 > 9\) mais \(-4 \not> 3\).</li>
+        <li><strong>Contraposée :</strong> \(x^2 \le 9 \Rightarrow x \le 3\) — <strong>VRAIE</strong> (en effet \(x^2 \le 9 \iff x \in [-3 ; 3]\), donc bien \(x \le 3\)).</li>
+      </ul>
+    </article>
+  </div>
+
+  <article class="pm-card is-cours">
+    <div class="pm-card-kicker"><i class="fa-solid fa-table"></i> Table de vérité complète (cahier)</div>
+    <h4>Vérification formelle de l’équivalence entre \(P \Rightarrow Q\) et sa contraposée \(\neg Q \Rightarrow \neg P\)</h4>
+    <div class="pm-table-wrap">
+      <table class="pm-table">
+        <thead>
+          <tr>
+            <th>\(P\)</th>
+            <th>\(Q\)</th>
+            <th>\(P \Rightarrow Q\)</th>
+            <th>\(\neg P\)</th>
+            <th>\(\neg Q\)</th>
+            <th>\(\neg Q \Rightarrow \neg P\)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>V</td><td>V</td><td><strong>V</strong></td><td>F</td><td>F</td><td><strong>V</strong></td></tr>
+          <tr><td>V</td><td>F</td><td><strong style="color:#e11d48">F</strong></td><td>F</td><td>V</td><td><strong style="color:#e11d48">F</strong></td></tr>
+          <tr><td>F</td><td>V</td><td><strong>V</strong></td><td>V</td><td>F</td><td><strong>V</strong></td></tr>
+          <tr><td>F</td><td>F</td><td><strong>V</strong></td><td>V</td><td>V</td><td><strong>V</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</div>
+
+<script>
+(function () {
+  NB_PM.mountLab("pm-lab-ch0-log", {
+    height: 350,
+    defaultMode: "venn",
+    defaultParams: { xVal: 4 },
+    formatParam: function (k, v) { return String(v); },
+    modes: {
+      venn: {
+        universal: "\\[(P \\Rightarrow Q) \\iff (A_P \\subset A_Q) \\iff (\\neg Q \\Rightarrow \\neg P)\\]",
+        mnemonic: "Une implication <strong>P ⇒ Q</strong> signifie simplement que la petite bulle <strong>P</strong> est entièrement contenue dans la grande bulle <strong>Q</strong>. Si tu es à l’extérieur de Q (¬Q), tu es forcément à l’extérieur de P (¬P) !",
+        steps: [
+          {
+            badge: "Étape 1 : L’inclusion P ⊂ Q",
+            title: "P ⇒ Q : être dans P force à être dans Q",
+            formula: "\\[P : (x > 3) \\quad \\Longrightarrow \\quad Q : (x^2 > 9)\\]",
+            body: "<p>Déplace le curseur <strong>Test x</strong> ci-contre.</p><p>L’ensemble des réels vérifiant <strong>P (x &gt; 3)</strong> est strictement inclus dans celui de <strong>Q (x² &gt; 9)</strong>, car Q contient aussi l’intervalle négatif <code>x &lt; -3</code>.</p>",
+            btnText: "Tester la réciproque →"
+          },
+          {
+            badge: "Étape 2 : Le piège de la réciproque",
+            title: "Pourquoi la réciproque Q ⇒ P échoue",
+            formula: "\\[x = -4 \\implies x^2 = 16 > 9 \\text{ mais } -4 \\not> 3\\]",
+            body: "<p>Être dans la grande bulle jaune <strong>Q</strong> ne garantit pas d’être dans la petite bulle bleue <strong>P</strong>.</p><p>Mets le curseur sur <code>x = -4</code> ou <code>-5</code> : le point tombe dans la zone jaune extérieure à la bulle bleue. C’est un <strong>contre-exemple</strong> à \\(Q \\Rightarrow P\\).</p>",
+            btnText: "Voir la contraposée →"
+          },
+          {
+            badge: "Étape 3 : L’extérieur de Q (Contraposée)",
+            title: "Sortir de Q oblige à sortir de P",
+            formula: "\\[\\neg Q : (x^2 \\le 9) \\quad \\Longrightarrow \\quad \\neg P : (x \\le 3)\\]",
+            body: "<p>Mets le curseur entre <code>-3</code> et <code>3</code> : le point est hors de Q (dans la zone verte ¬Q).</p><p>Comme P est à l’intérieur de Q, tout point hors de Q est automatiquement hors de P ! La contraposée est donc <strong>toujours logiquement équivalente</strong> à l’implication directe.</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      },
+      verite: {
+        universal: "\\[\\text{Fausse uniquement si } P = \\text{Vrai} \\text{ et } Q = \\text{Faux}\\quad (1 \\Rightarrow 0 \\text{ vaut } 0)\\]",
+        mnemonic: "Sur les 4 lignes de la table de vérité, une seule ligne est rouge : <strong>P Vrai et Q Faux</strong>. Dans les deux colonnes P ⇒ Q et ¬Q ⇒ ¬P, le motif V–F–V–V est strictement identique.",
+        steps: [
+          {
+            badge: "Étape 1 : Les 4 mondes possibles",
+            title: "Lire les 4 lignes de vérité de (P, Q)",
+            formula: "\\[(P,Q) \\in \\{(V,V),\\ (V,F),\\ (F,V),\\ (F,F)\\}\\]",
+            body: "<p>Chaque ligne du tableau représente un état possible des deux propositions \\(P\\) et \\(Q\\).</p><p>L’implication \\(P \\Rightarrow Q\\) teste si la promesse « si \\(P\\) alors \\(Q\\) » est respectée.</p>",
+            btnText: "Comparer avec ¬Q ⇒ ¬P →"
+          },
+          {
+            badge: "Étape 2 : L’égalité colonne à colonne",
+            title: "Même colonne = Équivalence logique",
+            formula: "\\[\\text{Col}(P \\Rightarrow Q) = (V, F, V, V) = \\text{Col}(\\neg Q \\Rightarrow \\neg P)\\]",
+            body: "<p>Inverse les valeurs : la seule façon d’avoir \\((\\neg Q \\Rightarrow \\neg P)\\) fausse est \\(\\neg Q = V\\) (donc \\(Q = F\\)) et \\(\\neg P = F\\) (donc \\(P = V\\)). C’est exactement la ligne 2 !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      H.drawGrid(g, w, h);
+      if (st.mode === "verite") {
+        var t = H.ease(st.anim);
+        var cols = ["P", "Q", "P ⇒ Q", "¬Q", "¬P", "¬Q ⇒ ¬P"];
+        var rows = [
+          ["V", "V", "V", "F", "F", "V"],
+          ["V", "F", "F", "V", "F", "F"],
+          ["F", "V", "V", "F", "V", "V"],
+          ["F", "F", "V", "V", "V", "V"]
+        ];
+        var padX = 28, padY = 48, cw = (w - padX * 2) / 6, rh = 52;
+        g.font = '700 13px "JetBrains Mono", monospace';
+        g.textAlign = "center";
+        for (var c = 0; c < 6; c++) {
+          g.fillStyle = (c === 2 || c === 5) ? "#38bdf8" : "#94a3b8";
+          g.fillText(cols[c], padX + cw * c + cw / 2, padY - 12);
+        }
+        for (var r = 0; r < 4; r++) {
+          var y = padY + r * rh;
+          var isFail = r === 1;
+          g.save();
+          if (st.step >= 1 && isFail) {
+            g.fillStyle = "rgba(244, 63, 94, 0.16)";
+            g.strokeStyle = "rgba(244, 63, 94, 0.7)";
+            g.lineWidth = 2;
+            H.roundRect(g, padX, y + 4, w - padX * 2, rh - 8, 8);
+            g.fill();
+            g.stroke();
+          } else {
+            g.fillStyle = "rgba(15, 23, 42, 0.85)";
+            H.roundRect(g, padX, y + 4, w - padX * 2, rh - 8, 8);
+            g.fill();
+          }
+          for (var c2 = 0; c2 < 6; c2++) {
+            var showCol = c2 <= 2 || st.step >= 1;
+            if (!showCol) continue;
+            g.globalAlpha = c2 > 2 ? t : 1;
+            var val = rows[r][c2];
+            g.fillStyle = (c2 === 2 || c2 === 5) ? (val === "F" ? "#fb7185" : "#34d399") : "#e2e8f0";
+            g.font = (c2 === 2 || c2 === 5 ? "800" : "600") + ' 15px "JetBrains Mono", monospace';
+            g.fillText(val, padX + cw * c2 + cw / 2, y + rh / 2 + 5);
+          }
+          g.restore();
+        }
+        if (st.step >= 1) {
+          g.fillStyle = "#fbbf24";
+          g.font = '700 13px "JetBrains Mono", monospace';
+          g.textAlign = "center";
+          g.fillText("Colonnes 3 et 6 strictement identiques : (P ⇒ Q) ⇔ (¬Q ⇒ ¬P)", w / 2, h - 24);
+        }
+        return;
+      }
+
+      // Mode Venn + Droite graduée de x
+      var x = st.params.xVal;
+      var x2 = x * x;
+      var inP = x > 3;
+      var inQ = x2 > 9;
+      var cx = w * 0.5, cy = h * 0.43;
+
+      // Zone ¬Q (extérieur)
+      g.fillStyle = st.step === 2 ? "rgba(52, 211, 153, 0.1)" : "rgba(15, 23, 42, 0.4)";
+      g.strokeStyle = st.step === 2 ? "#34d399" : "#334155";
+      g.lineWidth = 1.5;
+      H.roundRect(g, 28, 22, w - 56, h - 108, 16);
+      g.fill(); g.stroke();
+      g.fillStyle = st.step === 2 ? "#34d399" : "#94a3b8";
+      g.font = '700 12px "JetBrains Mono", monospace';
+      g.textAlign = "left";
+      g.fillText("¬Q : x² ≤ 9  (x ∈ [-3 ; 3])", 42, 44);
+
+      // Grande bulle Q
+      g.save();
+      g.beginPath();
+      g.ellipse(cx, cy + 8, Math.min(w * 0.34, 210), 96, 0, 0, Math.PI * 2);
+      g.fillStyle = "rgba(251, 191, 36, 0.16)";
+      g.strokeStyle = "#fbbf24";
+      g.lineWidth = 2.2;
+      g.fill(); g.stroke();
+      g.fillStyle = "#fde68a";
+      g.font = '700 13px "JetBrains Mono", monospace';
+      g.textAlign = "left";
+      g.fillText("Q : x² > 9   (x < -3 ou x > 3)", cx - 150, cy - 54);
+      g.restore();
+
+      // Petite bulle P à droite dans Q
+      g.save();
+      g.beginPath();
+      g.ellipse(cx + 76, cy + 16, 86, 56, 0, 0, Math.PI * 2);
+      g.fillStyle = "rgba(56, 189, 248, 0.24)";
+      g.strokeStyle = "#38bdf8";
+      g.lineWidth = 2.4;
+      g.fill(); g.stroke();
+      g.fillStyle = "#7dd3fc";
+      g.font = '700 13px "JetBrains Mono", monospace';
+      g.textAlign = "center";
+      g.fillText("P : x > 3", cx + 76, cy - 16);
+      g.restore();
+
+      // Point test x placé dans la bonne région
+      var px = inP ? (cx + 76) : inQ ? (cx - 105) : (w - 92);
+      var py = inP ? (cy + 42) : inQ ? (cy + 26) : 54;
+      g.beginPath();
+      g.arc(px, py, 9, 0, Math.PI * 2);
+      g.fillStyle = inP ? "#38bdf8" : inQ ? "#fbbf24" : "#34d399";
+      g.fill();
+      g.strokeStyle = "#ffffff";
+      g.lineWidth = 2;
+      g.stroke();
+      g.fillStyle = "rgba(11, 15, 25, 0.85)";
+      H.roundRect(g, px - 58, py - 32, 116, 19, 5);
+      g.fill();
+      g.fillStyle = "#ffffff";
+      g.font = '700 11.5px "JetBrains Mono", monospace';
+      g.textAlign = "center";
+      g.fillText("x=" + x + " (x²=" + x2 + ")", px, py - 18);
+
+      // Droite graduée en bas
+      var lineY = h - 42, lx0 = 56, lx1 = w - 56;
+      g.strokeStyle = "#475569";
+      g.lineWidth = 2;
+      g.beginPath(); g.moveTo(lx0, lineY); g.lineTo(lx1, lineY); g.stroke();
+      for (var k = -5; k <= 5; k++) {
+        var tx = lx0 + ((k + 5) / 10) * (lx1 - lx0);
+        g.strokeStyle = "#64748b";
+        g.beginPath(); g.moveTo(tx, lineY - 5); g.lineTo(tx, lineY + 5); g.stroke();
+        g.fillStyle = k === x ? "#ffffff" : "#94a3b8";
+        g.font = (k === x ? "800" : "500") + ' 11px "JetBrains Mono", monospace';
+        g.fillText(String(k), tx, lineY + 20);
+      }
+      var curX = lx0 + ((x + 5) / 10) * (lx1 - lx0);
+      g.beginPath(); g.arc(curX, lineY, 7, 0, Math.PI * 2);
+      g.fillStyle = inP ? "#38bdf8" : inQ ? "#fbbf24" : "#34d399";
+      g.fill();
+      g.strokeStyle = "#ffffff"; g.lineWidth = 1.8; g.stroke();
+    }
+  });
+})();
+</script>

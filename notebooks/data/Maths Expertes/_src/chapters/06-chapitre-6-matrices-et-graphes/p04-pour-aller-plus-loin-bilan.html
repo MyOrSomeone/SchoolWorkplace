@@ -1,0 +1,74 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">Uₙ</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 6 · Suites matricielles (suite directe de MG1) &amp; Fiche Bilan</div>
+        <h2>IV. Suites \(U_{n+1} = A U_n + B\), Nilpotence (CG) &amp; Bilan Formules</h2>
+      </div>
+    </div>
+    <p>Maintenant que tu maîtrises les puissances de matrices et les graphes de MG1, voici la suite naturelle qui tombe très souvent au Bac et au Concours Général : résoudre des suites couplées sous forme matricielle \(U_{n+1} = AU_n + B\) et utiliser le théorème exact d’Euler sur les graphes eulériens.</p>
+  </div>
+
+  <section class="pm-beyond" data-status="pas vu">
+    <div class="pm-beyond-head">
+      <span class="pm-beyond-kicker"><i class="fa-solid fa-trophy"></i> Pour aller plus loin · Suites matricielles &amp; Théorème d’Euler (pas encore vu)</span>
+      <span class="pm-beyond-state">Complément Bac &amp; Concours Général</span>
+    </div>
+
+    <div class="pm-grid-2">
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Suites récurrentes matricielles</div>
+        <h4>Méthode universelle pour \(U_{n+1} = A U_n + B\)</h4>
+        <ol>
+          <li><strong>État stable (point fixe) \(C\) :</strong> Résoudre \(C = AC + B \iff (I_n - A)C = B\) (si \(I_n - A\) inversible).</li>
+          <li><strong>Translation \(V_n = U_n - C\) :</strong> Alors \(V_{n+1} = A V_n\), donc \(\forall n \in \mathbb{N}\) :
+            <div class="pm-formula-big">\[U_n = A^n (U_0 - C) + C\]</div>
+          </li>
+        </ol>
+      </article>
+
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Théorème d’Euler (Graphes) &amp; Binôme nilpotent</div>
+        <h4>Compléments Concours Général</h4>
+        <ul>
+          <li><strong>Graphe connexe eulérien :</strong>
+            <ul>
+              <li>Il admet un <strong>cycle eulérien</strong> (repasse au départ) ssi <strong>tous</strong> les sommets sont de degré pair.</li>
+              <li>Il admet une <strong>chaîne eulérienne</strong> (départ \(\neq\) arrivée) ssi exactement <strong>2</strong> sommets sont de degré impair.</li>
+            </ul>
+          </li>
+          <li><strong>Décomposition \(A = D + N\) (si \(DN = ND\) et \(N^2 = 0\)) :</strong>
+            \[A^n = (D + N)^n = D^n + n D^{n-1} N\]
+            (car tous les termes \(N^k\) pour \(k \ge 2\) s’annulent !).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Bilan Formules -->
+  <section id="pm-bilan-formules" class="pm-bilan is-cours">
+    <h3><i class="fa-solid fa-square-root-variable"></i> Bilan &amp; Compétences attendues — Chapitre 6 (MG1)</h3>
+    <div class="pm-bilan-grid">
+      <div class="pm-bilan-item">
+        <h4>Formules matrices &amp; graphes clés</h4>
+        <ul>
+          <li>Produit : \((AB)_{i,j} = \sum_k a_{i,k}b_{k,j}\) (\(AB \neq BA\) en général).</li>
+          <li>Inverse \(2\times 2\) : \(A^{-1} = \frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\) ssi \(ad-bc \neq 0\).</li>
+          <li>Diagonalisation : \(A = PDP^{-1} \implies A^n = P D^n P^{-1}\).</li>
+          <li>Système : \(AX = B \iff X = A^{-1}B\).</li>
+          <li>Graphes : \(\sum d(v) = 2|E|\) ; \((M^p)_{i,j} =\) nb de chaînes de longueur \(p\).</li>
+        </ul>
+      </div>
+      <div class="pm-bilan-item">
+        <h4>Compétences attendues</h4>
+        <ul>
+          <li>Multiplier des matrices, calculer \(A^n\) (diagonale, triangulaire, récurrence ou \(PDP^{-1}\)).</li>
+          <li>Inverser une \(2\times 2\) et une \(3\times 3\) (Sarrus + Pivot de Gauss \((A \mid I_3)\)).</li>
+          <li>Construire la matrice d’adjacence \(M\) d’un graphe et lire les chemins dans \(M^p\).</li>
+          <li>Justifier l’existence ou l’impossibilité d’une chaîne eulérienne (Königsberg).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

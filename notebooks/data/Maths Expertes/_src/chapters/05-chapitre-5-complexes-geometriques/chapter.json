@@ -1,0 +1,29 @@
+{
+  "slug": "05-chapitre-5-complexes-geometriques",
+  "title": "Chapitre 5 — Complexes : géométrie, Euler & Unité",
+  "group": "Nombres complexes",
+  "parent": "",
+  "status": "complete",
+  "summary": "Affixes, formes trigonométrique et exponentielle, formules d'Euler et de Moivre, linéarisation, transformations géométriques et racines n-ièmes de l'unité Un.",
+  "parts": [
+    {
+      "id": "p01-forme-exponentielle-euler-moivre",
+      "title": "I. Formes trigonométrique & exponentielle, Euler & Moivre",
+      "level": 1,
+      "summary": "Argument, notation e^(iθ), formules de Moivre et d'Euler, linéarisation trigonométrique et visualiseur paraMath polaire."
+    },
+    {
+      "id": "p02-geometrie-et-transformations",
+      "title": "II. Complexes et géométrie du plan",
+      "level": 1,
+      "summary": "Affixe d'un vecteur et d'un barycentre, distance AB=|zB-zA|, angle orienté, alignement, orthogonalité, triangle équilatéral et similitudes z'=az+b."
+    },
+    {
+      "id": "p03-racines-unite-concours-bilan",
+      "title": "III. Racines n-ièmes de l’unité Un, Concours Général & Bilan",
+      "level": 1,
+      "summary": "Polygone régulier Un, propriété 1+j+j²=0, calcul de sommes cos/sin via complexes (CG) et fiche bilan formules."
+    }
+  ],
+  "created_at": "2026-12-09T08:20:00"
+}

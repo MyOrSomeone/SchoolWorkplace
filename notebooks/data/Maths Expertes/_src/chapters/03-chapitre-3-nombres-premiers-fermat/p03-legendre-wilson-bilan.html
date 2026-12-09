@@ -1,0 +1,80 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">!</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 3 · Concours Général &amp; Bilan Formules</div>
+        <h2>III. Valuation \(p\)-adique, Wilson, Euler &amp; Bilan</h2>
+      </div>
+    </div>
+    <p>Pour le Concours Général et les Olympiades, trois outils prolongent directement les nombres premiers et Fermat : la formule de Legendre (combien de zéros terminent \(n!\) ?), le théorème de Wilson, et le théorème d’Euler qui généralise Fermat à n’importe quel module \(n\).</p>
+  </div>
+
+  <section class="pm-beyond" data-status="pas vu">
+    <div class="pm-beyond-head">
+      <span class="pm-beyond-kicker"><i class="fa-solid fa-trophy"></i> Pour aller plus loin · Legendre, Wilson &amp; Euler (Concours Général)</span>
+      <span class="pm-beyond-state">Hors programme tronc commun</span>
+    </div>
+
+    <div class="pm-grid-2">
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Valuation \(p\)-adique &amp; Formule de Legendre</div>
+        <h4>Plus grande puissance de \(p\) divisant \(n!\)</h4>
+        <p>La valuation \(p\)-adique \(v_p(m)\) est l’exposant du facteur premier \(p\) dans \(m\). Pour la factorielle \(n!\) :</p>
+        <div class="pm-formula-big">\[v_p(n!) = \sum_{k=1}^{+\infty} \left\lfloor \frac{n}{p^k} \right\rfloor\]</div>
+        <p><em>Application :</em> Combien de zéros terminent \(100!\) ? On compte \(v_5(100!) = \lfloor 100/5 \rfloor + \lfloor 100/25 \rfloor = 20 + 4 = 24\) zéros (car \(v_2(100!) &gt; 24\)).</p>
+      </article>
+
+      <article class="pm-card is-cours">
+        <div class="pm-card-kicker">Théorème de Wilson &amp; Indicatrice d’Euler</div>
+        <h4>Deux critères modulaires majeurs</h4>
+        <ul>
+          <li><strong>Théorème de Wilson :</strong> Un entier \(p \ge 2\) est premier si et seulement si :
+          \[(p - 1)! \equiv -1\ [p]\]</li>
+          <li><strong>Indicatrice d’Euler \(\varphi(n)\) :</strong> Nombre d’entiers dans \(\{1,\dots,n\}\) premiers avec \(n\). Si \(n = \prod p_i^{\alpha_i}\), \(\varphi(n) = n \prod \left(1 - \frac{1}{p_i}\right)\).</li>
+          <li><strong>Théorème d’Euler :</strong> Si \(\text{PGCD}(a, n) = 1\), alors \(a^{\varphi(n)} \equiv 1\ [n]\).</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="pm-exo">
+      <div class="pm-exo-head">
+        <span class="pm-exo-kicker"><i class="fa-solid fa-medal"></i> Exercice Concours Général · Somme \(a^{p-1}\) ou \(100!\)</span>
+        <span>Lemme de Lifting / Fermat / Euler</span>
+      </div>
+      <h4>Déterminer les deux derniers chiffres de \(7^{2026}\) (calculer modulo \(100\)).</h4>
+      <details>
+        <summary>Voir la solution par le théorème d’Euler</summary>
+        <div class="pm-exo-sol">
+          <p>\(100 = 2^2 \times 5^2\), donc \(\varphi(100) = 100(1 - \frac{1}{2})(1 - \frac{1}{5}) = 40\).<br>
+          Comme \(\text{PGCD}(7, 100) = 1\), le théorème d’Euler assure \(7^{40} \equiv 1\ [100]\) (en fait déjà \(7^4 = 2401 \equiv 1\ [100]\) !).<br>
+          \(2026 = 506 \times 4 + 2\), donc \(7^{2026} = (7^4)^{506} \cdot 7^2 \equiv 1^{506} \cdot 49 = \mathbf{49}\ [100]\).<br>
+          Les deux derniers chiffres sont <strong>49</strong>.</p>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <section id="pm-bilan-formules" class="pm-bilan is-cours">
+    <h3><i class="fa-solid fa-square-root-variable"></i> Bilan &amp; Compétences attendues — Chapitre 3</h3>
+    <div class="pm-bilan-grid">
+      <div class="pm-bilan-item">
+        <h4>Formules maîtresses</h4>
+        <ul>
+          <li>Test de primalité : diviseurs premiers \(p \le \sqrt{n}\).</li>
+          <li>Nombre de diviseurs : \(d(n) = \prod_{i=1}^r (\alpha_i + 1)\).</li>
+          <li>Petit théorème de Fermat : \(a^p \equiv a\ [p]\), et si \(p \nmid a\), \(a^{p-1} \equiv 1\ [p]\).</li>
+          <li>Légendre / Wilson / Euler : \(v_p(n!) = \sum \lfloor n/p^k \rfloor\), \((p-1)! \equiv -1\ [p]\), \(a^{\varphi(n)} \equiv 1\ [n]\).</li>
+        </ul>
+      </div>
+      <div class="pm-bilan-item">
+        <h4>Compétences attendues</h4>
+        <ul>
+          <li>Décomposer un entier en facteurs premiers et lister tous ses diviseurs.</li>
+          <li>Utiliser \(a^{p-1} \equiv 1\ [p]\) pour réduire des puissances ou inverser modulo \(p\).</li>
+          <li>Démontrer qu’il existe une infinité de nombres premiers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,61 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">∧</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 2 · Les deux piliers de l’arithmétique</div>
+        <h2>II. Théorèmes de Bézout, de Gauss &amp; Équations \(ax + by = c\)</h2>
+      </div>
+    </div>
+    <p>Avec les théorèmes de Bézout et de Gauss, on débloque enfin la résolution de toutes les équations diophantiennes linéaires et on répare le piège du Chapitre 1 : on comprend exactement quand on a le droit de diviser une congruence !</p>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Théorème de Bézout</div>
+      <h4>Nombres premiers entre eux</h4>
+      <p>Deux entiers \(a, b \in \mathbb{Z}\) sont <dfn data-def="Deux entiers a et b sont premiers entre eux lorsque PGCD(a, b) = 1 (leurs seuls diviseurs communs sont -1 et 1).">premiers entre eux</dfn> si \(\text{PGCD}(a, b) = 1\).</p>
+      <div class="pm-formula-big">\[\text{PGCD}(a, b) = 1 \iff \exists (u, v) \in \mathbb{Z}^2,\quad au + bv = 1\]</div>
+      <p><strong>Généralisation (identité de Bézout) :</strong> \(d = \text{PGCD}(a, b)\) s’écrit toujours \(au + bv = d\). L’équation \(ax + by = c\) admet des solutions dans \(\mathbb{Z}^2\) <strong>si et seulement si</strong> \(d \mid c\).</p>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Théorème de Gauss &amp; Corollaires</div>
+      <h4>Transmettre une divisibilité quand il n’y a rien en commun</h4>
+      <div class="pm-formula-big">\[\Bigl(a \mid bc \;\;\text{et}\;\; \text{PGCD}(a, b) = 1\Bigr) \implies a \mid c\]</div>
+      <ul>
+        <li><strong>Preuve en 2 lignes (Bézout) :</strong> \(au + bv = 1 \implies acu + bcv = c\). Or \(a \mid acu\) et \(a \mid bc\), donc \(a \mid c\).</li>
+        <li><strong>Corollaire 1 (simplification de congruence) :</strong> Si \(ka \equiv kb\ [n]\) et \(\text{PGCD}(k, n) = 1\), alors \(a \equiv b\ [n]\).</li>
+        <li><strong>Corollaire 2 :</strong> Si \(a \mid n\), \(b \mid n\) et \(\text{PGCD}(a, b) = 1\), alors \(ab \mid n\).</li>
+      </ul>
+    </article>
+  </div>
+
+  <article class="pm-card is-trap">
+    <div class="pm-card-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Piège classique · Réciproque de \(au + bv = c\)</div>
+    <h4>Attention : \(au + bv = 5\) ne prouve PAS que \(\text{PGCD}(a, b) = 5\) !</h4>
+    <p>Si \(au + bv = c\), on peut seulement conclure que \(\text{PGCD}(a, b) \mid c\). L’équivalence n’a lieu que pour \(c = 1\) (car le seul diviseur positif de \(1\) est \(1\) !). Par exemple \(6\times 1 + 4\times (-1) = 2\), pourtant si \(6\times 2 + 4\times (-2) = 4\), le PGCD de \(6\) et \(4\) vaut \(2\), pas \(4\).</p>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Méthode type Bac · Résoudre \(ax + by = c\)</span>
+      <span>Protocole complet en 4 étapes</span>
+    </div>
+    <h4>Résoudre dans \(\mathbb{Z}^2\) l’équation diophantienne \((E) : 17x - 12y = 5\).</h4>
+    <details>
+      <summary>Voir la rédaction modèle</summary>
+      <div class="pm-exo-sol">
+        <p><strong>Étape 1 (Existence) :</strong> \(\text{PGCD}(17, 12) = 1\) et \(1 \mid 5\), donc \((E)\) admet des solutions.</p>
+        <p><strong>Étape 2 (Solution particulière) :</strong> Par Euclide : \(17 = 1\times 12 + 5\) et \(12 = 2\times 5 + 2\), \(5 = 2\times 2 + 1\). Or ici on voit même directement \(17 - 12 = 5\), donc \((x_0, y_0) = (1, 1)\) est solution particulière ! (Ou par Euclide pour \(1\) puis \(\times 5\)).</p>
+        <p><strong>Étape 3 (Soustraction &amp; Gauss) :</strong><br>
+        \(\begin{cases} 17x - 12y = 5 \\ 17(1) - 12(1) = 5 \end{cases} \implies 17(x - 1) = 12(y - 1)\).<br>
+        Donc \(12 \mid 17(x - 1)\). Comme \(\text{PGCD}(12, 17) = 1\), par le <strong>théorème de Gauss</strong>, \(12 \mid (x - 1)\), soit \(x - 1 = 12k\) (\(k \in \mathbb{Z}\)).<br>
+        En réinjectant : \(17(12k) = 12(y - 1) \implies y - 1 = 17k\).</p>
+        <p><strong>Étape 4 (Réciproque indispensable !) :</strong> Vérifions que tout couple \((1 + 12k,\ 1 + 17k)\) convient :<br>
+        \(17(1 + 12k) - 12(1 + 17k) = 17 - 12 + 204k - 204k = 5\).<br>
+        <strong>Ensemble solution :</strong> \(\mathcal{S} = \{(1 + 12k,\ 1 + 17k),\ k \in \mathbb{Z}\}\).</p>
+      </div>
+    </details>
+  </article>
+</div>

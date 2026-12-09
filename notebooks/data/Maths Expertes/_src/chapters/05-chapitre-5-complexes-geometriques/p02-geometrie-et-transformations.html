@@ -1,0 +1,60 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">∠</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 5 · Dictionnaire algèbre ↔ géométrie</div>
+        <h2>II. Affixes, Distances, Angles orientés &amp; Similitudes</h2>
+      </div>
+    </div>
+    <p>Chaque figure géométrique (triangle isocèle, rectangle, équilatéral, alignement, cercle) possède une traduction algébrique instantanée avec un simple quotient de complexes \(\dfrac{z_C - z_A}{z_B - z_A}\).</p>
+  </div>
+
+  <article class="pm-card is-cours">
+    <div class="pm-card-kicker"><i class="fa-solid fa-table"></i> Dictionnaire complet · Traduire une figure en complexes</div>
+    <h4>Les 6 correspondances fondamentales (à connaître par cœur)</h4>
+    <div class="pm-table-wrap">
+      <table class="pm-table">
+        <thead><tr><th>Propriété géométrique</th><th>Traduction en nombres complexes</th></tr></thead>
+        <tbody>
+          <tr><td>Affixe du vecteur \(\overrightarrow{AB}\) et du milieu \(I\) de \([AB]\)</td><td>\(z_{\overrightarrow{AB}} = z_B - z_A\) ; \(z_I = \dfrac{z_A + z_B}{2}\)</td></tr>
+          <tr><td>Distance \(AB\)</td><td>\(AB = |z_B - z_A|\)</td></tr>
+          <tr><td>Angle orienté \((\overrightarrow{AB}, \overrightarrow{AC})\)</td><td>\(\left(\overrightarrow{AB}, \overrightarrow{AC}\right) \equiv \arg\!\left(\dfrac{z_C - z_A}{z_B - z_A}\right)\ [2\pi]\)</td></tr>
+          <tr><td>Points \(A, B, C\) alignés (\(A \neq B\))</td><td>\(\dfrac{z_C - z_A}{z_B - z_A} \in \mathbb{R}\)</td></tr>
+          <tr><td>Droites \((AB) \perp (AC)\)</td><td>\(\dfrac{z_C - z_A}{z_B - z_A} \in i\mathbb{R}^*\)</td></tr>
+          <tr><td>Triangle \(ABC\) équilatéral direct</td><td>\(\dfrac{z_C - z_A}{z_B - z_A} = e^{i\pi/3} = -j^2\) (ou \(z_A + j z_B + j^2 z_C = 0\))</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-compass"></i> Transformations géométriques \(z' = az + b\)</div>
+      <h4>Translations, homothéties et rotations</h4>
+      <ul>
+        <li><strong>Translation</strong> de vecteur \(\vec{u}(b)\) : \(z' = z + b\).</li>
+        <li><strong>Homothétie</strong> de centre \(\Omega(\omega)\) et rapport \(k \in \mathbb{R}^*\) : \(z' - \omega = k(z - \omega)\).</li>
+        <li><strong>Rotation</strong> de centre \(\Omega(\omega)\) et d’angle \(\theta\) :
+          <div class="pm-formula-big">\[z' - \omega = e^{i\theta}(z - \omega)\]</div>
+        </li>
+      </ul>
+    </article>
+
+    <article class="pm-exo">
+      <div class="pm-exo-head">
+        <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Application · Triangle rectangle isocèle</span>
+        <span>Quotient complexe</span>
+      </div>
+      <h4>Soient \(A(1+i)\), \(B(3+2i)\) et \(C(2+4i)\). Quelle est la nature du triangle \(ABC\) ?</h4>
+      <details>
+        <summary>Voir la correction</summary>
+        <div class="pm-exo-sol">
+          <p>Calculons le quotient centré en \(B\) ou \(A\) : essayons \(\dfrac{z_C - z_B}{z_A - z_B}\) :</p>
+          \[\frac{z_C - z_B}{z_A - z_B} = \frac{(2+4i) - (3+2i)}{(1+i) - (3+2i)} = \frac{-1 + 2i}{-2 - i} = \frac{(-1+2i)(-2+i)}{5} = \frac{2 - i - 4i - 2}{5} = \mathbf{-i} = e^{-i\pi/2}.\]
+          <p>Le module vaut \(1 \implies BC = BA\) (isocèle en \(B\)) et l’argument vaut \(-\frac{\pi}{2} \implies (\overrightarrow{BA}, \overrightarrow{BC}) \equiv -\frac{\pi}{2}\ [2\pi]\). Donc \(ABC\) est <strong>rectangle isocèle en \(B\)</strong>.</p>
+        </div>
+      </details>
+    </article>
+  </div>
+</div>

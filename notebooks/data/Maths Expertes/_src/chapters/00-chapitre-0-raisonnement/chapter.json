@@ -1,0 +1,29 @@
+{
+  "slug": "00-chapitre-0-raisonnement",
+  "title": "Chapitre 0 — Logique & Modes de raisonnement",
+  "group": "Logique & Arithmétique",
+  "parent": "",
+  "status": "complete",
+  "summary": "Assertions, implications, réciproques, contraposées, table de vérité, les 6 raisonnements fondamentaux et compléments Concours Général.",
+  "parts": [
+    {
+      "id": "p01-logique-implication-equivalence",
+      "title": "I. Logique, implication, réciproque et contraposée",
+      "level": 1,
+      "summary": "Définitions d'assertion, implication, équivalence, condition nécessaire/suffisante, contraposée et table de vérité."
+    },
+    {
+      "id": "p02-les-six-raisonnements",
+      "title": "II. Les six modes de raisonnement",
+      "level": 1,
+      "summary": "Déductif, par l'absurde, par contraposée, par récurrence, par disjonction des cas et par contre-exemple, avec démonstrations."
+    },
+    {
+      "id": "p03-exos-et-concours-general",
+      "title": "III. Exercices corrigés, Concours Général & Bilan",
+      "level": 1,
+      "summary": "Les 4 exercices du cours corrigés, prolongements Concours Général (quantificateurs, récurrence forte, analyse-synthèse) et fiche bilan."
+    }
+  ],
+  "created_at": "2026-12-09T08:20:00"
+}

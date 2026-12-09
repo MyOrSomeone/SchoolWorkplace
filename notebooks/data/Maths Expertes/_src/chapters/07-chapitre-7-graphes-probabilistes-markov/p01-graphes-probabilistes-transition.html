@@ -1,0 +1,243 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">π</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 7 · Suite directe de MG1 (pas encore vu en classe)</div>
+        <h2>I. Graphes probabilistes &amp; Matrice de transition \(M\)</h2>
+      </div>
+    </div>
+    <p>Dans le chapitre précédent, la matrice d’adjacence comptait des routes rigides. Si on remplace les \(0\) et \(1\) par des <strong>probabilités de passage</strong> entre deux états \(A\) et \(B\), on obtient une chaîne de Markov : un outil puissant pour modéliser des populations, la météo ou même l’algorithme PageRank de Google.</p>
+  </div>
+
+  <!-- Visualiseur paraMath : Chaîne de Markov A <-> B & Courbe de convergence -->
+  <div id="pm-lab-markov" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir la visualisation Markov">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="flux" aria-pressed="true">1. Graphe &amp; Flux \(A \leftrightarrow B\)</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="courbe" aria-pressed="false">2. Convergence vers \(\Pi\)</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="360"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item">
+              <label for="pm-mk-p">\(p(A\to B) =\) <span class="pm-slider-val" data-pm-val="pVal">0.30</span></label>
+              <input id="pm-mk-p" type="range" min="0.1" max="0.9" step="0.1" value="0.3" data-pm-param="pVal">
+            </div>
+            <div class="pm-slider-item">
+              <label for="pm-mk-q">\(q(B\to A) =\) <span class="pm-slider-val" data-pm-val="qVal">0.20</span></label>
+              <input id="pm-mk-q" type="range" min="0.1" max="0.9" step="0.1" value="0.2" data-pm-param="qVal">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">Loi d’évolution d’une chaîne de Markov :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Graphe probabiliste</div>
+      <h4>Règle de la somme égale à 1 et matrice \(M\)</h4>
+      <ul>
+        <li>Un <dfn data-def="Graphe orienté pondéré dont les poids sont des probabilités entre 0 et 1, tel que la somme des poids des arcs sortant de chaque sommet vaut exactement 1.">graphe probabiliste</dfn> modélise un système à \(k\) états (\(E_1,\dots,E_k\)). Depuis chaque sommet, la somme des probabilités des flèches <strong>sortantes</strong> vaut <strong>\(1\)</strong>.</li>
+        <li>La <strong>matrice de transition</strong> \(M\) (carrée d’ordre \(k\)) a pour coefficient \(m_{i,j} = \mathbb{P}(X_{n+1} = E_j \mid X_n = E_i)\) (probabilité d’aller de \(i\) vers \(j\)).</li>
+        <li><strong>Propriété stochastique :</strong> La somme de chaque <strong>ligne</strong> de \(M\) vaut \(1\).</li>
+      </ul>
+      <div class="pm-formula-big">\[M = \begin{pmatrix} 1 - p & p \\ q & 1 - q \end{pmatrix} \quad \text{pour un graphe à 2 états } A, B\]</div>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · État probabiliste \(P_n\)</div>
+      <h4>Multiplication à GAUCHE par un vecteur-ligne !</h4>
+      <p>On note \(P_n = \begin{pmatrix} a_n & b_n \end{pmatrix}\) la <strong>matrice-ligne</strong> des probabilités à l’étape \(n\) (avec \(a_n + b_n = 1\)). Par la formule des probabilités totales :</p>
+      <div class="pm-formula-big">\[P_{n+1} = P_n M \quad \Longrightarrow \quad P_n = P_0 M^n\]</div>
+    </article>
+  </div>
+
+  <article class="pm-card is-trap">
+    <div class="pm-card-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Piège classique · Ligne vs Colonne !</div>
+    <h4>Toujours vérifier le sens de lecture de \(M\) : \(P_{n+1} = P_n M\) (et pas \(M P_n\) !)</h4>
+    <p>Avec la convention de Terminale (vecteur-ligne \(P_n = (a_n\ b_n)\) et \(m_{i,j} = \mathbb{P}(i \to j)\)), c’est chaque <strong>ligne</strong> qui somme à \(1\), et l’état suivant s’obtient en multipliant à droite par \(M\) : \(P_{n+1} = P_n M\). En effet, \(a_{n+1} = (1-p)a_n + q b_n\), qui est bien le produit ligne \(P_n \times\) colonne 1 de \(M\) !</p>
+  </article>
+</div>
+
+<script>
+(function () {
+  NB_PM.mountLab("pm-lab-markov", {
+    height: 360,
+    defaultMode: "flux",
+    defaultParams: { pVal: 0.3, qVal: 0.2 },
+    formatParam: function (k, v) { return Number(v).toFixed(2); },
+    modes: {
+      flux: {
+        universal: "\\[P_{n+1} = P_n M \\implies P_n = P_0 M^n, \\qquad \\text{avec } \\Pi = \\left(\\frac{q}{p+q},\\ \\frac{p}{p+q}\\right)\\]",
+        mnemonic: "À l’équilibre (état stable), <strong>le nombre de gens qui quittent A pour B</strong> (p × π<sub>A</sub>) doit exactement compenser <strong>le nombre de gens qui quittent B pour A</strong> (q × π<sub>B</sub>) ! Donc p·π<sub>A</sub> = q·π<sub>B</sub>.",
+        steps: [
+          {
+            badge: "Étape 1 : Modéliser A ↔ B par M",
+            title: "Les probabilités sortantes somment à 1",
+            formula: "\\[M = \\begin{pmatrix}1-p & p\\\\ q & 1-q\\end{pmatrix}\\]",
+            body: "<p>Chaque sommet \\(A\\) et \\(B\\) répartit \\(100\\%\\) de sa masse : \\(p\\) part vers \\(B\\) et \\(1-p\\) reste en \\(A\\).</p><p>Change \\(p\\) et \\(q\\) pour voir la matrice \\(M\\) et l’équilibre \\(\\Pi\\) se recalculer en temps réel.</p>",
+            btnText: "Atteindre l’équilibre ΠM = Π →"
+          },
+          {
+            badge: "Étape 2 : L’équilibre des flux",
+            title: "p·π_A = q·π_B donne l’état stable Π",
+            formula: "\\[\\pi_A = \\frac{q}{p+q},\\qquad \\pi_B = \\frac{p}{p+q}\\]",
+            body: "<p>Quel que soit l’état initial \\(P_0\\), la population converge vers \\(\\Pi\\) dès que \\(0 &lt; p, q &lt; 1\\) : le passé finit par s’effacer !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      },
+      courbe: {
+        universal: "\\[a_n - \\pi_A = (1 - p - q)^n (a_0 - \\pi_A) \\xrightarrow[n\\to+\\infty]{} 0\\]",
+        mnemonic: "L’écart à l’état stable est une <strong>suite géométrique</strong> de raison <strong>(1 − p − q)</strong>, dont la valeur absolue est strictement inférieure à 1 : la courbe est attirée exponentiellement vers la ligne pointillée π<sub>A</sub> !",
+        steps: [
+          {
+            badge: "Étape 1 : Trajectoire depuis P₀ = (1, 0)",
+            title: "Évolution de Pₙ(A) et Pₙ(B) au fil des étapes",
+            formula: "\\[a_0 = 1,\\ b_0 = 0 \\quad\\longrightarrow\\quad P_n = P_0 M^n\\]",
+            body: "<p>Même si \\(100\\%\\) des individus démarrent en \\(A\\) (\\(a_0 = 1\\)), la probabilité converge très vite vers \\(\\pi_A = \\frac{q}{p+q}\\).</p>",
+            btnText: "Comparer avec un autre départ P₀ →"
+          },
+          {
+            badge: "Étape 2 : Indépendance de l’état initial !",
+            title: "Deux départs différents convergent vers le même Π",
+            formula: "\\[\\lim_{n\\to+\\infty} P_n = \\Pi \\text{ quel que soit } P_0\\]",
+            body: "<p>La courbe ambre partant de \\(a_0 = 0\\) et la courbe bleue partant de \\(a_0 = 1\\) se rejoignent asymptotiquement sur l’état stable \\(\\Pi\\) !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      H.drawGrid(g, w, h);
+      var p = st.params.pVal, q = st.params.qVal;
+      var piA = q / (p + q), piB = p / (p + q);
+
+      if (st.mode === "courbe") {
+        var padL = 56, padR = 28, padT = 32, padB = 46;
+        var pw = w - padL - padR, ph = h - padT - padB;
+        function mx(n) { return padL + (n / 12) * pw; }
+        function my(v) { return padT + (1 - v) * ph; }
+
+        g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(padL, padT); g.lineTo(padL, padT + ph); g.lineTo(padL + pw, padT + ph); g.stroke();
+
+        // Asymptote piA
+        g.setLineDash([5, 5]); g.strokeStyle = "#34d399"; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(padL, my(piA)); g.lineTo(padL + pw, my(piA)); g.stroke();
+        g.setLineDash([]);
+        g.fillStyle = "#34d399"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "right";
+        g.fillText("π_A = " + piA.toFixed(2), padL + pw, my(piA) - 8);
+
+        function plotStart(a0, col) {
+          g.beginPath();
+          var a = a0;
+          for (var n = 0; n <= 12; n++) {
+            var px = mx(n), py = my(a);
+            if (n === 0) g.moveTo(px, py); else g.lineTo(px, py);
+            a = a * (1 - p) + (1 - a) * q;
+          }
+          g.strokeStyle = col; g.lineWidth = 2.6; g.stroke();
+        }
+        plotStart(1, "#38bdf8");
+        if (st.step >= 1) plotStart(0, "#fbbf24");
+
+        g.fillStyle = "#38bdf8"; g.textAlign = "left";
+        g.fillText("Départ a₀ = 1", padL + 12, padT + 20);
+        if (st.step >= 1) {
+          g.fillStyle = "#fbbf24";
+          g.fillText("Départ a₀ = 0 (même limite !)", padL + 12, padT + 40);
+        }
+        return;
+      }
+
+      // Graphe 2 états A <-> B
+      var Ax = w * 0.25, Ay = h * 0.52, Bx = w * 0.56, By = h * 0.52, R = 30;
+      // Boucle A
+      g.strokeStyle = "#38bdf8"; g.lineWidth = 2.2;
+      g.beginPath(); g.arc(Ax - 34, Ay, 24, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = "#7dd3fc"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+      g.fillText((1 - p).toFixed(2), Ax - 68, Ay - 26);
+
+      // Boucle B
+      g.strokeStyle = "#fbbf24";
+      g.beginPath(); g.arc(Bx + 34, By, 24, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = "#fde68a";
+      g.fillText((1 - q).toFixed(2), Bx + 68, By - 26);
+
+      // Flèche A -> B (arc haut)
+      g.strokeStyle = "#38bdf8"; g.lineWidth = 2.5;
+      g.beginPath(); g.moveTo(Ax + 18, Ay - 24); g.quadraticCurveTo((Ax + Bx) / 2, Ay - 76, Bx - 18, By - 24); g.stroke();
+      g.fillStyle = "#38bdf8"; g.fillText("p = " + p.toFixed(2), (Ax + Bx) / 2, Ay - 62);
+
+      // Flèche B -> A (arc bas)
+      g.strokeStyle = "#fbbf24";
+      g.beginPath(); g.moveTo(Bx - 18, By + 24); g.quadraticCurveTo((Ax + Bx) / 2, Ay + 76, Ax + 18, Ay + 24); g.stroke();
+      g.fillStyle = "#fbbf24"; g.fillText("q = " + q.toFixed(2), (Ax + Bx) / 2, Ay + 74);
+
+      // Sommets A et B
+      [[Ax, Ay, "A", "#0284c7", "#38bdf8"], [Bx, By, "B", "#b45309", "#fbbf24"]].forEach(function (n) {
+        g.beginPath(); g.arc(n[0], n[1], R, 0, Math.PI * 2);
+        g.fillStyle = n[3]; g.fill();
+        g.strokeStyle = "#ffffff"; g.lineWidth = 2.2; g.stroke();
+        g.fillStyle = "#ffffff"; g.font = '800 18px "JetBrains Mono", monospace';
+        g.fillText(n[2], n[0], n[1] + 6);
+      });
+
+      // Panneau droite : Matrice M & État stable
+      var px = w * 0.70, py = 38;
+      g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+      H.roundRect(g, px, py, w - px - 20, 232, 12); g.fill(); g.stroke();
+      g.textAlign = "left";
+      g.fillStyle = "#38bdf8"; g.font = '700 13px "JetBrains Mono", monospace';
+      g.fillText("Matrice M :", px + 14, py + 28);
+      g.fillStyle = "#f8fafc"; g.font = '700 14px "JetBrains Mono", monospace';
+      g.fillText("[ " + (1 - p).toFixed(2) + "   " + p.toFixed(2) + " ]", px + 18, py + 58);
+      g.fillText("[ " + q.toFixed(2) + "   " + (1 - q).toFixed(2) + " ]", px + 18, py + 84);
+      g.fillStyle = "#34d399"; g.font = '700 13px "JetBrains Mono", monospace';
+      g.fillText("État stable Π :", px + 14, py + 132);
+      g.fillStyle = "#fde68a";
+      g.fillText("π_A = " + piA.toFixed(3), px + 18, py + 160);
+      g.fillText("π_B = " + piB.toFixed(3), px + 18, py + 184);
+      g.fillStyle = "#94a3b8"; g.font = '600 11px "JetBrains Mono", monospace';
+      g.fillText("Raison r = " + (1 - p - q).toFixed(2), px + 18, py + 214);
+    }
+  });
+})();
+</script>

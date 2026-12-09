@@ -1,0 +1,29 @@
+{
+  "slug": "04-chapitre-4-complexes-algebriques",
+  "title": "Chapitre 4 — Nombres complexes (algébrique)",
+  "group": "Nombres complexes",
+  "parent": "",
+  "status": "complete",
+  "summary": "Fiche historique NC1 (Cardan, Bombelli, Euler, Gauss), forme algébrique z=a+ib, conjugué, module, second degré, factorisation z^n-a^n et Viète.",
+  "parts": [
+    {
+      "id": "p01-histoire-nc1-et-definition",
+      "title": "I. Fiche historique NC1 (Bombelli–Gauss) & Corps C",
+      "level": 1,
+      "summary": "L'énigme x³-15x-4=0 de Bombelli, Descartes, Euler, Gauss et visualiseur paraMath de la rotation d'un quart de tour ×i."
+    },
+    {
+      "id": "p02-forme-algebrique-conjugue-module",
+      "title": "II. Forme algébrique, conjugué & module",
+      "level": 1,
+      "summary": "Règles de calcul dans C, inverse 1/z par quantité conjuguée, propriétés du conjugué et du module |z| = √(a²+b²)."
+    },
+    {
+      "id": "p03-equations-concours-general-bilan",
+      "title": "III. Second degré dans C, Concours Général & Bilan",
+      "level": 1,
+      "summary": "Résolution de az²+bz+c=0 à discriminant Δ<0, binôme, factorisation z^n-a^n, relations de Viète et fiche formules."
+    }
+  ],
+  "created_at": "2026-12-09T08:20:00"
+}

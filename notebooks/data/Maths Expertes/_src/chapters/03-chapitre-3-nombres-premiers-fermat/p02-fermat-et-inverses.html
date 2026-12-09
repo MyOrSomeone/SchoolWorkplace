@@ -1,0 +1,66 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">p</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 3 · Puissances modulo p</div>
+        <h2>II. Petit théorème de Fermat &amp; Inverses modulaires</h2>
+      </div>
+    </div>
+    <p>On avait déjà pressenti ce miracle dans l’exercice du Chapitre 1 (\(n^7 + 6n \equiv 0\ [7]\)). Lorsque le module \(p\) est premier, les puissances s’effondrent périodiquement tous les \(p - 1\) crans : c’est le Petit théorème de Fermat, base de toute la cryptographie moderne (RSA).</p>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Les deux énoncés</div>
+      <h4>Petit théorème de Fermat (1640)</h4>
+      <p>Soit \(p\) un nombre premier.</p>
+      <ol>
+        <li><strong>Forme générale (tout \(a \in \mathbb{Z}\)) :</strong>
+          <div class="pm-formula-big">\[a^p \equiv a\ [p]\]</div>
+        </li>
+        <li><strong>Forme réduite (si \(p \nmid a\), i.e. \(\text{PGCD}(a, p) = 1\)) :</strong>
+          <div class="pm-formula-big">\[a^{p-1} \equiv 1\ [p]\]</div>
+        </li>
+      </ol>
+      <p><strong>Conséquence immédiate :</strong> Lorsque \(p \nmid a\), l’inverse de \(a\) modulo \(p\) est explicitement \(a^{p-2} \pmod p\) (car \(a \cdot a^{p-2} = a^{p-1} \equiv 1\ [p]\)).</p>
+    </article>
+
+    <article class="pm-card is-explication">
+      <div class="pm-card-kicker"><i class="fa-solid fa-lightbulb"></i> Démonstration complète (par permutation !)</div>
+      <h4>Pourquoi \(a^{p-1} \equiv 1\ [p]\) ?</h4>
+      <p>Supposons \(p \nmid a\) et considérons les \((p - 1)\) nombres \(a, 2a, 3a, \dots, (p-1)a\).</p>
+      <ul>
+        <li>Aucun n’est congru à \(0\ [p]\) (par Gauss, car \(p \nmid a\) et \(p \nmid k\)).</li>
+        <li>Ils sont tous distincts modulo \(p\) : si \(ia \equiv ja\ [p]\), alors \(p \mid (i-j)a \Rightarrow p \mid (i-j) \Rightarrow i = j\).</li>
+      </ul>
+      <p>Donc \(\{a, 2a, \dots, (p-1)a\}\) est simplement une <strong>permutation</strong> de \(\{1, 2, \dots, p-1\}\) modulo \(p\) ! En multipliant tous les éléments :</p>
+      \[(1a)(2a)\cdots((p-1)a) \equiv 1\cdot 2\cdots (p-1)\ [p] \implies a^{p-1}(p-1)! \equiv (p-1)!\ [p].\]
+      <p>Comme \(\text{PGCD}((p-1)!, p) = 1\), on simplifie par \((p-1)!\) par Gauss : \(a^{p-1} \equiv 1\ [p]\).</p>
+    </article>
+  </div>
+
+  <article class="pm-card is-trap">
+    <div class="pm-card-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Pièges classiques sur Fermat</div>
+    <h4>1. Vérifier que \(p\) est PREMIER · 2. Vérifier si \(p \nmid a\)</h4>
+    <p>Si le module n’est pas premier (ex. \(n = 6\) ou \(n = 15\)), le théorème est FAUX : \(2^{6-1} = 32 \equiv 2 \not\equiv 1\ [6]\) ! De même, \(a^{p-1} \equiv 1\ [p]\) échoue si \(p \mid a\) (dans ce cas \(a^{p-1} \equiv 0\ [p]\)). Utilise \(a^p \equiv a\ [p]\) si tu ne sais pas encore si \(p\) divise \(a\).</p>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-pen-to-square"></i> Exercice d’application · Puissance &amp; Inverse</span>
+      <span>Fermat</span>
+    </div>
+    <h4>1) Calculer le reste de \(2^{2026}\) modulo \(13\).<br>2) Résoudre \(5x \equiv 3\ [11]\).</h4>
+    <details>
+      <summary>Voir la correction détaillée</summary>
+      <div class="pm-exo-sol">
+        <p><strong>1)</strong> \(13\) est premier et \(13 \nmid 2\), donc par Fermat \(2^{12} \equiv 1\ [13]\).<br>
+        Divisons \(2026\) par \(12\) : \(2026 = 168 \times 12 + 10\).<br>
+        Donc \(2^{2026} = (2^{12})^{168} \cdot 2^{10} \equiv 1^{168} \cdot 1024\ [13]\). Or \(1024 = 78\times 13 + 10\), ou \(2^{10} = (2^4)^2\cdot 2^2 \equiv 3^2 \cdot 4 = 36 \equiv 10\ [13]\). Le reste est \(10\).</p>
+        <p><strong>2)</strong> Comme \(11\) est premier et \(11 \nmid 5\), l’inverse de \(5\) modulo \(11\) est \(5^{9} \equiv 9\ [11]\) (en effet \(5\times 9 = 45 = 4\times 11 + 1 \equiv 1\ [11]\)).<br>
+        En multipliant par \(9\) : \(x \equiv 9\times 3 = 27 \equiv 5\ [11]\).</p>
+      </div>
+    </details>
+  </article>
+</div>

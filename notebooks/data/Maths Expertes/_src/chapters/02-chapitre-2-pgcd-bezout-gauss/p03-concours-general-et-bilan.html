@@ -1,0 +1,70 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">☯</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 2 · Concours Général &amp; Fiche Bilan</div>
+        <h2>III. Théorème des restes chinois &amp; Bilan Formules</h2>
+      </div>
+    </div>
+    <p>Quand on connaît le reste d’un entier inconnu \(x\) modulo \(m\) et modulo \(n\) (premiers entre eux), existe-t-il un unique reste modulo \(mn\) ? Oui : c’est le célèbre théorème des restes chinois, incontournable en olympiades et Concours Général.</p>
+  </div>
+
+  <section class="pm-beyond" data-status="pas vu">
+    <div class="pm-beyond-head">
+      <span class="pm-beyond-kicker"><i class="fa-solid fa-trophy"></i> Pour aller plus loin · Théorème des Restes Chinois (Concours Général)</span>
+      <span class="pm-beyond-state">Hors tronc commun</span>
+    </div>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker">Théorème des Restes Chinois (Sunzi)</div>
+      <h4>Système de congruences à modules premiers entre eux</h4>
+      <p>Soient \(m, n \in \mathbb{N}^*\) tels que \(\text{PGCD}(m, n) = 1\), et \(a, b \in \mathbb{Z}\). Le système :</p>
+      <div class="pm-formula-big">\[\begin{cases} x \equiv a\ [m] \\ x \equiv b\ [n] \end{cases}\]</div>
+      <p>admet une <strong>unique</strong> solution \(x\) modulo \(mn\). Plus précisément, si \(um + vn = 1\) (Bézout), alors :</p>
+      <div class="pm-formula-big">\[x_0 = b\,u\,m + a\,v\,n \pmod{mn}\]</div>
+    </article>
+
+    <article class="pm-exo">
+      <div class="pm-exo-head">
+        <span class="pm-exo-kicker"><i class="fa-solid fa-medal"></i> Exemple classique (Général Han Xin)</span>
+        <span>Système à 3 congruences</span>
+      </div>
+      <h4>Trouver le plus petit entier positif \(x\) tel que \(x \equiv 2\ [3]\), \(x \equiv 3\ [5]\) et \(x \equiv 2\ [7]\).</h4>
+      <details>
+        <summary>Voir la résolution</summary>
+        <div class="pm-exo-sol">
+          <p>Les deux congruences \(x \equiv 2\ [3]\) et \(x \equiv 2\ [7]\) donnent directement \(3 \mid (x - 2)\) et \(7 \mid (x - 2)\).<br>
+          Comme \(\text{PGCD}(3, 7) = 1\), par le corollaire de Gauss, \(21 \mid (x - 2)\), donc \(x = 2 + 21k\).<br>
+          En injectant dans la congruence modulo \(5\) :<br>
+          \(2 + 21k \equiv 3\ [5] \iff 2 + k \equiv 3\ [5] \iff k \equiv 1\ [5]\).<br>
+          Le plus petit \(k \ge 0\) est \(k = 1\), d’où \(x = 2 + 21(1) = \mathbf{23}\) (et toutes les solutions sont \(x \equiv 23\ [105]\)).</p>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <section id="pm-bilan-formules" class="pm-bilan is-cours">
+    <h3><i class="fa-solid fa-square-root-variable"></i> Bilan &amp; Compétences attendues — Chapitre 2</h3>
+    <div class="pm-bilan-grid">
+      <div class="pm-bilan-item">
+        <h4>Formules &amp; Théorèmes maîtres</h4>
+        <ul>
+          <li>Euclide : \(\text{PGCD}(a, b) = \text{PGCD}(b, r)\).</li>
+          <li>Bézout : \(\text{PGCD}(a, b) = 1 \iff \exists (u, v) \in \mathbb{Z}^2,\ au + bv = 1\).</li>
+          <li>Gauss : \((a \mid bc \land \text{PGCD}(a,b)=1) \implies a \mid c\).</li>
+          <li>Simplification : \(ka \equiv kb\ [n] \implies a \equiv b\ \bigl[\frac{n}{\text{PGCD}(k, n)}\bigr]\).</li>
+        </ul>
+      </div>
+      <div class="pm-bilan-item">
+        <h4>Compétences attendues</h4>
+        <ul>
+          <li>Trouver un couple de Bézout par remontée de l’algorithme d’Euclide.</li>
+          <li>Montrer que deux expressions en \(n\) sont premières entre elles en fabriquant \(uA(n) + vB(n) = 1\).</li>
+          <li>Résoudre \(ax + by = c\) en 4 temps (existence, solution particulière, Gauss, réciproque).</li>
+          <li>Résoudre un système de congruences par le théorème des restes chinois.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

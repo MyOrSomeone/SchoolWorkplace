@@ -1,0 +1,243 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">ℂ</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 4 · Fiche historique NC1 (vue en classe) &amp; Construction de \(\mathbb{C}\)</div>
+        <h2>I. De Cardan &amp; Bombelli à Gauss : pourquoi \(i^2 = -1\) ?</h2>
+      </div>
+    </div>
+    <p>Contrairement à une légende, les nombres complexes n’ont pas été inventés pour résoudre \(x^2 + 1 = 0\), mais pour résoudre des équations de degré 3 qui avaient bel et bien des <strong>solutions réelles</strong> ! Visuellement, \(i\) est tout simplement l’opérateur de <strong>rotation de \(90^\circ\)</strong> : tourner deux fois de \(90^\circ\), c’est faire un demi-tour (\(\times(-1)\)).</p>
+  </div>
+
+  <!-- Visualiseur paraMath : Rotation x i & Symétrie du conjugué -->
+  <div id="pm-lab-ch4" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir la visualisation complexe">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="rot90" aria-pressed="true">1. Pourquoi \(i^2 = -1\) (rotation \(90^\circ\))</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="conj" aria-pressed="false">2. Conjugué \(\bar{z}\) &amp; Module \(|z|\)</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="360"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item">
+              <label for="pm-ch4-a">\(\text{Re}(z) =\) <span class="pm-slider-val" data-pm-val="aVal">3</span></label>
+              <input id="pm-ch4-a" type="range" min="-4" max="4" step="1" value="3" data-pm-param="aVal">
+            </div>
+            <div class="pm-slider-item">
+              <label for="pm-ch4-b">\(\text{Im}(z) =\) <span class="pm-slider-val" data-pm-val="bVal">2</span></label>
+              <input id="pm-ch4-b" type="range" min="-3" max="3" step="1" value="2" data-pm-param="bVal">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">Définition fondatrice de \(\mathbb{C}\) :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Fiche historique NC1 (photo 14) -->
+  <article class="pm-card is-cours">
+    <div class="pm-card-kicker"><i class="fa-solid fa-landmark"></i> Fiche historique NC1 (vue en classe) · De l’algèbre au plan complexe</div>
+    <h4>Les quatre grandes étapes historiques</h4>
+    <ul>
+      <li><strong>XVI<sup>e</sup> siècle — Cardan &amp; Bombelli :</strong> La formule de Tartaglia-Cardan appliquée à l’équation \(x^3 - 15x - 4 = 0\) donne :
+      \[x = \sqrt[3]{2 + \sqrt{-121}} + \sqrt[3]{2 - \sqrt{-121}} = \sqrt[3]{2 + 11\sqrt{-1}} + \sqrt[3]{2 - 11\sqrt{-1}}.\]
+      Rafael <strong>Bombelli</strong> (1572) ose calculer avec \(\sqrt{-1}\) comme avec un vrai nombre et constate que \((2 \pm \sqrt{-1})^3 = 2 \pm 11\sqrt{-1}\). Les parties imaginaires s’annulent et on retrouve la vraie solution réelle :
+      \[x = (2 + \sqrt{-1}) + (2 - \sqrt{-1}) = 4 \quad (4^3 - 15\times 4 - 4 = 64 - 60 - 4 = 0) !\]</li>
+      <li><strong>XVII<sup>e</sup> siècle — René Descartes :</strong> Baptise ces quantités intermédiaires « <em>nombres imaginaires</em> » (1637).</li>
+      <li><strong>XVIII<sup>e</sup> siècle — Leonhard Euler :</strong> Introduit la notation \(i\) pour \(\sqrt{-1}\) (1777) et relie l’exponentielle au cercle (\(e^{i\pi}+1=0\)).</li>
+      <li><strong>XIX<sup>e</sup> siècle — Carl Friedrich Gauss (et Argand) :</strong> Donne leur statut rigoureux en représentant \(a + ib\) comme un point \((a, b)\) du <strong>plan complexe</strong>.</li>
+    </ul>
+  </article>
+
+  <article class="pm-card is-cours">
+    <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours à retenir · Construction de \(\mathbb{C}\)</div>
+    <h4>Unicité de la forme algébrique</h4>
+    <p>Il existe un ensemble <dfn data-def="Corps des nombres complexes C = {a + ib | a, b ∈ R}, muni de l’élément imaginaire i vérifiant i² = -1.">\(\mathbb{C}\)</dfn> contenant \(\mathbb{R}\), muni d’une addition et d’une multiplication prolongeant celles de \(\mathbb{R}\), et d’un élément \(i\) tel que \(i^2 = -1\). Tout \(z \in \mathbb{C}\) s’écrit de manière <strong>unique</strong> :</p>
+    <div class="pm-formula-big">\[z = a + i b \quad \text{avec } a = \text{Re}(z) \in \mathbb{R} \text{ (partie réelle) et } b = \text{Im}(z) \in \mathbb{R} \text{ (partie imaginaire)}\]</div>
+    <p><strong>Conséquence capitale :</strong> \(a + ib = a' + ib' \iff (a = a' \text{ et } b = b')\). En particulier, \(a + ib = 0 \iff a = 0 \text{ et } b = 0\).</p>
+  </article>
+</div>
+
+<script>
+(function () {
+  NB_PM.mountLab("pm-lab-ch4", {
+    height: 360,
+    defaultMode: "rot90",
+    defaultParams: { aVal: 3, bVal: 2 },
+    formatParam: function (k, v) { return String(v); },
+    modes: {
+      rot90: {
+        universal: "\\[i^2 = -1 \\quad ; \\quad z = a + ib \\in \\mathbb{C} \\text{ unique avec } (a,b) \\in \\mathbb{R}^2\\]",
+        mnemonic: "Sur la droite des réels, multiplier par <strong>−1</strong> fait un <strong>demi-tour (180°)</strong>. Pour trouver un nombre qui, appliqué deux fois, fait −1, il suffit de sortir de la droite et de faire un <strong>quart de tour (90°)</strong> : c’est <strong>i</strong> !",
+        steps: [
+          {
+            badge: "Étape 1 : L’axe des réels R",
+            title: "Multiplier par −1 = rotation de 180°",
+            formula: "\\[1 \\xrightarrow{\\times(-1)} -1 \\qquad (\\text{demi-tour sur la droite réelle})\\]",
+            body: "<p>Sur la droite réelle horizontale, il est impossible de trouver \\(x\\) tel que \\(x^2 = -1\\) car deux sauts du même sens restent positifs (\\(+\\times+=+\\) et \\(-\\times-=+\\)).</p>",
+            btnText: "Sortir dans la 2ᵉ dimension (× i) →"
+          },
+          {
+            badge: "Étape 2 : Le quart de tour × i",
+            title: "Un nouvel axe vertical : les imaginaires purs",
+            formula: "\\[1 \\xrightarrow{\\times i} i \\qquad (\\text{rotation de }+90^\\circ\\text{ anti-horaire})\\]",
+            body: "<p>On ajoute l’axe vertical \\(i\\mathbb{R}\\). Le vecteur \\(1\\) pivoté de \\(+90^\\circ\\) devient \\(i\\).</p><p>De même, n’importe quel complexe \\(z = a + ib\\) multiplié par \\(i\\) donne \\(iz = -b + ia\\), soit son image pivotée de \\(90^\\circ\\) !</p>",
+            btnText: "Appliquer × i une seconde fois →"
+          },
+          {
+            badge: "Étape 3 : i × i = −1 !",
+            title: "Deux quarts de tour font un demi-tour",
+            formula: "\\[1 \\xrightarrow{\\times i} i \\xrightarrow{\\times i} i^2 = -1\\]",
+            body: "<p>Répéter la rotation de \\(+90^\\circ\\) retombe pile sur \\(-1\\). Ainsi \\(i^2 = -1\\), \\(i^3 = -i\\), et \\(i^4 = 1\\) !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      },
+      conj: {
+        universal: "\\[\\overline{a+ib} = a - ib \\quad ; \\quad z\\bar{z} = |z|^2 = a^2 + b^2\\]",
+        mnemonic: "Le conjugué <strong>z̄</strong> est le <strong>reflet miroir</strong> de z par rapport à l’axe réel horizontal. Quand tu multiplies z par z̄, le produit donne le carré de l’hypoténuse du triangle rectangle : <strong>a² + b²</strong> (toujours réel positif !).",
+        steps: [
+          {
+            badge: "Étape 1 : Point z = a + ib",
+            title: "Coordonnées (a, b) et hypoténuse |z|",
+            formula: "\\[|z| = OM = \\sqrt{a^2 + b^2}\\]",
+            body: "<p>Déplace \\(a = \\text{Re}(z)\\) et \\(b = \\text{Im}(z)\\) avec les curseurs ci-dessous.</p><p>Par le théorème de Pythagore, la distance de l’origine à \\(M(a, b)\\) est \\(|z| = \\sqrt{a^2 + b^2}\\).</p>",
+            btnText: "Tracer le miroir conjugué z̄ →"
+          },
+          {
+            badge: "Étape 2 : Symétrie réelle & z·z̄ = |z|²",
+            title: "z et z̄ ont même partie réelle, parties imaginaires opposées",
+            formula: "\\[\\bar{z} = a - ib \\implies z\\bar{z} = (a+ib)(a-ib) = a^2 + b^2 = |z|^2\\]",
+            body: "<p>En prenant le symétrique par rapport à l’axe des abscisses, le signe de \\(b\\) s’inverse. Cette astuce chasse les \\(i\\) de n’importe quel dénominateur !</p>",
+            btnText: "Recommencer ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      H.drawGrid(g, w, h);
+      var ox = w * 0.5, oy = h * 0.52;
+      var t = H.ease(st.anim);
+
+      if (st.mode === "conj") {
+        var sc = 36;
+        // Axes
+        g.strokeStyle = "#475569"; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(30, oy); g.lineTo(w - 30, oy); g.stroke();
+        g.beginPath(); g.moveTo(ox, 20); g.lineTo(ox, h - 20); g.stroke();
+        g.fillStyle = "#94a3b8"; g.font = '600 11px "JetBrains Mono", monospace';
+        g.textAlign = "right"; g.fillText("Re", w - 34, oy - 8);
+        g.textAlign = "left"; g.fillText("Im", ox + 8, 34);
+
+        var a = st.params.aVal, b = st.params.bVal;
+        var zx = ox + a * sc, zy = oy - b * sc;
+        var zbx = ox + a * sc, zby = oy + b * sc;
+        var mod = Math.hypot(a, b).toFixed(2);
+
+        // Triangle rectangle Pythagore
+        g.fillStyle = "rgba(56, 189, 248, 0.14)";
+        g.beginPath(); g.moveTo(ox, oy); g.lineTo(zx, oy); g.lineTo(zx, zy); g.closePath(); g.fill();
+        g.setLineDash([4, 4]); g.strokeStyle = "#64748b";
+        g.beginPath(); g.moveTo(zx, zy); g.lineTo(zx, oy); g.stroke();
+        g.setLineDash([]);
+
+        H.arrow(g, ox, oy, zx, zy, "#38bdf8", 2.8);
+        g.fillStyle = "#38bdf8"; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "left";
+        g.fillText("z = " + a + (b >= 0 ? "+" + b : b) + "i", zx + 10, zy - 6);
+
+        if (st.step >= 1) {
+          g.save(); g.globalAlpha = t;
+          g.setLineDash([4, 4]); g.strokeStyle = "#fbbf24";
+          g.beginPath(); g.moveTo(zx, zy); g.lineTo(zbx, zby); g.stroke();
+          g.setLineDash([]);
+          H.arrow(g, ox, oy, zbx, zby, "#fbbf24", 2.4);
+          g.fillStyle = "#fbbf24";
+          g.fillText("z̄ = " + a + (-b >= 0 ? "+" + (-b) : (-b)) + "i", zbx + 10, zby + 14);
+          g.restore();
+        }
+
+        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+        H.roundRect(g, 20, 18, 225, 56, 10); g.fill(); g.stroke();
+        g.fillStyle = "#fde68a"; g.font = '700 12.5px "JetBrains Mono", monospace'; g.textAlign = "left";
+        g.fillText("|z|² = z·z̄ = " + (a * a + b * b), 32, 40);
+        g.fillStyle = "#34d399";
+        g.fillText("|z| = √" + (a * a + b * b) + " ≈ " + mod, 32, 60);
+        return;
+      }
+
+      // Mode rot90
+      var R = Math.min(w, h) * 0.34;
+      g.strokeStyle = "#334155"; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(ox, oy, R, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(ox - R - 34, oy); g.lineTo(ox + R + 34, oy); g.stroke();
+      g.beginPath(); g.moveTo(ox, oy - R - 26); g.lineTo(ox, oy + R + 26); g.stroke();
+
+      // Points 1, i, -1, -i
+      var pts = [[1, "1", "#38bdf8", 0], [0, "i", "#fbbf24", -Math.PI / 2], [-1, "-1", "#f43f5e", Math.PI], [0, "-i", "#64748b", Math.PI / 2]];
+      var coords = [[ox + R, oy], [ox, oy - R], [ox - R, oy], [ox, oy + R]];
+      for (var k = 0; k < 4; k++) {
+        g.beginPath(); g.arc(coords[k][0], coords[k][1], 7, 0, Math.PI * 2);
+        g.fillStyle = pts[k][2]; g.fill();
+        g.fillStyle = "#f8fafc"; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "center";
+        var offX = k === 0 ? 18 : k === 2 ? -20 : 0;
+        var offY = k === 1 ? -14 : k === 3 ? 22 : 4;
+        g.fillText(pts[k][1], coords[k][0] + offX, coords[k][1] + offY);
+      }
+
+      var angle = 0;
+      if (st.step === 0) {
+        H.arrow(g, ox, oy, ox + R, oy, "#38bdf8", 3);
+      } else if (st.step === 1) {
+        angle = -Math.PI / 2 * t;
+        g.strokeStyle = "#fbbf24"; g.lineWidth = 2;
+        g.beginPath(); g.arc(ox, oy, R * 0.45, 0, angle, true); g.stroke();
+        H.arrow(g, ox, oy, ox + Math.cos(angle) * R, oy + Math.sin(angle) * R, "#fbbf24", 3);
+        g.fillStyle = "#fde68a"; g.font = '700 12px "JetBrains Mono", monospace';
+        g.fillText("× i (+90°)", ox + R * 0.48, oy - R * 0.48);
+      } else {
+        angle = -Math.PI / 2 - Math.PI / 2 * t;
+        g.strokeStyle = "#f43f5e"; g.lineWidth = 2;
+        g.beginPath(); g.arc(ox, oy, R * 0.55, 0, angle, true); g.stroke();
+        H.arrow(g, ox, oy, ox + Math.cos(angle) * R, oy + Math.sin(angle) * R, "#f43f5e", 3);
+        g.fillStyle = "#fda4af"; g.font = '800 13px "JetBrains Mono", monospace';
+        g.fillText("× i² (+180°) = −1", ox - R * 0.65, oy - R * 0.62);
+      }
+    }
+  });
+})();
+</script>

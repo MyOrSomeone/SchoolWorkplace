@@ -1,0 +1,72 @@
+<div class="pm-chapter">
+  <div class="pm-hero">
+    <div class="pm-hero-top">
+      <div class="pm-hero-mark">A⁻¹</div>
+      <div>
+        <div class="pm-hero-kicker">Chapitre 6 · Polycopié MG1 (p. 6–9) + Approfondissement 3×3</div>
+        <h2>II. Matrice inverse, Sarrus &amp; Pivot de Gauss \(3 \times 3\), Diagonalisation &amp; Systèmes</h2>
+      </div>
+    </div>
+    <p>Inverser une matrice permet de résoudre n’importe quel système linéaire \(AX = B\) d’un seul coup : \(X = A^{-1}B\). Ici tu as à la fois la formule rapide \(2 \times 2\) de MG1, la méthode complète \(3 \times 3\) de ta fiche d’approfondissement (Règle de Sarrus + Pivot de Gauss augmenté), la diagonalisation \(A = PDP^{-1}\), et l’exercice de réaction chimique de MG1.</p>
+  </div>
+
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours MG1 · Inverse d’une matrice carrée</div>
+      <h4>Définition, unicité &amp; Formule \(2 \times 2\)</h4>
+      <p>Une matrice carrée \(A\) de taille \(n \times n\) est <dfn data-def="Matrice carrée A pour laquelle il existe une matrice A⁻¹ telle que A·A⁻¹ = A⁻¹·A = Iₙ. En taille 2×2, A est inversible ssi ad - bc ≠ 0.">inversible</dfn> s’il existe une matrice \(B\) telle que \(AB = BA = I_n\). Cette matrice \(B\) est <strong>unique</strong> et notée \(A^{-1}\).</p>
+      <div class="pm-formula-big">\[A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \text{ inversible} \iff \det(A) = ad - bc \neq 0 \quad \text{et} \quad A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}\]</div>
+      <p><strong>Preuve rapide de l’unicité :</strong> Si \(AB = I_n\) et \(CA = I_n\), alors \(C = C(AB) = (CA)B = B\).</p>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-bookmark"></i> Cours MG1 · Diagonalisation &amp; Systèmes \(AX = B\)</div>
+      <h4>Puissances \(A^n\) et résolution de systèmes</h4>
+      <ul>
+        <li><strong>Matrice diagonalisable :</strong> Si \(A = P D P^{-1}\) avec \(D\) diagonale, alors par récurrence :
+          \[A^n = P D^n P^{-1}\]
+          (les facteurs \(P^{-1}P = I\) s’annulent en chaîne au milieu !).</li>
+        <li><strong>Système linéaire \(AX = B\) :</strong> Si \(A\) est inversible, l’unique solution est :
+          <div class="pm-formula-big">\[AX = B \iff X = A^{-1} B\]</div>
+        </li>
+      </ul>
+    </article>
+  </div>
+
+  <!-- Fiche d'approfondissement photo 15 : Sarrus + Pivot de Gauss 3x3 -->
+  <article class="pm-card is-cours">
+    <div class="pm-card-kicker"><i class="fa-solid fa-graduation-cap"></i> Approfondissement du cours (3×3) · Règle de Sarrus &amp; Pivot de Gauss</div>
+    <h4>Inverser \(A = \begin{pmatrix}1 & 2 & 1 \\ 2 & 5 & 3 \\ 1 & 3 & 3\end{pmatrix}\) par Sarrus et la méthode augmentée \((A \mid I_3) \to (I_3 \mid A^{-1})\)</h4>
+    <p><strong>1. Test d’inversibilité par la règle de Sarrus (valable uniquement en \(3\times 3\)) :</strong><br>
+    On recopie les deux premières colonnes à droite et on soustrait les 3 diagonales montantes aux 3 diagonales descendantes :</p>
+    <div class="pm-formula-big">\[\det(A) = (1\cdot 5\cdot 3 + 2\cdot 3\cdot 1 + 1\cdot 2\cdot 3) - (1\cdot 5\cdot 1 + 3\cdot 3\cdot 1 + 3\cdot 2\cdot 2) = (15 + 6 + 6) - (5 + 9 + 12) = 27 - 26 = \mathbf{1} \neq 0\]</div>
+    <p>Comme \(\det(A) = 1 \neq 0\), la matrice \(A\) est bien inversible (\(A \in GL_3(\mathbb{R})\)).</p>
+    <p><strong>2. Calcul de \(A^{-1}\) par le pivot de Gauss sur \((A \mid I_3)\) :</strong></p>
+    <ul>
+      <li>Départ : \(\left(\begin{array}{ccc|ccc}1&2&1&1&0&0\\2&5&3&0&1&0\\1&3&3&0&0&1\end{array}\right)\)</li>
+      <li>\(L_2 \leftarrow L_2 - 2L_1\) et \(L_3 \leftarrow L_3 - L_1\) : \(\left(\begin{array}{ccc|ccc}1&2&1&1&0&0\\0&1&1&-2&1&0\\0&1&2&-1&0&1\end{array}\right)\)</li>
+      <li>\(L_3 \leftarrow L_3 - L_2\) : \(\left(\begin{array}{ccc|ccc}1&2&1&1&0&0\\0&1&1&-2&1&0\\0&0&1&1&-1&1\end{array}\right)\)</li>
+      <li>Remontée (\(L_2 \leftarrow L_2 - L_3\) et \(L_1 \leftarrow L_1 - L_3\), puis \(L_1 \leftarrow L_1 - 2L_2\)) :
+        \[\left(\begin{array}{ccc|ccc}1&0&0&6&-3&1\\0&1&0&-3&2&-1\\0&0&1&1&-1&1\end{array}\right) \implies A^{-1} = \begin{pmatrix} 6 & -3 & 1 \\ -3 & 2 & -1 \\ 1 & -1 & 1 \end{pmatrix}.\]
+      </li>
+    </ul>
+  </article>
+
+  <article class="pm-exo">
+    <div class="pm-exo-head">
+      <span class="pm-exo-kicker"><i class="fa-solid fa-flask"></i> Exercice MG1 · Modélisation d’une réaction chimique \(X, Y \to A, B\)</span>
+      <span>Système \(AX = B\)</span>
+    </div>
+    <h4>Deux réactions consomment des réactifs \(X\) et \(Y\) pour produire \(1\text{ mol}\) de \(A\) et \(2\text{ mol}\) de \(B\) selon la matrice stœchiométrique \(M = \begin{pmatrix}2 & 1 \\ 1 & 3\end{pmatrix}\) (en mg/mol). Calculer les quantités \((x, y)\) nécessaires via \(M^{-1}\).</h4>
+    <details>
+      <summary>Voir la résolution matricielle</summary>
+      <div class="pm-exo-sol">
+        <p>\(\det(M) = 2\times 3 - 1\times 1 = 5 \neq 0\), donc :</p>
+        \[M^{-1} = \frac{1}{5}\begin{pmatrix}3 & -1 \\ -1 & 2\end{pmatrix}.\]
+        <p>Pour obtenir \(B = \begin{pmatrix}1\\2\end{pmatrix}\) :</p>
+        \[X = M^{-1} B = \frac{1}{5}\begin{pmatrix}3 & -1 \\ -1 & 2\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix} = \frac{1}{5}\begin{pmatrix}1\\3\end{pmatrix} = \begin{pmatrix}0{,}2 \\ 0{,}6\end{pmatrix}.\]
+        <p>Il faut \(0{,}2\text{ mg}\) de \(X\) et \(0{,}6\text{ mg}\) de \(Y\).</p>
+      </div>
+    </details>
+  </article>
+</div>

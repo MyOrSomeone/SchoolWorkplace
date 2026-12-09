@@ -1,0 +1,29 @@
+{
+  "slug": "01-chapitre-1-divisibilite-et-congruences",
+  "title": "Chapitre 1 — Divisibilité & Congruences dans Z",
+  "group": "Logique & Arithmétique",
+  "parent": "",
+  "status": "complete",
+  "summary": "Ensembles de nombres, divisibilité dans Z, combinaisons linéaires, division euclidienne, congruences, exercices p.158 et restes quadratiques Concours Général.",
+  "parts": [
+    {
+      "id": "p01-divisibilite-et-combinaisons",
+      "title": "I. Divisibilité dans Z & Combinaisons linéaires",
+      "level": 1,
+      "summary": "Inclusion des ensembles, définition de a|b, les 5 propriétés et démonstrations, combinaison linéaire et équations dans Z."
+    },
+    {
+      "id": "p02-division-euclidienne-et-congruences",
+      "title": "II. Division euclidienne & Congruences",
+      "level": 1,
+      "summary": "Théorème de la division euclidienne dans Z, congruences modulo n, piège de la division et visualiseur paraMath horloge modulaire."
+    },
+    {
+      "id": "p03-exos-cahier-concours-bilan",
+      "title": "III. Exercices du cours, Concours Général & Bilan",
+      "level": 1,
+      "summary": "Reste de 35^13785329 mod 9, exos 60-62 p.158, critères de divisibilité, restes quadratiques et fiche formules."
+    }
+  ],
+  "created_at": "2026-12-09T08:20:00"
+}

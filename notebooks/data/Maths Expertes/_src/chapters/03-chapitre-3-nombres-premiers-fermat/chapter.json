@@ -1,0 +1,29 @@
+{
+  "slug": "03-chapitre-3-nombres-premiers-fermat",
+  "title": "Chapitre 3 — Nombres premiers & Petit théorème de Fermat",
+  "group": "Logique & Arithmétique",
+  "parent": "",
+  "status": "complete",
+  "summary": "Nombres premiers, crible d'Ératosthène animé, théorème fondamental de l'arithmétique, petit théorème de Fermat, Legendre, Wilson et Euler.",
+  "parts": [
+    {
+      "id": "p01-premiers-et-decomposition",
+      "title": "I. Nombres premiers & Décomposition en facteurs premiers",
+      "level": 1,
+      "summary": "Définition, infinité d'Euclide, test de primalité jusqu'à √n, crible d'Ératosthène animé et théorème fondamental."
+    },
+    {
+      "id": "p02-fermat-et-inverses",
+      "title": "II. Petit théorème de Fermat & Applications",
+      "level": 1,
+      "summary": "Énoncé des deux formes du petit théorème de Fermat, démonstration par binôme ou permutation, et calcul d'inverses modulaires."
+    },
+    {
+      "id": "p03-legendre-wilson-bilan",
+      "title": "III. Valuation p-adique, Wilson, Euler (CG) & Bilan",
+      "level": 1,
+      "summary": "Formule de Legendre pour n!, théorème de Wilson, indicatrice d'Euler φ(n) pour le Concours Général et fiche bilan."
+    }
+  ],
+  "created_at": "2026-12-09T08:20:00"
+}
