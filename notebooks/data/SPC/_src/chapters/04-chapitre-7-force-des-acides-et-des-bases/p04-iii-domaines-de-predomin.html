@@ -1,0 +1,190 @@
+<div class="spc-chapter">
+  <div class="spc-theme-force">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-chart-area"></i> Partie III · Lecture graphique instantanée</span>
+        <h2>III. Domaines de prédominance, diagrammes de distribution &amp; indicateurs</h2>
+      </div>
+      <p>Selon le pH du milieu, un couple acide-base bascule d’une forme à l’autre : l’axe de prédominance et les courbes en S permettent de trouver instantanément l’espèce majoritaire.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch7-dom">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Diagramme de distribution interactif · % AH et % A⁻</div>
+            <div class="spc-stage-title" id="ch7-dm-title">Couple CH₃COOH / CH₃COO⁻ (pKA = 4,76)</div>
+          </div>
+          <span class="spc-stage-hint">Balayez le pH : observez le croisement exact à 50 % – 50 %</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch7-dm-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch7-dm-cp">
+            <button type="button" class="spc-btn on" data-p="4.76" data-a="CH₃COOH" data-b="CH₃COO⁻">CH₃COOH (4,76)</button>
+            <button type="button" class="spc-btn" data-p="6.35" data-a="CO₂,H₂O" data-b="HCO₃⁻">Sang HCO₃⁻ (6,35)</button>
+            <button type="button" class="spc-btn" data-p="9.25" data-a="NH₄⁺" data-b="NH₃">NH₄⁺ / NH₃ (9,25)</button>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch7-dm-ph">pH du milieu</label>
+            <input type="range" id="ch7-dm-ph" min="0" max="14" step="0.1" value="4.76">
+            <span class="spc-val" id="ch7-dm-phv">pH = 4,76</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Fraction acide α(AH)</span><b id="ch7-dm-fa">50,0 %</b></div>
+          <div class="spc-metric"><span>Fraction base α(A⁻)</span><b id="ch7-dm-fb">50,0 %</b></div>
+          <div class="spc-metric"><span>Espèce majoritaire</span><b id="ch7-dm-maj">Égalité [AH] = [A⁻]</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Comment naissent les 3 domaines de prédominance ?</h4>
+          <p>D’après la relation \(\text{pH} = pK_A + \log\left(\dfrac{[\text{A}^-]}{[\text{AH}]}\right)\), la comparaison du \(\text{pH}\) au \(pK_A\) tranche immédiatement :</p>
+          <ul>
+            <li><b>Si \(\text{pH} &lt; pK_A\) :</b> \(\log([\text{A}^-]/[\text{AH}]) &lt; 0 \implies \mathbf{[\text{AH}] &gt; [\text{A}^-]}\) (l’acide prédomine).</li>
+            <li><b>Si \(\text{pH} = pK_A\) :</b> \(\log(1) = 0 \implies \mathbf{[\text{AH}] = [\text{A}^-]}\) (croisement à 50 % !).</li>
+            <li><b>Si \(\text{pH} &gt; pK_A\) :</b> \(\mathbf{[\text{A}^-] &gt; [\text{AH}]}\) (la base prédomine).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>2. Pourquoi les indicateurs colorés virent-ils sur 2 unités de pH ?</h4>
+          <p>Un indicateur coloré est simplement un couple acide-base faible dont les formes \(\text{HIn}\) (acide) et \(\text{In}^-\) (base) ont des couleurs différentes. L’œil ne perçoit la couleur pure de l’une que si sa concentration est au moins <b>10 fois supérieure</b> à l’autre :</p>
+          <ul>
+            <li>\([\text{HIn}] \ge 10\,[\text{In}^-] \iff \mathbf{\text{pH} \le pK_i - 1}\).</li>
+            <li>\([\text{In}^-] \ge 10\,[\text{HIn}] \iff \mathbf{\text{pH} \ge pK_i + 1}\).</li>
+          </ul>
+          <p>Entre \(pK_i - 1\) et \(pK_i + 1\) (largeur de 2 unités), on voit la teinte sensible de superposition : c’est la <b>zone de virage</b> !</p>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>3. Cas des polyacides (ex : acide citrique \(\text{H}_3\text{A}\))</h4>
+          <p>Un polyacide possède plusieurs \(pK_A\) ordonnés (\(pK_{A1} &lt; pK_{A2} &lt; \dots\)) : sur un unique axe gradué en pH, chaque \(pK_{Ai}\) marque le passage d’une forme protonée à la suivante (\(\text{H}_3\text{A} \to \text{H}_2\text{A}^- \to \text{HA}^{2-} \to \text{A}^{3-}\)).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 3 · Espèce prédominante &amp; ratio \([\text{A}^-]/[\text{AH}]\)</span>
+          <span class="spc-exo-lvl">Niveau : Classique Bac</span>
+        </div>
+        <h4>Dans un soda, l’acide phosphorique \(\text{H}_3\text{PO}_4\)</h4>
+        <p>L’acide phosphorique possède trois acidités : \(pK_{A1} = 2{,}1\), \(pK_{A2} = 7{,}2\) et \(pK_{A3} = 12{,}3\). Un soda a un \(\text{pH} = 2{,}8\) à 25 °C.<br>1) Placer les quatre espèces sur un diagramme de prédominance et identifier l’espèce majoritaire dans le soda.<br>2) Calculer le rapport \(\dfrac{[\text{H}_2\text{PO}_4^-]}{[\text{H}_3\text{PO}_4]}\).</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>Ordre sur l’axe de pH : \(\text{H}_3\text{PO}_4\) (&lt; 2,1) | \(\text{H}_2\text{PO}_4^-\) (2,1 à 7,2) | \(\text{HPO}_4^{2-}\) (7,2 à 12,3) | \(\text{PO}_4^{3-}\) (&gt; 12,3). Comme \(2{,}1 &lt; 2{,}8 &lt; 7{,}2\), l’espèce majoritaire est <b>\(\text{H}_2\text{PO}_4^-\)</b>.</li>
+              <li>\(\log\left(\dfrac{[\text{H}_2\text{PO}_4^-]}{[\text{H}_3\text{PO}_4]}\right) = \text{pH} - pK_{A1} = 2{,}8 - 2{,}1 = 0{,}7 \implies \dfrac{[\text{H}_2\text{PO}_4^-]}{[\text{H}_3\text{PO}_4]} = 10^{0{,}7} \approx \mathbf{5{,}0}\).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch7-dom');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var pka = 4.76, labA = 'CH₃COOH', labB = 'CH₃COO⁻';
+  var phEl = document.getElementById('ch7-dm-ph'), cv = document.getElementById('ch7-dm-cv');
+
+  function frac(ph) {
+    var fb = 1 / (1 + Math.pow(10, pka - ph));
+    return { fa: 1 - fb, fb: fb };
+  }
+
+  function sync() {
+    var ph = +phEl.value, f = frac(ph);
+    document.getElementById('ch7-dm-phv').textContent = 'pH = ' + ph.toFixed(2).replace('.', ',');
+    document.getElementById('ch7-dm-title').textContent = 'Couple ' + labA + ' / ' + labB + ' (pKA = ' + pka.toFixed(2).replace('.', ',') + ')';
+    document.getElementById('ch7-dm-fa').textContent = (f.fa * 100).toFixed(1).replace('.', ',') + ' %';
+    document.getElementById('ch7-dm-fb').textContent = (f.fb * 100).toFixed(1).replace('.', ',') + ' %';
+    document.getElementById('ch7-dm-maj').textContent = Math.abs(ph - pka) < 0.08
+      ? 'Égalité [' + labA + '] = [' + labB + ']'
+      : (ph < pka ? labA + ' prédomine' : labB + ' prédomine');
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function () {
+    var S = window.NB_SPC.setupCanvas(cv, 290), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var lx = 48, rx = w - 24, top = 36, bot = h - 54;
+    var X = function (p) { return lx + (p / 14) * (rx - lx); };
+    var Y = function (u) { return bot - u * (bot - top); };
+
+    // Zone de virage pKA +/- 1
+    g.fillStyle = 'rgba(245,158,11,0.12)';
+    g.fillRect(X(Math.max(0, pka - 1)), top, X(Math.min(14, pka + 1)) - X(Math.max(0, pka - 1)), bot - top);
+
+    g.strokeStyle = C.axis; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(lx, top); g.lineTo(lx, bot); g.lineTo(rx, bot); g.stroke();
+    [0, 2, 4, 6, 7, 8, 10, 12, 14].forEach(function (v) {
+      g.fillStyle = C.mu; g.font = '700 10px ui-monospace, monospace'; g.textAlign = 'center';
+      g.fillText(String(v), X(v), bot + 15);
+    });
+    g.fillStyle = C.mu; g.font = '700 11px system-ui'; g.textAlign = 'left'; g.fillText('100 %', 6, top + 6);
+    g.fillText('50 %', 12, Y(0.5) + 4); g.textAlign = 'right'; g.fillText('pH', rx, bot + 32);
+
+    // Courbes %AH et %A-
+    g.strokeStyle = C.rose; g.lineWidth = 3;
+    g.beginPath();
+    for (var p = 0; p <= 14.01; p += 0.15) {
+      var yy = Y(frac(p).fa);
+      if (p === 0) g.moveTo(X(p), yy); else g.lineTo(X(p), yy);
+    }
+    g.stroke();
+
+    g.strokeStyle = C.blue; g.lineWidth = 3;
+    g.beginPath();
+    for (var pb = 0; pb <= 14.01; pb += 0.15) {
+      var yb = Y(frac(pb).fb);
+      if (pb === 0) g.moveTo(X(pb), yb); else g.lineTo(X(pb), yb);
+    }
+    g.stroke();
+
+    // Ligne pKA
+    g.strokeStyle = C.amber; g.setLineDash([4, 3]);
+    g.beginPath(); g.moveTo(X(pka), top); g.lineTo(X(pka), bot); g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = C.amber; g.font = '800 11px system-ui'; g.textAlign = 'center';
+    g.fillText('pKA = ' + pka.toFixed(2).replace('.', ','), X(pka), top - 12);
+
+    // Curseur pH
+    var curPh = +phEl.value, cf = frac(curPh);
+    g.strokeStyle = C.tx; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(X(curPh), top); g.lineTo(X(curPh), bot); g.stroke();
+    g.fillStyle = C.rose; g.beginPath(); g.arc(X(curPh), Y(cf.fa), 5.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = C.blue; g.beginPath(); g.arc(X(curPh), Y(cf.fb), 5.5, 0, Math.PI * 2); g.fill();
+
+    // Axe de prédominance sous le graphe
+    g.fillStyle = C.rose; g.font = '800 11px system-ui'; g.textAlign = 'right';
+    g.fillText(labA + ' prédomine', X(pka) - 10, h - 10);
+    g.fillStyle = C.blue; g.textAlign = 'left';
+    g.fillText(labB + ' prédomine', X(pka) + 10, h - 10);
+  });
+
+  root.querySelector('#ch7-dm-cp').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn');
+    if (!b) return;
+    pka = +b.dataset.p; labA = b.dataset.a; labB = b.dataset.b;
+    phEl.value = String(pka);
+    root.querySelectorAll('#ch7-dm-cp .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  phEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

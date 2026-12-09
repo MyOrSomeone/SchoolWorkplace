@@ -1,0 +1,284 @@
+<div class="spc-chapter">
+  <div class="spc-theme-force">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-sitemap"></i> Synthèse animée &amp; Carte Mentale</span>
+        <h2>Récapitulatif &amp; Carte Mentale : Force des acides et des bases</h2>
+      </div>
+      <p>Les 5 scènes animées résument chaque formule vitale du chapitre, suivies de la carte mentale interactive à 5 axes pour tout retrouver d’un coup d’œil.</p>
+    </header>
+
+    <div class="spc-wrap">
+      <div class="spc-stage" id="spc-ch7-film">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Film récapitulatif · Chapitre 7</div>
+            <div class="spc-stage-title" id="ch7-f-title">Scène 1/5 — Taux d’avancement final τ</div>
+          </div>
+          <div class="spc-seg" id="ch7-f-dots"></div>
+        </div>
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch7-f-cv"></canvas>
+        </div>
+        <div class="spc-note highlight" id="ch7-f-text" style="margin-top:0.65rem"></div>
+        <div class="spc-controls">
+          <div class="spc-seg">
+            <button type="button" class="spc-btn" id="ch7-f-prev">◀ Précédent</button>
+            <button type="button" class="spc-btn" id="ch7-f-play">▶ Lecture auto</button>
+            <button type="button" class="spc-btn" id="ch7-f-next">Suivant ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="spc-wrap" id="spc-bilan-formules">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Formulaire complet &amp; Compétences · Chapitre 7</span>
+            <h3>Toutes les formules d’équilibre acido-basique</h3>
+          </div>
+          <p class="spc-sheet-sub">Autoprotolyse \(K_e\), avancement \(\tau\), constante \(K_A\), prédominance et tampons</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Produit ionique de l’eau (25 °C)</div>
+            <div class="spc-formula-big">\[K_e = \frac{[\text{H}_3\text{O}^+]_{\text{éq}}\cdot [\text{HO}^-]_{\text{éq}}}{(C^\circ)^2} = 10^{-14}\]</div>
+            <div class="spc-formula-units">\(pK_e = 14{,}0\) · \([\text{HO}^-] = C^\circ 10^{\text{pH}-14}\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Taux d’avancement final</div>
+            <div class="spc-formula-big">\[\tau = \frac{x_f}{x_{\max}} = \frac{C^\circ \cdot 10^{-\text{pH}}}{C}\]</div>
+            <div class="spc-formula-units">Acide fort : \(\tau = 1\), \(\text{pH} = -\log(C/C^\circ)\) · Base forte : \(\text{pH} = 14 + \log(C/C^\circ)\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Constante \(K_A\) &amp; pH</div>
+            <div class="spc-formula-big">\[\text{pH} = pK_A + \log\!\left(\frac{[\text{A}^-]}{[\text{AH}]}\right)\]</div>
+            <div class="spc-formula-units">\(K_A = 10^{-pK_A}\) ; plus \(pK_A\) est petit, plus l’acide \(\text{AH}\) est fort.</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Critère d’évolution &amp; \(K\) de réaction</div>
+            <div class="spc-formula-big">\[Q_{r,i} &lt; K \;\Longrightarrow\; \text{sens direct} \quad;\quad K = 10^{pK_{A2}-pK_{A1}}\]</div>
+            <div class="spc-formula-units">Si \(K &gt; 10^4\), la réaction entre l’acide 1 et la base 2 est quasi totale.</div>
+          </div>
+        </div>
+        <div class="spc-skills">
+          <h4>Compétences attendues au Baccalauréat</h4>
+          <ul>
+            <li>Dresser le tableau d’avancement, calculer \(x_f\), \(x_{\max}\), \(\tau\) et distinguer transformation totale ou limitée.</li>
+            <li>Comparer \(Q_{r,i}\) à \(K\) et déterminer la constante \(K\) d’un transfert entre deux couples via \(pK_A\).</li>
+            <li>Tracer un diagramme de prédominance, interpréter un diagramme de distribution et expliquer l’effet d’une solution tampon.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="spc-wrap" style="margin-top:1.5rem">
+      <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-3 bg-[var(--nb-gold-soft)] p-4 rounded-xl border border-[var(--nb-border)]">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--nb-gold)] flex items-center gap-2 m-0"><i class="fas fa-brain"></i> Carte Mentale Interactive · Chapitre 7</h3>
+          <p class="text-xs text-[var(--nb-text-muted)] mt-0.5 mb-0">Glissez pour déplacer · Molette ou +/- pour zoomer · Cliquez sur un axe</p>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--nb-bg-card)] p-1.5 rounded-lg border border-[var(--nb-border)] shadow-sm shrink-0">
+          <button id="mm-zoom-in" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-plus"></i></button>
+          <button id="mm-zoom-out" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-minus"></i></button>
+          <button id="mm-reset" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-compress-arrows-alt"></i></button>
+          <div class="w-[1px] h-4 bg-[var(--nb-border)] mx-1"></div>
+          <button id="mm-toggle-all" type="button" class="px-3 py-1 text-xs font-semibold rounded bg-[var(--nb-gold)] text-white cursor-pointer"><i class="fas fa-layer-group mr-1"></i> Unfold All</button>
+        </div>
+      </div>
+
+      <div id="mm-viewport" class="relative w-full h-[630px] sm:h-[690px] overflow-hidden rounded-2xl border-2 border-[var(--nb-border)] bg-[var(--nb-bg-card)] cursor-grab active:cursor-grabbing select-none shadow-inner touch-none overscroll-none">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(var(--nb-gold) 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div id="mm-canvas" class="absolute left-1/2 top-1/2 w-[1260px] h-[860px] origin-center will-change-transform" style="transform: translate3d(-50%, -50%, 0) scale(0.86);">
+          <svg id="mm-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+          <div id="mm-node-center" class="absolute left-[490px] top-[345px] z-20 cursor-pointer">
+            <div class="px-6 py-5 rounded-3xl shadow-2xl border-4 border-[var(--nb-bg-card)] text-center w-[280px]" style="background-color:#047857;background-image:linear-gradient(135deg,#10b981 0%,#047857 100%);color:#ffffff;">
+              <div class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#d1fae5;">Chapitre 7 · Chimie</div>
+              <h3 class="text-xl font-black m-0" style="color:#ffffff;">FORCE &amp; pKA</h3>
+              <p class="text-[11px] mt-1 mb-0" style="color:#ecfdf5;">τ = xf/xmax, Ke, KA, Prédominance &amp; Tampons</p>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[55px] z-10 w-[350px]" data-node="1">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-red-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(1)">
+                <div><span class="text-[10px] font-bold text-red-500 uppercase">Axe 1 · Eau</span><h4 class="font-bold text-sm m-0">Autoprotolyse Ke = 10⁻¹⁴</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-1"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(2\text{H}_2\text{O} \rightleftharpoons \text{H}_3\text{O}^+ + \text{HO}^-\) · \([\text{HO}^-] = C^\circ 10^{\text{pH}-14}\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Base forte à 25 °C : \(\text{pH} = 14 + \log(C/C^\circ)\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[875px] top-[55px] z-10 w-[350px]" data-node="2">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-blue-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(2)">
+                <div><span class="text-[10px] font-bold text-blue-500 uppercase">Axe 2 · Avancement</span><h4 class="font-bold text-sm m-0">Taux final τ = xf / xmax</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-2"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\tau = 1 \implies\) fort (\(\text{pH}=-\log C\)) · \(\tau &lt; 1 \implies\) faible.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Dilution d’un acide faible : \(\tau\) augmente !</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[535px] z-10 w-[350px]" data-node="3">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-emerald-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(3)">
+                <div><span class="text-[10px] font-bold text-emerald-500 uppercase">Axe 3 · Équilibre</span><h4 class="font-bold text-sm m-0">Qr, KA &amp; pKA</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-3"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\text{pH} = pK_A + \log([\text{A}^-]/[\text{AH}])\) · \(Q_r &lt; K \to\) sens direct.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Acide fort/plus fort \(\iff K_A\) grand \(\iff pK_A\) petit.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[875px] top-[535px] z-10 w-[350px]" data-node="4">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-amber-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(4)">
+                <div><span class="text-[10px] font-bold text-amber-500 uppercase">Axe 4 · Domaines</span><h4 class="font-bold text-sm m-0">Prédominance &amp; Virage</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-4"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\text{pH} &lt; pK_A \to \text{AH}\) · \(\text{pH} &gt; pK_A \to \text{A}^-\) · Virage \(pK_i \pm 1\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Au croisement 50/50 % : \(\text{pH} = pK_A\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[455px] top-[660px] z-10 w-[350px]" data-node="5">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-purple-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(5)">
+                <div><span class="text-[10px] font-bold text-purple-500 uppercase">Axe 5 · Tampon</span><h4 class="font-bold text-sm m-0">Régulation &amp; 2nd degré</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-5"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">Mélange \(\text{AH}/\text{A}^-\) résiste aux ajouts &amp; dilutions (sang 7,4).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Si \(\tau &gt; 5\,\%\) : résoudre \(h^2 + K_A h - K_A C = 0\).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch7-film');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var SC = [
+    {
+      t: 'Taux d’avancement τ = xf / xmax',
+      x: '<b>τ = 1</b> signifie transformation totale (acide/base fort). <b>τ &lt; 1</b> signifie équilibre limité (acide/base faible) où réactifs et produits coexistent.',
+      d: function (g, w, h, t, C) {
+        var tau = 0.25 + 0.75 * (0.5 - 0.5 * Math.cos(t * 1.1));
+        var bx = w * 0.16, bw = w * 0.68, cy = h * 0.54;
+        g.fillStyle = C.grid; g.fillRect(bx, cy - 14, bw, 28);
+        g.fillStyle = tau > 0.96 ? C.emerald : C.amber;
+        g.fillRect(bx, cy - 14, bw * tau, 28);
+        g.fillStyle = C.tx; g.font = '800 13px system-ui'; g.textAlign = 'center';
+        g.fillText('τ = ' + Math.round(tau * 100) + ' %  →  ' + (tau > 0.96 ? 'Acide FORT (→)' : 'Acide FAIBLE (⇌)'), w / 2, cy - 30);
+      }
+    },
+    {
+      t: 'Autoprotolyse Ke = [H₃O⁺][HO⁻] = 10⁻¹⁴',
+      x: 'À 25 °C, les concentrations en H₃O⁺ et HO⁻ évoluent en sens opposé sur une balance logarithmique : leur somme pH + pOH vaut toujours 14.',
+      d: function (g, w, h, t, C) {
+        var ang = Math.sin(t * 1.3) * 0.24, cx = w * 0.5, cy = h * 0.52;
+        g.save(); g.translate(cx, cy); g.rotate(ang);
+        g.strokeStyle = C.axis; g.lineWidth = 4; g.beginPath(); g.moveTo(-110, 0); g.lineTo(110, 0); g.stroke();
+        g.fillStyle = C.rose; g.beginPath(); g.arc(-110, 0, 20, 0, Math.PI * 2); g.fill();
+        g.fillStyle = C.blue; g.beginPath(); g.arc(110, 0, 20, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#fff'; g.font = '800 11px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText('H₃O⁺', -110, 0); g.fillText('HO⁻', 110, 0);
+        g.restore();
+        g.fillStyle = C.tx; g.font = '800 13px system-ui'; g.textAlign = 'center';
+        g.fillText('pH + pOH = 14 à 25 °C', cx, 26);
+      }
+    },
+    {
+      t: 'Constante d’acidité KA et pKA',
+      x: 'La relation pH = pKA + log([A⁻]/[AH]) relie pH, force du couple et proportions. Plus pKA est grand, plus l’acide est faible et sa base forte.',
+      d: function (g, w, h, t, C) {
+        var lx = w * 0.14, rx = w * 0.86, cy = h * 0.54;
+        g.strokeStyle = C.axis; g.lineWidth = 2; g.beginPath(); g.moveTo(lx, cy); g.lineTo(rx, cy); g.stroke();
+        var xPk = lx + (4.76 / 14) * (rx - lx), xPh = lx + ((1 + 12 * (0.5 - 0.5 * Math.cos(t))) / 14) * (rx - lx);
+        g.fillStyle = C.amber; g.beginPath(); g.arc(xPk, cy, 8, 0, Math.PI * 2); g.fill();
+        g.fillStyle = C.emerald; g.beginPath(); g.arc(xPh, cy, 6, 0, Math.PI * 2); g.fill();
+        g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+        g.fillText('pKA', xPk, cy - 18); g.fillText('pH', xPh, cy + 24);
+      }
+    },
+    {
+      t: 'Diagramme de distribution : le croisement à pKA',
+      x: 'En dessous de pKA, AH domine ; au-dessus, A⁻ prend le relais. À pH = pKA exactement, on a 50 % d’acide et 50 % de base conjuguée.',
+      d: function (g, w, h, _, C) {
+        var lx = 54, rx = w - 40, top = 30, bot = h - 34;
+        g.strokeStyle = C.rose; g.lineWidth = 3; g.beginPath();
+        for (var i = 0; i <= 40; i++) {
+          var u = i / 40, p = u * 14, fa = 1 / (1 + Math.pow(10, p - 7));
+          if (i === 0) g.moveTo(lx + u * (rx - lx), bot - fa * (bot - top)); else g.lineTo(lx + u * (rx - lx), bot - fa * (bot - top));
+        }
+        g.stroke();
+        g.strokeStyle = C.blue; g.lineWidth = 3; g.beginPath();
+        for (var j = 0; j <= 40; j++) {
+          var v = j / 40, q = v * 14, fb = 1 / (1 + Math.pow(10, 7 - q));
+          if (j === 0) g.moveTo(lx + v * (rx - lx), bot - fb * (bot - top)); else g.lineTo(lx + v * (rx - lx), bot - fb * (bot - top));
+        }
+        g.stroke();
+        g.fillStyle = C.amber; g.beginPath(); g.arc((lx + rx) / 2, (top + bot) / 2, 6, 0, Math.PI * 2); g.fill();
+        g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+        g.fillText('50 % / 50 % à pH = pKA', (lx + rx) / 2, 22);
+      }
+    },
+    {
+      t: 'Solution tampon : amortir les chocs acide-base',
+      x: 'Un mélange équimolaire AH/A⁻ maintient le pH quasi constant autour de pKA lors d’un ajout modéré d’acide fort, de base forte ou d’eau (sang à pH 7,4).',
+      d: function (g, w, h, t, C) {
+        var cx = w * 0.5, cy = h * 0.54, p = 0.5 + 0.5 * Math.sin(t * 2);
+        g.strokeStyle = C.emerald; g.lineWidth = 3;
+        g.beginPath(); g.arc(cx, cy, 52 + 6 * p, 0, Math.PI * 2); g.stroke();
+        g.fillStyle = C.emerald; g.font = '800 14px system-ui'; g.textAlign = 'center';
+        g.fillText('Tampon AH / A⁻ : pH ≈ pKA', cx, cy + 4);
+      }
+    }
+  ];
+
+  var sc = 0, ts = 0, auto = false, cv = document.getElementById('ch7-f-cv');
+  function show(i) {
+    sc = Math.max(0, Math.min(SC.length - 1, i)); ts = 0;
+    document.getElementById('ch7-f-title').textContent = 'Scène ' + (sc + 1) + '/' + SC.length + ' — ' + SC[sc].t;
+    document.getElementById('ch7-f-text').innerHTML = SC[sc].x;
+    document.querySelectorAll('#ch7-f-dots button').forEach(function (b, k) { b.classList.toggle('on', k === sc); });
+  }
+  document.getElementById('ch7-f-dots').innerHTML = SC.map(function (s, i) {
+    return '<button type="button" class="spc-btn" data-i="' + i + '">' + (i + 1) + '</button>';
+  }).join('');
+  document.getElementById('ch7-f-dots').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i);
+  });
+  document.getElementById('ch7-f-prev').addEventListener('click', function () { show(sc - 1); });
+  document.getElementById('ch7-f-next').addEventListener('click', function () { show(sc + 1); });
+  document.getElementById('ch7-f-play').addEventListener('click', function () {
+    auto = !auto; this.classList.toggle('on', auto); this.textContent = auto ? '❚❚ Pause' : '▶ Lecture auto';
+  });
+  window.NB_SPC.loop(root, function (_, dt) {
+    ts += dt;
+    var S = window.NB_SPC.setupCanvas(cv, 240), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+    SC[sc].d(g, w, h, ts, C);
+    if (auto && ts > 8) show((sc + 1) % SC.length);
+  });
+  show(0);
+})();
+</script>

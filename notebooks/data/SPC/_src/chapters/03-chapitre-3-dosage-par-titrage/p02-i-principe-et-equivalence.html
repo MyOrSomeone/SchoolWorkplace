@@ -1,0 +1,183 @@
+<div class="spc-chapter">
+  <div class="spc-theme-titrage">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-scale-balanced"></i> Partie I · Cœur du raisonnement stœchiométrique</span>
+        <h2>I. Principe du titrage &amp; Définition de l’équivalence</h2>
+      </div>
+      <p>L’équivalence n’est pas un mystère : c’est exactement l’instant où le réactif limitant bascule de \(B\) (versé) vers \(A\) (initialement présent dans le bécher).</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch3-eq">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Simulateur burette + bécher + tableau d’avancement</div>
+            <div class="spc-stage-title" id="ch3-eq-title">À V = 0,0 mL : réactif B absent, A domine</div>
+          </div>
+          <span class="spc-stage-hint">Versez B et observez les espèces dans le bécher</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch3-eq-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-ctl">
+            <label for="ch3-eq-v">Volume versé V_B <b id="ch3-eq-vv">5,0 mL</b></label>
+            <input type="range" id="ch3-eq-v" min="0" max="22" step="0.5" value="5.0" />
+          </div>
+          <div class="spc-seg" id="ch3-eq-presets">
+            <button type="button" class="spc-btn" data-v="5">Avant V_E (5 mL)</button>
+            <button type="button" class="spc-btn" data-v="12">Équivalence (12,0 mL)</button>
+            <button type="button" class="spc-btn" data-v="18">Après V_E (18 mL)</button>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>n(A) restant</span><b id="ch3-eq-na">0,70 mmol</b></div>
+          <div class="spc-metric"><span>n(B) en excès</span><b id="ch3-eq-nb">0,00 mmol</b></div>
+          <div class="spc-metric"><span>Réactif limitant</span><b id="ch3-eq-lim">B (titrant versé)</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight" data-link="def">
+          <h4>1. Définition rigoureuse de l’équivalence</h4>
+          <p>Soit la réaction support totale : \(a\,A + b\,B \longrightarrow \text{produits}\).</p>
+          <p>On appelle <span class="def-term" data-term="equivalence-titrage" data-def="État d'un titrage où les réactifs titré et titrant ont été introduits dans les proportions stœchiométriques : ils sont tous deux entièrement consommés à l'équivalence.">équivalence</span> l’instant \(V_B = V_E\) où les deux réactifs ont été introduits dans les <b>proportions stœchiométriques</b> : ni \(A\) ni \(B\) ne reste dans le bécher !</p>
+          <div class="spc-formula">
+            <div class="spc-formula-eq">\[\frac{n_0(\color{#0ea5e9}{A})}{\color{#ef4444}{a}} = \frac{n_E(\color{#8b5cf6}{B})}{\color{#f59e0b}{b}} \quad \Longrightarrow \quad \frac{C_A V_A}{a} = \frac{C_B V_E}{b}\]</div>
+          </div>
+        </div>
+
+        <div class="spc-note is-explication" data-link="phases">
+          <h4>2. Les 3 régimes du tableau d’avancement</h4>
+          <ul>
+            <li><b>Avant l’équivalence (\(V_B &lt; V_E\)) :</b> chaque goutte de \(B\) ajoutée réagit intégralement avec \(A\). Donc <b>\(B\) est limitant</b> (\(n_f(B) = 0\)) et \(A\) est encore en excès.</li>
+            <li><b>À l’équivalence (\(V_B = V_E\)) :</b> \(A\) vient d’être totalement épuisé et \(B\) n’est pas encore en excès (\(n_f(A) = n_f(B) = 0\)).</li>
+            <li><b>Après l’équivalence (\(V_B &gt; V_E\)) :</b> il n’y a plus de \(A\) pour réagir ! Tout nouvel ajout de \(B\) s’accumule librement dans le bécher : <b>\(A\) est limitant</b>.</li>
+          </ul>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Piège n°1 — Ajouter de l’eau distillée dans le bécher fausse-t-il V_E ?</div>
+          <b>NON !</b> Jamais pour la relation d’équivalence ! L’équivalence traduit un bilan en <b>quantité de matière (en moles)</b> \(n_0(A) = C_A V_A\) (prélevées avant ajout d’eau !). Ajouter de l’eau distillée pour mieux immerger une sonde pH ou conductimétrique ne change ni \(n_0(A)\) ni \(V_E\). Attention toutefois : il ne faut surtout pas rincer ou diluer la pipette jaugée qui mesure \(V_A\) !
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 1 · Coefficients stœchiométriques a ≠ b (titrage d’oxydoréduction / polyacide)</span>
+          <span class="spc-exo-lvl">Niveau : Contrôle</span>
+        </div>
+        <h4>Titrage des ions fer(II) par les ions permanganate (a = 5, b = 1)</h4>
+        <p>On titre \(V_A = 20{,}0\text{ mL}\) d’une solution de sulfate de fer(II) par du permanganate de potassium à \(C_B = 2{,}00 \times 10^{-2}\text{ mol}\cdot\text{L}^{-1}\) selon : \(\text{MnO}_4^- + 5\text{Fe}^{2+} + 8\text{H}^+ \longrightarrow \text{Mn}^{2+} + 5\text{Fe}^{3+} + 4\text{H}_2\text{O}\). La coloration violette persiste pour \(V_E = 14{,}5\text{ mL}\). Calculez \(C_A = [\text{Fe}^{2+}]\).</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>À l’équivalence, les réactifs sont introduits dans les proportions stœchiométriques : \(\dfrac{n_0(\text{Fe}^{2+})}{5} = \dfrac{n_E(\text{MnO}_4^-)}{1}\).</li>
+              <li>On substitue : \(\dfrac{C_A V_A}{5} = C_B V_E \implies C_A = \dfrac{5 \cdot C_B \cdot V_E}{V_A}\).</li>
+              <li>Application numérique (les volumes étant tous deux en \(\text{mL}\), le rapport est sans unité) : \(C_A = \dfrac{5 \times 2{,}00 \times 10^{-2} \times 14{,}5}{20{,}0} = \mathbf{7{,}25 \times 10^{-2}\text{ mol}\cdot\text{L}^{-1}}\).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch3-eq');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  // n0(A) = 1.20 mmol, CB = 0.10 mol/L => VE = 12.0 mL (stoechio 1:1)
+  var nA0 = 1.20, CB = 0.10, VE = 12.0;
+  var sl = document.getElementById('ch3-eq-v'), cv = document.getElementById('ch3-eq-cv');
+
+  function update() {
+    var v = +sl.value, nBadd = CB * v; // en mmol
+    var x = Math.min(nA0, nBadd);
+    var nA = Math.max(0, nA0 - x), nB = Math.max(0, nBadd - x), nP = x;
+    document.getElementById('ch3-eq-vv').textContent = v.toFixed(1).replace('.', ',') + ' mL';
+    document.getElementById('ch3-eq-na').textContent = nA.toFixed(2).replace('.', ',') + ' mmol';
+    document.getElementById('ch3-eq-nb').textContent = nB.toFixed(2).replace('.', ',') + ' mmol';
+    var lim = Math.abs(v - VE) < 0.05 ? 'ÉQUIVALENCE (nA=nB=0 !)' : v < VE ? 'B (titrant versé)' : 'A (titré épuisé)';
+    document.getElementById('ch3-eq-lim').textContent = lim;
+    document.getElementById('ch3-eq-title').textContent =
+      Math.abs(v - VE) < 0.05 ? 'À V = V_E = 12,0 mL : proportions stœchiométriques exactes !'
+      : v < VE ? 'V = ' + v.toFixed(1).replace('.', ',') + ' mL < V_E : A en excès, B consommé dès qu’il tombe'
+      : 'V = ' + v.toFixed(1).replace('.', ',') + ' mL > V_E : A épuisé, B s’accumule !';
+    return { v: v, nA: nA, nB: nB, nP: nP };
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (t) {
+    var st = update();
+    var S = window.NB_SPC.setupCanvas(cv, 285), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    // Gauche : Bécher avec molécules A (cyan), produits P (vert) et excès B (violet)
+    var bx = 36, bw = Math.min(240, w * 0.42), top = 36, bot = h - 34;
+    var liqTop = top + 58 - st.v * 1.4;
+    g.fillStyle = st.v > VE ? 'rgba(139,92,246,0.18)' : 'rgba(14,165,233,0.14)';
+    g.fillRect(bx, liqTop, bw, bot - liqTop);
+    g.strokeStyle = C.axis; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(bx, top); g.lineTo(bx, bot); g.lineTo(bx + bw, bot); g.lineTo(bx + bw, top); g.stroke();
+
+    // Goutte de la burette
+    var dropY = 8 + ((t * 50) % Math.max(18, liqTop - 10));
+    g.fillStyle = C.violet;
+    g.beginPath(); g.arc(bx + bw * 0.5, dropY, 4.5, 0, Math.PI * 2); g.fill();
+
+    // Dessiner les entités (échelle 12 pastilles = 1.2 mmol)
+    var nAc = Math.round(st.nA * 10), nPc = Math.round(st.nP * 10), nBc = Math.round(st.nB * 10);
+    var idx = 0;
+    function drawDots(cnt, col, lbl) {
+      for (var i = 0; i < cnt; i++, idx++) {
+        var colI = idx % 6, rowI = Math.floor(idx / 6);
+        var px = bx + 26 + colI * ((bw - 52) / 5) + Math.sin(t * 2 + idx) * 2;
+        var py = bot - 22 - rowI * 28;
+        if (py < liqTop + 12) continue;
+        g.fillStyle = col;
+        g.beginPath(); g.arc(px, py, 9, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#fff'; g.font = '800 9px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(lbl, px, py);
+      }
+    }
+    drawDots(nPc, C.emerald, 'P');
+    drawDots(nAc, C.cyan, 'A');
+    drawDots(nBc, C.violet, 'B');
+
+    // Droite : Barres de bilan molaire n(A), n(B) versé/excès, n(Produits)
+    var rx = bx + bw + 34, rw = w - rx - 24, barY = 58;
+    var rows = [
+      { lbl: 'n(A) restant (titré)', val: st.nA, max: 1.5, col: C.cyan },
+      { lbl: 'n(B) en excès (titrant)', val: st.nB, max: 1.5, col: C.violet },
+      { lbl: 'n(Produits) formés = x', val: st.nP, max: 1.5, col: C.emerald }
+    ];
+    rows.forEach(function (r, k) {
+      var y = barY + k * 68;
+      g.fillStyle = C.tx; g.font = '700 12px system-ui'; g.textAlign = 'left';
+      g.fillText(r.lbl, rx, y - 10);
+      g.fillStyle = C.grid; g.fillRect(rx, y, rw, 22);
+      g.fillStyle = r.col; g.fillRect(rx, y, Math.min(rw, (r.val / r.max) * rw), 22);
+      g.fillStyle = C.tx; g.font = '700 11px ui-monospace, monospace'; g.textAlign = 'right';
+      g.fillText(r.val.toFixed(2).replace('.', ',') + ' mmol', rx + rw, y - 10);
+    });
+  });
+
+  sl.addEventListener('input', function () { ctrl.redraw(); });
+  root.querySelector('#ch3-eq-presets').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn');
+    if (!b) return;
+    sl.value = b.dataset.v;
+    ctrl.redraw();
+  });
+  update();
+})();
+</script>

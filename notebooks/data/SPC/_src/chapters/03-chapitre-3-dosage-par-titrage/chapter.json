@@ -1,0 +1,35 @@
+{
+  "slug": "03-chapitre-3-dosage-par-titrage",
+  "title": "Chapitre 3 — Dosage par titrage",
+  "group": "Chimie — Constitution et transformations de la matière",
+  "parent": "",
+  "status": "complete",
+  "summary": "Réaction support rapide et totale, définition de l'équivalence, titrage pH-métrique (tangentes, dérivée, indicateurs), conductimétrique (pentes via λi), dilutions et carte mentale.",
+  "parts": [
+    {
+      "id": "p01-presentation-du-chapitre",
+      "title": "Présentation du chapitre 3 : Dosage par titrage",
+      "level": 1,
+      "summary": "Comparaison avec l'étalonnage, dispositif expérimental (burette graduée, bécher) et conditions sur la réaction support."
+    },
+    {
+      "id": "p02-i-principe-et-equivalence",
+      "title": "I. Réaction support, tableau d’avancement et équivalence",
+      "level": 1,
+      "summary": "Changement de réactif limitant à l'équivalence, relation stœchiométrique nA/a = nB/b et influence nulle de l'eau ajoutée."
+    },
+    {
+      "id": "p03-ii-titrage-ph-metrique",
+      "title": "II. Titrage pH-métrique : tangentes, dérivée et indicateurs",
+      "level": 1,
+      "summary": "Méthode des tangentes parallèles animée, courbe dérivée d(pH)/dV, demi-équivalence pH=pKA et exercice vinaigre dilué."
+    },
+    {
+      "id": "p04-iii-titrage-conductimetrique",
+      "title": "III. Titrage conductimétrique, pentes & Carte Mentale",
+      "level": 1,
+      "summary": "Explication des pentes de σ(V) par les conductivités molaires ioniques λi, piège de dilution et carte mentale du chapitre 3."
+    }
+  ],
+  "created_at": "2026-12-08T12:00:00"
+}

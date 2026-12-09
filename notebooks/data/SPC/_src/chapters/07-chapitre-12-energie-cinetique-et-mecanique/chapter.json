@@ -1,0 +1,35 @@
+{
+  "slug": "07-chapitre-12-energie-cinetique-et-mecanique",
+  "title": "Chapitre 12 — Théorème de l’énergie cinétique & Énergie",
+  "group": "Physique — Mouvement et interactions",
+  "parent": "",
+  "status": "complete",
+  "summary": "Travail d'une force constante W = F·AB·cosα, travail du poids et de la force électrique, forces conservatives vs non conservatives, théorème de l'énergie cinétique (TEC), conservation/variation de Em, courbes énergétiques, exercices Bac et carte mentale.",
+  "parts": [
+    {
+      "id": "p01-presentation-du-chapitre",
+      "title": "Présentation : pourquoi passer aux grandeurs scalaires énergétiques ?",
+      "level": 1,
+      "summary": "Intérêt de l'approche énergétique sur une trajectoire quelconque, rappels Ec, Epp et Em en joules."
+    },
+    {
+      "id": "p02-i-travail-et-forces-conservatives",
+      "title": "I. Travail d’une force constante, forces conservatives & non conservatives",
+      "level": 1,
+      "summary": "Visualiseur 3B1B de W = F·AB·cosα (moteur, nul, résistant), travail du poids mg(zA-zB), travail électrique qU_AB et exercice."
+    },
+    {
+      "id": "p03-ii-theoreme-energie-cinetique-et-mecanique",
+      "title": "II. Théorème de l’énergie cinétique (TEC) et énergie mécanique",
+      "level": 1,
+      "summary": "Démonstration et application du TEC ΔEc = ΣW et de ΔEm = W(F_nc) avec simulateur de rampe/grand huit et courbes Ec, Epp, Em."
+    },
+    {
+      "id": "p04-iii-courbes-exos-carte-mentale",
+      "title": "III. Lecture de courbes énergétiques, exercices Bac & Carte Mentale",
+      "level": 1,
+      "summary": "Exercices types Bac (accélérateur linéaire de particules et distance de freinage) et carte mentale interactive du chapitre 12."
+    }
+  ],
+  "created_at": "2026-12-08T12:00:00"
+}

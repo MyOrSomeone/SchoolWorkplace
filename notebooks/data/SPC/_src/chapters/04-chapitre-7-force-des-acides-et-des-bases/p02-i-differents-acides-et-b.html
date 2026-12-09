@@ -1,0 +1,206 @@
+<div class="spc-chapter">
+  <div class="spc-theme-force">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-table"></i> Partie I · Outil fondamental de Terminale</span>
+        <h2>I. Tableau d’avancement, taux \(\tau = x_f/x_{\max}\) &amp; Force des acides</h2>
+      </div>
+      <p>Pour savoir si un acide ou une base réagit totalement ou partiellement avec l’eau, on dresse le <b>tableau d’avancement</b> puis on compare l’avancement réel mesuré \(x_f\) à l’avancement maximal théorique \(x_{\max}\).</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch7-tau">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Simulateur moléculaire · Dissociation &amp; Dilution</div>
+            <div class="spc-stage-title" id="ch7-tau-title">Acide faible (CH₃COOH, pKA = 4,76) : dissociation partielle</div>
+          </div>
+          <span class="spc-stage-hint">Observez le nombre de molécules qui cèdent H⁺ et l’effet de la dilution</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch7-tau-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch7-tau-kind">
+            <button type="button" class="spc-btn" data-k="strong">Acide fort (HCl)</button>
+            <button type="button" class="spc-btn on" data-k="weak">Acide faible (CH₃COOH)</button>
+            <button type="button" class="spc-btn" data-k="vweak">Acide très faible (HCN, pKA=9,2)</button>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch7-tau-c">Concentration C</label>
+            <input type="range" id="ch7-tau-c" min="-4" max="-1" step="0.2" value="-2">
+            <span class="spc-val" id="ch7-tau-cvl">0,010 mol·L⁻¹</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Taux d’avancement τ</span><b id="ch7-tau-val">τ = 4,1 %</b></div>
+          <div class="spc-metric"><span>pH mesuré</span><b id="ch7-tau-ph">pH = 3,39</b></div>
+          <div class="spc-metric"><span>Type de transformation</span><b id="ch7-tau-type">Limitée (⇌)</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-explication">
+          <h4>1. Construire le tableau d’avancement (méthode pas à pas)</h4>
+          <p>On dissout \(n_0 = C \cdot V\) moles d’acide \(\text{AH}\) dans un volume \(V\) d’eau (l’eau est le solvant : elle est en <b>large excès</b>). L’avancement \(x\) (en mol) compte le nombre de paquets de réaction réalisés :</p>
+          <div class="spc-table-wrap">
+            <table class="spc-table">
+              <thead>
+                <tr><th>État</th><th>Avancement</th><th>\(\text{AH}(aq)\)</th><th>\(+\ \text{H}_2\text{O}(l)\)</th><th>\(\rightleftharpoons \text{A}^-(aq)\)</th><th>\(+\ \text{H}_3\text{O}^+(aq)\)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Initial</td><td>\(0\)</td><td>\(n_0 = C\cdot V\)</td><td>Excès</td><td>\(0\)</td><td>\(0^*\)</td></tr>
+                <tr><td>En cours</td><td>\(x\)</td><td>\(n_0 - x\)</td><td>Excès</td><td>\(x\)</td><td>\(x\)</td></tr>
+                <tr><td>Final réel</td><td>\(x_f\)</td><td>\(n_0 - x_f\)</td><td>Excès</td><td>\(x_f\)</td><td>\(x_f\)</td></tr>
+                <tr><td>Max théorique</td><td>\(x_{\max}\)</td><td>\(n_0 - x_{\max} = 0\)</td><td>Excès</td><td>\(x_{\max}\)</td><td>\(x_{\max}\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-[var(--nb-text-muted)] m-0">*On néglige les \(10^{-7}\text{ mol}\cdot\text{L}^{-1}\) provenant de l’eau pure tant que \(\text{pH} \le 6{,}5\).</p>
+        </div>
+
+        <div class="spc-note is-cours highlight">
+          <h4>2. Comment calculer \(x_{\max}\), \(x_f\), puis \(\tau\) ?</h4>
+          <ul>
+            <li><b>Avancement maximal \(x_{\max}\) :</b> si la réaction était totale, l’acide limitant serait entièrement consommé : \(n_0 - x_{\max} = 0 \implies \mathbf{x_{\max} = C \cdot V}\).</li>
+            <li><b>Avancement final réel \(x_f\) :</b> on mesure le pH expérimental ! D’après la dernière colonne, \(x_f = n(\text{H}_3\text{O}^+)_f = [\text{H}_3\text{O}^+]_f \cdot V = \mathbf{C^\circ \cdot 10^{-\text{pH}} \cdot V}\).</li>
+            <li><b>Taux d’avancement final \(\tau\)</b> (sans unité, entre 0 et 1, ou en %) :</li>
+          </ul>
+          <div class="spc-formula">
+            \[\tau = \frac{x_f}{x_{\max}} = \frac{[\text{H}_3\text{O}^+]_f}{C} = \frac{C^\circ \cdot 10^{-\text{pH}}}{C}\]
+          </div>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>3. Acide fort vs Acide faible &amp; formules de pH</h4>
+          <ul>
+            <li><b>Si \(\tau = 1\) (100 %) :</b> réaction <b>totale</b> (\(\rightarrow\)), <b>acide fort</b>. Tout \(\text{AH}\) disparaît : \([\text{H}_3\text{O}^+] = C \implies \mathbf{\text{pH} = -\log(C / C^\circ)}\).</li>
+            <li><b>Si \(\tau &lt; 1\) :</b> réaction <b>limitée</b> (\(\rightleftharpoons\)), <b>acide faible</b>. Il coexiste \(\text{AH}\) et \(\text{A}^-\) : \(\mathbf{\text{pH} &gt; -\log(C / C^\circ)}\).</li>
+            <li><b>Pour une base forte</b> (\(\tau = 1\)) : \([\text{HO}^-] = C \implies \mathbf{\text{pH} = 14 + \log(C / C^\circ)}\) (à 25 °C).</li>
+          </ul>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Effet surprenant de la dilution sur \(\tau\)</div>
+          Déplacez le curseur \(C\) vers la gauche sur l’animation ! Quand on <b>dilue</b> un acide faible (\(C\) diminue), le pH augmente mais <b>le taux d’avancement \(\tau\) augmente lui aussi</b> (la dissociation s’améliore quand les ions ont plus d’espace !).
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 1 · Calculer \(\tau\) à partir d’un pH mesuré</span>
+          <span class="spc-exo-lvl">Niveau : Classique Bac</span>
+        </div>
+        <h4>L’acide méthanoïque \(\text{HCOOH}\) (venin de fourmi) est-il fort ou faible ?</h4>
+        <p>On prépare \(V = 200\text{ mL}\) d’une solution d’acide méthanoïque \(\text{HCOOH}\) à \(C = 1{,}0 \times 10^{-2}\text{ mol}\cdot\text{L}^{-1}\). Un pH-mètre indique \(\text{pH} = 2{,}90\) à 25 °C.<br>1) Écrire l’équation de réaction avec l’eau et calculer \(x_{\max}\).<br>2) Calculer \(x_f\), puis le taux d’avancement final \(\tau\). Conclure.<br>3) Quel aurait été le pH si cet acide avait été fort à la même concentration ?</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>\(\text{HCOOH}(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{HCOO}^-(aq) + \text{H}_3\text{O}^+(aq)\). Comme l’eau est en excès : \(x_{\max} = C \cdot V = 1{,}0\times 10^{-2} \times 0{,}200 = \mathbf{2{,}0 \times 10^{-3}\text{ mol}}\).</li>
+              <li>\(x_f = [\text{H}_3\text{O}^+]_f \cdot V = 10^{-2{,}90} \times 0{,}200 = 1{,}26 \times 10^{-3} \times 0{,}200 = \mathbf{2{,}52 \times 10^{-4}\text{ mol}}\).<br>
+              Donc \(\tau = \dfrac{x_f}{x_{\max}} = \dfrac{2{,}52 \times 10^{-4}}{2{,}0 \times 10^{-3}} = \mathbf{0{,}126 = 12{,}6\ \%}\). Comme \(\tau &lt; 1\), la transformation est limitée : \(\text{HCOOH}\) est un <b>acide faible</b>.</li>
+              <li>Pour un acide fort à \(C = 1{,}0 \times 10^{-2}\text{ mol}\cdot\text{L}^{-1}\), on aurait eu \(\text{pH} = -\log(1{,}0\times 10^{-2}) = \mathbf{2{,}00} &lt; 2{,}90\).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch7-tau');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var kind = 'weak', cEl = document.getElementById('ch7-tau-c'), cv = document.getElementById('ch7-tau-cv');
+  var parts = [];
+  for (var i = 0; i < 40; i++) {
+    parts.push({ x: ((i * 37) % 100) / 100, y: ((i * 61) % 100) / 100, vx: (i % 2 ? 1 : -1) * (0.04 + (i % 5) * 0.015), vy: ((i % 3) - 1) * 0.03 });
+  }
+
+  function calc() {
+    var c = Math.pow(10, +cEl.value);
+    var tau = 1, ph = -Math.log10(c);
+    if (kind !== 'strong') {
+      var pka = kind === 'weak' ? 4.76 : 9.2;
+      var ka = Math.pow(10, -pka);
+      // Résolution exacte de x^2 + ka*x - ka*c = 0 avec auto-ionisation simplifiée
+      var h = (-ka + Math.sqrt(ka * ka + 4 * ka * c)) * 0.5;
+      tau = Math.min(1, h / c);
+      ph = -Math.log10(Math.max(h, 1e-7));
+    }
+    return { c: c, tau: tau, ph: ph };
+  }
+
+  function sync() {
+    var r = calc();
+    document.getElementById('ch7-tau-cvl').textContent = window.NB_SPC.fmt(r.c, 2) + ' mol·L⁻¹';
+    document.getElementById('ch7-tau-val').textContent = 'τ = ' + (r.tau * 100).toFixed(r.tau > 0.1 ? 1 : 2).replace('.', ',') + ' %';
+    document.getElementById('ch7-tau-ph').textContent = 'pH = ' + r.ph.toFixed(2).replace('.', ',');
+    document.getElementById('ch7-tau-type').textContent = r.tau > 0.995 ? 'Totale (→)' : 'Limitée (⇌)';
+    document.getElementById('ch7-tau-title').textContent = kind === 'strong'
+      ? 'Acide fort (HCl) : 100 % des molécules cèdent H⁺'
+      : (kind === 'weak' ? 'Acide faible (CH₃COOH, pKA = 4,76)' : 'Acide très faible (HCN, pKA = 9,2)') + ' : dissociation partielle';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (_, dt) {
+    var S = window.NB_SPC.setupCanvas(cv, 290), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var r = calc();
+    var nDiss = Math.round(r.tau * parts.length);
+    var boxW = w - 60, boxH = h - 86, bx = 30, by = 38;
+
+    // Zone moléculaire transparente
+    g.strokeStyle = C.axis; g.lineWidth = 1.6;
+    g.strokeRect(bx, by, boxW, boxH);
+
+    parts.forEach(function (p, idx) {
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.x < 0.05 || p.x > 0.95) p.vx *= -1;
+      if (p.y < 0.08 || p.y > 0.92) p.vy *= -1;
+      var px = bx + p.x * boxW, py = by + p.y * boxH;
+      if (idx < nDiss) {
+        // A- et H3O+ séparés
+        g.fillStyle = C.blue; g.beginPath(); g.arc(px - 10, py, 9, 0, Math.PI * 2); g.fill();
+        g.fillStyle = C.rose; g.beginPath(); g.arc(px + 11, py - 4, 6.5, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#fff'; g.font = '800 8px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText('A⁻', px - 10, py); g.fillText('H⁺', px + 11, py - 4);
+      } else {
+        // AH intact
+        g.fillStyle = C.emerald; g.beginPath(); g.arc(px, py, 10, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#fff'; g.font = '800 8px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText('AH', px, py);
+      }
+    });
+
+    g.textBaseline = 'alphabetic';
+    // Barre de taux tau en bas
+    var barY = by + boxH + 18;
+    g.fillStyle = C.grid; g.fillRect(bx, barY, boxW, 14);
+    g.fillStyle = C.rose; g.fillRect(bx, barY, boxW * r.tau, 14);
+    g.fillStyle = C.tx; g.font = '800 11px system-ui'; g.textAlign = 'left';
+    g.fillText('Dissociés (A⁻ + H₃O⁺) : ' + nDiss + '/' + parts.length, bx, 24);
+    g.textAlign = 'right'; g.fillStyle = C.emerald;
+    g.fillText('Intacts (AH) : ' + (parts.length - nDiss) + '/' + parts.length, bx + boxW, 24);
+  });
+
+  root.querySelector('#ch7-tau-kind').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn');
+    if (!b) return;
+    kind = b.dataset.k;
+    root.querySelectorAll('#ch7-tau-kind .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  cEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

@@ -4,38 +4,37 @@
   "group": "",
   "parent": "01-theme-1-mers-et-oceans-au-coeur-de-la-mo",
   "status": "done",
-  "summary": "UNCLOS et zones maritimes, océan Arctique, patrimonialisation, à retenir pour le Bac.",
+  "summary": "Droit de la mer (CNUDM / UNCLOS), convoitises en Arctique, patrimonialisation du littoral et synthèse complète du thème avec carte mentale interactive.",
   "parts": [
     {
       "id": "p01-seance-4-problematique",
-      "title": "Séance 4 · Problématique",
+      "title": "Problématique — Appropriation, protection et liberté",
       "level": 1,
-      "summary": "Titre de la séance et problématique."
+      "summary": "Problématique : comment concilier souveraineté des États, liberté de navigation et préservation des océans ?"
     },
     {
       "id": "p02-i-unclos",
-      "title": "I. UNCLOS",
-      "level": 1,
-      "summary": ""
+      "title": "I. Le droit de la mer (UNCLOS / CNUDM)",
+      "level": 2,
+      "summary": "Coupe interactive des zones maritimes (12, 24, 200, 350 NM), haute mer et bien commun (64 % des eaux)."
     },
     {
       "id": "p03-ii-sapproprier-les-espac",
-      "title": "II. S’approprier les espaces maritimes, le cas de l’océan Arctique",
-      "level": 1,
-      "summary": ""
+      "title": "II. S'approprier les espaces polaires : l'Arctique",
+      "level": 2,
+      "summary": "Six États riverains, banquise, pergélisol, passages du Nord-Est et du Nord-Ouest et trois familles d'enjeux."
     },
     {
       "id": "p04-iii-patrimonialiser-les",
-      "title": "III. Patrimonialiser les océans",
-      "level": 1,
-      "summary": ""
+      "title": "III. Patrimonialiser et protéger les mers et littoraux",
+      "level": 2,
+      "summary": "Patrimonialisation vs sanctuarisation, loi Littoral (1986, bande des 100 m) et parcs nationaux, PNR et marins."
     },
     {
       "id": "p05-a-retenir-pour-le-bac",
-      "title": "À retenir pour le Bac",
+      "title": "Synthèse Bac & Carte Mentale Interactive",
       "level": 1,
-      "summary": ""
+      "summary": "Récapitulatif en quatre axes pour le Bac et carte mentale interactive pan/zoom de tout le thème Mers et océans."
     }
-  ],
-  "created_at": "2026-10-15T19:53:31"
+  ]
 }

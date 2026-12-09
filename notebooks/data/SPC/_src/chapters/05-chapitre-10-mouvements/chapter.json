@@ -1,0 +1,35 @@
+{
+  "slug": "05-chapitre-10-mouvements",
+  "title": "Chapitre 10 — Cinématique : Vecteurs & Mouvements",
+  "group": "Physique — Mouvement et interactions",
+  "parent": "",
+  "status": "complete",
+  "summary": "Système et référentiels, vecteurs position OM, vitesse v = dOM/dt (approximation centrée 2Δt), vecteur accélération a = dv/dt et construction géométrique de Δv, repère de Frenet (uT, uN), mouvements particuliers, exercices et carte mentale.",
+  "parts": [
+    {
+      "id": "p01-presentation-du-chapitre",
+      "title": "Présentation : système, référentiel et géométrie du mouvement",
+      "level": 1,
+      "summary": "Modélisation par un point matériel, relativité du mouvement selon le référentiel choisi et repérage cartésien."
+    },
+    {
+      "id": "p02-i-vecteurs-position-vitesse",
+      "title": "I. Vecteur position, vecteur vitesse instantanée & approximation Δt",
+      "level": 1,
+      "summary": "Dérivée dOM/dt, limite de la sécante vers la tangente façon Paramath, méthode de pointage vidéo et exercice."
+    },
+    {
+      "id": "p03-ii-vecteur-acceleration",
+      "title": "II. Vecteur accélération, construction de Δv et sens de variation",
+      "level": 1,
+      "summary": "Construction géométrique animée de Δv = v(i+1) - v(i-1), concavité, piège du mouvement circulaire uniforme et exercice."
+    },
+    {
+      "id": "p04-iii-repere-de-frenet-mouvements",
+      "title": "III. Repère de Frenet, mouvements particuliers, exercices & Carte Mentale",
+      "level": 1,
+      "summary": "Base mobile (uT, uN) interactive avec aT = dv/dt et aN = v²/R, lecture de graphes, exercices et carte mentale Ch. 10."
+    }
+  ],
+  "created_at": "2026-12-08T12:00:00"
+}

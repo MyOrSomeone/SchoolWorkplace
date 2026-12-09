@@ -1,0 +1,169 @@
+<div class="spc-chapter">
+  <div class="spc-theme-newton">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-arrows-up-down-left-right"></i> Présentation · Dynamique Newtonienne</span>
+        <h2>Chapitre 11 — Les 3 Lois de Newton &amp; le bilan des forces</h2>
+      </div>
+      <p>La cinématique (Ch. 10) décrivait le mouvement. La dynamique révèle son moteur : les <b>forces</b> imposent directement le vecteur <b>accélération \(\vec{a}\)</b>, et jamais directement la vitesse !</p>
+    </header>
+
+    <div class="spc-wrap">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Compétences attendues &amp; Formules clés · Chapitre 11</span>
+            <h3>Formules fondamentales de dynamique newtonienne</h3>
+          </div>
+          <p class="spc-sheet-sub">Deuxième loi de Newton, plan incliné et champ électrique uniforme</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">2e loi de Newton (galiléen)</div>
+            <div class="spc-formula-big">\[\sum \vec{F}_{\text{ext}} = \frac{\mathrm{d}\vec{p}}{\mathrm{d}t} = m\,\vec{a}\]</div>
+            <div class="spc-formula-units">Si \(\sum \vec{F}_{\text{ext}} = \vec{0}\), \(\vec{v} = \overrightarrow{\text{cte}}\) (1re loi).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Projection du poids (plan incliné \(\alpha\))</div>
+            <div class="spc-formula-big">\[P_x = +mg\sin\alpha \quad;\quad P_y = -mg\cos\alpha\]</div>
+            <div class="spc-formula-units">Axe \(Ox\) descendant la pente, \(Oy\) normal vers le haut.</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Champ électrique &amp; force</div>
+            <div class="spc-formula-big">\[E = \frac{U}{d} \quad;\quad \vec{F}_e = q\,\vec{E}\]</div>
+            <div class="spc-formula-units">\(E\) en \(\text{V}\cdot\text{m}^{-1}\) dirigé de \(+\) vers \(-\) · Poids négligeable si \(P \ll F_e\).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-split is-sticky" id="spc-ch11-incline">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Bilan des forces en direct · Plan incliné</div>
+            <div class="spc-stage-title">Projection de \(\vec{P}\), \(\vec{R}_N\) et \(\vec{f}\) sur la pente</div>
+          </div>
+          <span class="spc-stage-hint">Inclinez la pente ou activez les frottements</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch11-inc-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-slider-row">
+            <label for="ch11-inc-ang">Angle α (°)</label>
+            <input type="range" id="ch11-inc-ang" min="10" max="45" step="1" value="25">
+            <span class="spc-val" id="ch11-inc-angv">25°</span>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch11-inc-fr">Frottement f (N)</label>
+            <input type="range" id="ch11-inc-fr" min="0" max="5" step="0.5" value="1">
+            <span class="spc-val" id="ch11-inc-frv">1,0 N</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Composante motrice Px</span><b id="ch11-inc-px">—</b></div>
+          <div class="spc-metric"><span>Réaction normale RN</span><b id="ch11-inc-rn">—</b></div>
+          <div class="spc-metric"><span>Accélération a_x = ΣFx/m</span><b id="ch11-inc-ax">—</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Les 3 Lois de Newton (dans un référentiel galiléen)</h4>
+          <ul>
+            <li><b>1re loi (Principe d’inertie) :</b> Si \(\sum \vec{F}_{\text{ext}} = \vec{0}\), le vecteur vitesse \(\vec{v}\) du centre d’inertie \(G\) est <b>constant</b> (immobile ou rectiligne uniforme).</li>
+            <li><b>2e loi (Principe fondamental de la dynamique) :</b> La somme des forces extérieures égale la dérivée de la quantité de mouvement \(\vec{p} = m\vec{v}\) :
+            \[\begin{gathered} \sum \vec{F}_{\text{ext}} = \frac{\mathrm{d}\vec{p}}{\mathrm{d}t} \\[4pt] \Longrightarrow\quad \mathbf{\sum \vec{F}_{\text{ext}} = m\,\vec{a}} \quad (\text{si } m = \text{cte}) \end{gathered}\]</li>
+            <li><b>3e loi (Actions réciproques) :</b> Si \(A\) exerce \(\vec{F}_{A/B}\) sur \(B\), alors \(B\) exerce simultanément \(\vec{F}_{B/A} = -\vec{F}_{A/B}\) sur \(A\).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>2. La rédaction obligatoire à 5 étapes au Bac</h4>
+          <ol>
+            <li><b>Système :</b> préciser l’objet (masse \(m\)).</li>
+            <li><b>Référentiel :</b> préciser le référentiel supposé <b>galiléen</b>.</li>
+            <li><b>Bilan des forces extérieures :</b> lister chaque force avec sa direction/sens (ex : poids \(\vec{P}=m\vec{g}\), réaction \(\vec{R}_N\), frottements \(\vec{f}\)).</li>
+            <li><b>2e loi de Newton :</b> écrire \(\sum \vec{F}_{\text{ext}} = m\,\vec{a}\).</li>
+            <li><b>Projection sur les axes \((Ox, Oy)\) :</b> remplacer chaque vecteur par sa coordonnée algébrique !</li>
+          </ol>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Piège classique de projection sur un plan incliné !</div>
+          Sur un repère incliné avec l’axe \(Ox\) descendant la pente et \(Oy\) perpendiculaire vers le haut : \(P_x = +m g \mathbf{\sin\alpha}\) et \(P_y = -m g \mathbf{\cos\alpha}\). Test réflexe si \(\alpha = 0^\circ\) (sol plat) : \(\sin 0 = 0\) donc \(P_x = 0\) et \(\cos 0 = 1\) donc \(P_y = -mg\) !
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch11-incline');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var angEl = document.getElementById('ch11-inc-ang'), frEl = document.getElementById('ch11-inc-fr'), cv = document.getElementById('ch11-inc-cv');
+  var m = 2.0, g0 = 9.81;
+
+  function calc() {
+    var rad = (+angEl.value) * Math.PI / 180, P = m * g0;
+    var px = P * Math.sin(rad), rn = P * Math.cos(rad), f = Math.min(+frEl.value, px);
+    var ax = Math.max(0, (px - (+frEl.value)) / m);
+    return { rad: rad, P: P, px: px, rn: rn, f: +frEl.value, ax: ax };
+  }
+
+  function sync() {
+    var r = calc();
+    document.getElementById('ch11-inc-angv').textContent = angEl.value + '°';
+    document.getElementById('ch11-inc-frv').textContent = (+frEl.value).toFixed(1).replace('.', ',') + ' N';
+    document.getElementById('ch11-inc-px').textContent = r.px.toFixed(1).replace('.', ',') + ' N';
+    document.getElementById('ch11-inc-rn').textContent = r.rn.toFixed(1).replace('.', ',') + ' N';
+    document.getElementById('ch11-inc-ax').textContent = r.ax === 0 ? '0 (bloqué par f !)' : r.ax.toFixed(2).replace('.', ',') + ' m·s⁻²';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function () {
+    var S = window.NB_SPC.setupCanvas(cv, 300), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var r = calc(), x0 = 60, y0 = h - 42, slopeLen = w - 130;
+    var xTop = x0, yTop = y0 - slopeLen * Math.tan(r.rad) * 0.55;
+    if (yTop < 36) yTop = 36;
+    var dx = slopeLen, dy = y0 - yTop, L = Math.hypot(dx, dy);
+    var ux = dx / L, uy = dy / L; // descendant pente
+    var nx = uy, ny = -ux;         // normale vers haut
+
+    // Plan incliné
+    g.strokeStyle = C.axis; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(x0, yTop); g.lineTo(x0 + dx, y0); g.lineTo(x0, y0); g.closePath(); g.stroke();
+    g.fillStyle = C.mu; g.font = '700 11px system-ui'; g.textAlign = 'right';
+    g.fillText('α = ' + angEl.value + '°', x0 + dx - 34, y0 - 8);
+
+    // Sled au milieu de la pente
+    var mx = x0 + dx * 0.45 + nx * 16, my = yTop + dy * 0.45 + ny * 16;
+    g.save(); g.translate(mx, my); g.rotate(Math.atan2(dy, dx));
+    g.fillStyle = C.soft || 'rgba(37,99,235,0.18)'; g.strokeStyle = C.blue; g.lineWidth = 2;
+    g.fillRect(-22, -14, 44, 28); g.strokeRect(-22, -14, 44, 28);
+    g.restore();
+
+    var sc = 4.2;
+    // Poids P vertical
+    window.NB_SPC.arrow(g, mx, my, mx, my + r.P * sc, C.rose, 2.8, 'P', { dx: -16, dy: 4 });
+    // Réaction normale R_N
+    window.NB_SPC.arrow(g, mx, my, mx + nx * r.rn * sc, my + ny * r.rn * sc, C.emerald, 2.8, 'R_N', { dx: 8, dy: -6 });
+    // Frottements f
+    if (r.f > 0.1) window.NB_SPC.arrow(g, mx, my, mx - ux * r.f * sc * 2, my - uy * r.f * sc * 2, C.amber, 2.6, 'f', { dx: -12, dy: -10 });
+    // Résultante m*a le long de la pente
+    if (r.ax > 0.05) window.NB_SPC.arrow(g, mx, my, mx + ux * (m * r.ax) * sc * 1.4, my + uy * (m * r.ax) * sc * 1.4, C.blue, 3.2, 'ΣF = m·a', { dx: 10, dy: 12 });
+  });
+
+  angEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  frEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

@@ -4,14 +4,13 @@
   "group": "",
   "parent": "",
   "status": "done",
-  "summary": "Fil directeur de la séquence 1 : circulation, ressources, conflits, appropriation et protection des espaces maritimes ; 90 % du fret passe par la mer.",
+  "summary": "Présentation du thème : les mers et océans comme axes de circulation, espaces de ressources, lieux de conflits et enjeux de droit et de protection.",
   "parts": [
     {
       "id": "p01-sequence-1-mers-et-ocean",
-      "title": "Séquence 1 : mers et océans, des espaces d’opportunités et de conflits",
+      "title": "Séquence 1 — Les mers et océans, des espaces d'opportunités et de conflits",
       "level": 1,
-      "summary": "Fil directeur et repère central (90 % du fret mondial par la mer)."
+      "summary": "Vue d'ensemble du thème : 90 % du fret mondial, cinq dynamiques clés et accès à la carte interactive."
     }
-  ],
-  "created_at": "2026-10-15T19:53:31"
+  ]
 }

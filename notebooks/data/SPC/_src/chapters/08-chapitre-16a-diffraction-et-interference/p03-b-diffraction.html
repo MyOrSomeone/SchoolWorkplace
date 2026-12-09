@@ -1,0 +1,192 @@
+<div class="spc-chapter">
+  <div class="spc-theme-ondes">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-compress-arrows-alt"></i> Partie B · Étalement angulaire</span>
+        <h2>B. Diffraction par une fente, un fil ou un trou circulaire</h2>
+      </div>
+      <p>Plus on cherche à comprimer un faisceau laser à travers une fente étroite de largeur \(a\), plus il s’évase de l’autre côté selon \(\theta = \lambda / a\) ! Voici le banc optique interactif en vraies couleurs.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch16-diff">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Banc de diffraction en direct · Écran + Profil sinc²</div>
+            <div class="spc-stage-title" id="ch16-df-title">Fente verticale (a) : figure de diffraction horizontale</div>
+          </div>
+          <span class="spc-stage-hint">Changez λ (couleur du laser) ou la largeur a de la fente</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch16-df-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch16-df-kind">
+            <button type="button" class="spc-btn on" data-k="slit">Fente / Fil (θ = λ/a)</button>
+            <button type="button" class="spc-btn" data-k="hole">Trou circulaire (1,22 λ/d)</button>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch16-df-lam">Longueur d’onde λ (nm)</label>
+            <input type="range" id="ch16-df-lam" min="400" max="700" step="10" value="630">
+            <span class="spc-val" id="ch16-df-lamv">630 nm</span>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch16-df-a">Largeur fente a (μm)</label>
+            <input type="range" id="ch16-df-a" min="40" max="200" step="10" value="80">
+            <span class="spc-val" id="ch16-df-av">80 μm</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Écart angulaire θ</span><b id="ch16-df-th">—</b></div>
+          <div class="spc-metric"><span>Largeur centrale L (D=2,0 m)</span><b id="ch16-df-l">—</b></div>
+          <div class="spc-metric"><span>Orientation tache / fente</span><b>Perpendiculaire !</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Les formules exactes de la diffraction (petits angles)</h4>
+          <p>Pour une fente (ou un fil fin) de largeur \(a\), l’angle entre le centre de la tache centrale et le <b>premier minimum noir</b> (demi-largeur angulaire \(\theta\)) vaut :</p>
+          <div class="spc-formula">
+            \[\begin{gathered} \theta = \frac{\lambda}{a} \quad (\theta \text{ en rad},\ \lambda \text{ et } a \text{ en m}) \\[4pt] \text{Trou circulaire (diamètre } d\text{) :}\quad \theta = 1{,}22\,\frac{\lambda}{d} \end{gathered}\]
+          </div>
+          <p>Sur un écran placé à une distance \(D \gg L\), dans l’approximation des petits angles (\(\tan\theta \approx \theta\)), la largeur totale \(L\) de la tache centrale entre les deux premiers zéros vaut deux demi-largeurs (\(\tan\theta = \frac{L/2}{D}\)) :</p>
+          <div class="spc-formula">
+            \[\begin{gathered} \frac{L}{2\,D} = \theta = \frac{\lambda}{a} \\[4pt] \Longrightarrow\quad \mathbf{L = \frac{2\,\lambda\,D}{a}} \end{gathered}\]
+          </div>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>2. Propriétés clés à retenir pour le TP16a</h4>
+          <ul>
+            <li><b>Perpendicularité :</b> une fente <b>verticale</b> donne une figure d’étalement <b>horizontale</b> !</li>
+            <li><b>Inversement proportionnel à \(a\) :</b> plus \(a\) diminue, plus la tache centrale s’élargit (\(L \propto 1/a\)).</li>
+            <li><b>Principe de Babinet :</b> un cheveu ou un fil calibré de diamètre \(a\) produit exactement la même figure de diffraction qu’une fente de largeur \(a\) !</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Comprendre la loi inverse \(\theta = \lambda/a\)</h4>
+          <p>Chaque point de l’ouverture se comporte comme une petite source d’ondelettes (principe d’Huygens). Quand la fente devient très étroite (à peine quelques dizaines de \(\lambda\)), les ondelettes émergent dans toutes les directions avec un fort étalement latéral — plus on contraint l’onde transversalement, plus elle diverge en sortie !</p>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Le piège classique : \(L\) ou \(L/2\) ?</div>
+          \(\theta = \lambda / a\) est le <b>demi-angle</b> (du centre au 1er noir), qui correspond donc à <b>\(L/2\)</b> ! Oublier le facteur \(2\) dans \(L = \frac{2\lambda D}{a}\) fausse le diamètre calculé d’un facteur 2 !
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 2 · Mesurer l’épaisseur d’un cheveu par diffraction (TP16a)</span>
+          <span class="spc-exo-lvl">Niveau : Classique Bac</span>
+        </div>
+        <h4>Droite d’étalonnage \(\theta = f(1/a)\) et contrôle d’un cheveu</h4>
+        <p>On éclaire un cheveu avec un laser vert (\(\lambda = 532\text{ nm}\)) et on place un écran à \(D = 2{,}50\text{ m}\). On mesure la largeur totale de la tache centrale : \(L = 3{,}8\text{ cm}\).<br>1) Calculer \(\theta\), puis le diamètre \(a\) du cheveu en micromètres.<br>2) Pourquoi la courbe expérimentale \(\theta = f(1/a)\) réalisée avec des fils calibrés est-elle une droite passant par l’origine ?</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>\(\theta = \dfrac{L}{2D} = \dfrac{3{,}8\times 10^{-2}}{2 \times 2{,}50} = \mathbf{7{,}6 \times 10^{-3}\text{ rad}}\).<br>
+              Comme \(\theta = \dfrac{\lambda}{a}\), on obtient \(a = \dfrac{\lambda}{\theta} = \dfrac{532\times 10^{-9}}{7{,}6\times 10^{-3}} = \mathbf{7{,}0 \times 10^{-5}\text{ m} = 70\,\mu\text{m}}\).</li>
+              <li>Car \(\theta = \lambda \times \left(\dfrac{1}{a}\right)\) est une relation linéaire : son coefficient directeur donne directement la longueur d’onde \(\lambda\) du laser !</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch16-diff');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var kind = 'slit', lamEl = document.getElementById('ch16-df-lam'), aEl = document.getElementById('ch16-df-a'), cv = document.getElementById('ch16-df-cv');
+  function sync() {
+    var lam = +lamEl.value, a = +aEl.value;
+    var k = kind === 'slit' ? 1 : 1.22;
+    var th = (k * lam * 1e-9) / (a * 1e-6);
+    var L = 2 * th * 2.0 * 100; // en cm pour D = 2.0 m
+    document.getElementById('ch16-df-lamv').textContent = lam + ' nm';
+    document.getElementById('ch16-df-av').textContent = a + ' μm';
+    document.getElementById('ch16-df-th').textContent = (th * 1000).toFixed(2).replace('.', ',') + ' mrad';
+    document.getElementById('ch16-df-l').textContent = L.toFixed(2).replace('.', ',') + ' cm';
+    document.getElementById('ch16-df-title').textContent = kind === 'slit'
+      ? 'Fente verticale (a) : figure de diffraction horizontale en sinc²'
+      : 'Trou circulaire (d) : tache centrale d’Airy + anneaux concentriques';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function () {
+    var S = window.NB_SPC.setupCanvas(cv, 310), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var lam = +lamEl.value, a = +aEl.value;
+    var rgb = window.NB_SPC.lamRGB(lam);
+    var colStr = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+
+    // 1. Ecran de diffraction sombre (partie haute)
+    var scrH = 110, pad = 32, sw = w - 2 * pad;
+    g.fillStyle = '#09090b';
+    g.beginPath(); g.roundRect ? g.roundRect(pad, 16, sw, scrH, 10) : g.rect(pad, 16, sw, scrH); g.fill();
+
+    var widthScale = (lam / 630) * (80 / a) * (kind === 'hole' ? 1.22 : 1.0);
+    if (kind === 'slit') {
+      for (var ix = 0; ix < sw; ix++) {
+        var u = ((ix - sw * 0.5) / (sw * 0.16)) / widthScale;
+        var snc = Math.abs(u) < 1e-4 ? 1 : Math.sin(Math.PI * u) / (Math.PI * u);
+        var I = Math.pow(snc, 2);
+        g.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + Math.pow(I, 0.55).toFixed(3) + ')';
+        g.fillRect(pad + ix, 34, 1.5, scrH - 36);
+      }
+    } else {
+      var cx = pad + sw * 0.5, cy = 16 + scrH * 0.5;
+      for (var r = 48; r >= 1; r -= 2) {
+        var ur = (r / (26 * widthScale));
+        var sn = ur < 1e-4 ? 1 : Math.sin(Math.PI * ur) / (Math.PI * ur);
+        var Ir = Math.pow(sn, 2);
+        g.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + Math.pow(Ir, 0.6).toFixed(3) + ')';
+        g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+      }
+    }
+
+    // 2. Courbe I(x) = I0 sinc² en bas
+    var gTop = 148, gBot = h - 30;
+    g.strokeStyle = C.axis; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(pad, gBot); g.lineTo(pad + sw, gBot); g.stroke();
+
+    g.strokeStyle = colStr; g.lineWidth = 2.8;
+    g.beginPath();
+    for (var px = 0; px <= sw; px += 2) {
+      var ux = ((px - sw * 0.5) / (sw * 0.16)) / widthScale;
+      var scv = Math.abs(ux) < 1e-4 ? 1 : Math.sin(Math.PI * ux) / (Math.PI * ux);
+      var yy = gBot - Math.pow(scv, 2) * (gBot - gTop);
+      if (px === 0) g.moveTo(pad + px, yy); else g.lineTo(pad + px, yy);
+    }
+    g.stroke();
+
+    // Mesure L sur la courbe
+    var halfPx = sw * 0.16 * widthScale;
+    if (halfPx * 2 < sw - 20) {
+      window.NB_SPC.arrow(g, pad + sw * 0.5 - halfPx, gBot + 16, pad + sw * 0.5 + halfPx, gBot + 16, C.amber, 2, 'L = 2λD/a', { at: 'mid', dx: -22, dy: 12 });
+    }
+  });
+
+  root.querySelector('#ch16-df-kind').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn'); if (!b) return;
+    kind = b.dataset.k;
+    root.querySelectorAll('#ch16-df-kind .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  lamEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  aEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

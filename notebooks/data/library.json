@@ -1,28 +1,13 @@
 {
-  "generated_at": "2026-11-27T19:33:47",
+  "generated_at": "2026-12-08T13:20:00",
   "matieres": [
-    {
-      "matiere": "Anglais",
-      "widgets": [],
-      "chapters": [
-        {
-          "slug": "01-chapitre-1",
-          "title": "Chapitre 1",
-          "group": "",
-          "status": "in_progress",
-          "parent": "",
-          "depth": 0,
-          "n_parts": 2
-        }
-      ]
-    },
     {
       "matiere": "Histoire-géo",
       "widgets": [
         {
           "id": "map",
           "title": "Carte du monde",
-          "icon": "fa-puzzle-piece"
+          "icon": "fa-earth-americas"
         }
       ],
       "chapters": [
@@ -55,7 +40,7 @@
         },
         {
           "slug": "04-seance-3-exploitation-et-conflits",
-          "title": "Séance 3 — Exploitation et conflits",
+          "title": "Séance 3 — Exploitation, conflits & France maritime",
           "group": "",
           "status": "done",
           "parent": "01-theme-1-mers-et-oceans-au-coeur-de-la-mo",
@@ -75,64 +60,25 @@
     },
     {
       "matiere": "Philosophie",
-      "widgets": [
-        {
-          "id": "methode-explication-texte",
-          "title": "Méthodologie — Explication de Texte",
-          "icon": "fa-scroll"
-        }
-      ],
+      "widgets": [],
       "chapters": [
-        {
-          "slug": "01-introduction",
-          "title": "Introduction",
-          "group": "",
-          "status": "done",
-          "parent": "",
-          "depth": 0,
-          "n_parts": 2
-        },
-        {
-          "slug": "02-chapitre-1-la-conscience",
-          "title": "Chapitre 1 — La Conscience",
-          "group": "",
-          "status": "done",
-          "parent": "",
-          "depth": 0,
-          "n_parts": 8
-        },
         {
           "slug": "03-le-bonheur",
           "title": "Le Bonheur",
           "group": "",
-          "status": "in_progress",
+          "status": "complete",
           "parent": "",
           "depth": 0,
-          "n_parts": 6
+          "n_parts": 7
         },
         {
           "slug": "04-l-inconscience",
           "title": "L'Inconscience",
           "group": "",
-          "status": "in_progress",
+          "status": "complete",
           "parent": "",
           "depth": 0,
-          "n_parts": 4
-        }
-      ]
-    },
-    {
-      "matiere": "Physique Chimie",
-      "widgets": [],
-      "chapters": [
-        {
-          "slug": "01-chapitre-1",
-          "title": "Chapitre 1",
-          "group": "",
-          "status": "in_progress",
-          "parent": "",
-          "depth": 0,
-          "n_parts": 3
+          "n_parts": 6
         }
       ]
     },
@@ -141,10 +87,19 @@
       "widgets": [],
       "chapters": [
         {
+          "slug": "00-nomenclature-chimie-organique",
+          "title": "Chapitre 0 — Nomenclature & Chimie organique",
+          "group": "Chimie — Constitution et transformations de la matière",
+          "status": "complete",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 4
+        },
+        {
           "slug": "01-chapitre-1-transformations-acide-base",
           "title": "Chapitre 1 — Transformations acide-base",
-          "group": "Thème 1 — Constitution et transformations de la matière",
-          "status": "in_progress",
+          "group": "Chimie — Constitution et transformations de la matière",
+          "status": "complete",
           "parent": "",
           "depth": 0,
           "n_parts": 4
@@ -152,29 +107,143 @@
         {
           "slug": "02-chapitre-2-methodes-physiques-danalyse",
           "title": "Chapitre 2 — Méthodes physiques d’analyse",
-          "group": "Thème 1 — Constitution et transformations de la matière",
-          "status": "in_progress",
+          "group": "Chimie — Constitution et transformations de la matière",
+          "status": "complete",
           "parent": "",
           "depth": 0,
           "n_parts": 6
         },
         {
-          "slug": "03-chapitre-7-force-des-acides-et-des-bases",
+          "slug": "03-chapitre-3-dosage-par-titrage",
+          "title": "Chapitre 3 — Dosage par titrage",
+          "group": "Chimie — Constitution et transformations de la matière",
+          "status": "complete",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 4
+        },
+        {
+          "slug": "04-chapitre-7-force-des-acides-et-des-bases",
           "title": "Chapitre 7 — Force des acides et des bases",
-          "group": "Thème 1 — Constitution et transformations de la matière",
-          "status": "in_progress",
+          "group": "Chimie — Constitution et transformations de la matière",
+          "status": "complete",
           "parent": "",
           "depth": 0,
           "n_parts": 6
         },
         {
-          "slug": "04-chapitre-16a-diffraction-et-interference",
+          "slug": "05-chapitre-10-mouvements",
+          "title": "Chapitre 10 — Cinématique : Vecteurs & Mouvements",
+          "group": "Physique — Mouvement, interactions et ondes",
+          "status": "complete",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 4
+        },
+        {
+          "slug": "06-chapitre-11-forces-et-lois-de-newton",
+          "title": "Chapitre 11 — Lois de Newton & Champs uniformes",
+          "group": "Physique — Mouvement, interactions et ondes",
+          "status": "complete",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 4
+        },
+        {
+          "slug": "07-chapitre-12-energie-cinetique-et-mecanique",
+          "title": "Chapitre 12 — Théorème de l’énergie cinétique & Énergie",
+          "group": "Physique — Mouvement, interactions et ondes",
+          "status": "complete",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 4
+        },
+        {
+          "slug": "08-chapitre-16a-diffraction-et-interference",
           "title": "Chapitre 16A — Diffraction et interférences",
-          "group": "Thème 4 — Ondes et signaux",
-          "status": "in_progress",
+          "group": "Physique — Mouvement, interactions et ondes",
+          "status": "complete",
           "parent": "",
           "depth": 0,
           "n_parts": 5
+        }
+      ]
+    },
+    {
+      "matiere": "Maths Expertes",
+      "widgets": [],
+      "chapters": [
+        {
+          "slug": "00-chapitre-0-raisonnement",
+          "title": "Chapitre 0 — Logique & Modes de raisonnement",
+          "group": "Logique & Arithmétique",
+          "status": "fait",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 3
+        },
+        {
+          "slug": "01-chapitre-1-divisibilite-et-congruences",
+          "title": "Chapitre 1 — Divisibilité & Congruences dans Z",
+          "group": "Logique & Arithmétique",
+          "status": "fait",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 3
+        },
+        {
+          "slug": "02-chapitre-2-pgcd-bezout-gauss",
+          "title": "Chapitre 2 — PGCD, Euclide, Bézout & Gauss",
+          "group": "Logique & Arithmétique",
+          "status": "pas vu",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 3
+        },
+        {
+          "slug": "03-chapitre-3-nombres-premiers-fermat",
+          "title": "Chapitre 3 — Nombres premiers & Petit théorème de Fermat",
+          "group": "Logique & Arithmétique",
+          "status": "pas vu",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 3
+        },
+        {
+          "slug": "04-chapitre-4-complexes-algebriques",
+          "title": "Chapitre 4 — Nombres complexes (algébrique)",
+          "group": "Nombres complexes",
+          "status": "en cours",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 3
+        },
+        {
+          "slug": "05-chapitre-5-complexes-geometriques",
+          "title": "Chapitre 5 — Complexes : géométrie, Euler & Unité",
+          "group": "Nombres complexes",
+          "status": "pas vu",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 3
+        },
+        {
+          "slug": "06-chapitre-6-matrices-et-graphes",
+          "title": "Chapitre 6 — Matrices & Théorie des graphes (MG1)",
+          "group": "Matrices & Graphes",
+          "status": "en cours",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 4
+        },
+        {
+          "slug": "07-chapitre-7-graphes-probabilistes-markov",
+          "title": "Chapitre 7 — Graphes probabilistes & Chaînes de Markov",
+          "group": "Matrices & Graphes",
+          "status": "pas vu",
+          "parent": "",
+          "depth": 0,
+          "n_parts": 2
         }
       ]
     }

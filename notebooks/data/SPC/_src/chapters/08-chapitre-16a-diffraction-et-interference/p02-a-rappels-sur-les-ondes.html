@@ -1,0 +1,159 @@
+<div class="spc-chapter">
+  <div class="spc-theme-ondes">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-wave-square"></i> Partie A · Fondamentaux des ondes</span>
+        <h2>A. Ondes progressives sinusoïdales, période &amp; déphasage</h2>
+      </div>
+      <p>Une onde transporte de l’<b>énergie sans transporter de matière</b>. Pour comprendre diffraction et interférences, il faut maîtriser sa double périodicité dans l’espace (\(\lambda\)) et dans le temps (\(T\)).</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch16-wave">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Onde sinusoïdale · Points en phase vs opposition de phase</div>
+            <div class="spc-stage-title">Distance d = k·λ (en phase) ou (k + ½)·λ (opposition)</div>
+          </div>
+          <span class="spc-stage-hint">Observez le point vert (à 1·λ) et le point rouge (à 1,5·λ)</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch16-wv-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-slider-row">
+            <label for="ch16-wv-lam">Longueur d’onde λ</label>
+            <input type="range" id="ch16-wv-lam" min="1.0" max="3.0" step="0.2" value="1.8">
+            <span class="spc-val" id="ch16-wv-lamv">λ = 1,8 u</span>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch16-wv-f">Fréquence f (Hz)</label>
+            <input type="range" id="ch16-wv-f" min="0.5" max="2.5" step="0.25" value="1.25">
+            <span class="spc-val" id="ch16-wv-fv">1,25 Hz</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Période T = 1/f</span><b id="ch16-wv-t">0,80 s</b></div>
+          <div class="spc-metric"><span>Célérité v = λ·f</span><b id="ch16-wv-v">2,25 u·s⁻¹</b></div>
+          <div class="spc-metric"><span>Visible (vide)</span><b>400 nm – 800 nm</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Double périodicité et relation fondamentale</h4>
+          <ul>
+            <li><b>Période temporelle \(T\) (en s) :</b> plus petite durée au bout de laquelle un point retrouve le même état vibratoire. Fréquence \(f\) (ou \(\nu\)) \(= \dfrac{1}{T}\) (en Hz).</li>
+            <li><b>Période spatiale \(\lambda\) (en m) :</b> plus petite distance séparant deux points qui vibrent exactement <b>en phase</b> au même instant (ex : deux sommets consécutifs).</li>
+          </ul>
+          <div class="spc-formula">
+            \[\begin{gathered} \lambda = v \cdot T = \frac{v}{f} \\[4pt] \text{Dans le vide (lumière) :}\quad \lambda_0 = \frac{c}{\nu} \quad (c = 3{,}00\times 10^8\text{ m}\cdot\text{s}^{-1}) \end{gathered}\]
+          </div>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>2. Quand deux points sont-ils en phase ou en opposition de phase ?</h4>
+          <ul>
+            <li><b>En phase :</b> distance \(d = k\,\lambda\) (\(k \in \mathbb{N}\)). Ils montent et descendent ensemble !</li>
+            <li><b>En opposition de phase :</b> distance \(d = \left(k + \dfrac{1}{2}\right)\lambda\). Quand l’un est au sommet, l’autre est au creux !</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Pourquoi la couleur reste-t-elle identique sous l’eau ?</h4>
+          <p>La fréquence \(\nu\) est imposée par la source lumineuse et correspond à la cadence des oscillations reçues par notre œil (et l’énergie \(E = h\nu\) des photons). Dans l’eau, la lumière ralentit (\(v = c/n\)) : les crêtes se resserrent donc d’un facteur \(n\) (\(\lambda_n = \lambda_0/n\)), exactement comme des voitures qui freinent en entrant en ville gardent la même fréquence de passage !</p>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Piège de l’indice optique \(n\) (dans l’eau ou le verre)</div>
+          Quand une onde lumineuse passe du vide à un milieu transparent d’indice \(n\) (\(v = c/n\)), sa <b>fréquence \(\nu\) (sa couleur !) ne change JAMAIS</b> ! En revanche, sa vitesse et donc sa longueur d’onde sont divisées par \(n\) : \(\mathbf{\lambda_n = \dfrac{\lambda_0}{n}}\).
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 1 · Laser hélium-néon dans l’air puis dans l’eau</span>
+          <span class="spc-exo-lvl">Niveau : Fondamental</span>
+        </div>
+        <h4>Calculer fréquence \(\nu\) et longueur d’onde dans l’eau (\(n = 1{,}33\))</h4>
+        <p>Un laser émet dans l’air (\(n_{\text{air}} \approx 1{,}00\)) une radiation rouge de longueur d’onde \(\lambda_0 = 632{,}8\text{ nm}\).<br>1) Calculer sa fréquence \(\nu\).<br>2) Le faisceau pénètre dans de l’eau d’indice \(n = 1{,}33\). Calculer la célérité \(v\) et la longueur d’onde \(\lambda_{\text{eau}}\) dans l’eau.</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>\(\nu = \dfrac{c}{\lambda_0} = \dfrac{3{,}00\times 10^8}{632{,}8\times 10^{-9}} = \mathbf{4{,}74 \times 10^{14}\text{ Hz}}\).</li>
+              <li>Dans l’eau : \(v = \dfrac{c}{n} = \dfrac{3{,}00\times 10^8}{1{,}33} = \mathbf{2{,}26 \times 10^8\text{ m}\cdot\text{s}^{-1}}\) et \(\lambda_{\text{eau}} = \dfrac{\lambda_0}{n} = \dfrac{632{,}8}{1{,}33} = \mathbf{476\text{ nm}}\) (la fréquence reste \(4{,}74 \times 10^{14}\text{ Hz}\) !).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch16-wave');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var lamEl = document.getElementById('ch16-wv-lam'), fEl = document.getElementById('ch16-wv-f'), cv = document.getElementById('ch16-wv-cv');
+  function sync() {
+    var lam = +lamEl.value, f = +fEl.value;
+    document.getElementById('ch16-wv-lamv').textContent = 'λ = ' + lam.toFixed(1).replace('.', ',') + ' u';
+    document.getElementById('ch16-wv-fv').textContent = f.toFixed(2).replace('.', ',') + ' Hz';
+    document.getElementById('ch16-wv-t').textContent = (1 / f).toFixed(2).replace('.', ',') + ' s';
+    document.getElementById('ch16-wv-v').textContent = (lam * f).toFixed(2).replace('.', ',') + ' u·s⁻¹';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (t) {
+    var S = window.NB_SPC.setupCanvas(cv, 270), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var lam = +lamEl.value, f = +fEl.value;
+    var lx = 36, rx = w - 30, cy = h * 0.54, amp = 58;
+    var scaleX = (rx - lx) / 6.0; // 6 unites visibles
+    var yOf = function (x, tm) { return cy - amp * Math.sin(2 * Math.PI * (f * tm - x / lam)); };
+
+    g.strokeStyle = C.axis; g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(lx, cy); g.lineTo(rx, cy); g.stroke();
+
+    // Onde sinusoïdale
+    g.strokeStyle = C.violet; g.lineWidth = 3;
+    g.beginPath();
+    for (var i = 0; i <= 140; i++) {
+      var u = (i / 140) * 6.0;
+      if (i === 0) g.moveTo(lx + u * scaleX, yOf(u, t)); else g.lineTo(lx + u * scaleX, yOf(u, t));
+    }
+    g.stroke();
+
+    // Points M0 (x=0.6), M1 (x=0.6+lam -> en phase), M2 (x=0.6+1.5*lam -> opposition)
+    var pts = [
+      { x: 0.6, col: C.blue, lab: 'A (réf)' },
+      { x: 0.6 + lam, col: C.emerald, lab: 'B (+1·λ phase)' },
+      { x: 0.6 + 1.5 * lam, col: C.rose, lab: 'C (+1,5·λ oppos.)' }
+    ];
+    pts.forEach(function (pt) {
+      if (pt.x > 5.8) return;
+      var px = lx + pt.x * scaleX, py = yOf(pt.x, t);
+      g.strokeStyle = pt.col; g.lineWidth = 1.5; g.setLineDash([3, 3]);
+      g.beginPath(); g.moveTo(px, cy); g.lineTo(px, py); g.stroke(); g.setLineDash([]);
+      g.fillStyle = pt.col; g.beginPath(); g.arc(px, py, 6, 0, Math.PI * 2); g.fill();
+      g.font = '800 10px system-ui'; g.textAlign = 'center';
+      g.fillText(pt.lab, px, cy + 20);
+    });
+
+    // Flèche double longueur d'onde entre x=0.6 et 0.6+lam
+    window.NB_SPC.arrow(g, lx + 0.6 * scaleX, 34, lx + (0.6 + lam) * scaleX, 34, C.amber, 2, 'λ', { at: 'mid', dx: -4, dy: -8 });
+  });
+
+  lamEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  fEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

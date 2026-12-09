@@ -1,0 +1,175 @@
+<div class="spc-chapter">
+  <div class="spc-theme-energie">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-sitemap"></i> Partie III · Exercices Bac &amp; Carte Mentale</span>
+        <h2>III. Lecture de courbes, exercices types Bac &amp; Carte Mentale Ch. 12</h2>
+      </div>
+      <p>Maîtrisez les deux grands classiques du Bac en énergétique : l’accélérateur linéaire de particules (charge \(q\) sous tension \(U\)) et le calcul d’une force de frottement sur pente.</p>
+    </header>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 2 · Accélérateur linéaire de protons (TEC en électrostatique)</span>
+          <span class="spc-exo-lvl">Niveau : Classique Bac</span>
+        </div>
+        <h4>Calculer la vitesse de sortie sans utiliser la 2e loi de Newton !</h4>
+        <p>Un proton (\(m = 1{,}67 \times 10^{-27}\text{ kg}\), \(q = +e = 1{,}60 \times 10^{-19}\text{ C}\)) part sans vitesse initiale (\(v_A = 0\)) d’une plaque \(A\) portée à un potentiel \(V_A\) et est accéléré jusqu’à une plaque \(B\) percée d’un trou telle que \(U_{AB} = V_A - V_B = +25\text{ kV}\). On néglige le poids.<br>1) Appliquer le théorème de l’énergie cinétique (TEC) entre \(A\) et \(B\).<br>2) Calculer la vitesse \(v_B\) de sortie du proton.</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>Dans le référentiel terrestre galiléen, la seule force agissante est \(\vec{F}_e = q\vec{E}\). Le TEC donne :<br>
+              \(E_c(B) - E_c(A) = W_{AB}(\vec{F}_e) \implies \frac{1}{2}m v_B^2 - 0 = e \cdot U_{AB}\).</li>
+              <li>On isole \(v_B\) : \(v_B = \sqrt{\dfrac{2\,e\,U_{AB}}{m}} = \sqrt{\dfrac{2 \times 1{,}60\times 10^{-19} \times 25\times 10^3}{1{,}67\times 10^{-27}}} = \mathbf{2{,}19 \times 10^6\text{ m}\cdot\text{s}^{-1}}\) ! (Remarquez qu’on n’a même pas eu besoin de la distance \(d\) entre les plaques !).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="spc-exo" style="margin-top:1.25rem">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 3 · Freinage d’un chariot sur pente via \(\Delta E_m\)</span>
+          <span class="spc-exo-lvl">Niveau : Bac complet</span>
+        </div>
+        <h4>Retrouver la force de frottement à partir de la perte d’énergie mécanique</h4>
+        <p>Un wagonnet de masse \(m = 400\text{ kg}\) passe en haut d’une descente (\(z_A = 12{,}0\text{ m}\)) à \(v_A = 4{,}0\text{ m}\cdot\text{s}^{-1}\), puis atteint le point bas \(B\) (\(z_B = 0\text{ m}\)) après avoir parcouru une longueur de rail \(L = 35{,}0\text{ m}\) avec une vitesse \(v_B = 14{,}0\text{ m}\cdot\text{s}^{-1}\).<br>1) Calculer \(E_m(A)\) et \(E_m(B)\). L’énergie mécanique s’est-elle conservée ?<br>2) En déduire l’intensité moyenne \(f\) des frottements le long du trajet \(AB\).</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>\(E_m(A) = \frac{1}{2}(400)(4{,}0)^2 + 400 \times 9{,}81 \times 12{,}0 = 3\,200 + 47\,088 = \mathbf{50\,288\text{ J}}\).<br>
+              \(E_m(B) = \frac{1}{2}(400)(14{,}0)^2 + 0 = \mathbf{39\,200\text{ J}}\). Comme \(E_m(B) &lt; E_m(A)\), l’énergie mécanique a diminué de \(\Delta E_m = -11\,088\text{ J}\).</li>
+              <li>\(\Delta E_m = W_{AB}(\vec{R}_N) + W_{AB}(\vec{f}) = 0 - f \cdot L \implies f = \dfrac{-\Delta E_m}{L} = \dfrac{11\,088}{35{,}0} = \mathbf{317\text{ N}}\).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <section class="spc-wrap" id="spc-bilan-formules" style="margin-top:2rem">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Formulaire complet &amp; Compétences · Chapitre 12</span>
+            <h3>Toutes les formules d’énergie et de travail</h3>
+          </div>
+          <p class="spc-sheet-sub">Travail d’une force, forces conservatives, TEC et conservation de \(E_m\)</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Travail d’une force constante</div>
+            <div class="spc-formula-big">\[W_{AB}(\vec{F}) = F\cdot AB\cdot\cos\alpha\]</div>
+            <div class="spc-formula-units">\(W_{AB}(\vec{f}) = -f\cdot AB\) · Réaction normale \(\vec{R}_N \perp \overrightarrow{AB} \Rightarrow W = 0\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Poids &amp; force électrique (conservatives)</div>
+            <div class="spc-formula-big">\[\begin{gathered} W_{AB}(\vec{P}) = mg(z_A - z_B) \\ W_{AB}(\vec{F}_e) = q(V_A - V_B) = qU_{AB} \end{gathered}\]</div>
+            <div class="spc-formula-units">Ne dépend que de l’état initial \(A\) et de l’état final \(B\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Théorème de l’énergie cinétique (TEC)</div>
+            <div class="spc-formula-big">\[\Delta E_c = \frac{1}{2}mv_B^2 - \frac{1}{2}mv_A^2 = \sum W_{AB}(\vec{F}_{\text{ext}})\]</div>
+            <div class="spc-formula-units">Accélérateur de particules : \(v = \sqrt{\frac{2|q|U_{AB}}{m}}\) (si \(v_A = 0\)).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Énergie mécanique \(E_m = E_c + E_{pp}\)</div>
+            <div class="spc-formula-big">\[\Delta E_m = E_m(B) - E_m(A) = \sum W_{AB}(\vec{F}_{\text{nc}})\]</div>
+            <div class="spc-formula-units">\(E_{pp} = mgz\) (axe \(Oz\) vers le haut) · Sans frottement : \(E_m(A) = E_m(B)\).</div>
+          </div>
+        </div>
+        <div class="spc-skills">
+          <h4>Compétences attendues au Baccalauréat</h4>
+          <ul>
+            <li>Calculer le travail d’une force constante (\(W_{AB}(\vec{F})\), \(W_{AB}(\vec{P})\), \(W_{AB}(\vec{F}_e)\), \(W_{AB}(\vec{f})\)) et identifier s’il est moteur, nul ou résistant.</li>
+            <li>Appliquer le théorème de l’énergie cinétique dans un référentiel galiléen sans oublier aucune force extérieure.</li>
+            <li>Exploiter des courbes \(E_c(t), E_{pp}(t), E_m(t)\) et déterminer l’intensité des frottements à partir de \(\Delta E_m\).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="spc-wrap" style="margin-top:1.5rem">
+      <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-3 bg-[var(--nb-gold-soft)] p-4 rounded-xl border border-[var(--nb-border)]">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--nb-gold)] flex items-center gap-2 m-0"><i class="fas fa-brain"></i> Carte Mentale Interactive · Chapitre 12</h3>
+          <p class="text-xs text-[var(--nb-text-muted)] mt-0.5 mb-0">Glissez pour déplacer · Molette ou +/- pour zoomer · Cliquez sur un axe</p>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--nb-bg-card)] p-1.5 rounded-lg border border-[var(--nb-border)] shadow-sm shrink-0">
+          <button id="mm-zoom-in" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-plus"></i></button>
+          <button id="mm-zoom-out" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-minus"></i></button>
+          <button id="mm-reset" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-compress-arrows-alt"></i></button>
+          <div class="w-[1px] h-4 bg-[var(--nb-border)] mx-1"></div>
+          <button id="mm-toggle-all" type="button" class="px-3 py-1 text-xs font-semibold rounded bg-[var(--nb-gold)] text-white cursor-pointer"><i class="fas fa-layer-group mr-1"></i> Unfold All</button>
+        </div>
+      </div>
+
+      <div id="mm-viewport" class="relative w-full h-[600px] sm:h-[650px] overflow-hidden rounded-2xl border-2 border-[var(--nb-border)] bg-[var(--nb-bg-card)] cursor-grab active:cursor-grabbing select-none shadow-inner touch-none overscroll-none">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(var(--nb-gold) 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div id="mm-canvas" class="absolute left-1/2 top-1/2 w-[1240px] h-[820px] origin-center will-change-transform" style="transform: translate3d(-50%, -50%, 0) scale(0.9);">
+          <svg id="mm-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+          <div id="mm-node-center" class="absolute left-[480px] top-[330px] z-20 cursor-pointer">
+            <div class="px-6 py-5 rounded-3xl shadow-2xl border-4 border-[var(--nb-bg-card)] text-center w-[280px]" style="background-color:#0f766e;background-image:linear-gradient(135deg,#14b8a6 0%,#0f766e 100%);color:#ffffff;">
+              <div class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#ccfbf1;">Chapitre 12 · Physique</div>
+              <h3 class="text-xl font-black m-0" style="color:#ffffff;">ÉNERGIE</h3>
+              <p class="text-[11px] mt-1 mb-0" style="color:#f0fdfa;">Travail W, TEC, Conservatives &amp; Em</p>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[70px] z-10 w-[355px]" data-node="1">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-red-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(1)">
+                <div><span class="text-[10px] font-bold text-red-500 uppercase">Axe 1 · Travail W</span><h4 class="font-bold text-sm m-0">W = F · AB · cos α</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-1"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">Moteur (\(&gt;0\)), Nul (\(\alpha=90^\circ\)), Résistant (\(&lt;0\)).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Frottement : \(W_{AB}(\vec{f}) = -f \cdot AB\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[70px] z-10 w-[355px]" data-node="2">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-blue-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(2)">
+                <div><span class="text-[10px] font-bold text-blue-500 uppercase">Axe 2 · Conservatives</span><h4 class="font-bold text-sm m-0">Poids &amp; Force électrique</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-2"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(W_{AB}(\vec{P}) = mg(z_A - z_B)\) · \(W_{AB}(\vec{F}_e) = q(V_A - V_B) = qU_{AB}\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Ne dépendent jamais du chemin suivi entre \(A\) et \(B\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[510px] z-10 w-[355px]" data-node="3">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-emerald-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(3)">
+                <div><span class="text-[10px] font-bold text-emerald-500 uppercase">Axe 3 · TEC</span><h4 class="font-bold text-sm m-0">ΔEc = Σ W_AB(F_ext)</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-3"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(E_c = \frac{1}{2}mv^2\) (J) · Inclure toutes les forces dans la somme !</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Idéal pour trouver \(v_B\) directement (ex : accélérateur \(v = \sqrt{2eU/m}\)).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[510px] z-10 w-[355px]" data-node="4">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-amber-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(4)">
+                <div><span class="text-[10px] font-bold text-amber-500 uppercase">Axe 4 · Énergie mécanique</span><h4 class="font-bold text-sm m-0">Em = Ec + Epp</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-4"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\Delta E_m = W_{AB}(\vec{F}_{\text{nc}})\) · Conservée si aucun frottement.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Avec frottements : \(E_m\) diminue et l’énergie est dissipée en chaleur.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

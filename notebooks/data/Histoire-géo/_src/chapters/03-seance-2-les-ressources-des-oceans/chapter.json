@@ -4,32 +4,31 @@
   "group": "",
   "parent": "01-theme-1-mers-et-oceans-au-coeur-de-la-mo",
   "status": "done",
-  "summary": "Ressources halieutiques, minières et énergétiques ; ressources de la mer de Chine méridionale.",
+  "summary": "Ressources halieutiques, hydrocarbures offshore, nodules polymétalliques et rivalités de jure / de facto en mer de Chine méridionale.",
   "parts": [
     {
       "id": "p01-seance-2-problematique",
-      "title": "Séance 2 · Problématique",
+      "title": "Problématique — Les ressources des océans",
       "level": 1,
-      "summary": "Titre de la séance et problématique."
+      "summary": "Problématique : comment la hausse des besoins en ressources alimente les convoitises en mer."
     },
     {
       "id": "p02-i-les-ressources-halieut",
       "title": "I. Les ressources halieutiques",
-      "level": 1,
-      "summary": ""
+      "level": 2,
+      "summary": "Pression démographique depuis 1950, 25 % de surexploitation, chalutage, aquaculture et 80 % de consommation directe."
     },
     {
       "id": "p03-ii-les-ressources-minier",
       "title": "II. Les ressources minières et énergétiques",
-      "level": 1,
-      "summary": ""
+      "level": 2,
+      "summary": "Nodules polymétalliques (Cu, Co, Ni), essor de l'offshore depuis 1950 et mix électrique mondial."
     },
     {
       "id": "p04-iii-les-ressources-de-la",
       "title": "III. Les ressources de la mer de Chine méridionale",
-      "level": 1,
-      "summary": ""
+      "level": 2,
+      "summary": "Réserves estimées de pétrole, gaz et nodules, conflit de ZEE et opposition entre de jure et de facto."
     }
-  ],
-  "created_at": "2026-10-15T19:53:31"
+  ]
 }

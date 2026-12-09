@@ -1,0 +1,167 @@
+<div class="spc-chapter">
+  <div class="spc-theme-meca">
+    <section class="section-hero hero-blue">
+      <div class="nb-shader-bg" data-preset="topo" data-palette="blue" data-intensity="0.4"></div>
+      <div class="hero-head">
+        <div class="icon-hero"><i class="fas fa-location-arrow"></i></div>
+        <div style="flex:1 1 260px;min-width:0">
+          <span class="hero-eyebrow">Terminale Spé PC · Physique · Thème 2 : Mouvement et interactions</span>
+          <h2>Chapitre 10 — Cinématique : décrire le mouvement par les vecteurs</h2>
+        </div>
+      </div>
+      <p class="subtitle">Avant de chercher <b>pourquoi</b> un objet bouge (les forces, Ch. 11), la cinématique apprend à <b>décrire géométriquement</b> sa position, sa vitesse et son accélération à chaque instant avec des vecteurs.</p>
+    </section>
+
+    <div class="spc-wrap">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Compétences attendues &amp; Formules clés · Chapitre 10</span>
+            <h3>L’essentiel de la cinématique en 3 relations</h3>
+          </div>
+          <p class="spc-sheet-sub">Vitesse, accélération et base locale de Frenet</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Vecteur vitesse instantanée</div>
+            <div class="spc-formula-big">\[\vec{v}(t) = \frac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t}\]</div>
+            <div class="spc-formula-units">Norme en \(\text{m}\cdot\text{s}^{-1}\) · \(1\text{ m}\cdot\text{s}^{-1} = 3{,}6\text{ km}\cdot\text{h}^{-1}\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Vecteur accélération</div>
+            <div class="spc-formula-big">\[\vec{a}(t) = \frac{\mathrm{d}\vec{v}}{\mathrm{d}t} = \frac{\mathrm{d}^2\overrightarrow{OM}}{\mathrm{d}t^2}\]</div>
+            <div class="spc-formula-units">En \(\text{m}\cdot\text{s}^{-2}\) · Toujours orienté vers l’intérieur de la concavité.</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Repère de Frenet \((\vec{u}_T, \vec{u}_N)\)</div>
+            <div class="spc-formula-big">\[\vec{a} = \frac{\mathrm{d}v}{\mathrm{d}t}\,\vec{u}_T + \frac{v^2}{R}\,\vec{u}_N\]</div>
+            <div class="spc-formula-units">\(a_T\) change la valeur de \(v\) · \(a_N\) fait tourner \(\vec{v}\).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-split" id="spc-ch10-ref">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Relativité du mouvement · Choix du référentiel</div>
+            <div class="spc-stage-title" id="ch10-ref-title">Référentiel du quai (Terrestre) : la balle décrit une parabole !</div>
+          </div>
+          <span class="spc-stage-hint">Basculez d’observateur pour voir la même balle changer de trajectoire</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch10-ref-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch10-ref-mode">
+            <button type="button" class="spc-btn" data-m="train">Référentiel du Train (en mouvement)</button>
+            <button type="button" class="spc-btn on" data-m="quai">Référentiel du Quai (Terrestre)</button>
+          </div>
+          <button type="button" class="spc-btn on" id="ch10-ref-replay">↺ Relancer le lancer</button>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Toujours commencer un devoir par ces 2 phrases !</h4>
+          <p>En mécanique, aucune étude n’est valide sans préciser le cadre :</p>
+          <ul>
+            <li><b>Système étudié :</b> l’objet dont on suit le mouvement, souvent modélisé par son <b>centre d’inertie \(G\)</b> (ou un point \(M\)) lorsqu’on néglige sa rotation propre.</li>
+            <li><b>Référentiel d’étude :</b> le solide par rapport auquel on observe les positions et on mesure les temps (muni d’un repère d’espace \((O,\vec{i},\vec{j},\vec{k})\) et d’une horloge).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>2. Les 3 référentiels classiques du programme</h4>
+          <ul>
+            <li><b>Terrestre :</b> lié au sol (expériences sur Terre, chutes, tirs de courte durée).</li>
+            <li><b>Géocentrique :</b> centre de la Terre, 3 axes vers 3 étoiles lointaines (satellites, Lune).</li>
+            <li><b>Héliocentrique :</b> centre du Soleil, 3 axes vers 3 étoiles lointaines (planètes, comètes).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Pourquoi la trajectoire dépend-elle de l’observateur ?</h4>
+          <p>Si le train avance à vitesse horizontale constante \(v_{\text{train}}\), la balle lâchée garde cette même composante \(v_x = v_{\text{train}}\) par inertie. Dans le train, on soustrait \(v_{\text{train}}\) donc la balle reste à la verticale du passager ; sur le quai, les deux mouvements (horizontal uniforme + vertical accéléré) se composent en une <b>parabole</b>.</p>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> La trajectoire dépend du référentiel !</div>
+          Un passager dans un train à vitesse constante lâche ou lance une balle à la verticale : pour lui (référentiel du train), la trajectoire est une <b>droite verticale</b>. Pour un observateur sur le quai (référentiel terrestre), la balle conserve sa vitesse horizontale du train et dessine une <b>parabole</b> !
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch10-ref');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var mode = 'quai', elapsed = 0, cv = document.getElementById('ch10-ref-cv');
+
+  function syncTitle() {
+    document.getElementById('ch10-ref-title').textContent = mode === 'quai'
+      ? 'Référentiel du quai (Terrestre) : la balle décrit une parabole !'
+      : 'Référentiel du train : le passager voit un aller-retour purement vertical';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (_, dt) {
+    elapsed = (elapsed + dt) % 3.2;
+    var S = window.NB_SPC.setupCanvas(cv, 280), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var groundY = h - 42;
+    g.strokeStyle = C.axis; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(20, groundY); g.lineTo(w - 20, groundY); g.stroke();
+
+    var T = 2.6, u = Math.min(1, elapsed / T);
+    var vTrain = mode === 'quai' ? (w - 220) / T : 0;
+    var xStart = mode === 'quai' ? 110 : w * 0.5;
+    var wagonX = xStart + vTrain * (u * T);
+
+    // Wagon dessiné en transparence
+    g.strokeStyle = C.blue; g.lineWidth = 2;
+    g.strokeRect(wagonX - 64, groundY - 110, 128, 102);
+    g.beginPath(); g.arc(wagonX - 40, groundY - 4, 8, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(wagonX + 40, groundY - 4, 8, 0, Math.PI * 2); g.stroke();
+
+    // Passager
+    g.fillStyle = C.mu;
+    g.beginPath(); g.arc(wagonX, groundY - 68, 7, 0, Math.PI * 2); g.fill();
+    g.fillRect(wagonX - 4, groundY - 60, 8, 32);
+
+    // Trajectoire tracee
+    g.strokeStyle = C.amber; g.lineWidth = 2; g.setLineDash([4, 4]);
+    g.beginPath();
+    for (var k = 0; k <= 36; k++) {
+      var tk = (k / 36) * u;
+      var bx = xStart + vTrain * (tk * T);
+      var by = (groundY - 65) - 4 * 125 * tk * (1 - tk);
+      if (k === 0) g.moveTo(bx, by); else g.lineTo(bx, by);
+    }
+    g.stroke(); g.setLineDash([]);
+
+    // Balle
+    var ballX = wagonX;
+    var ballY = (groundY - 65) - 4 * 125 * u * (1 - u);
+    g.fillStyle = C.amber; g.beginPath(); g.arc(ballX, ballY, 8, 0, Math.PI * 2); g.fill();
+    g.fillStyle = C.tx; g.font = '700 11px system-ui'; g.textAlign = 'center';
+    g.fillText(mode === 'quai' ? 'Trajectoire parabolique vue du quai' : 'Trajectoire rectiligne verticale dans le train', w * 0.5, 24);
+  });
+
+  root.querySelector('#ch10-ref-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn'); if (!b) return;
+    mode = b.dataset.m; elapsed = 0;
+    root.querySelectorAll('#ch10-ref-mode .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    syncTitle(); ctrl.redraw();
+  });
+  document.getElementById('ch10-ref-replay').addEventListener('click', function () { elapsed = 0; ctrl.redraw(); });
+  syncTitle();
+})();
+</script>

@@ -1,0 +1,257 @@
+<div class="spc-chapter">
+  <div class="spc-theme-ondes">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-sitemap"></i> Synthèse animée &amp; Carte Mentale</span>
+        <h2>Récapitulatif &amp; Carte Mentale : Diffraction &amp; Interférences</h2>
+      </div>
+      <p>Revoyez les 4 phénomènes clés en animation fluide puis explorez la carte mentale interactive pour distinguer immédiatement \(a\) (diffraction) de \(b\) (interférences).</p>
+    </header>
+
+    <div class="spc-wrap">
+      <div class="spc-stage" id="spc-ch16-film">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Film récapitulatif · Chapitre 16A</div>
+            <div class="spc-stage-title" id="ch16-f-title">Scène 1/4 — Double périodicité d’une onde</div>
+          </div>
+          <div class="spc-seg" id="ch16-f-dots"></div>
+        </div>
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch16-f-cv"></canvas>
+        </div>
+        <div class="spc-note highlight" id="ch16-f-text" style="margin-top:0.65rem"></div>
+        <div class="spc-controls">
+          <div class="spc-seg">
+            <button type="button" class="spc-btn" id="ch16-f-prev">◀ Précédent</button>
+            <button type="button" class="spc-btn" id="ch16-f-play">▶ Lecture auto</button>
+            <button type="button" class="spc-btn" id="ch16-f-next">Suivant ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="spc-wrap" id="spc-bilan-formules" style="margin-top:2rem">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Formulaire complet &amp; Compétences · Chapitre 16A</span>
+            <h3>Toutes les formules sur les ondes lumineuses</h3>
+          </div>
+          <p class="spc-sheet-sub">Périodicité, indice optique, diffraction et interférences de Young</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Double périodicité &amp; indice \(n\)</div>
+            <div class="spc-formula-big">\[\lambda = v\cdot T = \frac{v}{f} \quad;\quad \lambda_n = \frac{\lambda_0}{n}\]</div>
+            <div class="spc-formula-units">Dans le vide : \(\lambda_0 = \frac{c}{\nu}\) · Dans un milieu \(n\) : \(v = \frac{c}{n}\) mais \(\nu\) invariante.</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Diffraction (fente \(a\) ou trou \(d\))</div>
+            <div class="spc-formula-big">\[\theta = \frac{\lambda}{a} \quad;\quad L = \frac{2\,\lambda\,D}{a}\]</div>
+            <div class="spc-formula-units">Trou circulaire : \(\theta = 1{,}22\,\frac{\lambda}{d}\) · Tache perpendiculaire à la fente.</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Conditions d’interférences (\(\delta\))</div>
+            <div class="spc-formula-big">\[\delta = k\,\lambda\;\text{(brillant)} \quad;\quad \delta = \left(k+\frac{1}{2}\right)\lambda\;\text{(sombre)}\]</div>
+            <div class="spc-formula-units">\(\delta = S_2 M - S_1 M\) avec deux sources cohérentes (\(k \in \mathbb{Z}\)).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Fentes d’Young (écart \(b\), distance \(D\))</div>
+            <div class="spc-formula-big">\[\delta = \frac{b\cdot x}{D} \quad;\quad i = \frac{\lambda_0\cdot D}{b}\]</div>
+            <div class="spc-formula-units">Mesurer \(N\) interfranges : \(i = \frac{d_N}{N}\) · Frange centrale blanche si polychromatique.</div>
+          </div>
+        </div>
+        <div class="spc-skills">
+          <h4>Compétences attendues au Baccalauréat</h4>
+          <ul>
+            <li>Relier longueur d’onde, célérité et fréquence, et utiliser \(\lambda_n = \lambda_0 / n\) sans modifier la fréquence.</li>
+            <li>Exploiter une figure de diffraction (\(\theta = \lambda/a\), \(L = 2\lambda D/a\)) pour déterminer le diamètre d’un fil ou la longueur d’onde d’un laser.</li>
+            <li>Établir les conditions d’interférences constructives/destructives et déterminer \(\lambda_0\) ou \(b\) à partir de la mesure de \(N\) interfranges.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="spc-wrap" style="margin-top:1.5rem">
+      <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-3 bg-[var(--nb-gold-soft)] p-4 rounded-xl border border-[var(--nb-border)]">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--nb-gold)] flex items-center gap-2 m-0"><i class="fas fa-brain"></i> Carte Mentale Interactive · Chapitre 16A</h3>
+          <p class="text-xs text-[var(--nb-text-muted)] mt-0.5 mb-0">Glissez pour déplacer · Molette ou +/- pour zoomer · Cliquez sur un axe</p>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--nb-bg-card)] p-1.5 rounded-lg border border-[var(--nb-border)] shadow-sm shrink-0">
+          <button id="mm-zoom-in" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-plus"></i></button>
+          <button id="mm-zoom-out" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-minus"></i></button>
+          <button id="mm-reset" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-compress-arrows-alt"></i></button>
+          <div class="w-[1px] h-4 bg-[var(--nb-border)] mx-1"></div>
+          <button id="mm-toggle-all" type="button" class="px-3 py-1 text-xs font-semibold rounded bg-[var(--nb-gold)] text-white cursor-pointer"><i class="fas fa-layer-group mr-1"></i> Unfold All</button>
+        </div>
+      </div>
+
+      <div id="mm-viewport" class="relative w-full h-[600px] sm:h-[650px] overflow-hidden rounded-2xl border-2 border-[var(--nb-border)] bg-[var(--nb-bg-card)] cursor-grab active:cursor-grabbing select-none shadow-inner touch-none overscroll-none">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(var(--nb-gold) 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div id="mm-canvas" class="absolute left-1/2 top-1/2 w-[1240px] h-[820px] origin-center will-change-transform" style="transform: translate3d(-50%, -50%, 0) scale(0.9);">
+          <svg id="mm-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+          <div id="mm-node-center" class="absolute left-[480px] top-[330px] z-20 cursor-pointer">
+            <div class="px-6 py-5 rounded-3xl shadow-2xl border-4 border-[var(--nb-bg-card)] text-center w-[280px]" style="background-color:#6d28d9;background-image:linear-gradient(135deg,#8b5cf6 0%,#6d28d9 100%);color:#ffffff;">
+              <div class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#ede9fe;">Chapitre 16A · Physique</div>
+              <h3 class="text-xl font-black m-0" style="color:#ffffff;">ONDES LUMINEUSES</h3>
+              <p class="text-[11px] mt-1 mb-0" style="color:#f5f3ff;">Périodicité, Diffraction &amp; Interférences</p>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[70px] z-10 w-[355px]" data-node="1">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-red-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(1)">
+                <div><span class="text-[10px] font-bold text-red-500 uppercase">Axe 1 · Ondes</span><h4 class="font-bold text-sm m-0">Double périodicité</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-1"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\lambda = v\,T = v/f\) · Indice \(n\) : \(f\) constante mais \(\lambda_n = \lambda_0 / n\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• En phase si \(d = k\lambda\) ; en opposition si \(d = (k + \frac{1}{2})\lambda\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[70px] z-10 w-[355px]" data-node="2">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-blue-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(2)">
+                <div><span class="text-[10px] font-bold text-blue-500 uppercase">Axe 2 · Diffraction</span><h4 class="font-bold text-sm m-0">Fente a &amp; Trou d</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-2"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\theta = \lambda/a\) (trou : \(1{,}22\,\lambda/d\)) · \(L = 2\lambda D/a\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Tache toujours <b>perpendiculaire</b> à la fente/au cheveu.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[510px] z-10 w-[355px]" data-node="3">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-emerald-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(3)">
+                <div><span class="text-[10px] font-bold text-emerald-500 uppercase">Axe 3 · Interférences</span><h4 class="font-bold text-sm m-0">Différence de marche δ</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-3"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">Brillant : \(\delta = k\lambda\) · Sombre : \(\delta = (k + \frac{1}{2})\lambda\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Exige deux sources cohérentes (même fréquence, déphasage fixe).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[510px] z-10 w-[355px]" data-node="4">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-amber-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(4)">
+                <div><span class="text-[10px] font-bold text-amber-500 uppercase">Axe 4 · Fentes d’Young</span><h4 class="font-bold text-sm m-0">Interfrange i = λD/b</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-4"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\delta = bx/D\) · Mesurer \(N\) interfranges : \(i = d_N / N\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• En lumière blanche : frange centrale blanche puis spectres cannelés.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch16-film');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var SC = [
+    {
+      t: 'Double périodicité : λ dans l’espace, T dans le temps',
+      x: 'La célérité vaut v = λ / T = λ · f. Dans un milieu d’indice n, la fréquence f ne change pas mais la longueur d’onde devient λ₀ / n.',
+      d: function (g, w, h, t, C) {
+        var cy = h * 0.54;
+        g.strokeStyle = C.violet; g.lineWidth = 3; g.beginPath();
+        for (var x = 24; x < w - 24; x++) {
+          var y = cy - 38 * Math.sin((x - 24) * 0.045 - t * 3);
+          if (x === 24) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.stroke();
+        g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+        g.fillText('λ = v · T = c / (n · ν)', w / 2, 26);
+      }
+    },
+    {
+      t: 'Diffraction : plus la fente a est petite, plus la tache s’élargit',
+      x: 'Pour une fente de largeur a, θ = λ/a et la tache centrale mesure L = 2λD/a (piège : θ correspond à L/2 !).',
+      d: function (g, w, h, t, C) {
+        var cx = w * 0.35, cy = h * 0.54, gap = 14 + 10 * Math.sin(t);
+        g.strokeStyle = C.axis; g.lineWidth = 4;
+        g.beginPath(); g.moveTo(cx, 24); g.lineTo(cx, cy - gap); g.moveTo(cx, cy + gap); g.lineTo(cx, h - 24); g.stroke();
+        var spread = 0.7 / (gap / 14);
+        g.strokeStyle = C.cyan; g.lineWidth = 2;
+        for (var r = 1; r <= 6; r++) {
+          g.beginPath(); g.arc(cx, cy, r * 26, -spread, spread); g.stroke();
+        }
+        g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+        g.fillText('θ = λ / a   ⇒   L = 2 λ D / a', w * 0.65, 28);
+      }
+    },
+    {
+      t: 'Interférences : δ = kλ (brillant) vs (k+½)λ (sombre)',
+      x: 'Deux ondes cohérentes s’additionnent en phase quand δ = kλ et s’annulent complètement en opposition de phase quand δ = (k + ½)λ.',
+      d: function (g, w, h, t, C) {
+        var ph = Math.PI * (0.5 - 0.5 * Math.cos(t));
+        var cy = h * 0.56;
+        g.strokeStyle = C.emerald; g.lineWidth = 3; g.beginPath();
+        for (var x = 24; x < w - 24; x++) {
+          var u = (x - 24) * 0.045 - t * 2;
+          var y = cy - 22 * (Math.sin(u) + Math.sin(u - ph));
+          if (x === 24) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.stroke();
+        g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+        g.fillText(ph > 2.4 ? 'Opposition (δ = λ/2) → Extinction !' : 'En phase (δ = kλ) → Maximum !', w / 2, 26);
+      }
+    },
+    {
+      t: 'Fentes d’Young : interfrange i = λ₀ D / b',
+      x: 'Sur l’écran, la distance entre deux franges brillantes consécutives vaut i = λ₀D/b. On la mesure sur N interfranges pour plus de précision.',
+      d: function (g, w, h, _, C) {
+        var lx = 40, rx = w - 40, cy = h * 0.54;
+        for (var i = 0; i < 9; i++) {
+          var bx = lx + (i / 8) * (rx - lx);
+          g.fillStyle = C.violet; g.fillRect(bx - 10, cy - 35, 20, 70);
+        }
+        g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+        g.fillText('Franges régulièrement espacées de i = λ₀ D / b', w / 2, 26);
+      }
+    }
+  ];
+
+  var sc = 0, ts = 0, auto = false, cv = document.getElementById('ch16-f-cv');
+  function show(i) {
+    sc = Math.max(0, Math.min(SC.length - 1, i)); ts = 0;
+    document.getElementById('ch16-f-title').textContent = 'Scène ' + (sc + 1) + '/' + SC.length + ' — ' + SC[sc].t;
+    document.getElementById('ch16-f-text').innerHTML = SC[sc].x;
+    document.querySelectorAll('#ch16-f-dots button').forEach(function (b, k) { b.classList.toggle('on', k === sc); });
+  }
+  document.getElementById('ch16-f-dots').innerHTML = SC.map(function (s, i) {
+    return '<button type="button" class="spc-btn" data-i="' + i + '">' + (i + 1) + '</button>';
+  }).join('');
+  document.getElementById('ch16-f-dots').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i);
+  });
+  document.getElementById('ch16-f-prev').addEventListener('click', function () { show(sc - 1); });
+  document.getElementById('ch16-f-next').addEventListener('click', function () { show(sc + 1); });
+  document.getElementById('ch16-f-play').addEventListener('click', function () {
+    auto = !auto; this.classList.toggle('on', auto); this.textContent = auto ? '❚❚ Pause' : '▶ Lecture auto';
+  });
+  window.NB_SPC.loop(root, function (_, dt) {
+    ts += dt;
+    var S = window.NB_SPC.setupCanvas(cv, 240), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+    SC[sc].d(g, w, h, ts, C);
+    if (auto && ts > 8) show((sc + 1) % SC.length);
+  });
+  show(0);
+})();
+</script>

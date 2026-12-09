@@ -1,0 +1,189 @@
+<div class="spc-chapter">
+  <div class="spc-theme-force">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-shield-heart"></i> Partie IV · Régulation &amp; Cas avancés</span>
+        <h2>IV. Solution tampon, pH sanguin &amp; Exercice complet du second degré</h2>
+      </div>
+      <p>Comment le sang maintient-il un pH entre \(7{,}35\) et \(7{,}45\) malgré nos apports acides ? Et comment calculer un pH exact quand on ne peut pas négliger \(x\) devant \(C\) ? Voici les deux dernières clés du chapitre.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch7-buf">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Test d’amortissement · Solution tampon vs Eau pure</div>
+            <div class="spc-stage-title" id="ch7-bf-title">Mélange équimolaire tampon (pH₀ = pKA = 4,76)</div>
+          </div>
+          <span class="spc-stage-hint">Versez de l’acide fort ou de la soude et comparez les pH</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch7-bf-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch7-bf-mode">
+            <button type="button" class="spc-btn on" data-m="acid">Ajout d’acide fort H₃O⁺</button>
+            <button type="button" class="spc-btn" data-m="base">Ajout de base forte HO⁻</button>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch7-bf-vol">Volume versé (mL)</label>
+            <input type="range" id="ch7-bf-vol" min="0" max="20" step="0.5" value="5">
+            <span class="spc-val" id="ch7-bf-volv">5,0 mL</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>pH solution tampon</span><b id="ch7-bf-pht">4,58</b></div>
+          <div class="spc-metric"><span>pH eau pure (témoin)</span><b id="ch7-bf-phw">2,30</b></div>
+          <div class="spc-metric"><span>Variation ΔpH tampon</span><b id="ch7-bf-del">−0,18 (amorti !)</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Qu’est-ce qu’une solution tampon ?</h4>
+          <p>C’est un mélange concentré d’un <b>acide faible \(\text{AH}\)</b> et de sa <b>base conjuguée \(\text{A}^-\)</b> en proportions voisines (\(n(\text{AH}) \approx n(\text{A}^-)\)), donc de pH initial proche de \(pK_A\).</p>
+          <ul>
+            <li><b>Ajout modéré d’acide \(\text{H}_3\text{O}^+\) :</b> la réserve de base \(\text{A}^-\) le consomme (\(\text{A}^- + \text{H}_3\text{O}^+ \to \text{AH} + \text{H}_2\text{O}\)).</li>
+            <li><b>Ajout modéré de base \(\text{HO}^-\) :</b> la réserve d’acide \(\text{AH}\) le neutralise (\(\text{AH} + \text{HO}^- \to \text{A}^- + \text{H}_2\text{O}\)).</li>
+            <li><b>Dilution modérée :</b> le rapport \(\dfrac{[\text{A}^-]}{[\text{AH}]} = \dfrac{n(\text{A}^-)}{n(\text{AH})}\) ne change pas, donc <b>le pH varie très peu</b> !</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>2. Application biologique : le tampon sanguin</h4>
+          <p>Le plasma sanguin reste régulé entre <b>7,35 et 7,45</b> notamment grâce au couple \(\text{CO}_2,\text{H}_2\text{O} / \text{HCO}_3^-\) (\(pK_A = 6{,}35\)) et à la respiration (élimination de \(\text{CO}_2\)) :</p>
+          <ul>
+            <li>En dessous de 7,35 : <b>acidose</b> (manque d’élimination de \(\text{CO}_2\) ou excès d’acide métabolique).</li>
+            <li>Au-dessus de 7,45 : <b>alcalose</b> (hyperventilation éliminant trop de \(\text{CO}_2\)).</li>
+          </ul>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Limite d’un tampon !</div>
+          Si la quantité d’acide fort ou de base forte ajoutée dépasse la réserve initiale \(n_0\) de \(\text{A}^-\) ou de \(\text{AH}\), le tampon est « cassé » et le pH décroche brutalement (comme sur la droite de la courbe).
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice complexe Bac · Équation du second degré &amp; calcul de \(\tau\)</span>
+          <span class="spc-exo-lvl">Niveau : Approfondissement / Bac</span>
+        </div>
+        <h4>Calculer le pH théorique d’un acide faible sans approximation simplificatrice</h4>
+        <p>On dissout de l’acide benzoïque \(\text{C}_6\text{H}_5\text{COOH}\) (\(pK_A = 4{,}20\), donc \(K_A = 6{,}31 \times 10^{-5}\)) dans l’eau à une concentration très diluée \(C = 2{,}0 \times 10^{-3}\text{ mol}\cdot\text{L}^{-1}\).<br>1) Exprimer \([\text{H}_3\text{O}^+]_{\text{éq}} = h\) dans l’expression de \(K_A\) à l’aide du tableau d’avancement volumique (on note \(x_{\text{vol}} = h\)).<br>2) Montrer que \(h\) vérifie l’équation du second degré \(h^2 + K_A h - K_A C = 0\).<br>3) Résoudre cette équation, puis en déduire le \(\text{pH}\) et le taux d’avancement \(\tau\).</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>Dans \(1\text{ L}\), à l’équilibre : \([\text{H}_3\text{O}^+] = [\text{A}^-] = h\) et \([\text{AH}] = C - h\).</li>
+              <li>On injecte dans \(K_A = \dfrac{h^2}{C - h} \implies h^2 = K_A(C - h) \implies \mathbf{h^2 + K_A h - K_A C = 0}\).</li>
+              <li>Discriminant : \(\Delta = K_A^2 + 4 K_A C = (6{,}31\times 10^{-5})^2 + 4(6{,}31\times 10^{-5})(2{,}0\times 10^{-3}) = 5{,}088 \times 10^{-7}\).<br>
+              La seule racine positive vaut : \(h = \dfrac{-K_A + \sqrt{\Delta}}{2} = \dfrac{-6{,}31\times 10^{-5} + 7{,}133\times 10^{-4}}{2} = \mathbf{3{,}25 \times 10^{-4}\text{ mol}\cdot\text{L}^{-1}}\).<br>
+              D’où \(\text{pH} = -\log(3{,}25 \times 10^{-4}) = \mathbf{3{,}49}\) et \(\tau = \dfrac{h}{C} = \dfrac{3{,}25 \times 10^{-4}}{2{,}0 \times 10^{-3}} = \mathbf{16{,}3\ \%}\) (l’approximation \(h \ll C\) aurait donné \(3{,}45\), moins précis car \(\tau &gt; 5\ \%\)).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch7-buf');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var mode = 'acid', vEl = document.getElementById('ch7-bf-vol'), cv = document.getElementById('ch7-bf-cv');
+  var pka = 4.76;
+
+  // Tampon : 50 mL avec n(AH)=n(A-)=5.0 mmol ; ajout de V mL de réactif fort à 0.25 mol/L => 12.5 mmol max si V=50, à V=20 => 5 mmol !
+  function phBuffer(v) {
+    var dn = 0.25 * v;
+    var nA = mode === 'acid' ? 5.0 - dn : 5.0 + dn;
+    var nAH = mode === 'acid' ? 5.0 + dn : 5.0 - dn;
+    var vt = 50 + v;
+    if (nA <= 0.02) {
+      var excess = Math.max(0.01, dn - 5.0);
+      return Math.max(1.2, -Math.log10(excess / vt));
+    }
+    if (nAH <= 0.02) {
+      var excB = Math.max(0.01, dn - 5.0);
+      return Math.min(13.0, 14 + Math.log10(excB / vt));
+    }
+    return pka + Math.log10(nA / nAH);
+  }
+
+  function phWater(v) {
+    if (v <= 0.05) return 7.0;
+    var vt = 50 + v, c = (0.25 * v) / vt;
+    return mode === 'acid' ? -Math.log10(c) : 14 + Math.log10(c);
+  }
+
+  function sync() {
+    var vol = +vEl.value, pt = phBuffer(vol), pw = phWater(vol), dp = pt - pka;
+    document.getElementById('ch7-bf-volv').textContent = vol.toFixed(1).replace('.', ',') + ' mL';
+    document.getElementById('ch7-bf-pht').textContent = pt.toFixed(2).replace('.', ',');
+    document.getElementById('ch7-bf-phw').textContent = pw.toFixed(2).replace('.', ',');
+    document.getElementById('ch7-bf-del').textContent = (dp >= 0 ? '+' : '') + dp.toFixed(2).replace('.', ',') + (Math.abs(dp) < 1.0 ? ' (amorti !)' : ' (tampon saturé !)');
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function () {
+    var S = window.NB_SPC.setupCanvas(cv, 280), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var lx = 46, rx = w - 24, top = 26, bot = h - 38;
+    var X = function (v) { return lx + (v / 20) * (rx - lx); };
+    var Y = function (p) { return bot - (p / 14) * (bot - top); };
+
+    g.strokeStyle = C.grid; g.lineWidth = 1;
+    [2, 4, 7, 10, 12].forEach(function (p) {
+      g.beginPath(); g.moveTo(lx, Y(p)); g.lineTo(rx, Y(p)); g.stroke();
+    });
+    g.strokeStyle = C.axis; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(lx, top); g.lineTo(lx, bot); g.lineTo(rx, bot); g.stroke();
+
+    // Courbe eau pure (pointillé)
+    g.strokeStyle = C.rose; g.lineWidth = 2.2; g.setLineDash([5, 4]);
+    g.beginPath();
+    for (var vw = 0; vw <= 20.01; vw += 0.25) {
+      var yw = Y(phWater(vw));
+      if (vw === 0) g.moveTo(X(vw), yw); else g.lineTo(X(vw), yw);
+    }
+    g.stroke(); g.setLineDash([]);
+
+    // Courbe tampon (plein)
+    g.strokeStyle = C.emerald; g.lineWidth = 3.2;
+    g.beginPath();
+    for (var vt = 0; vt <= 20.01; vt += 0.25) {
+      var yt = Y(phBuffer(vt));
+      if (vt === 0) g.moveTo(X(vt), yt); else g.lineTo(X(vt), yt);
+    }
+    g.stroke();
+
+    var vol = +vEl.value;
+    g.fillStyle = C.emerald; g.beginPath(); g.arc(X(vol), Y(phBuffer(vol)), 5.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = C.rose; g.beginPath(); g.arc(X(vol), Y(phWater(vol)), 5, 0, Math.PI * 2); g.fill();
+
+    g.fillStyle = C.emerald; g.font = '800 11px system-ui'; g.textAlign = 'left';
+    g.fillText('Tampon (pH ≈ stable)', lx + 12, Y(pka) - 10);
+    g.fillStyle = C.rose;
+    g.fillText('Eau pure (chute/saut brutal !)', lx + 12, mode === 'acid' ? Y(1.9) : Y(12.2));
+  });
+
+  root.querySelector('#ch7-bf-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn');
+    if (!b) return;
+    mode = b.dataset.m;
+    root.querySelectorAll('#ch7-bf-mode .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  vEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

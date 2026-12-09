@@ -57,13 +57,55 @@
    Paramètres d'URL : m = matière, c = chapitre (reader.html), w = widget (widget.html).
    NB.data.loadTree() lit subject.json + chaque chapter.json ; NB.glossary reconstruit les définitions depuis le contenu. */
 (function () {
-    var q = new URLSearchParams(location.search), M = q.get("m") || "";
+    var P = window.__NB_PRELOAD__ || null;
+    var q = new URLSearchParams(location.search), M = q.get("m") || (P && P.m) || "";
     var SRC = "data/" + encodeURIComponent(M) + "/_src/";
-    var D = NB.data = { M: M, C: q.get("c") || "", W: q.get("w") || "", SRC: SRC, frags: {}, tree: null };
-    D.json = function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " (" + r.status + ")"); return r.json(); }); };
-    D.text = function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " (" + r.status + ")"); return r.text(); }); };
+    var D = NB.data = { M: M, C: q.get("c") || (P && P.c) || "", W: q.get("w") || "", SRC: SRC, frags: {}, tree: null, preload: P };
+    function findPreload(u) {
+        var keys = [u];
+        try {
+            var du = decodeURIComponent(u);
+            if (du !== u) keys.push(du);
+        } catch (e) { /* ignore */ }
+        var sources = [P && P.files];
+        try {
+            if (window.parent && window.parent !== window) {
+                sources.push(window.parent.__NB_FILES__);
+                if (window.parent.__NB_PRELOAD__) sources.push(window.parent.__NB_PRELOAD__.files);
+            }
+            if (window.top && window.top !== window && window.top !== window.parent) {
+                sources.push(window.top.__NB_FILES__);
+            }
+        } catch (e) { /* cross-origin */ }
+        for (var s = 0; s < sources.length; s++) {
+            var map = sources[s];
+            if (!map) continue;
+            for (var k = 0; k < keys.length; k++) {
+                if (Object.prototype.hasOwnProperty.call(map, keys[k])) return map[keys[k]];
+            }
+        }
+        return null;
+    }
+    D.json = function (u) {
+        var cached = findPreload(u);
+        if (cached !== null) {
+            try { return Promise.resolve(JSON.parse(cached)); } catch (e) { return Promise.reject(e); }
+        }
+        return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " (" + r.status + ")"); return r.json(); });
+    };
+    D.text = function (u) {
+        var cached = findPreload(u);
+        if (cached !== null) {
+            return Promise.resolve(cached);
+        }
+        return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " (" + r.status + ")"); return r.text(); });
+    };
     D.frag = function (slug, id) {
         var u = SRC + "chapters/" + slug + "/" + id + ".html";
+        var cached = findPreload(u);
+        if (cached !== null) {
+            return Promise.resolve(cached);
+        }
         if (!D.frags[u]) D.frags[u] = fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
         return D.frags[u];
     };
@@ -225,10 +267,11 @@ NB.register("mindmap", function () {
     if (!viewport || !canvas || !svg || !centerNode || viewport.dataset.ready) return;
     viewport.dataset.ready = "1";
 
-    var scale = 0.9, panX = 0, panY = 0;
+    var baseScale = parseFloat(viewport.getAttribute("data-default-scale")) || 0.9;
+    var scale = baseScale, panX = 0, panY = 0;
     var isDragging = false, dragMoved = false, startX = 0, startY = 0, pointerStartX = 0, pointerStartY = 0;
     var initialPinchDistance = null, initialScale = scale, allOpen = false;
-    var COLORS = { "1": "#ef4444", "2": "#3b82f6", "3": "#10b981", "4": "#f59e0b", "5": "#a855f7" };
+    var COLORS = { "1": "#ef4444", "2": "#3b82f6", "3": "#10b981", "4": "#f59e0b", "5": "#a855f7", "6": "#06b6d4", "7": "#ec4899", "8": "#84cc16" };
 
     function updateTransform() {
         canvas.style.transform = "translate3d(calc(-50% + " + panX + "px), calc(-50% + " + panY + "px), 0) scale(" + scale + ")";
@@ -299,7 +342,7 @@ NB.register("mindmap", function () {
     function on(id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; }
     on("mm-zoom-in", function () { scale = Math.min(2.0, scale * 1.25); updateTransform(); });
     on("mm-zoom-out", function () { scale = Math.max(0.4, scale / 1.25); updateTransform(); });
-    on("mm-reset", function () { scale = 0.9; panX = 0; panY = 0; updateTransform(); });
+    on("mm-reset", function () { scale = baseScale; panX = 0; panY = 0; updateTransform(); });
     on("mm-toggle-all", toggleAll);
     centerNode.onclick = toggleAll;
 
@@ -364,27 +407,29 @@ NB.register("map", function () {
    et curseur UNCLOS (updateUnclosWidget, zones maritimes selon la distance en milles). */
 NB.register("widgets", function () {
     window.highlightSmileStep = function (step) {
-        NB.$$(".smile-step-box").forEach(function (b) { b.style.transform = b.style.boxShadow = b.style.borderColor = ""; });
+        NB.$$(".smile-step-box").forEach(function (b) { b.classList.remove("is-active"); b.style.transform = b.style.boxShadow = b.style.borderColor = ""; });
+        NB.$$(".smile-node[data-step]").forEach(function (n) { n.classList.toggle("is-active", n.getAttribute("data-step") === String(step)); });
         var box = document.getElementById("smile-" + step);
         if (box) {
+            box.classList.add("is-active");
             box.style.transform = "translateY(-3px)";
             box.style.boxShadow = "0 9px 24px rgba(0,0,0,.12)";
-            box.style.borderColor = "var(--nb-gold)";
+            box.style.borderColor = "var(--hg-ocean, var(--nb-gold))";
         }
         var detail = document.getElementById("smile-detail");
         if (detail) detail.textContent = box ? (box.getAttribute("data-detail") || "") : "";
     };
 
     var ZONES = [
-        { max: 12, icon: "anchor", title: "Mer territoriale", range: "0–12 NM",
+        { id: "territoriale", max: 12, icon: "anchor", title: "Mer territoriale", range: "0–12 NM",
           desc: "L’État côtier exerce sa souveraineté sur cette zone, sous réserve des règles de la Convention et du droit de passage inoffensif." },
-        { max: 24, icon: "shield-halved", title: "Zone contiguë", range: "12–24 NM",
+        { id: "contigue", max: 24, icon: "shield-halved", title: "Zone contiguë", range: "12–24 NM",
           desc: "L’État peut y exercer les contrôles prévus par la Convention, notamment dans certains domaines douaniers, fiscaux, sanitaires ou migratoires." },
-        { max: 200, icon: "chart-area", title: "ZEE", range: "24–200 NM",
+        { id: "zee", max: 200, icon: "chart-area", title: "ZEE", range: "24–200 NM",
           desc: "L’État côtier dispose de droits souverains sur l’exploration et l’exploitation des ressources, tandis que la navigation et d’autres libertés restent encadrées par la Convention." },
-        { max: 350, icon: "layer-group", title: "Plateau continental étendu", range: "200–350 NM",
+        { id: "plateau", max: 350, icon: "layer-group", title: "Plateau continental étendu", range: "200–350 NM",
           desc: "Au-delà de 200 NM, le plateau continental peut être étendu sous les conditions prévues par l’article 76 ; les droits portent sur le fond et le sous-sol." },
-        { max: Infinity, icon: "globe", title: "Au-delà", range: "> 350 NM",
+        { id: "hautemer", max: Infinity, icon: "globe", title: "Au-delà (Haute mer)", range: "> 350 NM",
           desc: "Au-delà des limites nationales correspondantes, on entre dans les espaces régis par les règles de la haute mer." }
     ];
     window.updateUnclosWidget = function (val) {
@@ -395,7 +440,19 @@ NB.register("widgets", function () {
         if (!z || !title || !desc || !rep) return;
         title.innerHTML = '<i class="fas fa-' + z.icon + '"></i> ' + z.title;
         desc.textContent = z.desc;
-        rep.textContent = z.range;
+        rep.textContent = z.range + " (" + d + " NM)";
+        var readout = document.getElementById("unclos-range-readout");
+        if (readout) readout.textContent = d + " NM";
+        NB.$$("[data-unclos-zone]").forEach(function (el) {
+            el.classList.toggle("is-active", el.getAttribute("data-unclos-zone") === z.id);
+        });
+        var marker = document.getElementById("unclos-marker");
+        if (marker) {
+            // Map 0..380 NM to SVG x coordinate 90..660
+            var clamped = Math.max(0, Math.min(380, d));
+            var x = 90 + (clamped / 380) * 570;
+            marker.setAttribute("transform", "translate(" + x.toFixed(1) + ", 0)");
+        }
     };
 });
 // @endblock nb-widgets
@@ -427,8 +484,11 @@ NB.register("menu", function () {
     root.addEventListener("click", function (e) {
         var a = e.target.closest("a[href]");
         if (!a || a.closest(".nbm-def")) return;
-        var u = new URL(a.href, location.href);
-        if (u.pathname + u.search === location.pathname + location.search) close();   // ancre de la page courante : on ferme et on défile
+        if (location.protocol === "about:") { close(); return; }
+        try {
+            var u = new URL(a.href, location.href);
+            if (u.pathname + u.search === location.pathname + location.search) close();   // ancre de la page courante : on ferme et on défile
+        } catch (err) { close(); }
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !root.hidden) close(); });
     window.addEventListener("message", function (e) {              // un widget (ex. la carte) demande à s'agrandir
@@ -507,8 +567,9 @@ NB.register("reader", function () {
                      '<section class="nbm-pane" data-pane="defs"><div class="nbm-defs"><input type="search" id="nbm-dq" placeholder="Rechercher une notion…" aria-label="Rechercher une notion"><div id="nbm-dlist"></div></div></section>'];
         widgets.forEach(function (w) {
             var id = esc(w.id);
+            var wPrefix = location.protocol === "about:" ? "/" : "";
             tabs.push('<button class="nbm-tab" data-tab="w-' + id + '"' + (w.wide ? ' data-wide="1"' : "") + ' title="' + esc(w.description) + '"><i class="fa-solid ' + esc(w.icon || "fa-puzzle-piece") + '"></i> ' + esc(w.title) + "</button>");
-            panes.push('<section class="nbm-pane" data-pane="w-' + id + '"><iframe data-src="widget.html?m=' + encodeURIComponent(M) + "&w=" + encodeURIComponent(w.id) + '" title="' + esc(w.title) + '" allow="fullscreen" allowfullscreen></iframe></section>');
+            panes.push('<section class="nbm-pane" data-pane="w-' + id + '"><iframe data-src="' + wPrefix + 'widget.html?m=' + encodeURIComponent(M) + "&w=" + encodeURIComponent(w.id) + '" title="' + esc(w.title) + '" allow="fullscreen" allowfullscreen></iframe></section>');
         });
         return '<div id="nbm" class="nbm" hidden><div class="nbm-backdrop"></div><aside class="nbm-panel" role="dialog" aria-label="Menu du cours"><header class="nbm-head"><nav class="nbm-tabs">' + tabs.join("") +
             '</nav><button class="nbm-x" id="nbm-exp" aria-label="Agrandir"><i class="fa-solid fa-expand"></i></button><button class="nbm-x" id="nbm-close" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button></header><div class="nbm-body">' + panes.join("") + "</div></aside></div>";
@@ -523,12 +584,22 @@ NB.register("reader", function () {
             (prev ? '<a href="' + esc(D.readerUrl(prev.slug)) + '" title="Précédent"><i class="fa-solid fa-chevron-left"></i></a>' : "") +
             (next ? '<a href="' + esc(D.readerUrl(next.slug)) + '" title="Suivant"><i class="fa-solid fa-chevron-right"></i></a>' : "") + "</div>";
     }
-    function cards(list, tree, depth) {
+    function statusMeta(st) {
+        var s = String(st || "").toLowerCase().trim();
+        if (s === "fait") return { cls: "is-fait", ico: "fa-circle-check", label: "Fait en cours" };
+        if (s === "en cours") return { cls: "is-en-cours", ico: "fa-spinner", label: "En cours" };
+        if (s === "pas vu") return { cls: "is-pas-vu", ico: "fa-clock", label: "Pas encore vu" };
+        return null;
+    }
+    function cards(list, tree, depth, adv) {
         var kids = {};
         tree.chapters.forEach(function (c) { (kids[c.parent] = kids[c.parent] || []).push(c); });
         function node(c, d) {
             var n = (kids[c.slug] || []).length;
-            var h = '<a class="nbn-card nbn-d' + Math.min(d, 3) + '" href="' + esc(D.readerUrl(c.slug)) + '"><b>' + esc(c.title) + "</b><p>" + (esc(c.summary) || "&nbsp;") + "</p><small>" + c.parts.length + " partie(s)" + (n ? " · " + n + " sous-chapitre(s)" : "") + "</small></a>";
+            var advEntry = adv && adv.chapitres && adv.chapitres[c.slug];
+            var st = statusMeta(advEntry && advEntry.statut);
+            var stHtml = st ? '<div class="pm-status-tag ' + st.cls + '" style="margin-bottom:.45rem"><i class="fa-solid ' + st.ico + '"></i> ' + esc(st.label) + "</div>" : "";
+            var h = '<a class="nbn-card nbn-d' + Math.min(d, 3) + '" href="' + esc(D.readerUrl(c.slug)) + '">' + stHtml + "<b>" + esc(c.title) + "</b><p>" + (esc(c.summary) || "&nbsp;") + "</p><small>" + c.parts.length + " partie(s)" + (n ? " · " + n + " sous-chapitre(s)" : "") + "</small></a>";
             (kids[c.slug] || []).forEach(function (k) { h += node(k, d + 1); });
             return h;
         }
@@ -552,15 +623,52 @@ NB.register("reader", function () {
         }
         var tries = 0; (function typeset() { if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise(); else if (tries++ < 25) setTimeout(typeset, 300); })();
         (window.requestIdleCallback || function (f) { setTimeout(f, 400); })(function () { NB.glossary.load().catch(function () { /* hors ligne */ }); });
+        if (D.preload && !NB._srcdocNavBound) {
+            NB._srcdocNavBound = true;
+            function dispatchSrcdocNav(targetC, targetHash) {
+                if (!targetC) {
+                    if (window.NBM) window.NBM.open("plan");
+                    return;
+                }
+                if (window.NBM) window.NBM.close();
+                if (targetC === D.C && targetHash) {
+                    var targetEl = document.getElementById(decodeURIComponent(targetHash));
+                    if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: "nb:navigate", chapter: targetC, partId: targetHash }, "*");
+                }
+            }
+            document.addEventListener("click", function (e) {
+                var a = e.target.closest("a[href]");
+                if (!a) return;
+                var href = a.getAttribute("href") || "";
+                if (href.indexOf("reader.html") === -1) return;
+                e.preventDefault();
+                try {
+                    var parsed = new URL(href, "https://local.nb/");
+                    dispatchSrcdocNav(parsed.searchParams.get("c") || "", (parsed.hash || "").replace(/^#/, ""));
+                } catch (err) { /* ignore */ }
+            });
+            window.addEventListener("message", function (e) {
+                if (e.source === window || !e.data || e.data.type !== "nb:navigate") return;
+                dispatchSrcdocNav(e.data.chapter || "", e.data.partId || "");
+            });
+        }
     }
 
     D.loadTree().then(function (tree) {
-        return Promise.all((tree.subj.widgets || []).map(function (id) { return D.json(D.SRC + "widgets/" + id + "/widget.json").catch(function () { return null; }); })).then(function (ws) {
-            ws = ws.filter(Boolean);
+        var advUrl = "data/" + encodeURIComponent(M) + "/avancement.json";
+        return Promise.all([
+            Promise.all((tree.subj.widgets || []).map(function (id) { return D.json(D.SRC + "widgets/" + id + "/widget.json").catch(function () { return null; }); })),
+            D.json(advUrl).catch(function () { return null; })
+        ]).then(function (res) {
+            var ws = res[0].filter(Boolean);
+            D.avancement = res[1];
             var chap = C ? tree.by[C] : null;
             if (C && !chap) return state("Chapitre introuvable : <b>" + esc(C) + '</b>. <a href="' + esc(D.readerUrl("")) + '">Retour au sommaire</a>');
             if (!chap) {                                              // sommaire de la matière
-                app.innerHTML = bar(tree, null) + "</div>" + menu(tree, ws) + '<main class="notebook-content"><div class="nbn-tree">' + (cards(tree.chapters.filter(function (c) { return !c.parent; }), tree, 0) || "<p>Aucun chapitre.</p>") +
+                app.innerHTML = bar(tree, null) + "</div>" + menu(tree, ws) + '<main class="notebook-content"><div class="nbn-tree">' + (cards(tree.chapters.filter(function (c) { return !c.parent; }), tree, 0, D.avancement) || "<p>Aucun chapitre.</p>") +
                     '</div><details class="nb-details nbn-gloss"><summary><b>Glossaire <span id="nbr-gcount"></span></b></summary><dl id="nbr-gloss"><p>Chargement…</p></dl></details></main>';
                 document.addEventListener("nb:glossary", function () {
                     document.getElementById("nbr-gcount").textContent = "(" + NB.glossary.list.length + ")";
@@ -574,7 +682,7 @@ NB.register("reader", function () {
                         (htmls[i] == null ? '<p class="nbn-empty">Fichier de la partie « ' + esc(p.title) + " » introuvable (<code>" + esc(p.id) + ".html</code>).</p>" : htmls[i]) + "\n</section>";
                 }).join("\n");
                 var kids = tree.chapters.filter(function (c) { return c.parent === C; });
-                if (kids.length) sections += '\n<section class="nb-part nbn-kids"><h2 class="nbn-kids-title"><i class="fa-solid fa-sitemap"></i> Dans ce chapitre</h2><div class="nbn-cards">' + cards(kids, tree, 1).replace(/ nbn-d\d/g, "") + "</div></section>";
+                if (kids.length) sections += '\n<section class="nb-part nbn-kids"><h2 class="nbn-kids-title"><i class="fa-solid fa-sitemap"></i> Dans ce chapitre</h2><div class="nbn-cards">' + cards(kids, tree, 1, D.avancement).replace(/ nbn-d\d/g, "") + "</div></section>";
                 else if (!chap.parts.length) sections = '<p class="nbn-empty">Chapitre vide pour le moment.</p>';
                 var i = tree.chapters.indexOf(chap), prev = i > 0 ? tree.chapters[i - 1] : null, next = i < tree.chapters.length - 1 ? tree.chapters[i + 1] : null;
                 var pager = '<nav class="nbn-pager">' + (prev ? '<a href="' + esc(D.readerUrl(prev.slug)) + '"><i class="fa-solid fa-arrow-left"></i> ' + esc(prev.title) + "</a>" : "<span></span>") +
@@ -599,6 +707,26 @@ NB.register("widgetpage", function () {
         return new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { ko(new Error(src)); }; document.head.appendChild(s); });
     }
     if (!D.M || !D.W) return fail("paramètres m et w manquants");
+    if (!NB._widgetNavBound) {
+        NB._widgetNavBound = true;
+        document.addEventListener("click", function (e) {
+            var a = e.target.closest("a[href]");
+            if (!a) return;
+            var href = a.getAttribute("href") || "";
+            if (href.indexOf("reader.html") === -1) return;
+            try {
+                if (window.parent && window.parent !== window && window.parent.__NB_PRELOAD__) {
+                    e.preventDefault();
+                    var parsed = new URL(href, "https://local.nb/");
+                    window.parent.postMessage({
+                        type: "nb:navigate",
+                        chapter: parsed.searchParams.get("c") || "",
+                        partId: (parsed.hash || "").replace(/^#/, "")
+                    }, "*");
+                }
+            } catch (err) { /* ignore */ }
+        });
+    }
     D.json(base + "widget.json").then(function (meta) {
         document.title = meta.title || D.W;
         if (meta.kind !== "map") {
@@ -609,7 +737,10 @@ NB.register("widgetpage", function () {
             window.NB_MAP_DATA = data;
             app.innerHTML = '<div id="mp"></div>';
             var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "widgets/map.css"; document.head.appendChild(css);
-            return loadScript("https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js").catch(function () { /* map.js affiche un message */ }).then(function () { return loadScript("widgets/map.js"); });
+            return loadScript("widgets/d3.min.js")
+                .catch(function () { return loadScript("https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"); })
+                .catch(function () { /* map.js affiche un message */ })
+                .then(function () { return loadScript("widgets/map.js"); });
         });
     }).catch(fail);
 });
@@ -620,73 +751,73 @@ NB.register("widgetpage", function () {
 /* Garde-fou de lisibilité clair/sombre : vérifie le contraste RÉEL (texte vs fond effectif) de chaque bloc de texte du cours
    et corrige automatiquement ce qui est illisible (texte blanc sur fond clair, bloc blanc en thème sombre, classes Tailwind
    inventées, etc.). Rejoué à chaque changement de thème. Ne touche jamais au contenu, seulement à color / background-color. */
-// NB.register("themeguard", function () {
-//     var root = document.querySelector(".notebook-content, .nbw-main");
-//     if (!root || NB._tg) return;
-//     var tg = NB._tg = { undo: [], timer: null };
+NB.register("themeguard", function () {
+    var root = document.querySelector(".notebook-content, .nbw-main");
+    if (!root || NB._tg) return;
+    var tg = NB._tg = { undo: [], timer: null };
 
-//     function parse(s) {
-//         var m = /rgba?\(([^)]+)\)/.exec(s);
-//         if (m) { var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p[3] === undefined ? 1 : p[3]]; }
-//         m = /color\(srgb ([^)]+)\)/.exec(s);
-//         if (m) { var q = m[1].split(/[ \/]+/).filter(Boolean).map(Number); return [q[0] * 255, q[1] * 255, q[2] * 255, q[3] === undefined ? 1 : q[3]]; }
-//         return [0, 0, 0, 0];
-//     }
-//     function blend(t, b) { var a = t[3]; return [t[0] * a + b[0] * (1 - a), t[1] * a + b[1] * (1 - a), t[2] * a + b[2] * (1 - a), 1]; }
-//     function lum(c) { var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
-//     function ratio(a, b) { var l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
-//     function mix(a, b, t) { return [a[0] * (1 - t) + b[0] * t, a[1] * (1 - t) + b[1] * t, a[2] * (1 - t) + b[2] * t, a[3]]; }
-//     function css(c) { return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + (c[3] === undefined ? 1 : c[3]) + ")"; }
-//     function set(el, prop, val) {
-//         tg.undo.push([el, prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]);
-//         el.style.setProperty(prop, val, "important");
-//     }
-//     function reset() { (tg.marked || []).forEach(function (m) { delete m.dataset.nbGuarded; }); tg.marked = []; while (tg.undo.length) { var u = tg.undo.pop(); if (u[2]) el_restore(u); else u[0].style.removeProperty(u[1]); } }
-//     function el_restore(u) { u[0].style.setProperty(u[1], u[2], u[3]); }
+    function parse(s) {
+        var m = /rgba?\(([^)]+)\)/.exec(s);
+        if (m) { var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p[3] === undefined ? 1 : p[3]]; }
+        m = /color\(srgb ([^)]+)\)/.exec(s);
+        if (m) { var q = m[1].split(/[ \/]+/).filter(Boolean).map(Number); return [q[0] * 255, q[1] * 255, q[2] * 255, q[3] === undefined ? 1 : q[3]]; }
+        return [0, 0, 0, 0];
+    }
+    function blend(t, b) { var a = t[3]; return [t[0] * a + b[0] * (1 - a), t[1] * a + b[1] * (1 - a), t[2] * a + b[2] * (1 - a), 1]; }
+    function lum(c) { var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
+    function ratio(a, b) { var l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
+    function mix(a, b, t) { return [a[0] * (1 - t) + b[0] * t, a[1] * (1 - t) + b[1] * t, a[2] * (1 - t) + b[2] * t, a[3]]; }
+    function css(c) { return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + (c[3] === undefined ? 1 : c[3]) + ")"; }
+    function set(el, prop, val) {
+        tg.undo.push([el, prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]);
+        el.style.setProperty(prop, val, "important");
+    }
+    function reset() { (tg.marked || []).forEach(function (m) { delete m.dataset.nbGuarded; }); tg.marked = []; while (tg.undo.length) { var u = tg.undo.pop(); if (u[2]) el_restore(u); else u[0].style.removeProperty(u[1]); } }
+    function el_restore(u) { u[0].style.setProperty(u[1], u[2], u[3]); }
 
-//     var LIGHT_INK = [248, 243, 234, 1], DARK_INK = [28, 24, 20, 1], DARK_CARD = [28, 26, 23, 1];
-//     function pass() {
-//         reset();
-//         var dark = document.documentElement.classList.contains("dark"), cacheBg = new Map();
-//         function bgOf(el) {
-//             if (cacheBg.has(el)) return cacheBg.get(el);
-//             var base = el.parentElement && el !== document.body ? bgOf(el.parentElement) : [255, 255, 255, 1];
-//             var c = parse(getComputedStyle(el).backgroundColor);
-//             var out = c[3] > 0 ? blend(c, base) : base;
-//             cacheBg.set(el, out); return out;
-//         }
-//         var seen = new Set(), walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-//         while (walker.nextNode()) {
-//             var n = walker.currentNode, el = n.parentElement;
-//             if (!el || seen.has(el) || n.textContent.trim().length < 2 || el.closest("svg, script, style, .mp, canvas")) continue;
-//             seen.add(el);
-//             var cs = getComputedStyle(el);
-//             if (cs.display === "none" || cs.visibility === "hidden") continue;
-//             var bg = bgOf(el), fg = blend(parse(cs.color), bg);
-//             if (ratio(fg, bg) >= 3.2) continue;
-//             // 1) bloc clair en thème sombre : on assombrit TOUS les fonds clairs au-dessus du texte (en gardant leur teinte et leur transparence)
-//             if (dark && lum(bg) > 0.45) {
-//                 for (var a = el; a && a !== root.parentElement; a = a.parentElement) {
-//                     var own = parse(getComputedStyle(a).backgroundColor);
-//                     if (own[3] > 0.15 && lum(own) > 0.45 && !a.dataset.nbGuarded) { set(a, "background-color", css(mix(own, DARK_CARD, 0.88))); a.dataset.nbGuarded = "1"; tg.marked = tg.marked || []; tg.marked.push(a); }
-//                 }
-//                 cacheBg.clear(); bg = bgOf(el); fg = blend(parse(getComputedStyle(el).color), bg);
-//                 if (ratio(fg, bg) >= 3.2) continue;
-//             }
-//             // 2) sinon on corrige le texte : on pousse sa couleur (en gardant la teinte) vers le noir ou le blanc jusqu'à un contraste >= 4.5
-//             var target = ratio(DARK_INK, bg) >= ratio(LIGHT_INK, bg) ? DARK_INK : LIGHT_INK, c0 = parse(cs.color), best = null;
-//             for (var t = 0.2; t <= 1.001; t += 0.1) { var cand = mix(c0, target, t); cand[3] = 1; if (ratio(cand, bg) >= 4.5) { best = cand; break; } }
-//             set(el, "color", css(best || target));
-//         }
-//     }
-//     function schedule(ms) { clearTimeout(tg.timer); tg.timer = setTimeout(pass, ms || 120); }
-//     tg.run = schedule;
-//     // Tailwind (CDN) génère ses styles après coup : on repasse un peu plus tard
-//     schedule(500); setTimeout(function () { schedule(0); }, 1800);
-//     new MutationObserver(function () { schedule(150); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-//     window.addEventListener("load", function () { schedule(300); });
-// }, { perDom: true });
-// // @endblock nb-themeguard
+    var LIGHT_INK = [248, 243, 234, 1], DARK_INK = [28, 24, 20, 1], DARK_CARD = [28, 26, 23, 1];
+    function pass() {
+        reset();
+        var dark = document.documentElement.classList.contains("dark"), cacheBg = new Map();
+        function bgOf(el) {
+            if (cacheBg.has(el)) return cacheBg.get(el);
+            var base = el.parentElement && el !== document.body ? bgOf(el.parentElement) : [255, 255, 255, 1];
+            var c = parse(getComputedStyle(el).backgroundColor);
+            var out = c[3] > 0 ? blend(c, base) : base;
+            cacheBg.set(el, out); return out;
+        }
+        var seen = new Set(), walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            var n = walker.currentNode, el = n.parentElement;
+            if (!el || seen.has(el) || n.textContent.trim().length < 2 || el.closest("svg, script, style, .mp, canvas, [data-nb-no-tg]")) continue;
+            seen.add(el);
+            var cs = getComputedStyle(el);
+            if (cs.display === "none" || cs.visibility === "hidden") continue;
+            var bg = bgOf(el), fg = blend(parse(cs.color), bg);
+            if (ratio(fg, bg) >= 3.2) continue;
+            // 1) bloc clair en thème sombre : on assombrit TOUS les fonds clairs au-dessus du texte (en gardant leur teinte et leur transparence)
+            if (dark && lum(bg) > 0.45) {
+                for (var a = el; a && a !== root.parentElement; a = a.parentElement) {
+                    var own = parse(getComputedStyle(a).backgroundColor);
+                    if (own[3] > 0.15 && lum(own) > 0.45 && !a.dataset.nbGuarded) { set(a, "background-color", css(mix(own, DARK_CARD, 0.88))); a.dataset.nbGuarded = "1"; tg.marked = tg.marked || []; tg.marked.push(a); }
+                }
+                cacheBg.clear(); bg = bgOf(el); fg = blend(parse(getComputedStyle(el).color), bg);
+                if (ratio(fg, bg) >= 3.2) continue;
+            }
+            // 2) sinon on corrige le texte : on pousse sa couleur (en gardant la teinte) vers le noir ou le blanc jusqu'à un contraste >= 4.5
+            var target = ratio(DARK_INK, bg) >= ratio(LIGHT_INK, bg) ? DARK_INK : LIGHT_INK, c0 = parse(cs.color), best = null;
+            for (var t = 0.2; t <= 1.001; t += 0.1) { var cand = mix(c0, target, t); cand[3] = 1; if (ratio(cand, bg) >= 4.5) { best = cand; break; } }
+            set(el, "color", css(best || target));
+        }
+    }
+    function schedule(ms) { clearTimeout(tg.timer); tg.timer = setTimeout(pass, ms || 120); }
+    tg.run = schedule;
+    // Tailwind (CDN) génère ses styles après coup : on repasse un peu plus tard
+    schedule(500); setTimeout(function () { schedule(0); }, 1800);
+    new MutationObserver(function () { schedule(150); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("load", function () { schedule(300); });
+}, { perDom: true });
+// @endblock nb-themeguard
 
 // @block nb-boot
 /* Démarrage : lance tous les modules (les blocs ajoutés plus tard par l'IA s'exécutent aussitôt). Doit rester le DERNIER bloc d'origine. */
@@ -1118,3 +1249,736 @@ vec3 nb_scene(vec2 p, vec2 m) {
     NB.register("shader", init, { perDom: true });
 })();
 // @endblock nb-shader
+
+// @block nb-spc
+/* Utilitaires partagés pour les chapitres SPC (Paramath / 3B1B canvas, vecteurs, courbes, exercices MathJax, 3D transparent). */
+(function () {
+    "use strict";
+    var RM = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+    function col(root) {
+        var dark = document.documentElement.classList.contains("dark");
+        var cs = getComputedStyle(root || document.documentElement);
+        var v = function (k, d) { return (cs.getPropertyValue(k) || "").trim() || d; };
+        return {
+            dark: dark,
+            tx: v("--nb-text", dark ? "#f3efe6" : "#1c1917"),
+            mu: v("--nb-text-muted", dark ? "#a8a29e" : "#57534e"),
+            bg: v("--nb-bg", dark ? "#121211" : "#efece6"),
+            card: v("--nb-bg-card", dark ? "#1c1b18" : "#ffffff"),
+            bd: v("--nb-border", dark ? "#32302b" : "#d3c9b8"),
+            grid: dark ? "rgba(255,255,255,0.08)" : "rgba(28,25,23,0.08)",
+            axis: dark ? "rgba(243,239,230,0.45)" : "rgba(28,25,23,0.48)",
+            accent: v("--spc-accent", dark ? "#60a5fa" : "#2563eb"),
+            accent2: v("--spc-accent-2", dark ? "#2dd4bf" : "#0d9488"),
+            blue: dark ? "#60a5fa" : "#2563eb",
+            emerald: dark ? "#34d399" : "#059669",
+            amber: dark ? "#fbbf24" : "#d97706",
+            rose: dark ? "#fb7185" : "#e11d48",
+            violet: dark ? "#a78bfa" : "#7c3aed",
+            cyan: dark ? "#22d3ee" : "#0891b2",
+            gold: dark ? "#e3c68c" : "#8c6422"
+        };
+    }
+
+    function fmt(x, sig) {
+        sig = sig == null ? 3 : sig;
+        if (x === 0 || Math.abs(x) < 1e-15) return "0";
+        var a = Math.abs(x);
+        if (a >= 1e4 || a < 1e-2) {
+            var e = Math.floor(Math.log10(a));
+            var m = x / Math.pow(10, e);
+            return m.toFixed(Math.max(1, sig - 1)).replace(".", ",") + "×10^" + e;
+        }
+        return (+x.toPrecision(sig)).toString().replace(".", ",");
+    }
+
+    function setupCanvas(cv, height) {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var host = cv.parentElement || cv;
+        var w = Math.max(260, Math.round(host.clientWidth || cv.clientWidth || 640));
+        var h = Math.round(height || 320);
+        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+            cv.width = Math.round(w * dpr);
+            cv.height = Math.round(h * dpr);
+            cv.style.width = w + "px";
+            cv.style.height = h + "px";
+        }
+        var g = cv.getContext("2d");
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { g: g, w: w, h: h };
+    }
+
+    function loop(el, drawFn, opts) {
+        opts = opts || {};
+        var vis = true, last = null, elapsed = 0, alive = true, dirty = true;
+        if ("IntersectionObserver" in window && el) {
+            var io = new IntersectionObserver(function (es) {
+                vis = es[0].isIntersecting;
+                if (vis) dirty = true;
+            }, { rootMargin: "140px" });
+            io.observe(el);
+        }
+        var mo = new MutationObserver(function () { dirty = true; });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+        if (window.ResizeObserver && el) {
+            var ro = new ResizeObserver(function () { dirty = true; });
+            ro.observe(el);
+        }
+        function frame(now) {
+            if (!alive || !el || !el.isConnected) {
+                mo.disconnect();
+                return;
+            }
+            if (vis && (!RM.matches || dirty || opts.force)) {
+                var dt = last == null ? 0.016 : Math.min(0.05, (now - last) / 1000);
+                last = now;
+                if (!RM.matches) elapsed += dt;
+                dirty = false;
+                try { drawFn(elapsed, dt); } catch (e) { console.error("[NB_SPC]", e); }
+            } else {
+                last = null;
+            }
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+        return {
+            redraw: function () { dirty = true; },
+            stop: function () { alive = false; mo.disconnect(); }
+        };
+    }
+
+    function drawGrid(g, w, h, C, opts) {
+        opts = opts || {};
+        var step = opts.step || 36;
+        var ox = opts.ox != null ? opts.ox : w * 0.5;
+        var oy = opts.oy != null ? opts.oy : h * 0.5;
+        g.save();
+        g.strokeStyle = C.grid;
+        g.lineWidth = 1;
+        g.beginPath();
+        for (var x = ox % step; x < w; x += step) { g.moveTo(x, 0); g.lineTo(x, h); }
+        for (var y = oy % step; y < h; y += step) { g.moveTo(0, y); g.lineTo(w, y); }
+        g.stroke();
+        if (opts.axes !== false) {
+            g.strokeStyle = C.axis;
+            g.lineWidth = 1.4;
+            g.beginPath();
+            g.moveTo(12, oy); g.lineTo(w - 12, oy);
+            g.moveTo(ox, 12); g.lineTo(ox, h - 12);
+            g.stroke();
+        }
+        g.restore();
+    }
+
+    function arrow(g, x1, y1, x2, y2, color, lw, label, opt) {
+        opt = opt || {};
+        var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+        if (len < 1.5) return;
+        var ang = Math.atan2(dy, dx), head = Math.min(13, Math.max(7, len * 0.24));
+        g.save();
+        g.strokeStyle = color;
+        g.fillStyle = color;
+        g.lineWidth = lw || 2.5;
+        g.lineCap = "round";
+        if (opt.dash) g.setLineDash(opt.dash);
+        g.beginPath();
+        g.moveTo(x1, y1);
+        g.lineTo(x2 - Math.cos(ang) * (head * 0.6), y2 - Math.sin(ang) * (head * 0.6));
+        g.stroke();
+        g.setLineDash([]);
+        g.beginPath();
+        g.moveTo(x2, y2);
+        g.lineTo(x2 - head * Math.cos(ang - 0.38), y2 - head * Math.sin(ang - 0.38));
+        g.lineTo(x2 - head * Math.cos(ang + 0.38), y2 - head * Math.sin(ang + 0.38));
+        g.closePath();
+        g.fill();
+        if (label) {
+            g.font = "700 12px system-ui, sans-serif";
+            var lx = (opt.at === "mid" ? (x1 + x2) * 0.5 : x2) + (opt.dx || 8);
+            var ly = (opt.at === "mid" ? (y1 + y2) * 0.5 : y2) + (opt.dy || -8);
+            g.fillText(label, lx, ly);
+        }
+        g.restore();
+    }
+
+    function linkNotes(root, onSelect) {
+        if (!root) return;
+        var notes = Array.prototype.slice.call(root.querySelectorAll(".spc-note[data-link]"));
+        function pick(id) {
+            notes.forEach(function (n) { n.classList.toggle("is-linked", n.dataset.link === id); });
+            if (onSelect) onSelect(id);
+        }
+        notes.forEach(function (n) {
+            n.addEventListener("mouseenter", function () { pick(n.dataset.link); });
+            n.addEventListener("click", function () { pick(n.dataset.link); });
+        });
+        return pick;
+    }
+
+    function mount3D(wrap, initScene) {
+        if (!wrap || wrap.dataset.spc3d) return;
+        wrap.dataset.spc3d = "1";
+        var lib = (window.parent && window.parent.__NB_THREE__) || window.__NB_THREE__;
+        if (!lib || !lib.THREE) return;
+        var THREE = lib.THREE, OrbitControls = lib.OrbitControls, RoomEnvironment = lib.RoomEnvironment;
+        var mount = wrap.querySelector(".spc-3d-mount") || wrap;
+        var w = Math.max(260, mount.clientWidth || 560), h = Math.max(240, mount.clientHeight || 360);
+        var renderer;
+        try {
+            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+        } catch (e) {
+            return;
+        }
+        var gl = renderer.getContext();
+        var dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+        var rendStr = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
+        var isSW = /SwiftShader|llvmpipe|Software/i.test(rendStr);
+        renderer.setPixelRatio(isSW ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.setSize(w, h);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+        mount.innerHTML = "";
+        mount.appendChild(renderer.domElement);
+
+        var scene = new THREE.Scene();
+        var pmrem = new THREE.PMREMGenerator(renderer);
+        var envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environment = envTex;
+
+        var camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 120);
+        camera.position.set(0, 1.8, 6.2);
+
+        var controls = OrbitControls ? new OrbitControls(camera, renderer.domElement) : null;
+        if (controls) {
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.07;
+            controls.enableZoom = false;
+            controls.enablePan = false;
+        }
+
+        var api = initScene({ THREE: THREE, scene: scene, camera: camera, renderer: renderer, controls: controls, isSW: isSW });
+        var vis = true, last = 0, alive = true;
+        var io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { rootMargin: "120px" });
+        io.observe(wrap);
+        var ro = new ResizeObserver(function () {
+            var nw = Math.max(240, mount.clientWidth || 560), nh = Math.max(220, mount.clientHeight || 360);
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+        });
+        ro.observe(mount);
+
+        var minDt = isSW ? 1000 / 16 : 1000 / 60;
+        function tick(t) {
+            if (!alive || !wrap.isConnected) {
+                io.disconnect(); ro.disconnect(); envTex.dispose(); pmrem.dispose(); renderer.dispose();
+                return;
+            }
+            if (vis && (t - last >= minDt)) {
+                var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+                last = t;
+                if (api && api.update && !RM.matches) api.update(t / 1000, dt);
+                if (controls) controls.update();
+                renderer.render(scene, camera);
+            }
+            requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        return api;
+    }
+
+    function classifySpcNotes(box) {
+        var notes = box.querySelectorAll(".spc-note");
+        notes.forEach(function (n) {
+            if (n.closest(".spc-stage")) return;
+            if (n.classList.contains("is-cours") || n.classList.contains("is-explication")) return;
+            var txt = (n.querySelector("h4") ? n.querySelector("h4").textContent : "") || "";
+            var isExp = /(pourquoi|exemple|intuition|comment|méthode|astuce|démonstration|analogie|comparaison|à retenir en tp|calcul pas à pas)/i.test(txt) && !n.classList.contains("highlight") && !n.querySelector(".spc-formula");
+            if (isExp) n.classList.add("is-explication");
+            else if (n.classList.contains("highlight") || n.querySelector(".spc-formula, .spc-table") || /(définition|loi|règle|formule|critère|équation|principe|théorème|référentiel|famille|groupe|tableau|constante|domaine|tampon)/i.test(txt)) {
+                n.classList.add("is-cours");
+            } else {
+                n.classList.add("is-explication");
+            }
+        });
+    }
+
+    function applySpcMode(box, mode) {
+        var valid = mode === "cours" || mode === "exo" ? mode : "full";
+        box.classList.remove("spc-mode-cours", "spc-mode-exo");
+        if (valid === "cours") box.classList.add("spc-mode-cours");
+        if (valid === "exo") box.classList.add("spc-mode-exo");
+        try { localStorage.setItem("nb-spc-mode", valid); } catch (e) { /* ignore */ }
+
+        box.querySelectorAll(".spc-viewbar [data-spc-mode]").forEach(function (b) {
+            var on = b.getAttribute("data-spc-mode") === valid;
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+
+        box.querySelectorAll(".spc-split").forEach(function (sp) {
+            var hasCours = sp.querySelectorAll(".spc-note.is-cours").length > 0;
+            var hasExoOrTrap = sp.querySelectorAll(".spc-exo, .spc-trap").length > 0;
+            var empty = (valid === "cours" && !hasCours) || (valid === "exo" && !hasExoOrTrap);
+            sp.classList.toggle("spc-split-empty", empty);
+        });
+
+        if (window.NB && NB._tg && NB._tg.run) NB._tg.run(80);
+    }
+
+    function initSpcPage() {
+        var box = document.getElementById("notebook-content");
+        if (!box || !box.querySelector(".spc-chapter")) return;
+        box.classList.add("spc-page");
+        classifySpcNotes(box);
+
+        if (!box.querySelector(".spc-viewbar")) {
+            var bar = document.createElement("div");
+            bar.className = "spc-viewbar";
+            var hasSheet = !!document.getElementById("spc-bilan-formules");
+            bar.innerHTML =
+                '<div class="spc-viewbar-left">' +
+                '  <span class="spc-viewbar-label">Mode de lecture :</span>' +
+                '  <div class="spc-seg" role="group" aria-label="Filtrer le contenu du chapitre">' +
+                '    <button type="button" class="spc-btn" data-spc-mode="full" aria-pressed="true">Cours complet</button>' +
+                '    <button type="button" class="spc-btn" data-spc-mode="cours" aria-pressed="false">Révision rapide (Cours + Formules)</button>' +
+                '    <button type="button" class="spc-btn" data-spc-mode="exo" aria-pressed="false">Exos &amp; Pièges Bac</button>' +
+                '  </div>' +
+                '</div>' +
+                (hasSheet ? '<button type="button" class="spc-viewbar-jump" data-spc-jump="spc-bilan-formules"><i class="fas fa-square-root-variable"></i> Formules &amp; Compétences</button>' : "");
+
+            var firstPart = box.querySelector(".nb-part");
+            if (firstPart) box.insertBefore(bar, firstPart);
+            else box.appendChild(bar);
+
+            bar.addEventListener("click", function (e) {
+                var mBtn = e.target.closest("[data-spc-mode]");
+                if (mBtn) {
+                    applySpcMode(box, mBtn.getAttribute("data-spc-mode"));
+                    return;
+                }
+                var jBtn = e.target.closest("[data-spc-jump]");
+                if (jBtn) {
+                    var target = document.getElementById(jBtn.getAttribute("data-spc-jump"));
+                    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            });
+        }
+
+        var savedMode = "full";
+        try { savedMode = localStorage.getItem("nb-spc-mode") || "full"; } catch (e) { /* ignore */ }
+        applySpcMode(box, savedMode);
+
+        if (!window._spcDetailsBound) {
+            window._spcDetailsBound = true;
+            document.addEventListener("toggle", function (e) {
+                var d = e.target;
+                if (d && d.tagName === "DETAILS" && d.open && window.MathJax && window.MathJax.typesetPromise) {
+                    window.MathJax.typesetPromise([d]).catch(function () {});
+                }
+            }, true);
+        }
+    }
+
+    window.NB_SPC = {
+        col: col,
+        fmt: fmt,
+        setupCanvas: setupCanvas,
+        loop: loop,
+        drawGrid: drawGrid,
+        arrow: arrow,
+        linkNotes: linkNotes,
+        mount3D: mount3D,
+        lamRGB: function (nm) {
+            var r = 0, g = 0, b = 0;
+            if (nm >= 380 && nm < 440) { r = -(nm - 440) / 60; b = 1; }
+            else if (nm < 490) { g = (nm - 440) / 50; b = 1; }
+            else if (nm < 510) { g = 1; b = -(nm - 510) / 20; }
+            else if (nm < 580) { r = (nm - 510) / 70; g = 1; }
+            else if (nm < 645) { r = 1; g = -(nm - 645) / 65; }
+            else if (nm <= 780) { r = 1; }
+            var f = nm < 420 ? 0.3 + 0.7 * (nm - 380) / 40 : nm > 700 ? 0.3 + 0.7 * (780 - nm) / 80 : 1;
+            return [Math.round(255 * Math.pow(r * f, 0.8)), Math.round(255 * Math.pow(g * f, 0.8)), Math.round(255 * Math.pow(b * f, 0.8))];
+        }
+    };
+    NB.register("spc", initSpcPage, { perDom: true });
+})();
+// @endblock nb-spc
+
+// @block nb-pm
+/* Utilitaires paraMath (Maths Expertes) : scène ardoise sombre (#0b0f19), lecteur d'étapes animé,
+   modes de lecture (Tout / Vu en cours / Essentiel & Formules / Exos & CG) et bandeau avancement.json. */
+(function () {
+    "use strict";
+    var RM = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+    function ease(t) {
+        t = Math.max(0, Math.min(1, t));
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function roundRectPath(g, x, y, w, h, r) {
+        if (g.roundRect) { g.beginPath(); g.roundRect(x, y, w, h, r); return; }
+        var rad = Math.min(r || 0, Math.abs(w) / 2, Math.abs(h) / 2);
+        g.beginPath();
+        g.moveTo(x + rad, y);
+        g.arcTo(x + w, y, x + w, y + h, rad);
+        g.arcTo(x + w, y + h, x, y + h, rad);
+        g.arcTo(x, y + h, x, y, rad);
+        g.arcTo(x, y, x + w, y, rad);
+        g.closePath();
+    }
+
+    function drawGrid(g, w, h, opts) {
+        opts = opts || {};
+        var step = opts.step || 30;
+        var ox = opts.ox != null ? opts.ox : w * 0.5;
+        var oy = opts.oy != null ? opts.oy : h * 0.5;
+        g.save();
+        g.fillStyle = "#0b0f19";
+        g.fillRect(0, 0, w, h);
+        g.strokeStyle = "rgba(30, 41, 59, 0.55)";
+        g.lineWidth = 1;
+        g.beginPath();
+        for (var x = ((ox % step) + step) % step; x < w; x += step) { g.moveTo(x, 0); g.lineTo(x, h); }
+        for (var y = ((oy % step) + step) % step; y < h; y += step) { g.moveTo(0, y); g.lineTo(w, y); }
+        g.stroke();
+        if (opts.axes) {
+            g.strokeStyle = "rgba(148, 163, 184, 0.42)";
+            g.lineWidth = 1.4;
+            g.beginPath();
+            g.moveTo(14, oy); g.lineTo(w - 14, oy);
+            g.moveTo(ox, 14); g.lineTo(ox, h - 14);
+            g.stroke();
+        }
+        g.restore();
+    }
+
+    function arrow(g, x1, y1, x2, y2, color, lw, label, opt) {
+        opt = opt || {};
+        var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+        if (len < 1.5) return;
+        var ang = Math.atan2(dy, dx), head = Math.min(12, Math.max(6, len * 0.22));
+        g.save();
+        g.strokeStyle = color;
+        g.fillStyle = color;
+        g.lineWidth = lw || 2.5;
+        g.lineCap = "round";
+        if (opt.dash) g.setLineDash(opt.dash);
+        g.beginPath();
+        g.moveTo(x1, y1);
+        g.lineTo(x2 - Math.cos(ang) * head * 0.6, y2 - Math.sin(ang) * head * 0.6);
+        g.stroke();
+        g.setLineDash([]);
+        g.beginPath();
+        g.moveTo(x2, y2);
+        g.lineTo(x2 - head * Math.cos(ang - 0.38), y2 - head * Math.sin(ang - 0.38));
+        g.lineTo(x2 - head * Math.cos(ang + 0.38), y2 - head * Math.sin(ang + 0.38));
+        g.closePath();
+        g.fill();
+        if (label) {
+            g.font = "700 12px 'JetBrains Mono', monospace";
+            g.textAlign = opt.align || "left";
+            var lx = (opt.at === "mid" ? (x1 + x2) * 0.5 : x2) + (opt.dx || 6);
+            var ly = (opt.at === "mid" ? (y1 + y2) * 0.5 : y2) + (opt.dy || -6);
+            g.fillText(label, lx, ly);
+        }
+        g.restore();
+    }
+
+    function setupCanvas(cv, height) {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var host = cv.parentElement || cv;
+        var w = Math.max(260, Math.round(host.clientWidth || cv.clientWidth || 620));
+        var h = Math.round(height || 360);
+        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+            cv.width = Math.round(w * dpr);
+            cv.height = Math.round(h * dpr);
+            cv.style.width = w + "px";
+            cv.style.height = h + "px";
+        }
+        var g = cv.getContext("2d");
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { g: g, w: w, h: h };
+    }
+
+    function typeset(el) {
+        if (!el) return;
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([el]).catch(function () {});
+        }
+    }
+
+    /* Pilote complet d'une lab paraMath : modes (onglets en haut), étapes (prev/next + dots + narration), sliders et boucle RAF fluide. */
+    function mountLab(rootId, spec) {
+        var root = document.getElementById(rootId);
+        if (!root || root.dataset.pmMounted) return null;
+        root.dataset.pmMounted = "1";
+
+        var cv = root.querySelector(".pm-canvas");
+        var badgeEl = root.querySelector(".pm-stage-badge");
+        var titleEl = root.querySelector(".pm-narr-title");
+        var formulaEl = root.querySelector(".pm-formula-box");
+        var bodyEl = root.querySelector(".pm-narr-body");
+        var univEl = root.querySelector(".pm-universal-box");
+        var mnemEl = root.querySelector(".pm-mnemonic p");
+        var dotsEl = root.querySelector(".pm-dots");
+        var prevBtn = root.querySelector(".pm-btn-prev");
+        var nextBtn = root.querySelector(".pm-btn-next");
+        var tabBtns = Array.prototype.slice.call(root.querySelectorAll(".pm-stage-tab"));
+
+        var state = {
+            mode: spec.defaultMode || (Object.keys(spec.modes)[0]),
+            step: 0,
+            anim: RM.matches ? 1 : 0,
+            target: 1,
+            time: 0,
+            params: Object.assign({}, spec.defaultParams || {}),
+            dirty: true
+        };
+
+        function syncSliders() {
+            var sliders = root.querySelectorAll("[data-pm-param]");
+            sliders.forEach(function (inp) {
+                var key = inp.getAttribute("data-pm-param");
+                var val = +inp.value;
+                state.params[key] = val;
+                var valEl = root.querySelector('[data-pm-val="' + key + '"]');
+                if (valEl) {
+                    var fmt = spec.formatParam ? spec.formatParam(key, val, state) : String(val);
+                    valEl.textContent = fmt;
+                }
+            });
+        }
+
+        function syncUI() {
+            var m = spec.modes[state.mode];
+            if (!m) return;
+            var steps = m.steps || [];
+            if (state.step >= steps.length) state.step = 0;
+            var st = steps[state.step] || {};
+
+            tabBtns.forEach(function (b) {
+                var on = b.getAttribute("data-pm-tab") === state.mode;
+                b.classList.toggle("on", on);
+                b.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+
+            if (badgeEl) badgeEl.textContent = st.badge || ("Étape " + (state.step + 1));
+            if (titleEl) titleEl.textContent = st.title || "";
+            if (formulaEl) formulaEl.innerHTML = st.formula || "";
+            if (bodyEl) bodyEl.innerHTML = st.body || "";
+            if (univEl && m.universal !== undefined) univEl.innerHTML = m.universal;
+            if (mnemEl && m.mnemonic !== undefined) mnemEl.innerHTML = m.mnemonic;
+            if (prevBtn) prevBtn.disabled = state.step === 0;
+            if (nextBtn) nextBtn.textContent = st.btnText || (state.step === steps.length - 1 ? "Recommencer ↺" : "Étape suivante →");
+
+            if (dotsEl) {
+                dotsEl.innerHTML = "";
+                steps.forEach(function (_, idx) {
+                    var d = document.createElement("span");
+                    d.className = "pm-dot" + (idx === state.step ? " on" : "");
+                    dotsEl.appendChild(d);
+                });
+            }
+
+            syncSliders();
+            typeset(root);
+            state.dirty = true;
+        }
+
+        tabBtns.forEach(function (b) {
+            b.addEventListener("click", function () {
+                var nextMode = b.getAttribute("data-pm-tab");
+                if (!spec.modes[nextMode]) return;
+                state.mode = nextMode;
+                state.step = 0;
+                state.anim = RM.matches ? 1 : 0;
+                state.target = 1;
+                if (spec.onModeChange) spec.onModeChange(nextMode, state, root);
+                syncUI();
+            });
+        });
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+                if (state.step > 0) {
+                    state.step--;
+                    state.anim = 1;
+                    state.target = 1;
+                    syncUI();
+                }
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+                var steps = (spec.modes[state.mode] && spec.modes[state.mode].steps) || [];
+                if (state.step < steps.length - 1) {
+                    state.step++;
+                    state.anim = RM.matches ? 1 : 0;
+                    state.target = 1;
+                } else {
+                    state.step = 0;
+                    state.anim = RM.matches ? 1 : 0;
+                    state.target = 1;
+                }
+                syncUI();
+            });
+        }
+
+        root.querySelectorAll("[data-pm-param]").forEach(function (inp) {
+            inp.addEventListener("input", function () {
+                syncSliders();
+                if (spec.onParamChange) spec.onParamChange(inp.getAttribute("data-pm-param"), +inp.value, state, root);
+                state.dirty = true;
+            });
+        });
+
+        var vis = true, last = null, alive = true;
+        if ("IntersectionObserver" in window) {
+            var io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) state.dirty = true; }, { rootMargin: "120px" });
+            io.observe(root);
+        }
+        if (window.ResizeObserver) {
+            var ro = new ResizeObserver(function () { state.dirty = true; });
+            ro.observe(root);
+        }
+
+        function tick(now) {
+            if (!alive || !root.isConnected) return;
+            var dt = last == null ? 0.016 : Math.min(0.05, (now - last) / 1000);
+            last = now;
+            var moving = false;
+            if (state.anim < state.target) {
+                state.anim = Math.min(state.target, state.anim + dt * 2.1);
+                moving = true;
+            }
+            if (!RM.matches && spec.continuous) {
+                state.time += dt;
+                moving = true;
+            }
+            if (vis && (moving || state.dirty) && cv) {
+                state.dirty = false;
+                var S = setupCanvas(cv, spec.height || 360);
+                try {
+                    spec.draw(S.g, S.w, S.h, state, {
+                        ease: ease,
+                        drawGrid: drawGrid,
+                        arrow: arrow,
+                        roundRect: roundRectPath
+                    });
+                } catch (err) {
+                    console.error("[NB_PM]", rootId, err);
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        syncUI();
+        requestAnimationFrame(tick);
+        return {
+            state: state,
+            redraw: function () { state.dirty = true; },
+            sync: syncUI,
+            stop: function () { alive = false; }
+        };
+    }
+
+    function applyPmMode(box, mode) {
+        var valid = (mode === "seen" || mode === "cours" || mode === "exo") ? mode : "full";
+        box.classList.remove("pm-mode-seen", "pm-mode-cours", "pm-mode-exo");
+        if (valid === "seen") box.classList.add("pm-mode-seen");
+        if (valid === "cours") box.classList.add("pm-mode-cours");
+        if (valid === "exo") box.classList.add("pm-mode-exo");
+        try { localStorage.setItem("nb-pm-mode", valid); } catch (e) { /* ignore */ }
+        box.querySelectorAll(".pm-viewbar [data-pm-mode]").forEach(function (b) {
+            var on = b.getAttribute("data-pm-mode") === valid;
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        if (window.NB && NB._tg && NB._tg.run) NB._tg.run(80);
+    }
+
+    function initPmPage() {
+        var box = document.getElementById("notebook-content");
+        if (!box || !box.querySelector(".pm-chapter")) return;
+        box.classList.add("pm-page");
+
+        var chapSlug = NB.data && NB.data.C;
+        var adv = NB.data && NB.data.avancement;
+        if (chapSlug && adv && adv.chapitres && adv.chapitres[chapSlug] && !box.querySelector(".pm-status-banner")) {
+            var info = adv.chapitres[chapSlug];
+            var s = String(info.statut || "pas vu").toLowerCase().trim();
+            var cls = s === "fait" ? "is-fait" : s === "en cours" ? "is-en-cours" : "is-pas-vu";
+            var ico = s === "fait" ? "fa-circle-check" : s === "en cours" ? "fa-spinner" : "fa-clock";
+            var lbl = s === "fait" ? "Fait en classe" : s === "en cours" ? "En cours" : "Pas encore vu en classe";
+            var banner = document.createElement("div");
+            banner.className = "pm-status-banner";
+            banner.innerHTML =
+                '<div class="pm-status-main">' +
+                '  <span class="pm-status-tag ' + cls + '"><i class="fa-solid ' + ico + '"></i> ' + NB.esc(lbl) + '</span>' +
+                (info.notes ? '<span>' + NB.esc(info.notes) + '</span>' : '') +
+                '</div>' +
+                '<span class="pm-beyond-state">Editable dans avancement.json</span>';
+            var h1 = box.querySelector(".nb-chapter-title");
+            if (h1 && h1.nextSibling) box.insertBefore(banner, h1.nextSibling);
+            else box.insertBefore(banner, box.firstChild);
+        }
+
+        if (!box.querySelector(".pm-viewbar")) {
+            var bar = document.createElement("div");
+            bar.className = "pm-viewbar";
+            var hasSheet = !!document.getElementById("pm-bilan-formules");
+            bar.innerHTML =
+                '<div class="pm-viewbar-left">' +
+                '  <span class="pm-viewbar-label">Affichage :</span>' +
+                '  <div class="pm-seg" role="group" aria-label="Filtrer le contenu du chapitre">' +
+                '    <button type="button" class="pm-seg-btn" data-pm-mode="full" aria-pressed="true">Tout afficher</button>' +
+                '    <button type="button" class="pm-seg-btn" data-pm-mode="seen" aria-pressed="false">Vu en cours</button>' +
+                '    <button type="button" class="pm-seg-btn" data-pm-mode="cours" aria-pressed="false">Essentiel &amp; Formules</button>' +
+                '    <button type="button" class="pm-seg-btn" data-pm-mode="exo" aria-pressed="false">Exos &amp; Concours Général</button>' +
+                '  </div>' +
+                '</div>' +
+                (hasSheet ? '<button type="button" class="pm-jump-btn" data-pm-jump="pm-bilan-formules"><i class="fa-solid fa-square-root-variable"></i> Formules &amp; Compétences</button>' : "");
+            var firstPart = box.querySelector(".nb-part");
+            if (firstPart) box.insertBefore(bar, firstPart);
+            else box.appendChild(bar);
+
+            bar.addEventListener("click", function (e) {
+                var mBtn = e.target.closest("[data-pm-mode]");
+                if (mBtn) { applyPmMode(box, mBtn.getAttribute("data-pm-mode")); return; }
+                var jBtn = e.target.closest("[data-pm-jump]");
+                if (jBtn) {
+                    var target = document.getElementById(jBtn.getAttribute("data-pm-jump"));
+                    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            });
+        }
+
+        var saved = "full";
+        try { saved = localStorage.getItem("nb-pm-mode") || "full"; } catch (e) { /* ignore */ }
+        applyPmMode(box, saved);
+
+        if (!window._pmDetailsBound) {
+            window._pmDetailsBound = true;
+            document.addEventListener("toggle", function (e) {
+                var d = e.target;
+                if (d && d.tagName === "DETAILS" && d.open) typeset(d);
+            }, true);
+        }
+    }
+
+    window.NB_PM = {
+        ease: ease,
+        roundRect: roundRectPath,
+        drawGrid: drawGrid,
+        arrow: arrow,
+        setupCanvas: setupCanvas,
+        typeset: typeset,
+        mountLab: mountLab
+    };
+    NB.register("pm", initPmPage, { perDom: true });
+})();
+// @endblock nb-pm
+

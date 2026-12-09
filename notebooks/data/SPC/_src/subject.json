@@ -1,11 +1,21 @@
 {
   "matiere": "SPC",
-  "title": "SPC",
+  "title": "SPC · Physique-Chimie",
   "chapters": [
+    "00-nomenclature-chimie-organique",
     "01-chapitre-1-transformations-acide-base",
     "02-chapitre-2-methodes-physiques-danalyse",
-    "03-chapitre-7-force-des-acides-et-des-bases",
-    "04-chapitre-16a-diffraction-et-interference"
+    "03-chapitre-3-dosage-par-titrage",
+    "04-chapitre-7-force-des-acides-et-des-bases",
+    "05-chapitre-10-mouvements",
+    "06-chapitre-11-forces-et-lois-de-newton",
+    "07-chapitre-12-energie-cinetique-et-mecanique",
+    "08-chapitre-16a-diffraction-et-interference"
   ],
-  "widgets": []
+  "widgets": [],
+  "settings": {
+    "creativity": 2,
+    "film": true,
+    "auto_jobs": false
+  }
 }

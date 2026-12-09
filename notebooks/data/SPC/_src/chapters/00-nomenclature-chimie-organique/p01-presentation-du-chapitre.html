@@ -1,0 +1,371 @@
+<div class="spc-chapter">
+  <div class="spc-theme-orga">
+    <section class="section-hero hero-emerald">
+      <div class="nb-shader-bg" data-preset="cells" data-palette="emerald" data-intensity="0.42"></div>
+      <div class="hero-head">
+        <div class="icon-hero"><i class="fas fa-diagram-project"></i></div>
+        <div style="flex:1 1 260px;min-width:0">
+          <span class="hero-eyebrow">Terminale Spé PC · Chimie · Socle indispensable</span>
+          <h2>Chapitre 0 — Nomenclature &amp; Chimie organique</h2>
+        </div>
+      </div>
+      <p class="subtitle">Avant de calculer un pH ou d’interpréter un spectre infrarouge, il faut savoir lire une molécule en un clin d’œil : passer de l’écriture topologique au nom IUPAC sans jamais tomber dans les pièges de numérotation.</p>
+    </section>
+
+    <div class="spc-wrap">
+      <div class="spc-grid-3">
+        <div class="spc-col accent">
+          <h4><i class="fas fa-atom c-emerald"></i> Pourquoi ce chapitre est vital</h4>
+          <p>En Terminale, tous les chapitres (acides carboxyliques, amines, spectroscopie IR, synthèses) supposent acquise la nomenclature. Une erreur d’indice ou de lecture topologique fausse toute la suite d’un exercice.</p>
+        </div>
+        <div class="spc-col accent2">
+          <h4><i class="fas fa-pen-ruler c-amber"></i> Ce que vous saurez faire</h4>
+          <ul>
+            <li>Traduire instantanément entre formule <b>brute</b>, <b>semi-développée</b> et <b>topologique</b>.</li>
+            <li>Repérer la vraie chaîne la plus longue et le bon sens de numérotation.</li>
+            <li>Nommer toutes les familles : alcools, carbonyles, acides, esters, amines, amides.</li>
+          </ul>
+        </div>
+        <div class="spc-col">
+          <h4><i class="fas fa-compass c-blue"></i> Règle d’or de valence (à connaître par cœur)</h4>
+          <p>Nombre de liaisons covalentes autour de chaque atome neutre :</p>
+          <p><b>C : 4 liaisons</b> · <b>N : 3 liaisons</b> (+ 1 doublet) · <b>O : 2 liaisons</b> (+ 2 doublets) · <b>H : 1 liaison</b>.</p>
+        </div>
+      </div>
+    </div>
+
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-cubes"></i> Fondamentaux · De la 3D au schéma papier</span>
+        <h2>Lire une molécule : les 4 écritures et la géométrie 3D</h2>
+      </div>
+      <p>Cliquez sur une molécule ou une écriture pour observer comment l’objet réel en 3D se projette sur la feuille en écriture topologique.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch0-p1">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Scène 3D interactive · Modèle moléculaire</div>
+            <div class="spc-stage-title" id="ch0-m3d-title">Méthane (CH₄) — Tétraèdre à 109,5°</div>
+          </div>
+          <span class="spc-stage-hint">Glissez pour tourner la molécule</span>
+        </div>
+
+        <div class="spc-3d-wrap" id="ch0-m3d-wrap" style="--spc-3d-h:370px">
+          <div class="spc-3d-mount"></div>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch0-m3d-btns">
+            <button type="button" class="spc-btn on" data-mol="ch4" aria-pressed="true">Méthane (tétraèdre)</button>
+            <button type="button" class="spc-btn" data-mol="ethanol" aria-pressed="false">Éthanol (alcool)</button>
+            <button type="button" class="spc-btn" data-mol="ethanoic" aria-pressed="false">Acide éthanoïque</button>
+            <button type="button" class="spc-btn" data-mol="ester" aria-pressed="false">Éthanoate de méthyle</button>
+            <button type="button" class="spc-btn" data-mol="glucose" aria-pressed="false">Glucose (ft. Olivia)</button>
+          </div>
+        </div>
+
+        <div class="spc-readout" id="ch0-m3d-read">
+          <div class="spc-metric"><span>Formule brute</span><b id="ch0-r-brute">CH₄</b></div>
+          <div class="spc-metric"><span>Semi-développée</span><b id="ch0-r-semi">CH₄</b></div>
+          <div class="spc-metric"><span>Géométrie</span><b id="ch0-r-geom">Tétraédrique (109,5°)</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-explication" data-link="ch4">
+          <h4>1. Pourquoi la chaîne carbonée fait-elle des « zigzags » ?</h4>
+          <p>Un atome de carbone entouré de <b>4 liaisons simples</b> n’est pas plat : ses 4 voisins pointent vers les sommets d’un tétraèdre régulier avec des angles de <b>\(109{,}5^\circ\)</b>. C’est pourquoi un squelette carboné dessine naturellement une ligne brisée en zigzag.</p>
+          <p>En revanche, un carbone engagé dans une double liaison \(\text{C=O}\) (comme dans un aldéhyde, une cétone ou un acide carboxylique) adopte une géométrie <b>trigonale plane</b> à \(120^\circ\).</p>
+        </div>
+
+        <div class="spc-note is-cours highlight" data-link="ethanol">
+          <h4>2. Les 4 représentations d’une même molécule</h4>
+          <ul>
+            <li><span class="def-term" data-term="formule-brute" data-def="Indique uniquement la nature et le nombre total de chaque atome dans la molécule (ex : C₂H₆O), sans renseigner sur leur enchaînement.">Formule brute</span> : compte global des atomes (\(\text{C}_2\text{H}_6\text{O}\)). Insuffisante en chimie organique car plusieurs molécules distinctes (isomères) ont la même formule brute !</li>
+            <li><b>Formule développée</b> : toutes les liaisons sont tracées, même les \(\text{C–H}\). Vite illisible.</li>
+            <li><b>Formule semi-développée</b> : on regroupe les hydrogènes sur leur atome porteur (\(\text{CH}_3–\text{CH}_2–\text{OH}\)).</li>
+            <li><span class="def-term" data-term="formule-topologique" data-def="Écriture simplifiée du squelette carboné en ligne brisée : chaque sommet et chaque extrémité non annotée représente un carbone saturé par ses atomes d'hydrogène implicites.">Formule topologique</span> : la plus utilisée au Bac ! On ne dessine ni les \(\text{C}\), ni les \(\text{H}\) liés au carbone. En revanche, tout hétéroatome (\(\text{O, N, Cl}\)) et <b>ses hydrogènes portés</b> (ex : \(\text{–OH}\), \(\text{–NH}_2\)) s’écrivent explicitement.</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-cours" data-link="ethanoic">
+          <h4>3. Règle infaillible pour compter les H sur une formule topologique</h4>
+          <p>Placez votre stylo sur un sommet (ou une extrémité) du squelette carboné, comptez le nombre de traits \(k\) qui en partent (une double liaison compte pour \(2\), une triple pour \(3\)) :</p>
+          <div class="spc-formula">
+            <div class="spc-formula-eq">\[\text{Nombre d'atomes H sur ce carbone} = 4 - k\]</div>
+          </div>
+          <p>Exemple : une extrémité de bâton a \(k = 1\) trait \(\Rightarrow 4 - 1 = 3\) hydrogènes (\(\text{–CH}_3\)). Un coude entre deux simples traits a \(k = 2 \Rightarrow \text{–CH}_2–\). Un carbone lié par \(\text{C=O}\) et deux simples liaisons a \(k = 4 \Rightarrow 0\) hydrogène !</p>
+        </div>
+
+        <div class="spc-note is-explication" data-link="glucose">
+          <h4>4. Application sur le Glucose (ft. Olivia) : cyclisation &amp; groupes –OH</h4>
+          <p>Observez le <b>\(\alpha\)-D-glucopyranose</b> (\(\text{C}_6\text{H}_{12}\text{O}_6\)) dans la scène 3D : son cycle « chaise » compte 5 carbones et 1 oxygène (6 sommets), plus un bras latéral \(\text{–CH}_2\text{OH}\) et 5 groupes hydroxyles \(\text{–OH}\).</p>
+          <p>Même sur une grosse biomolécule, la règle de valence reste exacte partout : chaque <b>C</b> forme 4 liaisons, chaque <b>O</b> forme 2 liaisons, et chaque <b>H</b> forme 1 liaison !</p>
+        </div>
+
+        <div class="spc-trap" data-link="ester">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Piège n°1 — Ne pas oublier le carbone au pied de –OH ou –NH₂</div>
+          Dans une écriture topologique comme <code>/\OH</code> (propan-1-ol), l’extrémité droite est un atome d’oxygène (\(\text{O}\)), tandis que le sommet juste avant lui porte un carbone (\(\text{–CH}_2–\)) ! Il y a donc <b>3 carbones</b> et non 2 : comptez toujours uniquement les sommets et extrémités <em>sans lettre</em>.
+        </div>
+      </div>
+    </div>
+
+    <section class="spc-wrap">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Compétences attendues &amp; Formules clés · Chapitre 0</span>
+            <h3>L’essentiel pour démarrer en chimie organique</h3>
+          </div>
+          <p class="spc-sheet-sub">Formules générales &amp; règles de lecture à maîtriser avant tout exercice</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Nombre d’hydrogènes sur un sommet C</div>
+            <div class="spc-formula-big">\[N_{\text{H}} = 4 - k\]</div>
+            <div class="spc-formula-units">\(k\) : nombre total de traits attachés au carbone (simple \(=1\), double \(=2\), triple \(=3\)).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Alcane linéaire ou ramifié (saturé)</div>
+            <div class="spc-formula-big">\[\text{C}_n\text{H}_{2n+2}\]</div>
+            <div class="spc-formula-units">\(n \ge 1\) atomes de carbone tétraédriques (\(109{,}5^\circ\)) reliés uniquement par des liaisons simples.</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Valences des atomes neutres</div>
+            <div class="spc-formula-big">\[\text{C}=4 \quad;\quad \text{N}=3 \quad;\quad \text{O}=2 \quad;\quad \text{H}=1\]</div>
+            <div class="spc-formula-units">Chaque atome neutre complète son octet (ou duet pour H) par ce nombre exact de liaisons covalentes.</div>
+          </div>
+        </div>
+        <div class="spc-skills">
+          <h4>Compétences exigibles au Baccalauréat</h4>
+          <ul>
+            <li>Passer sans erreur de la formule topologique à la formule semi-développée et brute.</li>
+            <li>Identifier la chaîne carbonée principale, la fonction prioritaire et les ramifications alkyles.</li>
+            <li>Nommer alcanes, alcools, aldéhydes, cétones, acides carboxyliques, esters, amines et amides.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch0-p1');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var MOLS = {
+    ch4: {
+      title: 'Méthane (CH₄) — Tétraèdre à 109,5°',
+      brute: 'CH₄',
+      semi: 'CH₄',
+      geom: 'Tétraédrique (109,5°)',
+      cam: [0, 0.9, 5.2],
+      atoms: [
+        { p: [0, 0, 0], el: 'C' },
+        { p: [0, 1.15, 0], el: 'H' },
+        { p: [1.08, -0.38, 0], el: 'H' },
+        { p: [-0.54, -0.38, 0.94], el: 'H' },
+        { p: [-0.54, -0.38, -0.94], el: 'H' }
+      ],
+      bonds: [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]]
+    },
+    ethanol: {
+      title: 'Éthanol (CH₃–CH₂–OH) — Fonction alcool',
+      brute: 'C₂H₆O',
+      semi: 'CH₃–CH₂–OH',
+      geom: 'Chaîne coudée + groupe –OH',
+      cam: [0, 0.9, 5.4],
+      atoms: [
+        { p: [-1.15, -0.25, 0], el: 'C' },
+        { p: [0.15, 0.45, 0], el: 'C' },
+        { p: [1.35, -0.2, 0], el: 'O' },
+        { p: [2.05, 0.42, 0], el: 'H' },
+        { p: [-1.15, -1.25, 0], el: 'H' },
+        { p: [-1.95, 0.15, 0.65], el: 'H' },
+        { p: [-1.95, 0.15, -0.65], el: 'H' },
+        { p: [0.15, 1.15, 0.72], el: 'H' },
+        { p: [0.15, 1.15, -0.72], el: 'H' }
+      ],
+      bonds: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [0, 4, 1], [0, 5, 1], [0, 6, 1], [1, 7, 1], [1, 8, 1]]
+    },
+    ethanoic: {
+      title: 'Acide éthanoïque (CH₃–COOH) — Carboxyle plan à 120°',
+      brute: 'C₂H₄O₂',
+      semi: 'CH₃–COOH',
+      geom: 'C1 trigonal plan (120°)',
+      cam: [0, 0.9, 5.4],
+      atoms: [
+        { p: [-1.25, -0.1, 0], el: 'C' },
+        { p: [0.18, 0.15, 0], el: 'C' },
+        { p: [0.78, 1.25, 0], el: 'O' },
+        { p: [0.95, -0.95, 0], el: 'O' },
+        { p: [1.85, -0.72, 0], el: 'H' },
+        { p: [-1.55, -0.72, 0.75], el: 'H' },
+        { p: [-1.55, -0.72, -0.75], el: 'H' },
+        { p: [-1.78, 0.8, 0], el: 'H' }
+      ],
+      bonds: [[0, 1, 1], [1, 2, 2], [1, 3, 1], [3, 4, 1], [0, 5, 1], [0, 6, 1], [0, 7, 1]]
+    },
+    ester: {
+      title: 'Éthanoate de méthyle (CH₃–COO–CH₃) — Fonction ester',
+      brute: 'C₃H₆O₂',
+      semi: 'CH₃–COO–CH₃',
+      geom: 'Pont oxygéné –C(=O)–O–',
+      cam: [0, 0.9, 5.8],
+      atoms: [
+        { p: [-1.75, -0.25, 0], el: 'C' },
+        { p: [-0.35, 0.15, 0], el: 'C' },
+        { p: [-0.02, 1.32, 0], el: 'O' },
+        { p: [0.62, -0.82, 0], el: 'O' },
+        { p: [1.92, -0.35, 0], el: 'C' },
+        { p: [-2.15, -0.85, 0.72], el: 'H' },
+        { p: [-2.15, -0.85, -0.72], el: 'H' },
+        { p: [-2.25, 0.65, 0], el: 'H' },
+        { p: [2.62, -1.15, 0], el: 'H' },
+        { p: [2.12, 0.25, 0.75], el: 'H' },
+        { p: [2.12, 0.25, -0.75], el: 'H' }
+      ],
+      bonds: [[0, 1, 1], [1, 2, 2], [1, 3, 1], [3, 4, 1], [0, 5, 1], [0, 6, 1], [0, 7, 1], [4, 8, 1], [4, 9, 1], [4, 10, 1]]
+    },
+    glucose: {
+      title: 'Glucose (ft. Olivia) — α-D-Glucopyranose (cycle chaise)',
+      brute: 'C₆H₁₂O₆',
+      semi: 'Cycle pyranose + 5 (–OH)',
+      geom: 'Cycle chaise 6 chaînons (polyol)',
+      cam: [0, 1.8, 8.6],
+      atoms: [
+        { p: [1.38, -0.24, 0.0], el: 'C' },
+        { p: [0.69, 0.24, 1.2], el: 'C' },
+        { p: [-0.69, -0.24, 1.2], el: 'C' },
+        { p: [-1.38, 0.24, 0.0], el: 'C' },
+        { p: [-0.69, -0.24, -1.2], el: 'C' },
+        { p: [0.69, 0.24, -1.2], el: 'O' },
+        { p: [1.46, -1.6, 0.0], el: 'O' },
+        { p: [2.25, -1.95, 0.35], el: 'H' },
+        { p: [2.35, 0.15, 0.0], el: 'H' },
+        { p: [1.25, -0.18, 2.38], el: 'O' },
+        { p: [2.15, 0.15, 2.5], el: 'H' },
+        { p: [0.69, 1.32, 1.2], el: 'H' },
+        { p: [-1.25, 0.18, 2.38], el: 'O' },
+        { p: [-2.12, -0.2, 2.52], el: 'H' },
+        { p: [-0.69, -1.32, 1.2], el: 'H' },
+        { p: [-2.68, -0.18, 0.0], el: 'O' },
+        { p: [-3.18, 0.42, 0.55], el: 'H' },
+        { p: [-1.38, 1.32, 0.0], el: 'H' },
+        { p: [-1.35, 0.25, -2.42], el: 'C' },
+        { p: [-0.69, -1.32, -1.2], el: 'H' },
+        { p: [-0.65, 1.35, -2.95], el: 'O' },
+        { p: [-1.12, 1.72, -3.7], el: 'H' },
+        { p: [-2.35, 0.58, -2.2], el: 'H' },
+        { p: [-1.4, -0.58, -3.1], el: 'H' }
+      ],
+      bonds: [
+        [0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 0, 1],
+        [0, 6, 1], [6, 7, 1], [0, 8, 1],
+        [1, 9, 1], [9, 10, 1], [1, 11, 1],
+        [2, 12, 1], [12, 13, 1], [2, 14, 1],
+        [3, 15, 1], [15, 16, 1], [3, 17, 1],
+        [4, 18, 1], [4, 19, 1],
+        [18, 20, 1], [20, 21, 1], [18, 22, 1], [18, 23, 1]
+      ]
+    }
+  };
+
+  var curKey = 'ch4', molGroup = null, THREE_REF = null, camRef = null, ctrlRef = null;
+  var STYLE = {
+    C: { col: 0x262626, r: 0.36 },
+    O: { col: 0xdc2626, r: 0.34 },
+    H: { col: 0xf1f5f9, r: 0.21 }
+  };
+
+  function buildMolecule(key) {
+    if (!molGroup || !THREE_REF) return;
+    while (molGroup.children.length) {
+      var ch = molGroup.children[0];
+      molGroup.remove(ch);
+      if (ch.geometry) ch.geometry.dispose();
+      if (ch.material) ch.material.dispose();
+    }
+    var m = MOLS[key];
+    document.getElementById('ch0-m3d-title').textContent = m.title;
+    document.getElementById('ch0-r-brute').textContent = m.brute;
+    document.getElementById('ch0-r-semi').textContent = m.semi;
+    document.getElementById('ch0-r-geom').textContent = m.geom;
+    if (camRef && m.cam) {
+      camRef.position.set(m.cam[0], m.cam[1], m.cam[2]);
+      if (ctrlRef && ctrlRef.target) {
+        ctrlRef.target.set(0, 0, 0);
+        if (ctrlRef.update) ctrlRef.update();
+      }
+    }
+
+    var THREE = THREE_REF;
+    m.atoms.forEach(function (a) {
+      var st = STYLE[a.el] || STYLE.C;
+      var mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(st.r, 24, 18),
+        new THREE.MeshStandardMaterial({ color: st.col, roughness: 0.28, metalness: 0.15 })
+      );
+      mesh.position.set(a.p[0], a.p[1], a.p[2]);
+      molGroup.add(mesh);
+    });
+    m.bonds.forEach(function (b) {
+      var p1 = new THREE.Vector3().fromArray(m.atoms[b[0]].p);
+      var p2 = new THREE.Vector3().fromArray(m.atoms[b[1]].p);
+      var dir = new THREE.Vector3().subVectors(p2, p1);
+      var len = dir.length();
+      var mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+      var offsets = b[2] === 2 ? [-0.075, 0.075] : [0];
+      var perp = new THREE.Vector3(0, 0, 1);
+      offsets.forEach(function (off) {
+        var cyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(b[2] === 2 ? 0.048 : 0.068, b[2] === 2 ? 0.048 : 0.068, len, 12),
+          new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.35, metalness: 0.3 })
+        );
+        cyl.position.copy(mid).addScaledVector(perp, off);
+        cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+        molGroup.add(cyl);
+      });
+    });
+  }
+
+  window.NB_SPC.mount3D(document.getElementById('ch0-m3d-wrap'), function (ctx) {
+    THREE_REF = ctx.THREE;
+    camRef = ctx.camera;
+    ctrlRef = ctx.controls;
+    ctx.camera.position.set(0, 0.9, 5.2);
+    var amb = new THREE_REF.AmbientLight(0xffffff, 0.55);
+    var key = new THREE_REF.DirectionalLight(0xfff7ed, 1.3);
+    key.position.set(4, 6, 5);
+    ctx.scene.add(amb, key);
+    molGroup = new THREE_REF.Group();
+    ctx.scene.add(molGroup);
+    buildMolecule(curKey);
+    return {
+      update: function (t, dt) {
+        if (molGroup) molGroup.rotation.y += dt * 0.45;
+      }
+    };
+  });
+
+  function selectMol(k) {
+    if (!MOLS[k]) return;
+    curKey = k;
+    root.querySelectorAll('#ch0-m3d-btns .spc-btn').forEach(function (b) {
+      var on = b.dataset.mol === k;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    buildMolecule(k);
+  }
+
+  root.querySelector('#ch0-m3d-btns').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn');
+    if (b) selectMol(b.dataset.mol);
+  });
+  window.NB_SPC.linkNotes(root, selectMol);
+})();
+</script>

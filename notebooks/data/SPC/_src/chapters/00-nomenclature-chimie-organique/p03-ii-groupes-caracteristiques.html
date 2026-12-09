@@ -1,0 +1,297 @@
+<div class="spc-chapter">
+  <div class="spc-theme-orga">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-tags"></i> Partie II · Reconnaître les familles en un coup d’œil</span>
+        <h2>II. Groupes caractéristiques &amp; Fonctions organiques</h2>
+      </div>
+      <p>Chaque groupe d’atomes donne à la molécule sa signature chimique, son suffixe IUPAC et ses bandes d’absorption infrarouge.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch0-funcs">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Explorateur des 7 familles de Terminale</div>
+            <div class="spc-stage-title" id="ch0-fn-title">Alcool — Groupe hydroxyle –OH</div>
+          </div>
+          <span class="spc-stage-hint">Cliquez sur une famille pour comparer structure, nom &amp; IR</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch0-fn-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch0-fn-btns">
+            <button type="button" class="spc-btn on" data-fn="alcool">Alcool (-ol)</button>
+            <button type="button" class="spc-btn" data-fn="aldehyde">Aldéhyde (-al)</button>
+            <button type="button" class="spc-btn" data-fn="cetone">Cétone (-one)</button>
+            <button type="button" class="spc-btn" data-fn="acide">Acide (-oïque)</button>
+            <button type="button" class="spc-btn" data-fn="ester">Ester (-oate d’...yle)</button>
+            <button type="button" class="spc-btn" data-fn="amine">Amine (-amine)</button>
+            <button type="button" class="spc-btn" data-fn="amide">Amide (-amide)</button>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Groupe</span><b id="ch0-fn-grp">–OH (hydroxyle)</b></div>
+          <div class="spc-metric"><span>Terminaison</span><b id="ch0-fn-suf">-ol</b></div>
+          <div class="spc-metric"><span>Bande IR clé</span><b id="ch0-fn-ir">3200–3600 cm⁻¹ large (O–H)</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight" data-link="alcool">
+          <h4>1. Alcools (–OH) : classe I, II ou III</h4>
+          <p>Le carbone qui porte le groupe hydroxyle \(\text{–OH}\) s’appelle le <b>carbone fonctionnel</b>. Selon le nombre de carbones directement liés à ce carbone fonctionnel, l’alcool est <b>primaire</b> (1 C), <b>secondaire</b> (2 C) ou <b>tertiaire</b> (3 C).</p>
+          <p>En nomenclature, l’indice du carbone fonctionnel est <b>prioritaire</b> sur les ramifications : \(\text{CH}_3–\text{CH(CH}_3)–\text{CH}_2–\text{OH}\) est le <b>2-méthylpropan-1-ol</b> (et non 3-ol !).</p>
+        </div>
+
+        <div class="spc-note is-cours" data-link="aldehyde">
+          <h4>2. Aldéhydes (–CHO) vs Cétones (–CO–) : même groupe carbonyle C=O</h4>
+          <p>Tous deux possèdent le groupe <b>carbonyle \(\text{C=O}\)</b>, mais leur position change tout :</p>
+          <ul>
+            <li><b>Aldéhyde (–al) :</b> le \(\text{C=O}\) est en <b>bout de chaîne</b>, donc toujours en position 1 (inutile d’écrire « -1-al »). Ex : \(\text{CH}_3–\text{CH}_2–\text{CHO}\) = <b>propanal</b>.</li>
+            <li><b>Cétone (–one) :</b> le \(\text{C=O}\) est à <b>l’intérieur de la chaîne</b>, entouré de deux carbones. Il faut préciser l’indice dès 5 carbones. Ex : \(\text{CH}_3–\text{CO}–\text{CH}_2–\text{CH}_3\) = <b>butanone</b> ; <b>pentan-2-one</b> vs <b>pentan-3-one</b>.</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-cours" data-link="acide">
+          <h4>3. Acides carboxyliques &amp; Esters : la paire reine</h4>
+          <p>Un <b>acide carboxylique</b> porte \(\text{–COOH}\) en bout de chaîne (donc carbone n°1 d’office) : <b>acide</b> + racine + <b>-oïque</b> (ex : acide 2-méthylpropanoïque). C’est un <b>acide faible</b> (Ch. 1 &amp; 7).</p>
+          <p>Un <b>ester</b> \(\text{R}_1–\text{C(=O)–O–R}_2\) se nomme toujours en deux morceaux :</p>
+          <p><b>[Chaîne R₁ + C=O]-oate</b> de <b>[Chaîne R₂]-yle</b>. Ex : \(\text{CH}_3–\text{CH}_2–\text{COO–CH}_3\) = <b>propanoate de méthyle</b>.</p>
+        </div>
+
+        <div class="spc-note is-cours" data-link="amine">
+          <h4>4. Amines &amp; Amides : les fonctions azotées (N)</h4>
+          <p>Les <b>amines</b> (\(\text{–NH}_2\), \(\text{–NH–}\), \(\text{–N<}\)) dérivent de \(\text{NH}_3\) : ce sont des <b>bases faibles</b> grâce au doublet non liant sur l’azote. Si un groupe est fixé sur l’azote, son indice est la lettre <b>N-</b> (ex : <b>N-méthyléthanamine</b>).</p>
+          <p>Un <b>amide</b> possède \(\text{–C(=O)–N}\). Contrairement aux amines, les amides ne sont pas basiques (le doublet de N est délocalisé vers \(\text{C=O}\)). Ex : <b>N-méthyléthanamide</b>.</p>
+        </div>
+
+        <div class="spc-note is-explication" data-link="acide">
+          <h4>Pour comprendre · Pourquoi un acide –COOH cède-t-il H⁺ mais pas un alcool –OH ?</h4>
+          <p>Dans un acide carboxylique, le groupe voisin \(\text{C=O}\) attire fortement les électrons et stabilise l’ion carboxylate \(\text{R–COO}^-\) formé après départ de \(\text{H}^+\). Dans un alcool \(\text{R–OH}\), rien ne stabilise \(\text{R–O}^-\) : l’alcool reste donc neutre dans l’eau.</p>
+          <p>De la même façon, dans un amide \(\text{–C(=O)–NH}_2\), le \(\text{C=O}\) accapare le doublet de l’azote qui ne peut plus capter \(\text{H}^+\) — d’où le contraste acido-basique avec les amines.</p>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Piège n°3 — Lire un ester écrit à l’envers (O–CO vs CO–O)</div>
+          Dans un énoncé, la molécule peut être retournée : \(\text{CH}_3–\text{O–C(=O)–CH}_2–\text{CH}_3\). Cherchez toujours quel côté porte la double liaison <b>\(\text{C=O}\)</b> ! Ici c’est le bloc à 3 carbones à droite (\(\text{propanoate}\)), et le bloc sur le simple oxygène à gauche (\(\text{méthyle}\)) : c’est donc bien le <b>propanoate de méthyle</b>, et non l’éthanoate de propyle !
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-grid-2">
+        <div class="spc-exo">
+          <div class="spc-exo-head">
+            <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 3 · Nommer &amp; identifier classe et isomérie</span>
+            <span class="spc-exo-lvl">Niveau : Contrôle</span>
+          </div>
+          <h4>Analyser 3 formules semi-développées</h4>
+          <p>Donnez la famille, la classe (si alcool/amine) et le nom IUPAC exact de :</p>
+          <ul>
+            <li><b>A :</b> \(\text{CH}_3–\text{CH(CH}_3)–\text{C(=O)–H}\)</li>
+            <li><b>B :</b> \(\text{CH}_3–\text{CH}_2–\text{C(OH)(CH}_3)–\text{CH}_3\)</li>
+            <li><b>C :</b> \(\text{H–C(=O)–O–CH}_2–\text{CH}_3\)</li>
+          </ul>
+          <details>
+            <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+            <div class="spc-exo-sol">
+              <ul>
+                <li><b>A :</b> Groupe \(\text{–CHO}\) en bout de chaîne \(\Rightarrow\) <b>Aldéhyde</b>. Numérotation imposée : \(\text{C}_1\) est le carbone du \(\text{C=O}\). Chaîne à 3 C (propan-) + méthyle en 2 \(\Rightarrow\) <b>2-méthylpropanal</b>.</li>
+                <li><b>B :</b> Groupe \(\text{–OH}\) porté par un carbone lié à 3 autres carbones \(\Rightarrow\) <b>Alcool tertiaire</b>. Chaîne la plus longue à 4 C (butan-). En numérotant depuis la droite, \(\text{–OH}\) et le méthyle sont en C2 (plus petit que C3) \(\Rightarrow\) <b>2-méthylbutan-2-ol</b>.</li>
+                <li><b>C :</b> Groupe \(\text{–C(=O)–O–}\) \(\Rightarrow\) <b>Ester</b>. Côté \(\text{C=O}\) : 1 seul C (\(\text{H–C(=O)–}\), préfixe <em>méthanoate</em>). Côté \(\text{–O–}\) : 2 C (<em>éthyle</em>) \(\Rightarrow\) <b>méthanoate d’éthyle</b>.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="spc-exo">
+          <div class="spc-exo-head">
+            <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 4 · Lien direct avec la spectroscopie IR (Ch. 2)</span>
+            <span class="spc-exo-lvl">Niveau : Bac</span>
+          </div>
+          <h4>Distinguer trois isomères \(\text{C}_3\text{H}_6\text{O}_2\)</h4>
+          <p>L’acide propanoïque, l’éthanoate de méthyle et l’hydroxypropanone partagent tous la formule brute \(\text{C}_3\text{H}_6\text{O}_2\). Comment leurs bandes infrarouges permettent-elles de les différencier sans ambiguïté ?</p>
+          <details>
+            <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+            <div class="spc-exo-sol">
+              <ul>
+                <li><b>Éthanoate de méthyle (ester) :</b> possède \(\text{C=O}\) (\(1740\text{ cm}^{-1}\)) mais <b>aucune liaison \(\text{O–H}\)</b> \(\Rightarrow\) rien au-dessus de \(3100\text{ cm}^{-1}\).</li>
+                <li><b>Acide propanoïque :</b> bande \(\text{C=O}\) (\(1710\text{ cm}^{-1}\)) + bande \(\text{O–H}\) d’acide très large et étalée de \(2500\) à \(3300\text{ cm}^{-1}\) (liée par ponts hydrogène).</li>
+                <li><b>Hydroxypropanone (alcool + cétone) :</b> bande \(\text{C=O}\) + bande \(\text{O–H}\) d’alcool arrondie centrée vers \(3300–3450\text{ cm}^{-1}\) (distincte de l’acide, et test positif aux cétones / absence de caractère acide dans l’eau).</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch0-funcs');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var FAM = {
+    alcool: {
+      title: 'Alcool — Groupe hydroxyle –OH',
+      grp: '–OH (hydroxyle)',
+      suf: '-ol (ex : éthanol)',
+      ir: '3200–3600 cm⁻¹ large',
+      draw: function (g, cx, cy, C, pulse) {
+        drawZig(g, cx - 120, cy + 12, [[0, 0], [52, -32], [104, 0], [156, -32]], C);
+        drawBondLabel(g, cx + 36, cy - 20, cx + 92, cy + 12, 'OH', C.rose, pulse, 'Carbone fonctionnel C1');
+      }
+    },
+    aldehyde: {
+      title: 'Aldéhyde — Carbonyle C=O en bout de chaîne',
+      grp: '–CH=O (carbonyle terminal)',
+      suf: '-al (ex : propanal)',
+      ir: '1720–1740 cm⁻¹ (C=O) + 2720 cm⁻¹',
+      draw: function (g, cx, cy, C, pulse) {
+        drawZig(g, cx - 120, cy + 15, [[0, 0], [60, -35], [120, 0]], C);
+        drawDouble(g, cx, cy + 15, cx, cy - 52, 'O', C.rose, pulse);
+        drawBondLabel(g, cx, cy + 15, cx + 52, cy + 45, 'H', C.emerald, 0.3, 'Toujours en C1');
+      }
+    },
+    cetone: {
+      title: 'Cétone — Carbonyle C=O entre deux carbones',
+      grp: '–C(=O)– (carbonyle interne)',
+      suf: '-one (ex : propanone)',
+      ir: '1715 cm⁻¹ intense (C=O)',
+      draw: function (g, cx, cy, C, pulse) {
+        drawZig(g, cx - 120, cy + 20, [[0, 0], [60, -35], [120, 0], [180, -35]], C);
+        drawDouble(g, cx - 60, cy - 15, cx - 60, cy - 82, 'O', C.rose, pulse);
+        g.fillStyle = C.mu; g.font = '700 12px system-ui'; g.textAlign = 'center';
+        g.fillText('Encadré par 2 carbones (indice ≥ 2)', cx, cy + 68);
+      }
+    },
+    acide: {
+      title: 'Acide carboxylique — Groupe carboxyle –COOH',
+      grp: '–C(=O)–OH (carboxyle)',
+      suf: 'acide ...-oïque',
+      ir: '1710 (C=O) + 2500–3300 cm⁻¹ très large',
+      draw: function (g, cx, cy, C, pulse) {
+        drawZig(g, cx - 120, cy + 18, [[0, 0], [65, -38], [130, 0]], C);
+        drawDouble(g, cx + 10, cy + 18, cx + 10, cy - 52, 'O', C.rose, pulse);
+        drawBondLabel(g, cx + 10, cy + 18, cx + 72, cy + 52, 'OH', C.rose, pulse, 'H acide libérable');
+      }
+    },
+    ester: {
+      title: 'Ester — –C(=O)–O–R₂ (deux parties)',
+      grp: '–COO– (ester)',
+      suf: '...-oate d’...-yle',
+      ir: '1735–1750 cm⁻¹ (C=O)',
+      draw: function (g, cx, cy, C, pulse) {
+        drawZig(g, cx - 140, cy + 18, [[0, 0], [58, -34], [116, 0]], C);
+        drawDouble(g, cx - 24, cy + 18, cx - 24, cy - 48, 'O', C.rose, pulse);
+        drawBondLabel(g, cx - 24, cy + 18, cx + 34, cy + 50, 'O', C.rose, pulse, '');
+        drawZig(g, cx + 48, cy + 44, [[0, 0], [52, -30], [104, 0]], C, C.amber);
+        g.fillStyle = C.emerald; g.font = '700 12px system-ui'; g.textAlign = 'center';
+        g.fillText('Côté C=O : -oate', cx - 75, cy + 78);
+        g.fillStyle = C.amber;
+        g.fillText('Côté -O- : -yle', cx + 92, cy + 78);
+      }
+    },
+    amine: {
+      title: 'Amine — Atome d’azote porteur d’un doublet',
+      grp: '–NH₂ / –NH– / –N<',
+      suf: '...-amine (base faible)',
+      ir: '3300–3500 cm⁻¹ (1 ou 2 pics N–H)',
+      draw: function (g, cx, cy, C, pulse) {
+        drawZig(g, cx - 120, cy + 15, [[0, 0], [60, -34], [120, 0]], C);
+        drawBondLabel(g, cx, cy + 15, cx + 62, cy - 22, 'NH₂', C.blue, pulse, 'Doublet capteur de H⁺');
+      }
+    },
+    amide: {
+      title: 'Amide — Carbonyle C=O accolé à l’azote N',
+      grp: '–C(=O)–NH₂ / –C(=O)–NH–',
+      suf: '...-amide',
+      ir: '1650–1690 cm⁻¹ (C=O) + N–H',
+      draw: function (g, cx, cy, C, pulse) {
+        drawZig(g, cx - 120, cy + 18, [[0, 0], [62, -34], [124, 0]], C);
+        drawDouble(g, cx + 4, cy + 18, cx + 4, cy - 48, 'O', C.rose, pulse);
+        drawBondLabel(g, cx + 4, cy + 18, cx + 68, cy + 52, 'NH₂', C.blue, pulse, 'Non basique');
+      }
+    }
+  };
+
+  function drawZig(g, x0, y0, pts, C, col) {
+    g.strokeStyle = col || C.tx;
+    g.lineWidth = 3.2;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.beginPath();
+    pts.forEach(function (p, i) {
+      if (i === 0) g.moveTo(x0 + p[0], y0 + p[1]);
+      else g.lineTo(x0 + p[0], y0 + p[1]);
+    });
+    g.stroke();
+  }
+  function drawDouble(g, x1, y1, x2, y2, atom, col, pulse) {
+    g.strokeStyle = col;
+    g.lineWidth = 2.6;
+    g.beginPath();
+    g.moveTo(x1 - 4, y1); g.lineTo(x2 - 4, y2 + 12);
+    g.moveTo(x1 + 4, y1); g.lineTo(x2 + 4, y2 + 12);
+    g.stroke();
+    g.fillStyle = col;
+    g.font = '800 18px system-ui';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(atom, x2, y2);
+    g.strokeStyle = col;
+    g.globalAlpha = 0.25 + 0.25 * pulse;
+    g.lineWidth = 2;
+    g.beginPath(); g.arc(x2, y2, 16 + 3 * pulse, 0, Math.PI * 2); g.stroke();
+    g.globalAlpha = 1;
+  }
+  function drawBondLabel(g, x1, y1, x2, y2, atom, col, pulse, note) {
+    g.strokeStyle = col;
+    g.lineWidth = 3;
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - 12, y2); g.stroke();
+    g.fillStyle = col;
+    g.font = '800 17px system-ui';
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.fillText(atom, x2 - 8, y2);
+    if (note) {
+      g.font = '600 12px system-ui';
+      g.fillText(note, x2 - 8, y2 + 24);
+    }
+    void pulse;
+  }
+
+  var cur = 'alcool', cv = document.getElementById('ch0-fn-cv');
+  function pick(k) {
+    if (!FAM[k]) return;
+    cur = k;
+    var f = FAM[k];
+    document.getElementById('ch0-fn-title').textContent = f.title;
+    document.getElementById('ch0-fn-grp').textContent = f.grp;
+    document.getElementById('ch0-fn-suf').textContent = f.suf;
+    document.getElementById('ch0-fn-ir').textContent = f.ir;
+    root.querySelectorAll('#ch0-fn-btns .spc-btn').forEach(function (b) { b.classList.toggle('on', b.dataset.fn === k); });
+    ctrl.redraw();
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (t) {
+    var S = window.NB_SPC.setupCanvas(cv, 260), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+    var pulse = 0.5 + 0.5 * Math.sin(t * 3.2);
+    FAM[cur].draw(g, w * 0.5, h * 0.52, C, pulse);
+  });
+
+  root.querySelector('#ch0-fn-btns').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn');
+    if (b) pick(b.dataset.fn);
+  });
+  window.NB_SPC.linkNotes(root, pick);
+})();
+</script>

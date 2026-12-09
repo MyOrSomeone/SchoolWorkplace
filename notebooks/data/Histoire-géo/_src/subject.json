@@ -1,6 +1,6 @@
 {
   "matiere": "Histoire-géo",
-  "title": "Histoire-géo",
+  "title": "Histoire-géo · Géographie maritime",
   "chapters": [
     "01-theme-1-mers-et-oceans-au-coeur-de-la-mo",
     "02-seance-1-les-grands-axes-du-commerce-mar",
@@ -10,5 +10,10 @@
   ],
   "widgets": [
     "map"
-  ]
+  ],
+  "settings": {
+    "creativity": 2,
+    "film": false,
+    "auto_jobs": false
+  }
 }

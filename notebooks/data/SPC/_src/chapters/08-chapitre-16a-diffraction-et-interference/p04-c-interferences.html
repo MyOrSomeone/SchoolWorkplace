@@ -1,0 +1,187 @@
+<div class="spc-chapter">
+  <div class="spc-theme-ondes">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-circle-nodes"></i> Partie C · Superposition cohérente</span>
+        <h2>C. Interférences, différence de marche \(\delta\) &amp; fentes d’Young</h2>
+      </div>
+      <p>Comment deux faisceaux lumineux peuvent-ils s’annuler et créer de l’obscurité ? Tout se joue sur la <b>différence de marche \(\delta = S_2M - S_1M\)</b> mesurée en multiples entiers ou demi-entiers de \(\lambda\) !</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch16-int">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Superposition de deux ondes · Fentes d’Young</div>
+            <div class="spc-stage-title" id="ch16-in-title">Interférences CONSTRUCTIVES : deux crêtes arrivent ensemble !</div>
+          </div>
+          <span class="spc-stage-hint">Décalez la différence de marche δ ou testez la lumière blanche</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch16-in-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch16-in-mode">
+            <button type="button" class="spc-btn on" data-m="mono">Laser monochromatique (λ = 580 nm)</button>
+            <button type="button" class="spc-btn" data-m="white">Lumière blanche (cannelures)</button>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch16-in-del">Différence de marche δ / λ</label>
+            <input type="range" id="ch16-in-del" min="0" max="2.5" step="0.1" value="0">
+            <span class="spc-val" id="ch16-in-delv">δ = 0,0 λ</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Amplitude résultante</span><b id="ch16-in-amp">2·A (Maximum !)</b></div>
+          <div class="spc-metric"><span>Type d’interférence</span><b id="ch16-in-type">Constructive (frange brillante)</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Conditions de cohérence &amp; différence de marche \(\delta\)</h4>
+          <p>Pour obtenir des interférences observables et stables, les deux sources \(S_1\) et \(S_2\) doivent être <b>cohérentes</b> (même fréquence \(f\) et déphasage constant — ex : obtenues par division d’un même laser via deux fentes \(S_1, S_2\)).</p>
+          <p>On appelle <b>différence de marche</b> (ou différence de chemin optique) \(\delta = d_2 - d_1 = S_2 M - S_1 M\) :</p>
+          <ul>
+            <li><b>Interférences constructives (frange brillante) :</b> \(\mathbf{\delta = k\,\lambda}\) (\(k \in \mathbb{Z}\)).</li>
+            <li><b>Interférences destructives (frange sombre) :</b> \(\mathbf{\delta = \left(k + \frac{1}{2}\right)\lambda}\) (\(k \in \mathbb{Z}\)).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>2. Fentes d’Young : interfrange \(i\) &amp; lumière blanche</h4>
+          <p>Deux fentes écartées de \(b\), éclairées à distance \(D \gg b\) par un laser de longueur d’onde \(\lambda_0\), donnent au point d’abscisse \(x\) sur l’écran :</p>
+          <div class="spc-formula">
+            \[\begin{gathered} \delta = \frac{b \cdot x}{D} \\[4pt] \Longrightarrow\quad \text{Interfrange :}\quad \mathbf{i = \frac{\lambda_0 \cdot D}{b}} \end{gathered}\]
+          </div>
+          <ul>
+            <li><b>En lumière blanche :</b> chaque couleur a son propre interfrange \(i(\lambda)\) ! Au centre (\(x=0, \delta=0\)), toutes les couleurs sont constructives \(\implies\) <b>frange centrale blanche</b>, puis franges irisées, puis <b>blanc d’ordre supérieur</b>.</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Retrouver \(i\) en un coup d’œil et comprendre la lumière blanche</h4>
+          <p>Entre deux franges brillantes voisines, la différence de marche \(\delta = \frac{b x}{D}\) augmente exactement d’une longueur d’onde \(\lambda_0\) : en résolvant \(\frac{b \cdot i}{D} = \lambda_0\), on retrouve instantanément \(i = \frac{\lambda_0 D}{b}\). En lumière blanche, le rouge (\(\lambda\) grand) a des franges plus espacées que le bleu : les couleurs se décalent progressivement jusqu’à se mélanger loin du centre.</p>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Attention au sens de variation de l’interfrange \(i\) !</div>
+          Dans \(i = \frac{\lambda D}{b}\), plus les fentes sont <b>proches</b> (\(b\) petit), plus les franges sur l’écran sont <b>espacées</b> (\(i\) grand) ! Et pour mesurer \(i\) avec précision en TP, on mesure la largeur totale de \(N\) interfranges (\(d = N \cdot i\)), donc \(i = d/N\) entre <b>centres</b> de franges (il y a \(N\) intervalles entre \(N+1\) franges !).
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 3 · Déterminer \(\lambda\) avec des fentes d’Young</span>
+          <span class="spc-exo-lvl">Niveau : Bac complet</span>
+        </div>
+        <h4>Mesurer \(N = 10\) interfranges et calculer l’ordre d’interférence</h4>
+        <p>On éclaire deux fentes d’Young séparées de \(b = 0{,}40\text{ mm}\) avec un laser inconnu et on observe les franges sur un écran à \(D = 1{,}80\text{ m}\). La distance séparant les centres de \(11\) franges brillantes consécutives (soit \(10\) interfranges) vaut \(d_{10} = 2{,}85\text{ cm}\).<br>1) Calculer l’interfrange \(i\), puis en déduire \(\lambda\) en nm.<br>2) Au point d’abscisse \(x = 8{,}55\text{ mm}\), la frange est-elle brillante ou sombre ?</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>\(i = \dfrac{d_{10}}{10} = \dfrac{2{,}85\times 10^{-2}}{10} = \mathbf{2{,}85 \times 10^{-3}\text{ m} = 2{,}85\text{ mm}}\).<br>
+              Comme \(i = \dfrac{\lambda D}{b}\), \(\lambda = \dfrac{i \cdot b}{D} = \dfrac{2{,}85\times 10^{-3} \times 0{,}40\times 10^{-3}}{1{,}80} = 6{,}33 \times 10^{-7}\text{ m} = \mathbf{633\text{ nm}}\) (laser rouge !).</li>
+              <li>On calcule le rapport \(\dfrac{x}{i} = \dfrac{8{,}55\text{ mm}}{2{,}85\text{ mm}} = \mathbf{3{,}00}\) (un entier \(k = 3\), donc \(\delta = 3\,\lambda\)). C’est une <b>frange brillante</b> (ordre \(k = 3\)) !</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch16-int');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var mode = 'mono', dEl = document.getElementById('ch16-in-del'), cv = document.getElementById('ch16-in-cv');
+  function sync() {
+    var d = +dEl.value;
+    document.getElementById('ch16-in-delv').textContent = 'δ = ' + d.toFixed(1).replace('.', ',') + ' λ';
+    var amp = 2 * Math.abs(Math.cos(Math.PI * d));
+    document.getElementById('ch16-in-amp').textContent = amp.toFixed(2).replace('.', ',') + '·A';
+    var frac = d - Math.floor(d);
+    var isCons = frac < 0.12 || frac > 0.88;
+    var isDest = Math.abs(frac - 0.5) < 0.12;
+    document.getElementById('ch16-in-type').textContent = isCons ? 'Constructive (frange brillante)' : isDest ? 'Destructive (extinction !)' : 'Intermédiaire';
+    document.getElementById('ch16-in-title').textContent = mode === 'white'
+      ? 'Lumière blanche : frange centrale blanche, puis irisations colorées'
+      : isDest ? 'Interférences DESTRUCTIVES : y₁ + y₂ = 0 (noir complet !)' : isCons ? 'Interférences CONSTRUCTIVES : amplitude doublée (2A) !' : 'Superposition partielle des deux ondes cohérentes';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (t) {
+    var S = window.NB_SPC.setupCanvas(cv, 310), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var lx = 36, rx = w - 26, sw = rx - lx;
+    // Haut : Bandeau d'écran Young
+    g.fillStyle = '#09090b';
+    g.beginPath(); g.roundRect ? g.roundRect(lx, 14, sw, 78, 10) : g.rect(lx, 14, sw, 78); g.fill();
+
+    if (mode === 'mono') {
+      var rgb = window.NB_SPC.lamRGB(580);
+      for (var ix = 0; ix < sw; ix++) {
+        var u = (ix - sw * 0.5) / 28;
+        var I = Math.pow(Math.cos(Math.PI * u), 2);
+        g.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + I.toFixed(3) + ')';
+        g.fillRect(lx + ix, 22, 1.5, 62);
+      }
+    } else {
+      for (var ix2 = 0; ix2 < sw; ix2++) {
+        var xRel = (ix2 - sw * 0.5) / 150; // en unité arbitraire delta/lambda_moy
+        var R = 0, G = 0, B = 0;
+        [440, 510, 575, 650].forEach(function (nm) {
+          var c = window.NB_SPC.lamRGB(nm);
+          var iw = Math.pow(Math.cos(Math.PI * xRel * (560 / nm) * 5.2), 2);
+          R += c[0] * iw * 0.34; G += c[1] * iw * 0.34; B += c[2] * iw * 0.34;
+        });
+        g.fillStyle = 'rgb(' + Math.min(255, Math.round(R)) + ',' + Math.min(255, Math.round(G)) + ',' + Math.min(255, Math.round(B)) + ')';
+        g.fillRect(lx + ix2, 22, 1.5, 62);
+      }
+    }
+
+    // Bas : Somme des 2 sinusoïdes y1, y2 et y1+y2 selon delta
+    var d = +dEl.value, phi = 2 * Math.PI * d, cy = 212, A = 30;
+    g.strokeStyle = C.axis; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(lx, cy); g.lineTo(rx, cy); g.stroke();
+
+    function drawSine(color, lw, fn) {
+      g.strokeStyle = color; g.lineWidth = lw;
+      g.beginPath();
+      for (var k = 0; k <= 120; k++) {
+        var u = (k / 120) * 3.0;
+        var px = lx + (k / 120) * sw, py = cy - fn(u);
+        if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
+      }
+      g.stroke();
+    }
+    var wT = t * 2.4;
+    drawSine(C.blue, 1.8, function (u) { return A * Math.sin(2 * Math.PI * u - wT); });
+    drawSine(C.amber, 1.8, function (u) { return A * Math.sin(2 * Math.PI * u - wT - phi); });
+    drawSine(C.emerald, 3.2, function (u) { return A * Math.sin(2 * Math.PI * u - wT) + A * Math.sin(2 * Math.PI * u - wT - phi); });
+
+    g.font = '700 11px system-ui'; g.textAlign = 'left';
+    g.fillStyle = C.blue; g.fillText('— y₁', lx, h - 10);
+    g.fillStyle = C.amber; g.fillText('— y₂ (décalée de δ)', lx + 46, h - 10);
+    g.fillStyle = C.emerald; g.fillText('— Somme y₁ + y₂', lx + 178, h - 10);
+  });
+
+  root.querySelector('#ch16-in-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn'); if (!b) return;
+    mode = b.dataset.m;
+    root.querySelectorAll('#ch16-in-mode .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  dEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

@@ -1,0 +1,275 @@
+<div class="spc-chapter">
+  <div class="spc-theme-meca">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-circle-notch"></i> Partie III · Base mobile &amp; Synthèse</span>
+        <h2>III. Repère de Frenet \((\vec{u}_T, \vec{u}_N)\), mouvements &amp; Carte Mentale</h2>
+      </div>
+      <p>Quand une fusée ou une planète décrit une courbe, projeter sur des axes fixes \((x,y)\) devient vite pénible. Le <b>repère de Frenet</b> se déplace avec le mobile et sépare magnifiquement le changement de vitesse du virage.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch10-frenet">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Base locale mobile de Frenet · Satellite / Virage de rayon R</div>
+            <div class="spc-stage-title">Décomposition \(\vec{a} = a_T\,\vec{u}_T + a_N\,\vec{u}_N\)</div>
+          </div>
+          <span class="spc-stage-hint">Réglez l’accélération tangentielle dv/dt et la vitesse v</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch10-fr-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-slider-row">
+            <label for="ch10-fr-at">Tangentielle a_T = dv/dt</label>
+            <input type="range" id="ch10-fr-at" min="-3" max="3" step="0.5" value="0">
+            <span class="spc-val" id="ch10-fr-atv">0,0 m·s⁻²</span>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch10-fr-v">Vitesse v (norme)</label>
+            <input type="range" id="ch10-fr-v" min="1" max="5" step="0.5" value="3">
+            <span class="spc-val" id="ch10-fr-vv">3,0 m·s⁻¹</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Normale a_N = v² / R</span><b id="ch10-fr-an">a_N = 3,0 m·s⁻²</b></div>
+          <div class="spc-metric"><span>Accélération totale ||a||</span><b id="ch10-fr-atot">3,0 m·s⁻²</b></div>
+          <div class="spc-metric"><span>Nature du mouvement</span><b id="ch10-fr-nat">Circulaire uniforme</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Comment est construit le repère de Frenet \((M, \vec{u}_T, \vec{u}_N)\) ?</h4>
+          <ul>
+            <li><b>Origine :</b> le point mobile \(M\) lui-même (c’est un repère local mobile).</li>
+            <li><b>\(\vec{u}_T\) (vecteur tangent) :</b> unitaire, tangent à la trajectoire, dans le <b>sens du mouvement</b> (donc \(\vec{v} = v\,\vec{u}_T\)).</li>
+            <li><b>\(\vec{u}_N\) (vecteur normal) :</b> unitaire, perpendiculaire à \(\vec{u}_T\), toujours orienté vers l’<b>intérieur de la concavité</b> (le centre du virage).</li>
+          </ul>
+          <div class="spc-formula">
+            \[\begin{gathered} \vec{a} = a_T\,\vec{u}_T + a_N\,\vec{u}_N \\[4pt] \text{avec}\quad a_T = \frac{\mathrm{d}v}{\mathrm{d}t} \quad\text{et}\quad a_N = \frac{v^2}{R} \end{gathered}\]
+          </div>
+          <p>où \(R\) est le rayon de courbure (le rayon du cercle pour un mouvement circulaire).</p>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>2. Tableau récapitulatif des mouvements particuliers</h4>
+          <div class="spc-table-wrap">
+            <table class="spc-table">
+              <thead><tr><th>Mouvement</th><th>Trajectoire</th><th>Vitesse \(v\)</th><th>Accélération \(\vec{a}\)</th></tr></thead>
+              <tbody>
+                <tr><td><b>Rectiligne uniforme</b></td><td>Droite (\(R\to\infty\))</td><td>Constante</td><td>\(\mathbf{\vec{a} = \vec{0}}\)</td></tr>
+                <tr><td><b>Rectiligne unif. accéléré</b></td><td>Droite</td><td>\(v(t) = a_0 t + v_0\)</td><td>\(\vec{a} = \overrightarrow{\text{cte}}\) colinéaire à \(\vec{v}\)</td></tr>
+                <tr><td><b>Circulaire uniforme</b></td><td>Cercle rayon \(R\)</td><td>Constante</td><td>\(a_T = 0\), \(\mathbf{\vec{a} = \dfrac{v^2}{R}\vec{u}_N}\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="spc-exo">
+          <div class="spc-exo-head">
+            <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 3 · Satellite en orbite circulaire</span>
+            <span class="spc-exo-lvl">Niveau : Bac</span>
+          </div>
+          <h4>Vitesse d’un satellite géostationnaire</h4>
+          <p>Un satellite décrit une orbite circulaire de rayon \(R = 4{,}22 \times 10^7\text{ m}\) autour de la Terre avec une accélération purement centripète de norme \(a = 0{,}224\text{ m}\cdot\text{s}^{-2}\). Calculer sa vitesse constante \(v\).</p>
+          <details>
+            <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+            <div class="spc-exo-sol">
+              <p>Dans le repère de Frenet, puisque le mouvement est circulaire uniforme, \(a_T = \dfrac{\mathrm{d}v}{\mathrm{d}t} = 0\), donc \(a = a_N = \dfrac{v^2}{R}\).</p>
+              <p>On isole \(v\) : \(v = \sqrt{a \cdot R} = \sqrt{0{,}224 \times 4{,}22 \times 10^7} = \mathbf{3{,}07 \times 10^3\text{ m}\cdot\text{s}^{-1}} \approx 3{,}07\text{ km}\cdot\text{s}^{-1}\).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <section class="spc-wrap" id="spc-bilan-formules">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Formulaire complet &amp; Compétences · Chapitre 10</span>
+            <h3>Toutes les formules de cinématique à maîtriser</h3>
+          </div>
+          <p class="spc-sheet-sub">Dérivées vectorielles, chronophotographie et repère de Frenet</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Vecteurs vitesse &amp; accélération</div>
+            <div class="spc-formula-big">\[\vec{v} = \frac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t} \quad;\quad \vec{a} = \frac{\mathrm{d}\vec{v}}{\mathrm{d}t} = \frac{\mathrm{d}^2\overrightarrow{OM}}{\mathrm{d}t^2}\]</div>
+            <div class="spc-formula-units">Norme \(v = \sqrt{v_x^2 + v_y^2 + v_z^2}\) en \(\text{m}\cdot\text{s}^{-1}\) · \(a\) en \(\text{m}\cdot\text{s}^{-2}\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Approximation centrée (pointage)</div>
+            <div class="spc-formula-big">\[\vec{v}_i \approx \frac{\overrightarrow{M_{i-1}M_{i+1}}}{2\,\Delta t} \quad;\quad \vec{a}_i \approx \frac{\vec{v}_{i+1} - \vec{v}_{i-1}}{2\,\Delta t}\]</div>
+            <div class="spc-formula-units">Méthode graphique : \(\Delta \vec{v}_i = \vec{v}_{i+1} + (-\vec{v}_{i-1})\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Base de Frenet \((\vec{u}_T, \vec{u}_N)\)</div>
+            <div class="spc-formula-big">\[\vec{a} = \frac{\mathrm{d}v}{\mathrm{d}t}\,\vec{u}_T + \frac{v^2}{R}\,\vec{u}_N\]</div>
+            <div class="spc-formula-units">Circulaire uniforme : \(a_T = 0\), \(a = a_N = \frac{v^2}{R} \neq 0\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Critère accéléré / ralenti</div>
+            <div class="spc-formula-big">\[\vec{a}\cdot\vec{v} &gt; 0 \;\text{(accéléré)} \quad;\quad \vec{a}\cdot\vec{v} &lt; 0 \;\text{(ralenti)}\]</div>
+            <div class="spc-formula-units">Équivaut au signe de \(a_T = \frac{\mathrm{d}v}{\mathrm{d}t}\).</div>
+          </div>
+        </div>
+        <div class="spc-skills">
+          <h4>Compétences attendues au Baccalauréat</h4>
+          <ul>
+            <li>Définir le système et choisir le référentiel adapté (terrestre, géocentrique, héliocentrique).</li>
+            <li>Dériver les équations horaires \(x(t), y(t), z(t)\) pour obtenir \(\vec{v}(t)\) et \(\vec{a}(t)\) ou exploiter un pointage vidéo.</li>
+            <li>Construire graphiquement \(\Delta \vec{v}_i\) et caractériser un mouvement circulaire uniforme ou varié dans le repère de Frenet.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="spc-wrap" style="margin-top:1.5rem">
+      <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-3 bg-[var(--nb-gold-soft)] p-4 rounded-xl border border-[var(--nb-border)]">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--nb-gold)] flex items-center gap-2 m-0"><i class="fas fa-brain"></i> Carte Mentale Interactive · Chapitre 10</h3>
+          <p class="text-xs text-[var(--nb-text-muted)] mt-0.5 mb-0">Glissez pour déplacer · Molette ou +/- pour zoomer · Cliquez sur un axe</p>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--nb-bg-card)] p-1.5 rounded-lg border border-[var(--nb-border)] shadow-sm shrink-0">
+          <button id="mm-zoom-in" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-plus"></i></button>
+          <button id="mm-zoom-out" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-minus"></i></button>
+          <button id="mm-reset" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-compress-arrows-alt"></i></button>
+          <div class="w-[1px] h-4 bg-[var(--nb-border)] mx-1"></div>
+          <button id="mm-toggle-all" type="button" class="px-3 py-1 text-xs font-semibold rounded bg-[var(--nb-gold)] text-white cursor-pointer"><i class="fas fa-layer-group mr-1"></i> Unfold All</button>
+        </div>
+      </div>
+
+      <div id="mm-viewport" class="relative w-full h-[600px] sm:h-[650px] overflow-hidden rounded-2xl border-2 border-[var(--nb-border)] bg-[var(--nb-bg-card)] cursor-grab active:cursor-grabbing select-none shadow-inner touch-none overscroll-none">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(var(--nb-gold) 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div id="mm-canvas" class="absolute left-1/2 top-1/2 w-[1240px] h-[820px] origin-center will-change-transform" style="transform: translate3d(-50%, -50%, 0) scale(0.9);">
+          <svg id="mm-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+          <div id="mm-node-center" class="absolute left-[480px] top-[330px] z-20 cursor-pointer">
+            <div class="px-6 py-5 rounded-3xl shadow-2xl border-4 border-[var(--nb-bg-card)] text-center w-[280px]" style="background-color:#1d4ed8;background-image:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%);color:#ffffff;">
+              <div class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#dbeafe;">Chapitre 10 · Physique</div>
+              <h3 class="text-xl font-black m-0" style="color:#ffffff;">CINÉMATIQUE</h3>
+              <p class="text-[11px] mt-1 mb-0" style="color:#eff6ff;">Position OM, Vitesse, Accélération &amp; Frenet</p>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[70px] z-10 w-[355px]" data-node="1">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-red-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(1)">
+                <div><span class="text-[10px] font-bold text-red-500 uppercase">Axe 1 · Cadre</span><h4 class="font-bold text-sm m-0">Système &amp; Référentiel</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-1"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">Terrestre, Géocentrique, Héliocentrique · \(\overrightarrow{OM}(x,y,z)\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Toujours indiquer le système et le référentiel avant de calculer.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[70px] z-10 w-[355px]" data-node="2">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-blue-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(2)">
+                <div><span class="text-[10px] font-bold text-blue-500 uppercase">Axe 2 · Vitesse</span><h4 class="font-bold text-sm m-0">v = dOM/dt (Tangente)</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-2"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">Pointage centré : \(\vec{v}_i \approx \overrightarrow{M_{i-1}M_{i+1}}/(2\Delta t)\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Norme \(v = \sqrt{v_x^2 + v_y^2 + v_z^2}\) · \(1\text{ m}\cdot\text{s}^{-1} = 3{,}6\text{ km}\cdot\text{h}^{-1}\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[510px] z-10 w-[355px]" data-node="3">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-emerald-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(3)">
+                <div><span class="text-[10px] font-bold text-emerald-500 uppercase">Axe 3 · Accélération</span><h4 class="font-bold text-sm m-0">a = dv/dt = d²OM/dt²</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-3"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\Delta \vec{v}_i = \vec{v}_{i+1} - \vec{v}_{i-1}\) dirigé vers la concavité.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• \(\vec{a}\cdot\vec{v} &gt; 0\) : accéléré ; \(\vec{a}\cdot\vec{v} &lt; 0\) : ralenti.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[510px] z-10 w-[355px]" data-node="4">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-amber-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(4)">
+                <div><span class="text-[10px] font-bold text-amber-500 uppercase">Axe 4 · Base de Frenet</span><h4 class="font-bold text-sm m-0">(uT, uN)</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-4"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(a_T = \mathrm{d}v/\mathrm{d}t\) (norme) et \(a_N = v^2/R\) (virage).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Circulaire uniforme : \(a_T = 0\), \(\vec{a} = (v^2/R)\vec{u}_N \neq \vec{0}\).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch10-frenet');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var atEl = document.getElementById('ch10-fr-at'), vEl = document.getElementById('ch10-fr-v'), cv = document.getElementById('ch10-fr-cv');
+  var theta = -0.6;
+
+  function sync() {
+    var at = +atEl.value, v = +vEl.value, R = 3.0, an = (v * v) / R, atot = Math.hypot(at, an);
+    document.getElementById('ch10-fr-atv').textContent = at.toFixed(1).replace('.', ',') + ' m·s⁻²';
+    document.getElementById('ch10-fr-vv').textContent = v.toFixed(1).replace('.', ',') + ' m·s⁻¹';
+    document.getElementById('ch10-fr-an').textContent = 'a_N = ' + an.toFixed(2).replace('.', ',') + ' m·s⁻²';
+    document.getElementById('ch10-fr-atot').textContent = atot.toFixed(2).replace('.', ',') + ' m·s⁻²';
+    document.getElementById('ch10-fr-nat').textContent = at === 0 ? 'Circulaire uniforme' : at > 0 ? 'Circulaire accéléré' : 'Circulaire ralenti';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (_, dt) {
+    var S = window.NB_SPC.setupCanvas(cv, 320), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var at = +atEl.value, v = +vEl.value, R = 3.0, an = (v * v) / R;
+    theta += (v / 5.5) * dt;
+
+    var cx = w * 0.5, cy = h * 0.52, rPx = Math.min(w, h) * 0.36;
+    g.strokeStyle = C.grid; g.lineWidth = 2;
+    g.beginPath(); g.arc(cx, cy, rPx, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = C.mu; g.beginPath(); g.arc(cx, cy, 4, 0, Math.PI * 2); g.fill();
+    g.font = '700 11px system-ui'; g.textAlign = 'center'; g.fillText('Centre O (R)', cx, cy + 16);
+
+    var mx = cx + rPx * Math.cos(theta), my = cy + rPx * Math.sin(theta);
+    // Vecteur uT (sens trigo = (-sin, cos)), uN (vers centre = (-cos, -sin))
+    var ux = -Math.sin(theta), uy = Math.cos(theta);
+    var nx = -Math.cos(theta), ny = -Math.sin(theta);
+
+    // Base unitaire uT et uN
+    window.NB_SPC.arrow(g, mx, my, mx + ux * 38, my + uy * 38, C.mu, 1.8, 'u_T', { dx: 6, dy: -6 });
+    window.NB_SPC.arrow(g, mx, my, mx + nx * 38, my + ny * 38, C.mu, 1.8, 'u_N', { dx: 6, dy: 12 });
+
+    // Vecteur vitesse v
+    var sc = 13;
+    window.NB_SPC.arrow(g, mx, my, mx + ux * v * 15, my + uy * v * 15, C.blue, 2.8, 'v', { dx: 8, dy: 4 });
+
+    // Composantes a_T et a_N + somme a
+    var axT = ux * at * sc, ayT = uy * at * sc;
+    var axN = nx * an * sc, ayN = ny * an * sc;
+    if (Math.abs(at) > 0.1) window.NB_SPC.arrow(g, mx, my, mx + axT, my + ayT, C.emerald, 2.2, 'a_T', { dash: [4, 3], dx: 8, dy: 8 });
+    window.NB_SPC.arrow(g, mx, my, mx + axN, my + ayN, C.amber, 2.2, 'a_N', { dash: [4, 3], dx: -16, dy: -6 });
+    window.NB_SPC.arrow(g, mx, my, mx + axT + axN, my + ayT + ayN, C.rose, 3.4, 'a', { dx: 8, dy: -6 });
+
+    g.fillStyle = C.tx; g.beginPath(); g.arc(mx, my, 5.5, 0, Math.PI * 2); g.fill();
+  });
+
+  atEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  vEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

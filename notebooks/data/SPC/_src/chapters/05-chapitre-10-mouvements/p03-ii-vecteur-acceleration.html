@@ -1,0 +1,179 @@
+<div class="spc-chapter">
+  <div class="spc-theme-meca">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-bolt"></i> Partie II · Dérivée du vecteur vitesse</span>
+        <h2>II. Vecteur accélération \(\vec{a}\) &amp; Construction géométrique de \(\Delta \vec{v}\)</h2>
+      </div>
+      <p>L’accélération ne mesure pas seulement si l’objet va plus ou moins vite : elle mesure <b>comment change le vecteur \(\vec{v}\)</b> en norme ET en direction !</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch10-acc">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Construction vectorielle animée · Méthode bout à bout</div>
+            <div class="spc-stage-title" id="ch10-acc-title">Virage décéléré puis accéléré : construire Δv = v(i+1) − v(i−1)</div>
+          </div>
+          <span class="spc-stage-hint">Observez la translation de −v(i−1) au bout de v(i+1)</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch10-acc-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch10-acc-mode">
+            <button type="button" class="spc-btn on" data-m="curve">Virage courbe (Δv intérieur)</button>
+            <button type="button" class="spc-btn" data-m="circ">Circulaire uniforme (v = cte)</button>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch10-acc-i">Point M_i observé</label>
+            <input type="range" id="ch10-acc-i" min="1" max="5" step="1" value="3">
+            <span class="spc-val" id="ch10-acc-iv">Point M₃</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Méthode graphique</span><b>Δv = v(i+1) + (−v(i−1))</b></div>
+          <div class="spc-metric"><span>Orientation de a_i</span><b id="ch10-acc-dir">Vers l’intérieur du virage !</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Définition et composantes du vecteur accélération \(\vec{a}(t)\)</h4>
+          <p>Le vecteur accélération (en \(\text{m}\cdot\text{s}^{-2}\)) est la dérivée première de \(\vec{v}(t)\), donc la <b>dérivée seconde</b> de \(\overrightarrow{OM}(t)\) :</p>
+          <div class="spc-formula">
+            \[\begin{gathered} \vec{a}(t) = \frac{\mathrm{d}\vec{v}}{\mathrm{d}t} = \frac{\mathrm{d}^2\overrightarrow{OM}}{\mathrm{d}t^2} \\[4pt] \Longrightarrow\quad \begin{cases} a_x(t) = \dfrac{\mathrm{d}v_x}{\mathrm{d}t} = \ddot{x}(t) \\ a_y(t) = \dfrac{\mathrm{d}v_y}{\mathrm{d}t} = \ddot{y}(t) \\ a_z(t) = \dfrac{\mathrm{d}v_z}{\mathrm{d}t} = \ddot{z}(t) \end{cases} \end{gathered}\]
+          </div>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>2. Méthode de tracé graphique sur chronophotographie (Bac)</h4>
+          <ol>
+            <li>Au point \(M_i\), on a déjà tracé les vecteurs vitesse \(\vec{v}_{i-1}\) et \(\vec{v}_{i+1}\) (avec une échelle donnée).</li>
+            <li>À partir de \(M_i\), on reporte le vecteur <b>\(\vec{v}_{i+1}\)</b> (en bleu).</li>
+            <li>À l’extrémité de \(\vec{v}_{i+1}\), on ajoute le vecteur opposé <b>\(-\vec{v}_{i-1}\)</b> (en pointillé orange : même longueur que \(\vec{v}_{i-1}\), sens inversé).</li>
+            <li>Le vecteur reliant \(M_i\) à la pointe finale est <b>\(\Delta \vec{v}_i = \vec{v}_{i+1} - \vec{v}_{i-1}\)</b>.</li>
+            <li>Enfin, \(\mathbf{\vec{a}_i \approx \dfrac{\Delta \vec{v}_i}{2\,\Delta t}}\) : même direction et même sens que \(\Delta \vec{v}_i\) !</li>
+          </ol>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Le piège numéro 1 : vitesse constante \(\neq\) accélération nulle !</div>
+          Basculez sur <b>Circulaire uniforme</b> ! Même si la norme \(v\) est constante (aiguille du compteur immobile), la <b>direction</b> de \(\vec{v}\) tourne en permanence ! Donc \(\Delta \vec{v} \ne \vec{0}\) et <b>\(\vec{a}\) n’est pas nul</b> : il pointe exactement vers le centre du cercle (accélération centripète).
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 2 · Calculer \(\vec{a}(t)\) et déterminer si le mouvement accélère</span>
+          <span class="spc-exo-lvl">Niveau : Bac</span>
+        </div>
+        <h4>Mouvement accéléré ou ralenti ? Le test du produit scalaire \(\vec{a}\cdot\vec{v}\)</h4>
+        <p>Dans l’exercice 1 (\(x(t)=3{,}0\,t\) et \(y(t)=-1{,}5\,t^2+6{,}0\,t\)), on a trouvé \(v_x(t) = 3{,}0\) et \(v_y(t) = -3{,}0\,t + 6{,}0\).<br>1) Calculer les coordonnées \(a_x(t)\) et \(a_y(t)\) puis la norme \(a\).<br>2) Calculer le produit scalaire \(\vec{a}\cdot\vec{v}\) à \(t = 1{,}0\text{ s}\) et à \(t = 3{,}0\text{ s}\). En déduire dans quel intervalle le drone ralentit ou accélère.</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>On dérive \(\vec{v}(t)\) : \(a_x(t) = 0\) et \(a_y(t) = \mathbf{-3{,}0\text{ m}\cdot\text{s}^{-2}}\). L’accélération est constante verticale vers le bas : \(a = \mathbf{3{,}0\text{ m}\cdot\text{s}^{-2}}\).</li>
+              <li>\(\vec{a}\cdot\vec{v} = a_x v_x + a_y v_y = 0 + (-3{,}0)(-3{,}0\,t + 6{,}0) = 9{,}0\,t - 18{,}0\).<br>
+              • À \(t = 1{,}0\text{ s}\) : \(\vec{a}\cdot\vec{v} = -9{,}0 &lt; 0\) (angle obtus : <b>mouvement ralenti</b> en montée).<br>
+              • À \(t = 3{,}0\text{ s}\) : \(\vec{a}\cdot\vec{v} = +9{,}0 &gt; 0\) (angle aigu : <b>mouvement accéléré</b> en descente).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch10-acc');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var mode = 'curve', iEl = document.getElementById('ch10-acc-i'), cv = document.getElementById('ch10-acc-cv');
+
+  function pts() {
+    var arr = [];
+    for (var k = 0; k <= 6; k++) {
+      if (mode === 'curve') {
+        var u = k / 6, th = 0.2 + u * 2.1;
+        arr.push({ x: 0.14 + 0.72 * u, y: 0.78 - 0.52 * Math.sin(th * 0.72 * Math.PI * 0.58) });
+      } else {
+        var a = Math.PI * (0.85 - k * 0.14);
+        arr.push({ x: 0.5 + 0.34 * Math.cos(a), y: 0.82 - 0.58 * Math.sin(a) });
+      }
+    }
+    return arr;
+  }
+
+  function sync() {
+    var idx = +iEl.value;
+    document.getElementById('ch10-acc-iv').textContent = 'Point M' + idx;
+    document.getElementById('ch10-acc-dir').textContent = mode === 'circ' ? 'Exactement vers le centre !' : 'Vers l’intérieur de la courbe !';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (t) {
+    var S = window.NB_SPC.setupCanvas(cv, 320), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var P = pts().map(function (p) { return { x: p.x * w, y: p.y * h }; });
+    var idx = +iEl.value;
+
+    // Relier la trajectoire
+    g.strokeStyle = C.grid; g.lineWidth = 2;
+    g.beginPath();
+    P.forEach(function (p, k) { if (k === 0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y); });
+    g.stroke();
+
+    // Vecteurs vitesse aux points i-1, i, i+1 (approx centrée locale)
+    function vAt(k) {
+      var pPrev = P[Math.max(0, k - 1)], pNext = P[Math.min(P.length - 1, k + 1)];
+      var scale = (k === 0 || k === P.length - 1) ? 0.95 : 0.48;
+      return { vx: (pNext.x - pPrev.x) * scale, vy: (pNext.y - pPrev.y) * scale };
+    }
+
+    var vp = vAt(idx - 1), vn = vAt(idx + 1);
+    var pm1 = P[idx - 1], pi = P[idx], pp1 = P[idx + 1];
+
+    // Afficher v_{i-1} en i-1 et v_{i+1} en i+1
+    window.NB_SPC.arrow(g, pm1.x, pm1.y, pm1.x + vp.vx, pm1.y + vp.vy, C.amber, 2.2, 'v' + (idx - 1), { dx: -24, dy: -8 });
+    window.NB_SPC.arrow(g, pp1.x, pp1.y, pp1.x + vn.vx, pp1.y + vn.vy, C.blue, 2.2, 'v' + (idx + 1), { dx: 8, dy: -8 });
+
+    // Animation de construction au point M_i (phase 0..1)
+    var ph = 0.5 + 0.5 * Math.sin(t * 0.9);
+    // 1. Report de v_{i+1} en M_i
+    var tx1 = pi.x + vn.vx, ty1 = pi.y + vn.vy;
+    window.NB_SPC.arrow(g, pi.x, pi.y, tx1, ty1, C.blue, 2.2, 'v' + (idx + 1), { dash: [4, 3], dx: 8, dy: 12 });
+    // 2. Ajout de -v_{i-1} au bout de v_{i+1}
+    var tx2 = tx1 - vp.vx * ph, ty2 = ty1 - vp.vy * ph;
+    window.NB_SPC.arrow(g, tx1, ty1, tx2, ty2, C.amber, 2.2, '−v' + (idx - 1), { dash: [4, 3], dx: 6, dy: -6 });
+    // 3. Résultante Delta v = a * 2dt
+    var dvx = vn.vx - vp.vx, dvy = vn.vy - vp.vy;
+    window.NB_SPC.arrow(g, pi.x, pi.y, pi.x + dvx, pi.y + dvy, C.rose, 3.4, 'Δv' + idx + ' // a' + idx, { dx: 10, dy: 4 });
+
+    // Points M_k
+    P.forEach(function (p, k) {
+      g.fillStyle = k === idx ? C.rose : C.tx;
+      g.beginPath(); g.arc(p.x, p.y, k === idx ? 6 : 4, 0, Math.PI * 2); g.fill();
+      g.fillStyle = C.mu; g.font = '700 10px ui-monospace, monospace'; g.textAlign = 'center';
+      g.fillText('M' + k, p.x, p.y + 16);
+    });
+  });
+
+  root.querySelector('#ch10-acc-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn'); if (!b) return;
+    mode = b.dataset.m;
+    root.querySelectorAll('#ch10-acc-mode .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  iEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

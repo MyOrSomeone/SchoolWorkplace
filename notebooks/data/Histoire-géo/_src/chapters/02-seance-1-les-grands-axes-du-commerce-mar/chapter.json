@@ -4,32 +4,31 @@
   "group": "",
   "parent": "01-theme-1-mers-et-oceans-au-coeur-de-la-mo",
   "status": "done",
-  "summary": "Conteneurisation, canaux et détroits, courbe du sourire, mer de Chine méridionale et UNCLOS.",
+  "summary": "Les flux maritimes de la mondialisation : conteneurisation, points névralgiques, courbe du sourire et mer de Chine méridionale.",
   "parts": [
     {
       "id": "p01-seance-1-problematique",
-      "title": "Séance 1 · Problématique",
+      "title": "Problématique — Les grands axes du commerce maritime",
       "level": 1,
-      "summary": "Titre de la séance et problématique."
+      "summary": "Problématique de la séance : pourquoi les axes maritimes forment-ils les points névralgiques de la mondialisation ?"
     },
     {
       "id": "p02-i-le-conteneur-coffre-au",
       "title": "I. Le conteneur, coffre au trésor de la mondialisation",
-      "level": 1,
-      "summary": ""
+      "level": 2,
+      "summary": "90 % du fret par mer, standardisation, empilement et multiplication par près de quatre des volumes entre 1970 et 2021."
     },
     {
       "id": "p03-ii-les-acteurs-vitaux-du",
-      "title": "II. Les acteurs vitaux du commerce mondial",
-      "level": 1,
-      "summary": ""
+      "title": "II. Les acteurs et passages vitaux du commerce mondial",
+      "level": 2,
+      "summary": "Canaux vs détroits, agrandissement de Panama, façades de la Triade et courbe du sourire interactive."
     },
     {
       "id": "p04-iii-la-mer-de-chine-meri",
-      "title": "III. La mer de Chine méridionale, un espace géostratégique",
-      "level": 1,
-      "summary": ""
+      "title": "III. La mer de Chine méridionale",
+      "level": 2,
+      "summary": "Carrefour maritime stratégique, six États riverains, règles CNUDM (12 NM / 200 NM) et chevauchements de ZEE."
     }
-  ],
-  "created_at": "2026-10-15T19:53:31"
+  ]
 }

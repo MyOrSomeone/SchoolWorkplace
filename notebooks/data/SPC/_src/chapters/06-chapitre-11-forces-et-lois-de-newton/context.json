@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Philosophie Interactive — Le Bonheur &amp; L'Inconscience</title>
+    <meta
+      name="description"
+      content="Prévisualisation interactive et export ZIP des chapitres de Philosophie (03-le-bonheur & 04-l-inconscience) avec scènes 3D, schémas 2D et carte mentale."
+    />
+    <meta property="og:title" content="Philosophie Interactive — Le Bonheur &amp; L'Inconscience" />
+    <meta
+      property="og:description"
+      content="Prévisualisation interactive et export ZIP des chapitres de Philosophie (03-le-bonheur & 04-l-inconscience) avec scènes 3D, schémas 2D et carte mentale."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  <script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

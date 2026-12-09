@@ -1,0 +1,153 @@
+<div class="spc-chapter">
+  <div class="spc-theme-energie">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-arrows-left-right"></i> Partie I · Produit scalaire &amp; Forces conservatives</span>
+        <h2>I. Travail d’une force constante \(W_{AB}(\vec{F})\)</h2>
+      </div>
+      <p>Une force « travaille » uniquement dans la mesure où elle aide ou freine le déplacement \(\overrightarrow{AB}\). Si elle reste perpendiculaire à la trajectoire, son travail est rigoureusement <b>nul</b> !</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch12-work">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Visualisation 3B1B du produit scalaire · Projection orthogonale</div>
+            <div class="spc-stage-title" id="ch12-wk-title">Travail MOTEUR (W &gt; 0) : la force tire vers l’avant</div>
+          </div>
+          <span class="spc-stage-hint">Tournez l’angle α entre la force F et le déplacement AB</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch12-wk-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-slider-row">
+            <label for="ch12-wk-ang">Angle α (°)</label>
+            <input type="range" id="ch12-wk-ang" min="0" max="180" step="5" value="35">
+            <span class="spc-val" id="ch12-wk-angv">35°</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Composante efficace F·cos α</span><b id="ch12-wk-fc">—</b></div>
+          <div class="spc-metric"><span>Travail W_AB(F) (F=10 N, AB=5 m)</span><b id="ch12-wk-val">—</b></div>
+          <div class="spc-metric"><span>Qualification</span><b id="ch12-wk-kind">Moteur (W &gt; 0)</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Définition générale : le produit scalaire</h4>
+          <p>Le travail d’une force <b>constante</b> \(\vec{F}\) (en N) sur un déplacement \(\overrightarrow{AB}\) (en m) vaut en <b>joules (J)</b> :</p>
+          <div class="spc-formula">
+            \[W_{AB}(\vec{F}) = \vec{F}\cdot\overrightarrow{AB} = F \cdot AB \cdot \cos\alpha\]
+          </div>
+          <ul>
+            <li><b>\(0^\circ \le \alpha &lt; 90^\circ\) (\(\cos\alpha &gt; 0\)) :</b> <b>Travail moteur</b> (\(W &gt; 0\)) — la force apporte de l’énergie.</li>
+            <li><b>\(\alpha = 90^\circ\) (\(\cos\alpha = 0\)) :</b> <b>Travail nul</b> (\(W = 0\)) — ex : la réaction normale \(\vec{R}_N\) sans frottement !</li>
+            <li><b>\(90^\circ &lt; \alpha \le 180^\circ\) (\(\cos\alpha &lt; 0\)) :</b> <b>Travail résistant</b> (\(W &lt; 0\)) — ex : force de frottement \(\vec{f}\) (\(\alpha = 180^\circ \implies W_{AB}(\vec{f}) = -f\cdot AB\)).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>2. Forces conservatives vs non conservatives</h4>
+          <p>Une force est dite <b>conservative</b> lorsque son travail de \(A\) à \(B\) est <b>indépendant du chemin suivi</b> (et s’écrit \(W_{AB} = E_p(A) - E_p(B) = -\Delta E_p\)) :</p>
+          <ul>
+            <li><b>Poids \(\vec{P} = m\vec{g}\) (conservatif) :</b> \(\mathbf{W_{AB}(\vec{P}) = m\,g\,(z_A - z_B)}\) (\(+\) en descente, \(-\) en montée !).</li>
+            <li><b>Force électrique \(\vec{F}_e = q\vec{E}\) (conservative) :</b> \(\mathbf{W_{AB}(\vec{F}_e) = q\,(V_A - V_B) = q\,U_{AB}}\).</li>
+            <li><b>Frottements \(\vec{f}\) (non conservatifs) :</b> dépendent du trajet suivi (\(W_{AB}(\vec{f}) = -f\cdot L &lt; 0\)) et dissipent de l’énergie sous forme thermique.</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Comprendre pourquoi une force perpendiculaire ne travaille jamais</h4>
+          <p>Seule la composante \(F\cos\alpha\) parallèle au déplacement pousse ou retient l’objet le long de son trajet. À \(\alpha = 90^\circ\) (comme \(\vec{R}_N\) sur un rail), cette projection vaut \(0\) : la force courbe ou soutient la trajectoire sans modifier la norme de la vitesse !</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 1 · Calculer chaque travail sur un plan incliné</span>
+          <span class="spc-exo-lvl">Niveau : Fondamental Bac</span>
+        </div>
+        <h4>Caisse tirée vers le haut d’une rampe</h4>
+        <p>Un ouvrier tire une caisse (\(m = 40\text{ kg}\)) sur une distance \(AB = 5{,}0\text{ m}\) le long d’une rampe inclinée de \(\beta = 20^\circ\) vers le haut, avec une force constante \(\vec{F}\) parallèle à la pente de valeur \(F = 220\text{ N}\). La force de frottement vaut \(f = 30\text{ N}\). (\(g = 9{,}81\text{ m}\cdot\text{s}^{-2}\)).<br>Calculer le travail de chacune des 4 forces : \(W_{AB}(\vec{F})\), \(W_{AB}(\vec{R}_N)\), \(W_{AB}(\vec{f})\) et \(W_{AB}(\vec{P})\).</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ul>
+              <li>\(W_{AB}(\vec{F}) = F \cdot AB \cdot \cos(0^\circ) = 220 \times 5{,}0 \times 1 = \mathbf{+1\,100\text{ J}}\) (moteur).</li>
+              <li>\(W_{AB}(\vec{R}_N) = R_N \cdot AB \cdot \cos(90^\circ) = \mathbf{0\text{ J}}\) (toujours perpendiculaire au sol).</li>
+              <li>\(W_{AB}(\vec{f}) = f \cdot AB \cdot \cos(180^\circ) = -30 \times 5{,}0 = \mathbf{-150\text{ J}}\) (résistant).</li>
+              <li>On monte d’une hauteur \(\Delta z = z_B - z_A = +AB\sin 20^\circ = 1{,}71\text{ m}\). Donc \(W_{AB}(\vec{P}) = mg(z_A - z_B) = -40 \times 9{,}81 \times 1{,}71 = \mathbf{-671\text{ J}}\) (résistant car la caisse monte).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch12-work');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var angEl = document.getElementById('ch12-wk-ang'), cv = document.getElementById('ch12-wk-cv');
+  var F = 10, AB = 5;
+
+  function sync() {
+    var deg = +angEl.value, rad = deg * Math.PI / 180;
+    var fc = F * Math.cos(rad), W = fc * AB;
+    document.getElementById('ch12-wk-angv').textContent = deg + '°';
+    document.getElementById('ch12-wk-fc').textContent = fc.toFixed(1).replace('.', ',') + ' N';
+    document.getElementById('ch12-wk-val').textContent = (W > 0 ? '+' : '') + W.toFixed(1).replace('.', ',') + ' J';
+    var k = Math.abs(W) < 0.2 ? 'Nul (W = 0)' : W > 0 ? 'Moteur (W > 0)' : 'Résistant (W < 0)';
+    document.getElementById('ch12-wk-kind').textContent = k;
+    document.getElementById('ch12-wk-title').textContent = Math.abs(W) < 0.2 ? 'Travail NUL (α = 90°) : force perpendiculaire' : W > 0 ? 'Travail MOTEUR (W > 0) : la force accélère le déplacement' : 'Travail RÉSISTANT (W < 0) : la force s’oppose au déplacement';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function () {
+    var S = window.NB_SPC.setupCanvas(cv, 280), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var deg = +angEl.value, rad = deg * Math.PI / 180;
+    var ax = w * 0.24, ay = h * 0.66, bx = w * 0.78, fLen = 115;
+
+    // Sol
+    g.strokeStyle = C.grid; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(30, ay + 14); g.lineTo(w - 30, ay + 14); g.stroke();
+
+    // Déplacement AB
+    window.NB_SPC.arrow(g, ax, ay, bx, ay, C.blue, 3, 'AB (5,0 m)', { dx: -30, dy: 24 });
+
+    // Force F inclinée d'angle alpha (vers le haut dans le plan canvas => -sin)
+    var fx = ax + fLen * Math.cos(rad), fy = ay - fLen * Math.sin(rad);
+    window.NB_SPC.arrow(g, ax, ay, fx, fy, C.amber, 3.2, 'F (10 N)', { dx: 8, dy: -8 });
+
+    // Projection orthogonale sur l'axe AB
+    var projX = ax + fLen * Math.cos(rad);
+    g.strokeStyle = C.mu; g.lineWidth = 1.4; g.setLineDash([4, 3]);
+    g.beginPath(); g.moveTo(fx, fy); g.lineTo(projX, ay); g.stroke(); g.setLineDash([]);
+
+    var colW = Math.abs(Math.cos(rad)) < 0.02 ? C.mu : Math.cos(rad) > 0 ? C.emerald : C.rose;
+    if (Math.abs(projX - ax) > 3) {
+      window.NB_SPC.arrow(g, ax, ay - 6, projX, ay - 6, colW, 3.2, 'F·cos α', { dx: -16, dy: -12 });
+    }
+
+    // Arc d'angle
+    g.strokeStyle = C.amber; g.lineWidth = 1.6;
+    g.beginPath(); g.arc(ax, ay, 30, -rad, 0); g.stroke();
+    g.fillStyle = C.amber; g.font = '700 11px system-ui'; g.textAlign = 'left';
+    g.fillText('α=' + deg + '°', ax + 34, ay - 12);
+  });
+
+  angEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

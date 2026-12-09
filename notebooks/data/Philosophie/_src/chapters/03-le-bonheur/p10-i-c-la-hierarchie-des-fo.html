@@ -1,37 +1,66 @@
-<header class="bon-part-header" data-bon-reveal>
-  <div>
-    <span class="bon-kicker"><i class="fas fa-trophy"></i> I. C — Aristote (Éthique à Nicomaque)</span>
-    <h2>La hiérarchie des formes de vie et l'idéal contemplatif</h2>
-  </div>
-  <p>Faites défiler les étapes ou survolez chaque forme d'existence : la caméra s'élève des aléas de l'action politique jusqu'à la contemplation sereine.</p>
-</header>
-
 <style id="bon-p10-styles">
+  /* GRANDE ASCENSION SCROLLYTELLING ARISTOTE (PLEINE LARGEUR & MONTAGNE DES FORMES DE VIE) */
+  .vies-band {
+    position: relative;
+    width: 100%;
+    margin-top: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
   .vies-scrolly {
     position: relative;
-    max-width: 1440px;
-    margin: 0.75rem auto 3rem;
-    padding: 0 clamp(1rem, 3vw, 2.75rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1.54fr) minmax(300px, 0.96fr);
-    gap: 2.2rem;
-    align-items: start;
+    width: 100%;
   }
 
   .vies-stage-col {
     position: sticky;
-    top: 58px;
-    height: clamp(490px, calc(100vh - 86px), 740px);
-    display: flex;
-    flex-direction: column;
+    top: 48px;
+    width: 100%;
+    height: calc(100vh - 48px);
+    min-height: 560px;
+    overflow: hidden;
+    z-index: 1;
+    background: transparent;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+  }
+
+  .vies-stage-col::before,
+  .vies-stage-col::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 82px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .vies-stage-col::before {
+    top: 0;
+    background: linear-gradient(to bottom, var(--nb-bg, #e2e0dc) 0%, transparent 100%);
+  }
+
+  .vies-stage-col::after {
+    bottom: 0;
+    background: linear-gradient(to top, var(--nb-bg, #e2e0dc) 0%, transparent 100%);
+  }
+
+  #nb3d-vies-sky {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 38% 36%, rgba(30, 27, 75, 0.88) 0%, rgba(15, 23, 42, 0.94) 58%, rgba(9, 13, 24, 0.98) 100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.35s ease;
   }
 
   #nb3d-vies-wrap {
     position: relative;
-    flex: 1;
-    min-height: 410px;
     width: 100%;
-    background: transparent;
+    height: 100%;
+    z-index: 1;
   }
 
   #nb3d-vies-mount {
@@ -46,34 +75,168 @@
     touch-action: pan-y !important;
   }
 
+  .vies-hud-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .vies-3d-badge {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 0.3rem 0.78rem;
+    border-radius: 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    white-space: nowrap;
+    background: rgba(250, 247, 242, 0.94);
+    color: #26201a;
+    border: 1.5px solid var(--v-col, rgba(184, 144, 90, 0.55));
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  html.dark .vies-3d-badge,
+  .vies-stage-col.is-celestial .vies-3d-badge {
+    background: rgba(15, 23, 42, 0.9);
+    color: #f8fafc;
+    border-color: var(--v-col, rgba(251, 191, 36, 0.6));
+  }
+
+  .vies-3d-badge small {
+    display: block;
+    font-size: 0.64rem;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  .vies-alt-pill {
+    position: absolute;
+    bottom: 118px;
+    left: 24px;
+    z-index: 6;
+    padding: 0.44rem 0.9rem;
+    border-radius: 11px;
+    background: rgba(250, 247, 242, 0.92);
+    border: 1px solid var(--bon-divider);
+    color: var(--nb-text);
+    pointer-events: none;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark .vies-alt-pill,
+  .vies-stage-col.is-celestial .vies-alt-pill {
+    background: rgba(15, 23, 42, 0.78);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+  }
+
+  .vies-dock {
+    position: absolute;
+    bottom: 70px;
+    left: 22px;
+    z-index: 7;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(250, 247, 242, 0.92);
+    border: 1px solid var(--bon-divider);
+    color: var(--nb-text);
+  }
+
+  html.dark .vies-dock,
+  .vies-stage-col.is-celestial .vies-dock {
+    background: rgba(15, 23, 42, 0.82);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #f1f5f9;
+  }
+
+  .vies-dock button.play-btn {
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--nb-gold, #b8905a);
+    background: transparent;
+    color: var(--nb-gold-ink, #8c6422);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+  }
+
+  html.dark .vies-dock button.play-btn,
+  .vies-stage-col.is-celestial .vies-dock button.play-btn {
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #fde68a;
+  }
+
+  .vies-dock button.play-btn.playing {
+    background: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+
   .vies-rail {
+    position: relative;
+    z-index: 4;
+    pointer-events: none;
+    max-width: 1440px;
+    margin: calc(-1 * clamp(380px, 52vh, 520px)) auto 0;
+    padding: 2vh clamp(1rem, 3vw, 2.75rem) 14vh;
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
-    padding-bottom: 1.5rem;
+    align-items: flex-end;
   }
 
   .vies-beat {
-    padding: 0.85rem 0.85rem 0.95rem 1.15rem;
-    border-left: 2px solid var(--bon-divider);
-    border-bottom: 1px solid rgba(120, 113, 108, 0.14);
+    pointer-events: auto;
+    width: min(440px, 38vw);
+    min-width: 280px;
+    margin-bottom: 28vh;
+    padding: 0.95rem 1.05rem 1rem 1.25rem;
+    border-left: 3px solid var(--v-col, var(--bon-divider));
+    background: rgba(250, 247, 242, 0.9);
+    border-radius: 0 12px 12px 0;
+    color: var(--nb-text);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
     cursor: pointer;
     opacity: 0.72;
     transition: border-color 0.24s ease, opacity 0.24s ease, transform 0.24s ease, background 0.24s ease;
   }
 
+  html.dark .vies-beat {
+    background: rgba(24, 21, 18, 0.88);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .vies-beat:last-child {
+    margin-bottom: 8vh;
+  }
+
   .vies-beat.is-active,
   .vies-beat:hover {
     opacity: 1;
-    border-left-color: var(--v-col, var(--nb-gold));
-    border-left-width: 3px;
-    background: linear-gradient(90deg, rgba(184, 144, 90, 0.1) 0%, transparent 100%);
-    transform: translateX(3px);
+    transform: translateX(-4px);
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.14);
+  }
+
+  .vies-beat-step {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--v-col, var(--nb-gold-ink, #8c6422));
+    margin-bottom: 0.25rem;
   }
 
   .vies-beat h4 {
-    margin: 0 0 0.35rem;
-    font-size: 1.03rem;
+    margin: 0 0 0.38rem;
+    font-size: 1.06rem;
     font-weight: 800;
     color: var(--nb-text);
     display: flex;
@@ -89,12 +252,8 @@
     color: var(--nb-text-muted);
   }
 
-  .vies-beat p + p {
-    margin-top: 0.4rem;
-  }
-
   .vies-beat ul {
-    margin: 0.35rem 0 0 1rem;
+    margin: 0.4rem 0 0 1rem;
     padding: 0;
   }
 
@@ -103,142 +262,170 @@
   }
 
   @media (max-width: 1023px) {
-    .vies-scrolly {
-      grid-template-columns: 1fr;
-      gap: 1.2rem;
-    }
     .vies-stage-col {
       position: relative;
       top: 0;
-      height: auto;
+      height: 410px;
+      min-height: 360px;
     }
-    #nb3d-vies-wrap {
-      height: 360px;
-      min-height: 330px;
+    .vies-rail {
+      margin-top: 0.6rem;
+      padding: 0.6rem 1rem 1.5rem;
+      align-items: stretch;
     }
     .vies-beat {
+      width: 100%;
+      min-width: 0;
+      margin-bottom: 1rem;
       opacity: 1;
+    }
+    .vies-beat:last-child {
+      margin-bottom: 0;
+    }
+    .vies-alt-pill {
+      display: none;
     }
   }
 </style>
 
-<div class="vies-scrolly" id="nbx-aristote-vies" data-testid="scene-3d-vies" data-bon-reveal>
-  <div class="vies-stage-col">
-    <div class="bon-open-head">
-      <div>
-        <div class="bon-open-kicker">Ascension 3D · L'échelle d'Aristote</div>
-        <div class="bon-open-title" id="vies-stage-title">0. Passage de la puissance à l'acte</div>
+<header class="bon-part-header" data-bon-reveal>
+  <div>
+    <span class="bon-kicker"><i class="fas fa-mountain-sun"></i> I. C — Aristote (Éthique à Nicomaque)</span>
+    <h2>La hiérarchie des formes de vie et l'idéal contemplatif</h2>
+  </div>
+  <p>Le texte guide votre ascension : défilez ou survolez chaque palier à droite pour gravir la montagne de la cité jusqu'au temple contemplatif.</p>
+</header>
+
+<section class="vies-band" id="nbx-aristote-vies" data-testid="scene-3d-vies" data-bon-reveal>
+  <div class="vies-scrolly">
+    <div class="vies-stage-col" id="vies-stage-col">
+      <div id="nb3d-vies-sky"></div>
+      <div id="nb3d-vies-wrap">
+        <div id="nb3d-vies-mount"></div>
+        <div class="vies-hud-wrap">
+          <div class="vies-3d-badge" id="vies-b0" style="--v-col:#10b981;">Socle biologique<small>Graine → Puissance en Acte</small></div>
+          <div class="vies-3d-badge" id="vies-b1" style="--v-col:#e11d48;">Agora de la Cité<small>Colonnes exposées aux aléas</small></div>
+          <div class="vies-3d-badge" id="vies-b2" style="--v-col:#3b82f6;">Gouvernail de la Phronesis<small>Prudence · Maîtrise pratique</small></div>
+          <div class="vies-3d-badge" id="vies-b3" style="--v-col:#f59e0b;">Sanctuaire de la Théoria<small>Soleil contemplatif · Autarchie</small></div>
+        </div>
       </div>
-      <div class="bon-clean-tabs">
-        <button type="button" class="bon-clean-tab vies-b on" data-v="0">0. Puissance → Acte</button>
-        <button type="button" class="bon-clean-tab vies-b" data-v="1">1. Vie pratique</button>
-        <button type="button" class="bon-clean-tab vies-b" data-v="2">2. Vie prudente</button>
-        <button type="button" class="bon-clean-tab vies-b" data-v="3">3. Contemplative</button>
+
+      <div class="vies-alt-pill">
+        <div style="font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;opacity:0.75;">Ascension 3D · Aristote</div>
+        <div id="vies-stage-title" style="font-size:13px;font-weight:800;">0. Socle biologique : passage de la puissance à l'acte</div>
+      </div>
+
+      <div class="vies-dock">
+        <button type="button" class="play-btn" id="vies-play"><i class="fas fa-play" style="margin-right:4px;"></i> Visite guidée</button>
+        <span style="font-size:12px;font-weight:700;opacity:0.85;">Le texte ci-contre pilote la caméra</span>
       </div>
     </div>
 
-    <div id="nb3d-vies-wrap">
-      <div id="nb3d-vies-mount"></div>
+    <div class="vies-rail" id="vies-rail">
+      <article class="vies-beat is-active" data-v="0" style="--v-col:#10b981;">
+        <div class="vies-beat-step">Base · Actualisation naturelle</div>
+        <h4><i class="fas fa-seedling c-emerald"></i> Du virtuel à l'accompli : Puissance → Acte</h4>
+        <p>Toute activité exprimant en <span class="def-term" data-term="acte" data-def="Réalisation effective et accomplie d'une faculté (opposer à ce qui n'est qu'en puissance).">acte</span> ce que nous possédons en <span class="def-term" data-term="puissance" data-def="Capacité ou faculté virtuelle qui demande à être réalisée par l'action.">puissance</span> produit du bonheur. Mais toutes les existences ne se valent pas : l'échelle s'élève selon la noblesse de la faculté exercée.</p>
+      </article>
+
+      <article class="vies-beat" data-v="1" style="--v-col:#e11d48;">
+        <div class="vies-beat-step">Palier 1 · Dans le tumulte de l'Agora</div>
+        <h4><i class="fas fa-landmark c-rose"></i> 1. La vie pratique (action politique &amp; sociale)</h4>
+        <p>Cette vie vise les vertus morales engagées dans la cité. Elle apporte un bonheur réel mais <strong>vulnérable</strong> :</p>
+        <ul>
+          <li><strong>Limites :</strong> soumise aux aléas de la fortune et aux obstacles extérieurs.</li>
+          <li><strong>Instabilité :</strong> le bonheur y est discontinu car le monde résiste.</li>
+        </ul>
+      </article>
+
+      <article class="vies-beat" data-v="2" style="--v-col:#3b82f6;">
+        <div class="vies-beat-step">Palier 2 · Tenir la barre parmi les nuages</div>
+        <h4><i class="fas fa-compass c-blue"></i> 2. La vie prudente / mixte (la <em>Phronesis</em>)</h4>
+        <p>Le compromis humain par excellence : associer l'action concrète au contrôle constant de la raison pratique.</p>
+        <ul>
+          <li><strong>Maîtrise :</strong> la prudence réduit l'impact du hasard.</li>
+          <li><strong>Accessibilité :</strong> la vie heureuse réaliste à la portée de l'être humain accompli.</li>
+        </ul>
+      </article>
+
+      <article class="vies-beat" data-v="3" style="--v-col:#f59e0b;">
+        <div class="vies-beat-step">Sommet · Au-dessus de toute fortune</div>
+        <h4><i class="fas fa-sun c-amber"></i> 3. La vie contemplative pure (la <em>Théoria</em>)</h4>
+        <p>L'activité de l'esprit recherchant la vérité pour elle-même : la forme la plus haute, autonome et quasi divine en l'homme.</p>
+        <ul>
+          <li><strong>Autarchie (autosuffisance) :</strong> le sage qui contemple se suffit à lui-même.</li>
+          <li><strong>Béatitude :</strong> bonheur pur, stable et inaltérable.</li>
+        </ul>
+        <blockquote class="bon-quote">
+          « Seule l'activité de l'esprit, étant toute contemplative, semble supérieure en noblesse ; elle ne vise aucun but en dehors d'elle-même et possède un plaisir qui lui est propre. »
+          <cite>— Aristote, Éthique à Nicomaque</cite>
+        </blockquote>
+      </article>
     </div>
   </div>
-
-  <div class="vies-rail">
-    <article class="vies-beat is-active" data-v="0" style="--v-col:#10b981;">
-      <h4><i class="fas fa-seedling c-emerald"></i> Du virtuel à l'accompli : Puissance → Acte</h4>
-      <p>Toute activité exprimant en <span class="def-term" data-term="acte" data-def="Réalisation effective et accomplie d'une faculté (opposer à ce qui n'est qu'en puissance).">acte</span> ce que nous possédons en <span class="def-term" data-term="puissance" data-def="Capacité ou faculté virtuelle qui demande à être réalisée par l'action.">puissance</span> produit du bonheur. Mais toutes les existences ne se valent pas : l'échelle s'élève selon la noblesse de la faculté exercée.</p>
-    </article>
-
-    <article class="vies-beat" data-v="1" style="--v-col:#e11d48;">
-      <h4><i class="fas fa-running c-rose"></i> 1. La vie pratique (action politique &amp; sociale)</h4>
-      <p>Cette vie vise les vertus morales engagées dans la cité. Elle apporte un bonheur réel mais <strong>vulnérable</strong> :</p>
-      <ul>
-        <li><strong>Limites :</strong> soumise aux aléas de la fortune et aux obstacles extérieurs.</li>
-        <li><strong>Instabilité :</strong> le bonheur y est discontinu car le monde résiste.</li>
-      </ul>
-    </article>
-
-    <article class="vies-beat" data-v="2" style="--v-col:#3b82f6;">
-      <h4><i class="fas fa-balance-scale c-blue"></i> 2. La vie prudente / mixte (la <em>Phronesis</em>)</h4>
-      <p>Le compromis humain par excellence : associer l'action concrète au contrôle constant de la raison pratique.</p>
-      <ul>
-        <li><strong>Maîtrise :</strong> la prudence réduit l'impact du hasard.</li>
-        <li><strong>Accessibilité :</strong> la vie heureuse réaliste à la portée de l'être humain accompli.</li>
-      </ul>
-    </article>
-
-    <article class="vies-beat" data-v="3" style="--v-col:#f59e0b;">
-      <h4><i class="fas fa-crown c-amber"></i> 3. La vie contemplative pure (la <em>Théoria</em>)</h4>
-      <p>L'activité de l'esprit recherchant la vérité pour elle-même : la forme la plus haute, autonome et quasi divine en l'homme.</p>
-      <ul>
-        <li><strong>Autarchie (autosuffisance) :</strong> le sage qui contemple se suffit à lui-même.</li>
-        <li><strong>Béatitude :</strong> bonheur pur, stable et inaltérable.</li>
-      </ul>
-      <blockquote class="bon-quote">
-        « Seule l'activité de l'esprit, étant toute contemplative, semble supérieure en noblesse ; elle ne vise aucun but en dehors d'elle-même et possède un plaisir qui lui est propre. »
-        <cite>— Aristote, Éthique à Nicomaque</cite>
-      </blockquote>
-    </article>
-  </div>
-</div>
+</section>
 
 <script type="module">
 (async function () {
   if (window.__BON_OBSERVE_REVEALS__) window.__BON_OBSERVE_REVEALS__();
   const root = document.getElementById("nbx-aristote-vies");
   const mount = document.getElementById("nb3d-vies-mount");
+  const stageCol = document.getElementById("vies-stage-col");
+  const skyEl = document.getElementById("nb3d-vies-sky");
   if (!root || !mount || root.dataset.on) return;
   root.dataset.on = "1";
 
   let THREE, RoomEnvironment;
   try { ({ THREE, RoomEnvironment } = await window.__BON_LOAD_THREE__()); } catch (e) { return; }
 
-  const isSoftwareGl = (() => {
-    const c = document.createElement("canvas");
-    const gl = c.getContext("webgl2") || c.getContext("webgl");
-    if (!gl) return true;
-    const ext = gl.getExtension("WEBGL_debug_renderer_info");
-    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
-    return /SwiftShader|llvmpipe|Software Rasterizer/i.test(gpu);
-  })();
-  const DPR = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+  const sw = window.__BON_IS_SW_GL__;
+  const DPR = sw ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
   const stages = [
-    { t: "0. Passage de la puissance à l'acte", camY: -1.65, lookY: -1.55, camZ: 6.2 },
-    { t: "1. La vie pratique (action & aléas de la fortune)", camY: -0.45, lookY: -0.5, camZ: 6.5 },
-    { t: "2. La vie prudente (Phronesis : action guidée par la raison)", camY: 0.75, lookY: 0.7, camZ: 6.2 },
-    { t: "3. La vie contemplative (Théoria : autarchie & béatitude)", camY: 2.1, lookY: 1.95, camZ: 5.7 }
+    { t: "0. Socle biologique : passage de la puissance à l'acte", camY: -2.0, lookY: -2.35, camZ: 7.8, camX: 1.55 },
+    { t: "1. La vie pratique : l'Agora exposée aux aléas de la fortune", camY: -0.15, lookY: -0.35, camZ: 8.1, camX: 1.95 },
+    { t: "2. La vie prudente (Phronesis) : gouvernail de la raison", camY: 1.85, lookY: 1.65, camZ: 7.9, camX: 1.75 },
+    { t: "3. La vie contemplative (Théoria) : sanctuaire solaire & autarchie", camY: 4.55, lookY: 4.25, camZ: 8.6, camX: 1.65 }
   ];
 
-  let curV = 0, manualUntil = 0;
+  let curV = 0, manualUntil = 0, autoPlay = false, autoDir = 1, lastAuto = 0;
   const beats = Array.from(root.querySelectorAll(".vies-beat"));
+  const badges = [0, 1, 2, 3].map((i) => document.getElementById("vies-b" + i));
+  const playBtn = document.getElementById("vies-play");
+
   function setV(k) {
     curV = k;
     root.querySelector("#vies-stage-title").textContent = stages[k].t;
-    root.querySelectorAll(".vies-b").forEach((b) => b.classList.toggle("on", +b.dataset.v === k));
     beats.forEach((b) => b.classList.toggle("is-active", +b.dataset.v === k));
+    const skyOp = k === 3 ? 0.86 : (k === 2 ? 0.3 : 0);
+    skyEl.style.opacity = String(skyOp);
+    stageCol.classList.toggle("is-celestial", k === 3);
   }
-  root.querySelectorAll(".vies-b").forEach((b) => {
-    b.addEventListener("mouseenter", () => { manualUntil = performance.now() + 500; setV(+b.dataset.v); });
-    b.addEventListener("click", () => {
-      const k = +b.dataset.v;
-      manualUntil = performance.now() + 850;
-      setV(k);
-      beats[k]?.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-  });
+
   beats.forEach((b) => {
-    b.addEventListener("mouseenter", () => { manualUntil = performance.now() + 500; setV(+b.dataset.v); });
-    b.addEventListener("click", () => { manualUntil = performance.now() + 850; setV(+b.dataset.v); });
+    b.addEventListener("mouseenter", () => { autoPlay = false; updatePlayUi(); manualUntil = performance.now() + 650; setV(+b.dataset.v); });
+    b.addEventListener("click", () => { autoPlay = false; updatePlayUi(); manualUntil = performance.now() + 900; setV(+b.dataset.v); });
+  });
+
+  function updatePlayUi() {
+    playBtn.classList.toggle("playing", autoPlay);
+    playBtn.innerHTML = autoPlay
+      ? '<i class="fas fa-pause" style="margin-right:4px;"></i> Pause'
+      : '<i class="fas fa-play" style="margin-right:4px;"></i> Visite guidée';
+  }
+  playBtn.addEventListener("click", () => {
+    autoPlay = !autoPlay;
+    lastAuto = performance.now();
+    updatePlayUi();
   });
 
   let rafScroll = 0;
   function syncScroll() {
     rafScroll = 0;
-    if (window.innerWidth < 1024 || performance.now() < manualUntil) return;
+    if (window.innerWidth < 1024 || performance.now() < manualUntil || autoPlay) return;
     const rr = root.getBoundingClientRect();
     if (rr.bottom < 80 || rr.top > window.innerHeight - 80) return;
-    const anchor = window.innerHeight * 0.45;
+    const anchor = window.innerHeight * 0.48;
     let best = curV, bestD = Infinity;
     beats.forEach((el, idx) => {
       const r = el.getBoundingClientRect();
@@ -250,117 +437,249 @@
   window.addEventListener("scroll", () => { if (!rafScroll) rafScroll = requestAnimationFrame(syncScroll); }, { passive: true });
 
   window.__BON_STAGE__(mount, () => {
-    const w = mount.clientWidth || 620, h = mount.clientHeight || 480;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const w = mount.clientWidth || 1000, h = mount.clientHeight || 620;
+    const renderer = new THREE.WebGLRenderer({ antialias: !sw, alpha: true });
     renderer.setPixelRatio(DPR); renderer.setSize(w, h, false); renderer.setClearColor(0x000000, 0);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
     mount.innerHTML = ""; mount.appendChild(renderer.domElement);
     renderer.domElement.style.width = "100%"; renderer.domElement.style.height = "100%";
 
+    syncScroll();
+    const stInit = stages[curV];
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-    camera.position.set(0, stages[0].camY, stages[0].camZ);
-    if (RoomEnvironment) {
+    camera.position.set((mount.clientWidth || 1000) >= 1024 ? stInit.camX : 0, stInit.camY, stInit.camZ);
+    if (RoomEnvironment && !sw) {
       const pmrem = new THREE.PMREMGenerator(renderer);
       scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     }
-    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-    const key = new THREE.DirectionalLight(0xfff1d6, 1.5); key.position.set(4, 7, 5); scene.add(key);
+    scene.add(new THREE.HemisphereLight(0xfef3c7, 0x64748b, 1.1));
+    const key = new THREE.DirectionalLight(0xfff1d6, 1.55); key.position.set(5, 9, 6); scene.add(key);
+    const bounce = new THREE.DirectionalLight(0xfef3c7, 0.72); bounce.position.set(-3, -8, 5); scene.add(bounce);
 
-    // Colonne centrale de l'ascension
-    const spine = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.05, 0.08, 4.4, 16),
-      new THREE.MeshStandardMaterial({ color: 0xc5a059, metalness: 0.75, roughness: 0.25, transparent: true, opacity: 0.45 })
-    );
-    spine.position.y = 0.2;
-    scene.add(spine);
+    // Tous les paliers sont décalés légèrement à gauche (-0.95 en X) sur desktop pour laisser place aux blocs de cours à droite
+    const world = new THREE.Group();
+    world.position.x = (mount.clientWidth || 1000) >= 1024 ? -0.95 : 0;
+    scene.add(world);
 
-    // Palier 0 : Socle Puissance -> Acte (y = -1.6)
-    const socleGrp = new THREE.Group(); socleGrp.position.y = -1.6;
-    const seedWire = new THREE.Mesh(new THREE.IcosahedronGeometry(0.75, 0), new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true, transparent: true, opacity: 0.6 }));
-    const seedSolid = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 0), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x047857, emissiveIntensity: 0.45, metalness: 0.4, roughness: 0.25 }));
-    socleGrp.add(seedWire, seedSolid);
-    scene.add(socleGrp);
+    // Colonne rocheuse cannelée et ruban doré ascensionnel reliant la base au sommet
+    const ridgeMat = new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.78, metalness: 0.12 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xd99b26, metalness: 0.82, roughness: 0.18 });
+    const stairCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -2.65, 0),
+      new THREE.Vector3(-0.32, -0.55, 0.08),
+      new THREE.Vector3(0.32, 1.48, 0.08),
+      new THREE.Vector3(0, 3.65, 0)
+    ]);
+    world.add(new THREE.Mesh(new THREE.TubeGeometry(stairCurve, 64, 0.23, 18, false), ridgeMat));
+    world.add(new THREE.Mesh(new THREE.TubeGeometry(stairCurve, 64, 0.032, 10, false), brassMat));
 
-    // Palier 1 : Vie pratique (y = -0.5) - anneau agité + cubes soumis au vent
-    const pratGrp = new THREE.Group(); pratGrp.position.y = -0.5;
-    const pratRing = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.06, 12, 48), new THREE.MeshStandardMaterial({ color: 0xe11d48, metalness: 0.55, roughness: 0.3 }));
-    pratRing.rotation.x = Math.PI * 0.5;
-    pratGrp.add(pratRing);
-    const pratCubes = [];
-    for (let i = 0; i < 6; i++) {
-      const c = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.32, 0.24), new THREE.MeshStandardMaterial({ color: 0xfb7185, metalness: 0.4, roughness: 0.35 }));
-      pratGrp.add(c);
-      pratCubes.push({ c, a: (i / 6) * Math.PI * 2 });
+    // PALIER 0 (y = -2.5) : TERRE SCULPTEE & POUSSE BOTANIQUE ORGANIQUE (PUISSANCE -> ACTE)
+    const p0 = new THREE.Group(); p0.position.y = -2.5;
+    const stonePlinth0 = new THREE.Mesh(new THREE.CylinderGeometry(1.92, 2.25, 0.24, 48), new THREE.MeshStandardMaterial({ color: 0xd6d3cd, roughness: 0.65, metalness: 0.06 }));
+    stonePlinth0.position.y = -0.14;
+    const soilMound = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.88, 0.28, 48), new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.88 }));
+    soilMound.position.y = 0.08;
+    const rim0 = new THREE.Mesh(new THREE.TorusGeometry(1.88, 0.035, 12, 48), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x047857, emissiveIntensity: 0.35, metalness: 0.4, roughness: 0.3 }));
+    rim0.rotation.x = Math.PI * 0.5; rim0.position.y = 0.02;
+
+    // Gland sculpté avec cupule + tige courbée & 2 feuilles botaniques
+    const acornMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.32, metalness: 0.18 });
+    const acornCapMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.78 });
+    const acornBody = new THREE.Mesh(new THREE.SphereGeometry(0.28, 28, 24), acornMat);
+    acornBody.scale.set(0.9, 1.22, 0.9); acornBody.position.set(-0.22, 0.42, 0.22);
+    const acornCup = new THREE.Mesh(new THREE.SphereGeometry(0.305, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), acornCapMat);
+    acornCup.position.set(-0.22, 0.47, 0.22); acornCup.rotation.x = Math.PI;
+
+    const stemCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.08, 0.32, 0.12),
+      new THREE.Vector3(0.05, 0.78, 0.18),
+      new THREE.Vector3(0.0, 1.24, 0.14)
+    ]);
+    const saplingMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.38, roughness: 0.26, metalness: 0.12 });
+    const stemMesh = new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 28, 0.065, 12, false), saplingMat);
+
+    const leafShape = new THREE.Shape();
+    leafShape.moveTo(0, 0);
+    leafShape.bezierCurveTo(0.24, 0.12, 0.36, 0.42, 0.02, 0.62);
+    leafShape.bezierCurveTo(-0.34, 0.42, -0.22, 0.12, 0, 0);
+    const leafGeo = new THREE.ExtrudeGeometry(leafShape, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 });
+    const leafL = new THREE.Mesh(leafGeo, new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x047857, emissiveIntensity: 0.35, roughness: 0.3 }));
+    leafL.position.set(0.02, 0.92, 0.16); leafL.rotation.set(0.2, 0.3, 0.78);
+    const leafR = new THREE.Mesh(leafGeo, new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x047857, emissiveIntensity: 0.35, roughness: 0.3 }));
+    leafR.position.set(0.0, 1.08, 0.14); leafR.rotation.set(-0.15, -0.35, -0.68); leafR.scale.setScalar(0.88);
+    const bud = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 20), new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.65, roughness: 0.2 }));
+    bud.position.set(0.0, 1.3, 0.14);
+
+    // Particules d'énergie vitale autour du bourgeon
+    const seedMotes = [];
+    for (let i = 0; i < 8; i++) {
+      const mt = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x6ee7b7 : 0xfef08a, transparent: true, opacity: 0.85 }));
+      p0.add(mt);
+      seedMotes.push({ mt, a: (i / 8) * Math.PI * 2 });
     }
-    scene.add(pratGrp);
+    p0.add(stonePlinth0, soilMound, rim0, acornBody, acornCup, stemMesh, leafL, leafR, bud);
+    world.add(p0);
 
-    // Palier 2 : Vie prudente / Phronesis (y = 0.7) - boussole stable
-    const prudGrp = new THREE.Group(); prudGrp.position.y = 0.7;
-    const prudRing = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.055, 12, 48), new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.7, roughness: 0.2 }));
-    prudRing.rotation.x = Math.PI * 0.5;
-    const prudInner = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.035, 10, 48), new THREE.MeshStandardMaterial({ color: 0x93c5fd, metalness: 0.75, roughness: 0.2 }));
-    prudInner.rotation.x = Math.PI * 0.25;
-    prudGrp.add(prudRing, prudInner);
-    scene.add(prudGrp);
+    // PALIER 1 (y = -0.5) : L'AGORA DE LA CITE (MARBRE 48 SEGS + COLONNES A CHAPITEAUX + ALEAS CRISTALLINS)
+    const p1 = new THREE.Group(); p1.position.y = -0.5;
+    const colMat = new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: 0.34, metalness: 0.08 });
+    const agoraStep = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 2.02, 0.18, 48), colMat);
+    agoraStep.position.y = -0.14;
+    const agoraBase = new THREE.Mesh(new THREE.CylinderGeometry(1.94, 1.62, 0.22, 48), new THREE.MeshStandardMaterial({ color: 0xe7e2d8, roughness: 0.42, metalness: 0.06 }));
+    const agoraRim = new THREE.Mesh(new THREE.TorusGeometry(1.92, 0.03, 10, 48), new THREE.MeshStandardMaterial({ color: 0xfb7185, emissive: 0xbe123c, emissiveIntensity: 0.25 }));
+    agoraRim.rotation.x = Math.PI * 0.5; agoraRim.position.y = 0.11;
+    p1.add(agoraStep, agoraBase, agoraRim);
 
-    // Palier 3 : Vie contemplative / Théoria (y = 1.95) - étoile dorée autarcique
-    const theoGrp = new THREE.Group(); theoGrp.position.y = 1.95;
-    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.68, 0), new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.55, metalness: 0.85, roughness: 0.14 }));
-    const halo1 = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.025, 10, 64), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.75 }));
-    halo1.rotation.x = Math.PI * 0.38;
-    const halo2 = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.018, 10, 64), new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.5 }));
-    halo2.rotation.x = -Math.PI * 0.35;
-    theoGrp.add(star, halo1, halo2);
-    scene.add(theoGrp);
+    const pillars = [];
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const pilGrp = new THREE.Group();
+      pilGrp.position.set(Math.cos(a) * 1.24, 0.11, Math.sin(a) * 1.24);
+      const pBase = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.08, 18), colMat); pBase.position.y = 0.04;
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.118, 0.96, 18), colMat); shaft.position.y = 0.56;
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.09, 0.28), colMat); cap.position.y = 1.08;
+      pilGrp.add(pBase, shaft, cap);
+      p1.add(pilGrp);
+      pillars.push(pilGrp);
+    }
+    const hazardMat = new THREE.MeshPhysicalMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.45, roughness: 0.18, metalness: 0.35, clearcoat: 0.8 });
+    const hazards = [];
+    for (let i = 0; i < 5; i++) {
+      const hz = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), hazardMat);
+      p1.add(hz);
+      hazards.push({ hz, a: (i / 5) * Math.PI * 2 });
+    }
+    world.add(p1);
+
+    // PALIER 2 (y = +1.5) : BELVEDERE LISSE DE LA PHRONESIS (48 SEGS + GOUVERNAIL FIN + DOME ASTROLABE)
+    const p2 = new THREE.Group(); p2.position.y = 1.5;
+    const phPlinth = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.18, 0.18, 48), new THREE.MeshStandardMaterial({ color: 0x1e3a8a, metalness: 0.38, roughness: 0.32 }));
+    phPlinth.position.y = -0.14;
+    const phDeck = new THREE.Mesh(new THREE.CylinderGeometry(1.68, 1.44, 0.22, 48), new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.34, roughness: 0.3 }));
+    const phRim = new THREE.Mesh(new THREE.TorusGeometry(1.66, 0.038, 12, 48), brassMat);
+    phRim.rotation.x = Math.PI * 0.5; phRim.position.y = 0.11;
+    p2.add(phPlinth, phDeck, phRim);
+
+    const helmGrp = new THREE.Group(); helmGrp.position.y = 0.84;
+    const helmRim = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.055, 14, 48), brassMat);
+    const helmInner = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.025, 10, 36), brassMat);
+    const helmHub = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 24), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.65, roughness: 0.15 }));
+    helmGrp.add(helmRim, helmInner, helmHub);
+    for (let s = 0; s < 8; s++) {
+      const a = (s / 8) * Math.PI * 2;
+      const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 1.56, 10), brassMat);
+      spoke.rotation.z = a;
+      const grip = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), brassMat);
+      grip.position.set(-Math.sin(a) * 0.8, Math.cos(a) * 0.8, 0);
+      helmGrp.add(spoke, grip);
+    }
+    const arcMat = new THREE.MeshBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.38 });
+    for (let r = 0; r < 3; r++) {
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.015, 8, 48, Math.PI), arcMat);
+      arch.rotation.y = (r / 3) * Math.PI;
+      arch.position.y = 0.12;
+      p2.add(arch);
+    }
+    p2.add(helmGrp);
+    world.add(p2);
+
+    // PALIER 3 (y = +3.65) : SANCTUAIRE CIRCULAIRE (THOLOS 48 SEGS) & SOLEIL DE LA THEORIA
+    const p3 = new THREE.Group(); p3.position.y = 3.65;
+    const thStep = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.24, 0.18, 48), colMat); thStep.position.y = -0.14;
+    const thDeck = new THREE.Mesh(new THREE.CylinderGeometry(1.74, 1.5, 0.22, 48), colMat);
+    const thGoldRim = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.036, 12, 48), brassMat);
+    thGoldRim.rotation.x = Math.PI * 0.5; thGoldRim.position.y = 0.11;
+    p3.add(thStep, thDeck, thGoldRim);
+
+    for (let c = 0; c < 8; c++) {
+      const a = (c / 8) * Math.PI * 2;
+      const colG = new THREE.Group();
+      colG.position.set(Math.cos(a) * 1.38, 0.11, Math.sin(a) * 1.38);
+      const cb = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.07, 16), colMat); cb.position.y = 0.035;
+      const cs = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.095, 1.12, 18), colMat); cs.position.y = 0.62;
+      const cc = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.08, 0.08, 16), brassMat); cc.position.y = 1.2;
+      colG.add(cb, cs, cc);
+      p3.add(colG);
+    }
+    const roofRing = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.09, 14, 48), brassMat);
+    roofRing.rotation.x = Math.PI * 0.5; roofRing.position.y = 1.38;
+    p3.add(roofRing);
+
+    const sunGrp = new THREE.Group(); sunGrp.position.y = 0.86;
+    const sunBody = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 32), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.95, roughness: 0.12 }));
+    const sunHalo = new THREE.Mesh(new THREE.SphereGeometry(0.58, 24, 24), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.18 }));
+    const arm1 = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.025, 10, 48), brassMat);
+    const arm2 = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.02, 10, 48), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.72 }));
+    arm2.rotation.x = Math.PI * 0.4;
+    sunGrp.add(sunBody, sunHalo, arm1, arm2);
+    p3.add(sunGrp);
+    world.add(p3);
 
     const ro = new ResizeObserver(() => {
-      const nw = mount.clientWidth || 620, nh = mount.clientHeight || 480;
+      const nw = mount.clientWidth || 1000, nh = mount.clientHeight || 620;
       camera.aspect = nw / Math.max(1, nh);
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh, false);
+      world.position.x = nw >= 1024 ? -0.95 : 0;
     });
     ro.observe(mount);
 
-    let raf = 0, alive = true, t0 = performance.now();
-    let lookY = stages[0].lookY;
-    function tick(now) {
-      if (!alive) return;
-      raf = requestAnimationFrame(tick);
-      const t = (now - t0) * 0.001;
+    const _proj = new THREE.Vector3();
+    let lookY = stInit.lookY;
+    const stopLoop = window.__BON_LOOP_3D__(renderer, mount, (t, dt) => {
+      if (autoPlay && performance.now() - lastAuto > 3200) {
+        lastAuto = performance.now();
+        let next = curV + autoDir;
+        if (next > 3) { autoDir = -1; next = 2; }
+        else if (next < 0) { autoDir = 1; next = 1; }
+        setV(next);
+      }
+
       const st = stages[curV];
-      camera.position.y += (st.camY - camera.position.y) * 0.07;
-      camera.position.z += (st.camZ - camera.position.z) * 0.07;
-      lookY += (st.lookY - lookY) * 0.08;
-      camera.lookAt(0, lookY, 0);
+      const tx = (mount.clientWidth || 1000) >= 1024 ? st.camX : 0;
+      const k = Math.min(1, (dt || 0.04) * 8.5);
+      camera.position.x += (tx - camera.position.x) * k;
+      camera.position.y += (st.camY - camera.position.y) * k;
+      camera.position.z += (st.camZ - camera.position.z) * k;
+      lookY += (st.lookY - lookY) * k;
+      camera.lookAt(world.position.x + 0.35, lookY, 0);
 
-      seedSolid.scale.setScalar(0.75 + Math.sin(t * 1.4) * 0.18 + (curV === 0 ? 0.15 : 0));
-      seedSolid.rotation.y = t * 0.5;
-      seedWire.rotation.y = -t * 0.3;
+      leafL.rotation.z = 0.78 + Math.sin(t * 1.7) * 0.07;
+      leafR.rotation.z = -0.68 - Math.sin(t * 1.7 + 0.6) * 0.07;
+      bud.scale.setScalar(1 + Math.sin(t * 2.2) * 0.12);
+      seedMotes.forEach((m, i) => {
+        const u = (t * 0.35 + i * 0.125) % 1;
+        const a = m.a + t * 0.65;
+        m.mt.position.set(Math.cos(a) * (0.45 + u * 0.35), 0.35 + u * 1.15, Math.sin(a) * (0.45 + u * 0.35));
+      });
+      pillars.forEach((pil, i) => { pil.rotation.z = Math.sin(t * 2.5 + i) * (curV === 1 ? 0.05 : 0.015); });
+      hazards.forEach((h, i) => {
+        const a = h.a + t * 0.95;
+        const r = 1.74 + Math.sin(t * 3 + i) * 0.22;
+        h.hz.position.set(Math.cos(a) * r, 0.58 + Math.sin(t * 2.2 + i) * 0.18, Math.sin(a) * r);
+        h.hz.rotation.set(t + i, t * 0.8, 0);
+      });
+      helmGrp.rotation.z = Math.sin(t * 0.7) * 0.45;
+      helmGrp.rotation.y = Math.sin(t * 0.35) * 0.25;
+      arm1.rotation.y = t * 0.5;
+      arm2.rotation.z = -t * 0.35;
+      sunBody.scale.setScalar(1 + Math.sin(t * 1.6) * 0.05);
 
-      pratGrp.rotation.z = Math.sin(t * 2.4) * (curV === 1 ? 0.12 : 0.05);
-      pratCubes.forEach((o, i) => {
-        const a = o.a + t * 0.85;
-        const jit = Math.sin(t * 4.2 + i) * 0.12;
-        o.c.position.set(Math.cos(a) * (1.45 + jit), Math.cos(t * 3 + i) * 0.1, Math.sin(a) * (1.45 + jit));
-        o.c.rotation.set(t + i, t * 0.7, 0);
+      [[p0, 0.95], [p1, 1.35], [p2, 1.45], [p3, 1.56]].forEach(([grp, yOff], idx) => {
+        _proj.set(world.position.x, grp.position.y + yOff, 0).project(camera);
+        if (badges[idx]) {
+          badges[idx].style.left = ((_proj.x * 0.5 + 0.5) * 100).toFixed(1) + "%";
+          badges[idx].style.top = (Math.max(12, Math.min(86, (-_proj.y * 0.5 + 0.5) * 100))).toFixed(1) + "%";
+          badges[idx].style.opacity = (_proj.y > -1.02 && _proj.y < 1.02) ? (curV === idx ? "1" : "0.62") : "0";
+        }
       });
 
-      prudRing.rotation.z = t * 0.3;
-      prudInner.rotation.y = t * 0.55;
-
-      star.rotation.y = t * 0.38;
-      halo1.rotation.z = t * 0.25;
-      halo2.rotation.z = -t * 0.18;
-      star.scale.setScalar(curV === 3 ? 1.15 : 0.95);
-
       renderer.render(scene, camera);
-    }
-    raf = requestAnimationFrame(tick);
+    });
 
     return () => {
-      alive = false; cancelAnimationFrame(raf); ro.disconnect();
-      renderer.dispose();
-      mount.innerHTML = "";
+      stopLoop(); ro.disconnect(); renderer.dispose(); mount.innerHTML = "";
     };
   });
 })();

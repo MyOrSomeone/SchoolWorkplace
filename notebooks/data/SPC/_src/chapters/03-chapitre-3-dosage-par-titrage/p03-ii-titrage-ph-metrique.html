@@ -1,0 +1,237 @@
+<div class="spc-chapter">
+  <div class="spc-theme-titrage">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-chart-line"></i> Partie II · Tangentes parallèles, dérivée &amp; demi-équivalence</span>
+        <h2>II. Titrage suivi par pH-métrie (et colorimétrie)</h2>
+      </div>
+      <p>Quand la réaction support est acido-basique, le pH subit un saut brutal à \(V_E\). Voici comment déterminer graphiquement ce point d’inflexion avec une précision mathématique.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch3-ph">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Atelier graphique · Méthode des tangentes &amp; Dérivée</div>
+            <div class="spc-stage-title" id="ch3-ph-title">Acide faible (CH₃COOH, pKA = 4,76) titré par soude HO⁻</div>
+          </div>
+          <span class="spc-stage-hint">Activez les constructions géométriques une par une</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch3-ph-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch3-ph-mode">
+            <button type="button" class="spc-btn on" data-m="weak">Acide faible + Base forte</button>
+            <button type="button" class="spc-btn" data-m="strong">Acide fort + Base forte</button>
+          </div>
+          <div class="spc-seg">
+            <button type="button" class="spc-btn on" id="ch3-ph-tan">Tangentes parallèles</button>
+            <button type="button" class="spc-btn" id="ch3-ph-der">Courbe dérivée dpH/dV</button>
+            <button type="button" class="spc-btn" id="ch3-ph-ind">Indicateur (Phénolphtaléine)</button>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Volume équivalent</span><b id="ch3-ph-ve">V_E = 12,0 mL</b></div>
+          <div class="spc-metric"><span>pH à l’équivalence</span><b id="ch3-ph-phe">pH_E = 8,72 (basique !)</b></div>
+          <div class="spc-metric"><span>Demi-équivalence</span><b id="ch3-ph-half">À V_E/2 = 6,0 mL : pH = pKA = 4,76</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight" data-link="tang">
+          <h4>1. Méthode des tangentes parallèles (à savoir tracer au Bac)</h4>
+          <ol>
+            <li>Repérez les deux courbures autour du saut de pH et tracez <b>deux droites parallèles tangentes</b> aux deux virages de la courbe.</li>
+            <li>Tracez une droite <b>perpendiculaire</b> à ces deux tangentes et mesurez son <b>milieu</b>.</li>
+            <li>Tracez la troisième parallèle passant par ce milieu : son intersection avec la courbe est le point équivalent \((V_E, \text{pH}_E)\).</li>
+          </ol>
+        </div>
+
+        <div class="spc-note is-cours" data-link="deriv">
+          <h4>2. Méthode de la courbe dérivée \(\frac{\mathrm{d}(\text{pH})}{\mathrm{d}V}\)</h4>
+          <p>En mathématiques, le point d’inflexion d’une fonction croissante est l’endroit où sa pente est maximale. Le logiciel trace donc la dérivée \(\frac{\mathrm{d}(\text{pH})}{\mathrm{d}V}\) : l’abscisse du <b>pic aigu</b> donne directement <b>\(V_E\)</b> sans aucune construction manuelle !</p>
+        </div>
+
+        <div class="spc-note is-explication" data-link="half">
+          <h4>3. Pourquoi \(\text{pH}_E &gt; 7\) quand on titre un acide faible par une base forte ?</h4>
+          <p>À l’équivalence du titrage de \(\text{CH}_3\text{COOH}\) par \(\text{HO}^-\), tout l’acide faible a été converti en sa base conjuguée faible <b>\(\text{CH}_3\text{COO}^-\)</b> ! Une solution contenant une base faible a donc forcément un \(\text{pH}_E &gt; 7\) (ici \(\approx 8{,}7\)).</p>
+          <p>De plus, à la <b>demi-équivalence</b> (\(V = V_E/2\)), la moitié de \(\text{AH}\) a été transformée en \(\text{A}^-\), donc \([\text{AH}] = [\text{A}^-]\) et d’après Henderson-Hasselbalch (Ch. 7) : \(\mathbf{\text{pH}_{V_E/2} = pK_A}\).</p>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Piège n°2 — Choisir un indicateur coloré au hasard !</div>
+          Pour un titrage colorimétrique fiable, la <b>zone de virage</b> de l’indicateur doit impérativement <b>contenir \(\text{pH}_E\)</b>. Ici (\(\text{pH}_E = 8{,}7\)), le BBT (\(6{,}0\text{–}7{,}6\)) virerait trop tôt ! Il faut choisir la <b>phénolphtaléine</b> (\(8{,}2\text{–}10{,}0\)).
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 2 · Titrage d’un vinaigre commercial dilué 10 fois</span>
+          <span class="spc-exo-lvl">Niveau : Bac complet</span>
+        </div>
+        <h4>Contrôler le degré d’acidité (« 8° ») d’un vinaigre blanc</h4>
+        <p>Un vinaigre de masse volumique \(\rho = 1{,}01\text{ g}\cdot\text{mL}^{-1}\) contient de l’acide éthanoïque (\(M = 60{,}0\text{ g}\cdot\text{mol}^{-1}\)). Il est trop concentré : on le <b>dilue 10 fois</b> pour préparer S₁. On titre \(V_1 = 10{,}0\text{ mL}\) de S₁ par de la soude \(\text{Na}^+ + \text{HO}^-\) à \(C_B = 0{,}100\text{ mol}\cdot\text{L}^{-1}\). L’équivalence est obtenue à \(V_E = 13{,}5\text{ mL}\).<br>1) Écrire l’équation support.<br>2) Calculer \(C_1\), \(C_0\), puis le degré du vinaigre (masse d’acide pur dans \(100\text{ g}\) de vinaigre).</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>\(\text{CH}_3\text{COOH}(aq) + \text{HO}^-(aq) \longrightarrow \text{CH}_3\text{COO}^-(aq) + \text{H}_2\text{O}(l)\) (totale car \(K = K_A / K_e = 10^{9{,}24} \gg 10^4\)).</li>
+              <li>À l’équivalence (stœchiométrie \(1:1\)) : \(C_1 V_1 = C_B V_E \implies C_1 = \dfrac{0{,}100 \times 13{,}5}{10{,}0} = 0{,}135\text{ mol}\cdot\text{L}^{-1}\).</li>
+              <li>Dilution facteur \(F = 10\) : \(C_0 = 10 \times C_1 = \mathbf{1{,}35\text{ mol}\cdot\text{L}^{-1}}\).</li>
+              <li>Pour \(100\text{ g}\) de vinaigre, le volume vaut \(V_{\text{vin}} = \dfrac{m}{\rho} = \dfrac{100}{1{,}01} = 99{,}0\text{ mL} = 0{,}0990\text{ L}\). La quantité d’acide y vaut \(n = C_0 V_{\text{vin}} = 1{,}35 \times 0{,}0990 = 0{,}1337\text{ mol}\), soit une masse \(m_{\text{acide}} = 0{,}1337 \times 60{,}0 = \mathbf{8{,}02\text{ g}}\). Le degré vaut donc <b>8,0°</b>, conforme à l’étiquette !</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch3-ph');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var mode = 'weak', showTan = true, showDer = false, showInd = false;
+  var cv = document.getElementById('ch3-ph-cv');
+  var VE = 12.0;
+
+  function phCurve(v) {
+    // CB = 0.1, CA = 0.12, VA = 10 mL => VE = 12 mL
+    if (mode === 'strong') {
+      var nH = 1.2 - 0.1 * v, vt = 10 + v;
+      if (Math.abs(nH) < 1e-6) return 7.0;
+      if (nH > 0) return -Math.log10(nH / vt);
+      return 14 + Math.log10((-nH) / vt);
+    }
+    // Acide faible exact (pKA = 4.76) via résolution exacte simplifiée lissée près de VE
+    var pka = 4.76, ka = Math.pow(10, -pka), vt = 10 + v;
+    var ca = 1.2 / vt, cb = (0.1 * v) / vt;
+    // Bilan de charge [H+] + cb = [HO-] + ca * ka / ([H+] + ka)
+    var lo = 1e-13, hi = 0.2;
+    for (var it = 0; it < 42; it++) {
+      var h = Math.sqrt(lo * hi);
+      var lhs = h + cb, rhs = 1e-14 / h + ca * ka / (h + ka);
+      if (lhs > rhs) hi = h; else lo = h;
+    }
+    return -Math.log10(Math.sqrt(lo * hi));
+  }
+
+  function syncText() {
+    var phe = phCurve(VE);
+    document.getElementById('ch3-ph-title').textContent = mode === 'weak'
+      ? 'Acide faible (CH₃COOH, pKA = 4,76) titré par HO⁻'
+      : 'Acide fort (H₃O⁺) titré par base forte (HO⁻)';
+    document.getElementById('ch3-ph-phe').textContent = 'pH_E = ' + phe.toFixed(2).replace('.', ',') + (mode === 'weak' ? ' (basique !)' : ' (neutre)');
+    document.getElementById('ch3-ph-half').textContent = mode === 'weak' ? 'À V_E/2 = 6,0 mL : pH = pKA = 4,76' : 'Pas de zone tampon (pH monte régulièrement)';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function () {
+    var S = window.NB_SPC.setupCanvas(cv, 300), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var lx = 48, rx = w - 28, top = 24, bot = h - 38;
+    var X = function (v) { return lx + (v / 22) * (rx - lx); };
+    var Y = function (p) { return bot - (p / 14) * (bot - top); };
+
+    // Zone de virage phénolphtaléine (8.2 - 10.0)
+    if (showInd) {
+      g.fillStyle = 'rgba(236,72,153,0.16)';
+      g.fillRect(lx, Y(10.0), rx - lx, Y(8.2) - Y(10.0));
+      g.fillStyle = C.rose; g.font = '700 11px system-ui'; g.textAlign = 'right';
+      g.fillText('Zone de virage phénolphtaléine (8,2–10,0)', rx - 8, Y(9.1));
+    }
+
+    // Quadrillage léger
+    g.strokeStyle = C.grid; g.lineWidth = 1;
+    [2, 4, 6, 7, 8, 10, 12].forEach(function (p) {
+      g.beginPath(); g.moveTo(lx, Y(p)); g.lineTo(rx, Y(p)); g.stroke();
+    });
+    g.strokeStyle = C.axis; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(lx, top); g.lineTo(lx, bot); g.lineTo(rx, bot); g.stroke();
+    [0, 4, 6, 8, 12, 16, 20].forEach(function (v) {
+      g.fillStyle = C.mu; g.font = '700 10px ui-monospace, monospace'; g.textAlign = 'center';
+      g.fillText(String(v), X(v), bot + 16);
+    });
+    g.fillStyle = C.mu; g.font = '700 11px system-ui'; g.textAlign = 'left'; g.fillText('pH', 12, top + 8);
+    g.textAlign = 'right'; g.fillText('V_B (mL)', rx, h - 6);
+
+    // Courbe pH = f(V)
+    g.strokeStyle = C.violet; g.lineWidth = 3;
+    g.beginPath();
+    for (var v = 0; v <= 22.01; v += 0.15) {
+      var px = X(v), py = Y(phCurve(v));
+      if (v === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.stroke();
+
+    // Courbe dérivée dpH/dV
+    if (showDer) {
+      g.strokeStyle = C.amber; g.lineWidth = 2.2;
+      g.beginPath();
+      for (var vd = 0.2; vd <= 21.8; vd += 0.15) {
+        var der = (phCurve(vd + 0.12) - phCurve(vd - 0.12)) / 0.24;
+        var scaled = Math.min(13.5, der * 1.15);
+        if (vd === 0.2) g.moveTo(X(vd), Y(scaled)); else g.lineTo(X(vd), Y(scaled));
+      }
+      g.stroke();
+      g.fillStyle = C.amber; g.font = '700 11px system-ui'; g.textAlign = 'left';
+      g.fillText('Pic de dpH/dV → V_E', X(VE) + 10, Y(12.2));
+    }
+
+    // Méthode des tangentes parallèles
+    var phe = phCurve(VE);
+    if (showTan) {
+      var xE = X(VE), yE = Y(phe);
+      var offY = mode === 'weak' ? 36 : 56;
+      var slope = -0.34;
+      g.strokeStyle = C.emerald; g.lineWidth = 1.8; g.setLineDash([6, 4]);
+      [-1, 1].forEach(function (sgn) {
+        var cxT = xE + sgn * 12, cyT = yE + sgn * offY;
+        g.beginPath(); g.moveTo(cxT - 90, cyT - 90 * slope); g.lineTo(cxT + 90, cyT + 90 * slope); g.stroke();
+      });
+      // Perpendiculaire entre les 2 tangentes + droite médiane
+      g.strokeStyle = C.blue; g.setLineDash([]);
+      g.beginPath(); g.moveTo(xE, yE - offY + 6); g.lineTo(xE, yE + offY - 6); g.stroke();
+      g.strokeStyle = C.emerald; g.lineWidth = 2.2;
+      g.beginPath(); g.moveTo(xE - 70, yE - 70 * slope); g.lineTo(xE + 70, yE + 70 * slope); g.stroke();
+      g.setLineDash([]);
+    }
+
+    // Point équivalent et demi-équivalence
+    g.strokeStyle = C.rose; g.setLineDash([4, 3]);
+    g.beginPath(); g.moveTo(X(VE), bot); g.lineTo(X(VE), Y(phe)); g.lineTo(lx, Y(phe)); g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = C.rose; g.beginPath(); g.arc(X(VE), Y(phe), 5.5, 0, Math.PI * 2); g.fill();
+    g.font = '800 11px system-ui'; g.textAlign = 'left';
+    g.fillText('E (12,0 mL ; ' + phe.toFixed(1).replace('.', ',') + ')', X(VE) + 8, Y(phe) - 8);
+
+    if (mode === 'weak') {
+      var p6 = phCurve(6.0);
+      g.fillStyle = C.cyan; g.beginPath(); g.arc(X(6), Y(p6), 5, 0, Math.PI * 2); g.fill();
+      g.textAlign = 'center';
+      g.fillText('Demi-équiv. pH = pKA', X(6), Y(p6) - 12);
+    }
+  });
+
+  root.querySelector('#ch3-ph-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn');
+    if (!b) return;
+    mode = b.dataset.m;
+    root.querySelectorAll('#ch3-ph-mode .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    syncText();
+    ctrl.redraw();
+  });
+  document.getElementById('ch3-ph-tan').addEventListener('click', function () { showTan = !showTan; this.classList.toggle('on', showTan); ctrl.redraw(); });
+  document.getElementById('ch3-ph-der').addEventListener('click', function () { showDer = !showDer; this.classList.toggle('on', showDer); ctrl.redraw(); });
+  document.getElementById('ch3-ph-ind').addEventListener('click', function () { showInd = !showInd; this.classList.toggle('on', showInd); ctrl.redraw(); });
+  syncText();
+})();
+</script>

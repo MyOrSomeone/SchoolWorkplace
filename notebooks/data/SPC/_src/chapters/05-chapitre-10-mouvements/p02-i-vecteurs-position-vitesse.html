@@ -1,0 +1,178 @@
+<div class="spc-chapter">
+  <div class="spc-theme-meca">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-vector-square"></i> Partie I · Dérivée du vecteur position</span>
+        <h2>I. Vecteur position \(\overrightarrow{OM}\) &amp; Vecteur vitesse instantanée \(\vec{v}\)</h2>
+      </div>
+      <p>Pourquoi la vitesse est-elle toujours tangente à la trajectoire ? Voyons géométriquement comment le rapport \(\overrightarrow{MM'}/\Delta t\) devient une dérivée exacte quand \(\Delta t \to 0\).</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch10-vel">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Animation géométrique Paramath · Passage à la limite Δt → 0</div>
+            <div class="spc-stage-title">La corde sécante bascule vers la tangente exacte</div>
+          </div>
+          <span class="spc-stage-hint">Réduisez Δt vers 0 pour voir v_moy rejoindre le vecteur vitesse v</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch10-vel-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-slider-row">
+            <label for="ch10-vel-dt">Intervalle Δt (s)</label>
+            <input type="range" id="ch10-vel-dt" min="0.05" max="1.6" step="0.05" value="1.1">
+            <span class="spc-val" id="ch10-vel-dtv">Δt = 1,10 s</span>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch10-vel-t">Instant t (s)</label>
+            <input type="range" id="ch10-vel-t" min="0.4" max="3.4" step="0.05" value="1.6">
+            <span class="spc-val" id="ch10-vel-tv">t = 1,60 s</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Vitesse instantanée v(t)</span><b id="ch10-vel-v">—</b></div>
+          <div class="spc-metric"><span>Sécante ΔOM/Δt</span><b id="ch10-vel-vm">—</b></div>
+          <div class="spc-metric"><span>Direction</span><b>Toujours tangente !</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Du vecteur position \(\overrightarrow{OM}(t)\) au vecteur vitesse \(\vec{v}(t)\)</h4>
+          <p>Dans un repère orthonormé \((O,\vec{i},\vec{j},\vec{k})\), la position s’écrit \(\overrightarrow{OM}(t) = x(t)\,\vec{i} + y(t)\,\vec{j} + z(t)\,\vec{k}\). Le vecteur vitesse instantanée est la <b>dérivée par rapport au temps</b> de \(\overrightarrow{OM}(t)\) :</p>
+          <div class="spc-formula">
+            \[\begin{gathered} \vec{v}(t) = \frac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t} = \lim_{\Delta t \to 0}\frac{\overrightarrow{M(t)M(t+\Delta t)}}{\Delta t} \\[4pt] \Longrightarrow\quad \begin{cases} v_x(t) = \dot{x}(t) = \dfrac{\mathrm{d}x}{\mathrm{d}t} \\ v_y(t) = \dot{y}(t) = \dfrac{\mathrm{d}y}{\mathrm{d}t} \\ v_z(t) = \dot{z}(t) = \dfrac{\mathrm{d}z}{\mathrm{d}t} \end{cases} \end{gathered}\]
+          </div>
+          <p>Sa valeur (norme, en \(\text{m}\cdot\text{s}^{-1}\)) vaut : \(\mathbf{v = \|\vec{v}\| = \sqrt{v_x^2 + v_y^2 + v_z^2}}\).</p>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>2. Les 4 caractéristiques du vecteur vitesse \(\vec{v}(t)\)</h4>
+          <ul>
+            <li><b>Point d’application :</b> la position \(M(t)\) du mobile.</li>
+            <li><b>Direction :</b> <b>tangente</b> à la trajectoire au point \(M\).</li>
+            <li><b>Sens :</b> celui du mouvement.</li>
+            <li><b>Norme :</b> \(v(t)\) en \(\text{m}\cdot\text{s}^{-1}\) (attention : \(1\text{ m}\cdot\text{s}^{-1} = 3{,}6\text{ km}\cdot\text{h}^{-1}\)).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>3. Pointage vidéo (chronophotographie) : formule centrée !</h4>
+          <p>Quand on ne connaît que des positions discrètes \(M_0, M_1, M_2\dots\) espacées d’une durée constante \(\Delta t\), on calcule \(\vec{v}_i\) par l’approximation centrée (plus précise que l’avant !) :</p>
+          <div class="spc-formula">
+            \[\begin{gathered} \vec{v}_i \approx \frac{\overrightarrow{M_{i-1}M_{i+1}}}{2\,\Delta t} \\[4pt] \text{soit sur l’axe } x : \quad v_{x,i} = \frac{x_{i+1} - x_{i-1}}{2\,\Delta t} \end{gathered}\]
+          </div>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Comprendre le passage de la corde sécante à la tangente</h4>
+          <p>Tant que \(\Delta t\) reste grand, le vecteur déplacement \(\overrightarrow{M(t)M(t+\Delta t)}\) coupe la courbe entre deux points éloignés. En réduisant \(\Delta t\) vers \(0\), le point \(M(t+\Delta t)\) glisse le long de la trajectoire jusqu’à se confondre avec \(M(t)\) : la droite sécante pivote et épouse exactement la tangente locale !</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 1 · Dériver \(\overrightarrow{OM}(t)\) et exploiter un pointage</span>
+          <span class="spc-exo-lvl">Niveau : Fondamental Bac</span>
+        </div>
+        <h4>Coordonnées horaires d’un drone en vol</h4>
+        <p>Dans un repère terrestre \((O,\vec{i},\vec{j})\), la position d’un drone est donnée en mètres par : \(x(t) = 3{,}0\,t\) et \(y(t) = -1{,}5\,t^2 + 6{,}0\,t\) (avec \(t\) en secondes).<br>1) Déterminer les coordonnées \(v_x(t)\) et \(v_y(t)\) du vecteur vitesse.<br>2) Calculer la norme \(v\) de la vitesse à \(t = 2{,}0\text{ s}\), puis à \(t = 0\text{ s}\) (en \(\text{m}\cdot\text{s}^{-1}\) et en \(\text{km}\cdot\text{h}^{-1}\)).</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>On dérive chaque coordonnée par rapport à \(t\) : \(v_x(t) = \dfrac{\mathrm{d}x}{\mathrm{d}t} = \mathbf{3{,}0\text{ m}\cdot\text{s}^{-1}}\) (constante) et \(v_y(t) = \dfrac{\mathrm{d}y}{\mathrm{d}t} = \mathbf{-3{,}0\,t + 6{,}0}\).</li>
+              <li>À \(t = 2{,}0\text{ s}\) : \(v_x = 3{,}0\text{ m}\cdot\text{s}^{-1}\) et \(v_y = -3{,}0(2{,}0) + 6{,}0 = 0\text{ m}\cdot\text{s}^{-1}\) (sommet !). Donc \(v(2{,}0) = \sqrt{3{,}0^2 + 0^2} = \mathbf{3{,}0\text{ m}\cdot\text{s}^{-1}} = 10{,}8\text{ km}\cdot\text{h}^{-1}\).</li>
+              <li>À \(t = 0\text{ s}\) : \(v_x = 3{,}0\) et \(v_y = 6{,}0\), donc \(v(0) = \sqrt{3{,}0^2 + 6{,}0^2} = \sqrt{45} \approx \mathbf{6{,}7\text{ m}\cdot\text{s}^{-1}} = 24{,}1\text{ km}\cdot\text{h}^{-1}\).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch10-vel');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var dtEl = document.getElementById('ch10-vel-dt'), tEl = document.getElementById('ch10-vel-t'), cv = document.getElementById('ch10-vel-cv');
+
+  function pos(t) {
+    // Trajectoire courbe nette : x = 1.6 t, y = 2.6 t - 0.55 t^2 + 0.5
+    return { x: 1.6 * t, y: 0.5 + 2.6 * t - 0.55 * t * t };
+  }
+  function vel(t) {
+    return { vx: 1.6, vy: 2.6 - 1.1 * t };
+  }
+
+  function sync() {
+    var dtv = +dtEl.value, tv = +tEl.value;
+    var p1 = pos(tv), p2 = pos(tv + dtv), v = vel(tv);
+    var vNorm = Math.hypot(v.vx, v.vy);
+    var vmNorm = Math.hypot(p2.x - p1.x, p2.y - p1.y) / dtv;
+    document.getElementById('ch10-vel-dtv').textContent = 'Δt = ' + dtv.toFixed(2).replace('.', ',') + ' s';
+    document.getElementById('ch10-vel-tv').textContent = 't = ' + tv.toFixed(2).replace('.', ',') + ' s';
+    document.getElementById('ch10-vel-v').textContent = vNorm.toFixed(2).replace('.', ',') + ' m·s⁻¹';
+    document.getElementById('ch10-vel-vm').textContent = vmNorm.toFixed(2).replace('.', ',') + ' m·s⁻¹';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function () {
+    var S = window.NB_SPC.setupCanvas(cv, 310), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var ox = 46, oy = h - 38, scX = (w - 86) / 7.5, scY = (h - 76) / 4.2;
+    var X = function (x) { return ox + x * scX; };
+    var Y = function (y) { return oy - y * scY; };
+
+    window.NB_SPC.drawGrid(g, w, h, C, { ox: ox, oy: oy, step: 38 });
+
+    // Trajectoire complete
+    g.strokeStyle = C.mu; g.lineWidth = 2.2;
+    g.beginPath();
+    for (var tt = 0; tt <= 4.3; tt += 0.06) {
+      var pt = pos(tt);
+      if (tt === 0) g.moveTo(X(pt.x), Y(pt.y)); else g.lineTo(X(pt.x), Y(pt.y));
+    }
+    g.stroke();
+
+    var tv = +tEl.value, dtv = +dtEl.value;
+    var p1 = pos(tv), p2 = pos(tv + dtv), v = vel(tv);
+    var x1 = X(p1.x), y1 = Y(p1.y), x2 = X(p2.x), y2 = Y(p2.y);
+
+    // Droite secante prolongee
+    g.strokeStyle = 'rgba(245,158,11,0.35)'; g.lineWidth = 1.5; g.setLineDash([5, 4]);
+    g.beginPath(); g.moveTo(x1 - (x2 - x1) * 0.5, y1 - (y2 - y1) * 0.5); g.lineTo(x2 + (x2 - x1) * 0.6, y2 + (y2 - y1) * 0.6); g.stroke();
+    g.setLineDash([]);
+
+    // Vecteur vitesse moyenne ΔOM/Δt (echelle visuelle 34 px par m/s)
+    var scale = 34;
+    var vmx = (p2.x - p1.x) / dtv, vmy = (p2.y - p1.y) / dtv;
+    window.NB_SPC.arrow(g, x1, y1, x1 + vmx * scale, y1 - vmy * scale, C.amber, 2.5, 'v_moy (Δt)', { dx: 8, dy: 14 });
+
+    // Vecteur vitesse instantanee exact (tangente)
+    window.NB_SPC.arrow(g, x1, y1, x1 + v.vx * scale, y1 - v.vy * scale, C.blue, 3.2, 'v(t) exact', { dx: 8, dy: -10 });
+
+    // Points M(t) et M(t+dt)
+    g.fillStyle = C.blue; g.beginPath(); g.arc(x1, y1, 5.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = C.amber; g.beginPath(); g.arc(x2, y2, 5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = C.tx; g.font = '800 11px system-ui'; g.textAlign = 'right';
+    g.fillText('M(t)', x1 - 8, y1 - 8);
+    g.textAlign = 'left'; g.fillText('M(t+Δt)', x2 + 8, y2 + 4);
+  });
+
+  dtEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  tEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

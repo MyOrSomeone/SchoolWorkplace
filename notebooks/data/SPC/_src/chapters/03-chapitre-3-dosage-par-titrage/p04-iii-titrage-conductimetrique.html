@@ -1,0 +1,262 @@
+<div class="spc-chapter">
+  <div class="spc-theme-titrage">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-chart-area"></i> Partie III · Ruptures de pente &amp; Mobilités ioniques</span>
+        <h2>III. Titrage conductimétrique &amp; Carte Mentale</h2>
+      </div>
+      <p>Pas de tangentes ici ! Un titrage conductimétrique dessine deux demi-droites dont l’intersection donne directement \(V_E\). Tout s’explique grâce aux conductivités molaires ioniques \(\lambda_i\) vues au Ch. 2.</p>
+    </header>
+
+    <div class="spc-split" id="spc-ch3-cond">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Prévision des pentes σ(V) par bilan ionique</div>
+            <div class="spc-stage-title" id="ch3-cd-title">HCl (H₃O⁺ + Cl⁻) titré par NaOH (Na⁺ + HO⁻)</div>
+          </div>
+          <span class="spc-stage-hint">Comparez la forme en V d’un acide fort vs un acide faible</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch3-cd-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch3-cd-mode">
+            <button type="button" class="spc-btn on" data-m="strong">Acide fort HCl + NaOH (forme en V)</button>
+            <button type="button" class="spc-btn" data-m="weak">Acide faible CH₃COOH + NaOH</button>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Avant V_E (remplacement)</span><b id="ch3-cd-b4">H₃O⁺ (35,0) → Na⁺ (5,0) ⇒ chute !</b></div>
+          <div class="spc-metric"><span>Après V_E (accumulation)</span><b id="ch3-cd-af">+ Na⁺ (5,0) + HO⁻ (19,8) ⇒ monte !</b></div>
+          <div class="spc-metric"><span>Point d’intersection</span><b>V_E = 12,0 mL</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight" data-link="pente1">
+          <h4>1. Pourquoi les pentes changent-elles exactement à \(V_E\) ?</h4>
+          <p>D’après Kohlrausch, \(\sigma = \sum \lambda_i [X_i]\). Dans le titrage de \(\text{HCl}\) par la soude \((\text{Na}^+ + \text{HO}^-)\), les ions spectateurs \(\text{Cl}^-\) ne changent pas de quantité :</p>
+          <ul>
+            <li><b>Avant \(V_E\) :</b> chaque goutte de \(\text{HO}^-\) détruit un ion très rapide \(\text{H}_3\text{O}^+\) (\(\lambda = 35{,}0\)) et laisse à la place un ion spectateur \(\text{Na}^+\) lent (\(\lambda = 5{,}01\)). Bilan : <b>\(\sigma\) diminue fortement</b> !</li>
+            <li><b>Après \(V_E\) :</b> il n’y a plus de \(\text{H}_3\text{O}^+\) à détruire. Les ions \(\text{Na}^+\) et \(\text{HO}^-\) (\(\lambda = 19{,}8\)) s’ajoutent dans le bécher : <b>\(\sigma\) augmente vite</b> !</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication" data-link="weak">
+          <h4>2. Et pour un acide faible (\(\text{CH}_3\text{COOH}\)) ?</h4>
+          <p>Initialement, l’acide faible est majoritairement sous forme de molécules neutres \(\text{CH}_3\text{COOH}\) (qui ne conduisent pas le courant !). Avant \(V_E\), la réaction forme des ions \(\text{CH}_3\text{COO}^-\) (\(\lambda = 4{,}09\)) et ajoute \(\text{Na}^+\) (\(5{,}01\)) : \(\sigma\) <b>monte légèrement</b>, puis monte <b>beaucoup plus vite</b> après \(V_E\) dès que \(\text{HO}^-\) s’accumule.</p>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Piège classique — Pourquoi rajouter beaucoup d’eau dans le bécher ?</div>
+          Pour obtenir de <b>belles droites bien linéaires</b>, il faut que le volume total \(V_{\text{total}} = V_A + V_{\text{eau}} + V_B\) varie très peu pendant le titrage ! On ajoute donc un grand excès d’eau distillée (ex : \(150\text{ mL}\) pour \(10\text{ mL}\) d’échantillon) : ainsi \(V_B \ll V_{\text{total}}\), la dilution en cours de dosage devient négligeable et les points forment deux vraies droites ! (Sinon, on trace la conductivité corrigée \(\sigma_{\text{corr}} = \sigma \cdot \frac{V_{\text{total}}}{V_0}\)).
+        </div>
+      </div>
+    </div>
+
+    <section class="spc-wrap" id="spc-bilan-formules">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Formulaire complet &amp; Compétences · Chapitre 3</span>
+            <h3>L’essentiel des dosages par titrage</h3>
+          </div>
+          <p class="spc-sheet-sub">Équivalence, repérage de \(V_E\), demi-équivalence et dilution préalable</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Relation d’équivalence</div>
+            <div class="spc-formula-big">\[\frac{n_0(A)}{a} = \frac{n_E(B)}{b} \;\Longrightarrow\; \frac{C_A V_A}{a} = \frac{C_B V_E}{b}\]</div>
+            <div class="spc-formula-units">Pour \(aA + bB \to \text{produits}\) (rapide, totale, unique).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Demi-équivalence (acide faible)</div>
+            <div class="spc-formula-big">\[V_B = \frac{V_E}{2} \;\Longrightarrow\; \text{pH} = pK_A\]</div>
+            <div class="spc-formula-units">Indicateur coloré : sa zone de virage doit contenir \(\text{pH}_E\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Dilution préalable (facteur \(F\))</div>
+            <div class="spc-formula-big">\[C_{\text{mère}} = F \cdot C_{\text{diluée}} = \frac{V_{\text{fiole}}}{V_{\text{pip}}} \cdot C_1\]</div>
+            <div class="spc-formula-units">Indispensable pour doser un produit concentré (vinaigre, détartrant).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Conductivité corrigée</div>
+            <div class="spc-formula-big">\[\sigma_{\text{corr}} = \sigma \cdot \frac{V_0 + V_B}{V_0}\]</div>
+            <div class="spc-formula-units">\(\lambda_{\text{H}_3\text{O}^+} = 35{,}0 > \lambda_{\text{HO}^-} = 19{,}8 \gg \lambda_{\text{Na}^+} = 5{,}01\text{ mS}\cdot\text{m}^2\cdot\text{mol}^{-1}\).</div>
+          </div>
+        </div>
+        <div class="spc-skills">
+          <h4>Compétences attendues au Baccalauréat</h4>
+          <ul>
+            <li>Citer les 3 critères d’une réaction de titrage et justifier le protocole (rinçage pipette/burette).</li>
+            <li>Déterminer \(V_E\) par tangentes parallèles, courbe dérivée \(\mathrm{d}(\text{pH})/\mathrm{d}V\) ou intersection de droites \(\sigma(V)\).</li>
+            <li>Choisir un indicateur coloré adapté (\(\text{pH}_E\) dans la zone de virage) et calculer une teneur commerciale.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="spc-wrap">
+      <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-3 bg-[var(--nb-gold-soft)] p-4 rounded-xl border border-[var(--nb-border)]">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--nb-gold)] flex items-center gap-2 m-0"><i class="fas fa-brain"></i> Carte Mentale Interactive · Chapitre 3 (Titrage)</h3>
+          <p class="text-xs text-[var(--nb-text-muted)] mt-0.5 mb-0">Glissez pour déplacer · Molette ou +/- pour zoomer · Cliquez sur un axe</p>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--nb-bg-card)] p-1.5 rounded-lg border border-[var(--nb-border)] shadow-sm shrink-0">
+          <button id="mm-zoom-in" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-plus"></i></button>
+          <button id="mm-zoom-out" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-minus"></i></button>
+          <button id="mm-reset" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-compress-arrows-alt"></i></button>
+          <div class="w-[1px] h-4 bg-[var(--nb-border)] mx-1"></div>
+          <button id="mm-toggle-all" type="button" class="px-3 py-1 text-xs font-semibold rounded bg-[var(--nb-gold)] text-white cursor-pointer"><i class="fas fa-layer-group mr-1"></i> Unfold All</button>
+        </div>
+      </div>
+
+      <div id="mm-viewport" class="relative w-full h-[600px] sm:h-[650px] overflow-hidden rounded-2xl border-2 border-[var(--nb-border)] bg-[var(--nb-bg-card)] cursor-grab active:cursor-grabbing select-none shadow-inner touch-none overscroll-none">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(var(--nb-gold) 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div id="mm-canvas" class="absolute left-1/2 top-1/2 w-[1240px] h-[820px] origin-center will-change-transform" style="transform: translate3d(-50%, -50%, 0) scale(0.9);">
+          <svg id="mm-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+          <div id="mm-node-center" class="absolute left-[480px] top-[330px] z-20 cursor-pointer">
+            <div class="px-6 py-5 rounded-3xl shadow-2xl border-4 border-[var(--nb-bg-card)] text-center w-[280px]" style="background-color:#5b21b6;background-image:linear-gradient(135deg,#8b5cf6 0%,#5b21b6 100%);color:#ffffff;">
+              <div class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#ede9fe;">Chapitre 3 · Chimie</div>
+              <h3 class="text-xl font-black m-0" style="color:#ffffff;">TITRAGE</h3>
+              <p class="text-[11px] mt-1 mb-0" style="color:#f5f3ff;">Équivalence, pH-métrie &amp; Conductimétrie</p>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[70px] z-10 w-[355px]" data-node="1">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-red-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(1)">
+                <div><span class="text-[10px] font-bold text-red-500 uppercase">Axe 1 · Réaction support</span><h4 class="font-bold text-sm m-0">Rapide, Totale, Unique</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-1"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">À \(V_E\) : \(\dfrac{C_A V_A}{a} = \dfrac{C_B V_E}{b}\) · Changement de limitant.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• L’eau ajoutée dans le bécher ne modifie PAS \(V_E\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[70px] z-10 w-[355px]" data-node="2">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-blue-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(2)">
+                <div><span class="text-[10px] font-bold text-blue-500 uppercase">Axe 2 · pH-métrie</span><h4 class="font-bold text-sm m-0">Tangentes &amp; Dérivée</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-2"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">2 tangentes parallèles ou pic de \(\mathrm{d}(\text{pH})/\mathrm{d}V\) · À \(V_E/2\), \(\text{pH}=pK_A\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Indicateur : sa zone de virage doit encadrer \(\text{pH}_E\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[510px] z-10 w-[355px]" data-node="3">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-emerald-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(3)">
+                <div><span class="text-[10px] font-bold text-emerald-500 uppercase">Axe 3 · Conductimétrie</span><h4 class="font-bold text-sm m-0">Pentes via λᵢ</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-3"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">Intersection de 2 droites · Grand volume d’eau pour limiter la dilution.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• \(\lambda(\text{H}_3\text{O}^+)=35{,}0 > \lambda(\text{HO}^-)=19{,}8 \gg \lambda(\text{Na}^+)=5{,}01\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[510px] z-10 w-[355px]" data-node="4">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-amber-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(4)">
+                <div><span class="text-[10px] font-bold text-amber-500 uppercase">Axe 4 · Protocole</span><h4 class="font-bold text-sm m-0">Verrerie &amp; Facteur F</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-4"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">Pipette jaugée pour \(V_A\), burette pour \(V_B\), ne jamais oublier \(C_0 = F \cdot C_1\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Burette rincée au titrant ; bécher rincé à l’eau distillée.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch3-cond');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var mode = 'strong', cv = document.getElementById('ch3-cd-cv');
+  function syncText() {
+    var st = mode === 'strong';
+    document.getElementById('ch3-cd-title').textContent = st ? 'HCl (H₃O⁺ + Cl⁻) titré par NaOH (Na⁺ + HO⁻)' : 'CH₃COOH (neutre) titré par NaOH (Na⁺ + HO⁻)';
+    document.getElementById('ch3-cd-b4').textContent = st ? 'H₃O⁺ (35,0) → Na⁺ (5,0) ⇒ chute !' : 'CH₃COOH → Na⁺ + CH₃COO⁻ ⇒ monte doux';
+    document.getElementById('ch3-cd-af').textContent = '+ Na⁺ (5,0) + HO⁻ (19,8) ⇒ monte vite !';
+  }
+
+  function sigmaAt(v) {
+    var ve = 12.0;
+    if (mode === 'strong') {
+      // Base constante Cl- = 7.63, H3O+ = 35*(1-v/ve) avant, HO- = 19.8*(v-ve)/ve apres, Na+ = 5.01*(v/ve)
+      if (v <= ve) return 7.63 + 35.0 * (1 - v / ve) + 5.01 * (v / ve);
+      return 7.63 + 5.01 * (v / ve) + 19.8 * ((v - ve) / ve);
+    }
+    // Acide faible : avant VE forme CH3COO- (4.09) + Na+ (5.01) ; apres + HO- (19.8) + Na+ (5.01)
+    if (v <= ve) return 1.5 + (4.09 + 5.01) * (v / ve);
+    return 1.5 + 9.10 + (19.8 + 5.01) * ((v - ve) / ve);
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function () {
+    var S = window.NB_SPC.setupCanvas(cv, 280), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var lx = 48, rx = w - 28, top = 26, bot = h - 38;
+    var X = function (v) { return lx + (v / 22) * (rx - lx); };
+    var Y = function (s) { return bot - (s / 48) * (bot - top); };
+
+    g.strokeStyle = C.axis; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(lx, top); g.lineTo(lx, bot); g.lineTo(rx, bot); g.stroke();
+    [0, 4, 8, 12, 16, 20].forEach(function (v) {
+      g.fillStyle = C.mu; g.font = '700 10px ui-monospace, monospace'; g.textAlign = 'center';
+      g.fillText(String(v), X(v), bot + 16);
+    });
+    g.fillStyle = C.mu; g.font = '700 11px system-ui'; g.textAlign = 'left'; g.fillText('σ', 16, top + 8);
+    g.textAlign = 'right'; g.fillText('V_B (mL)', rx, h - 6);
+
+    // Droite avant VE et après VE
+    g.strokeStyle = C.blue; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(X(0), Y(sigmaAt(0))); g.lineTo(X(12), Y(sigmaAt(12))); g.stroke();
+    g.strokeStyle = C.emerald; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(X(12), Y(sigmaAt(12))); g.lineTo(X(22), Y(sigmaAt(22))); g.stroke();
+
+    // Points expérimentaux simulés
+    for (var v = 0; v <= 22; v += 2) {
+      g.fillStyle = v <= 12 ? C.blue : C.emerald;
+      g.beginPath(); g.arc(X(v), Y(sigmaAt(v)), 4, 0, Math.PI * 2); g.fill();
+    }
+
+    // Intersection VE
+    var ye = Y(sigmaAt(12));
+    g.strokeStyle = C.rose; g.setLineDash([4, 3]);
+    g.beginPath(); g.moveTo(X(12), bot); g.lineTo(X(12), ye); g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = C.rose; g.beginPath(); g.arc(X(12), ye, 6, 0, Math.PI * 2); g.fill();
+    g.font = '800 12px system-ui'; g.textAlign = 'center';
+    g.fillText('Rupture nette : V_E = 12,0 mL', X(12), ye - 16);
+  });
+
+  root.querySelector('#ch3-cd-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn');
+    if (!b) return;
+    mode = b.dataset.m;
+    root.querySelectorAll('#ch3-cd-mode .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    syncText();
+    ctrl.redraw();
+  });
+  syncText();
+})();
+</script>

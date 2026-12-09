@@ -1,0 +1,166 @@
+<div class="spc-chapter">
+  <div class="spc-theme-force">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-compass"></i> Partie II · Équilibres &amp; Critère d’évolution</span>
+        <h2>II. Quotient de réaction \(Q_r\), Constante d’acidité \(K_A\) &amp; \(pK_A\)</h2>
+      </div>
+      <p>Comment prédire dans quel sens va évoluer un mélange de deux couples acide-base et chiffrer exactement la force d’un acide faible ? Grâce au couple \((Q_r, K_A)\).</p>
+    </header>
+
+    <div class="spc-split rev" id="spc-ch7-pka">
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Quotient de réaction \(Q_r\) et critère d’évolution</h4>
+          <p>Pour toute transformation \(a\,\text{A} + b\,\text{B} \rightleftharpoons c\,\text{C} + d\,\text{D}\) en solution aqueuse, le <b>quotient de réaction</b> à un instant donné vaut (en remplaçant l’eau solvant et les solides par \(1\)) :</p>
+          <div class="spc-formula">
+            \[Q_r = \frac{\left(\frac{[\text{C}]}{C^\circ}\right)^c \left(\frac{[\text{D}]}{C^\circ}\right)^d}{\left(\frac{[\text{A}]}{C^\circ}\right)^a \left(\frac{[\text{B}]}{C^\circ}\right)^b}\]
+          </div>
+          <ul>
+            <li>À l’équilibre, \(Q_{r,\text{éq}} = K(T)\) (constante d’équilibre qui ne dépend que de la température).</li>
+            <li>Si <b>\(Q_{r,i} &lt; K\)</b> : le système évolue spontanément dans le <b>sens direct</b> (\(\rightarrow\)).</li>
+            <li>Si <b>\(Q_{r,i} &gt; K\)</b> : il évolue dans le <b>sens inverse</b> (\(\leftarrow\)).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>2. Constante d’acidité \(K_A\) &amp; relation de Henderson-Hasselbalch</h4>
+          <p>La constante d’acidité \(K_A\) est la constante d’équilibre de la réaction d’un acide \(\text{AH}\) avec l’eau : \(\text{AH}(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{A}^-(aq) + \text{H}_3\text{O}^+(aq)\).</p>
+          <div class="spc-formula">
+            \[\begin{gathered} K_A = \frac{[\text{A}^-]_{\text{éq}} \cdot [\text{H}_3\text{O}^+]_{\text{éq}}}{[\text{AH}]_{\text{éq}} \cdot C^\circ} = 10^{-pK_A} \\[4pt] \text{pH} = pK_A + \log\!\left(\frac{[\text{A}^-]}{[\text{AH}]}\right) \end{gathered}\]
+          </div>
+          <div class="spc-deriv">
+            <div class="spc-step"><b>Étape 1 :</b> On définit \(pK_A = -\log K_A \iff K_A = 10^{-pK_A}\).</div>
+            <div class="spc-step"><b>Étape 2 :</b> En prenant \(-\log\) de l’expression de \(K_A\), on obtient \(-\log K_A = -\log\!\left(\dfrac{[\text{H}_3\text{O}^+]}{C^\circ}\right) - \log\!\left(\dfrac{[\text{A}^-]}{[\text{AH}]}\right)\), d’où immédiatement la formule d’Henderson-Hasselbalch ci-dessus.</div>
+          </div>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Le piège du sens inverse entre \(K_A\) et \(pK_A\)</div>
+          À cause du signe moins dans \(pK_A = -\log K_A\) : plus un acide est fort, plus \(K_A\) est <b>grand</b>, donc plus son \(pK_A\) est <b>petit</b> ! Pour les bases conjuguées, c’est l’inverse : plus \(pK_A\) est grand, plus la base \(\text{A}^-\) est forte.
+        </div>
+      </div>
+
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Échelle interactive des pKA &amp; Critère Qr vs K</div>
+            <div class="spc-stage-title">Règle du gamma inversé (ou calcul de K)</div>
+          </div>
+          <span class="spc-stage-hint">Cliquez un acide et une base pour tester leur réaction</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch7-pka-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch7-pka-mix">
+            <button type="button" class="spc-btn on" data-m="1">CH₃COOH + NH₃</button>
+            <button type="button" class="spc-btn" data-m="2">NH₄⁺ + CH₃COO⁻</button>
+            <button type="button" class="spc-btn" data-m="3">CH₃COOH + HO⁻</button>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Constante K de réaction</span><b id="ch7-pka-k">K = 10^(9,25 − 4,76) = 3,1×10⁴</b></div>
+          <div class="spc-metric"><span>Bilan</span><b id="ch7-pka-res">Réaction quasi totale (K > 10⁴)</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 2 · Prédire un sens d’évolution via \(K\) et \(Q_r\)</span>
+          <span class="spc-exo-lvl">Niveau : Bac</span>
+        </div>
+        <h4>Mélange équimolaire d’acide lactique et d’ammoniac</h4>
+        <p>On mélange un volume \(V_1 = 50\text{ mL}\) d’acide lactique \(\text{HA}\) (\(pK_{A1} = 3{,}9\)) à \(C = 0{,}10\text{ mol}\cdot\text{L}^{-1}\) avec \(V_2 = 50\text{ mL}\) d’ammoniac \(\text{NH}_3\) (\(pK_{A2} = 9{,}2\)) à \(0{,}10\text{ mol}\cdot\text{L}^{-1}\).<br>1) Écrire l’équation de réaction et calculer sa constante d’équilibre \(K\) en fonction de \(K_{A1}\) et \(K_{A2}\).<br>2) Que vaut \(Q_{r,i}\) ? Dans quel sens évolue le système et la réaction est-elle quasi totale ?</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>\(\text{HA}(aq) + \text{NH}_3(aq) \rightleftharpoons \text{A}^-(aq) + \text{NH}_4^+(aq)\).<br>
+              \(K = \dfrac{[\text{A}^-][\text{NH}_4^+]}{[\text{HA}][\text{NH}_3]} = \dfrac{[\text{A}^-][\text{H}_3\text{O}^+]}{[\text{HA}]} \times \dfrac{[\text{NH}_4^+]}{[\text{NH}_3][\text{H}_3\text{O}^+]} = \dfrac{K_{A1}}{K_{A2}} = 10^{pK_{A2} - pK_{A1}} = 10^{9{,}2 - 3{,}9} = \mathbf{2{,}0 \times 10^5}\).</li>
+              <li>Au départ, aucun produit n’a encore été formé : \([\text{A}^-]_i = [\text{NH}_4^+]_i = 0 \implies \mathbf{Q_{r,i} = 0 &lt; K}\). Le système évolue donc dans le <b>sens direct</b>. De plus \(K = 2{,}0 \times 10^5 \gg 10^4\) : la réaction est <b>quasi totale</b> !</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch7-pka');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var mix = '1', cv = document.getElementById('ch7-pka-cv');
+  var COUPLES = [
+    { a: 'H₃O⁺', b: 'H₂O', pka: 0.0 },
+    { a: 'CH₃COOH', b: 'CH₃COO⁻', pka: 4.76 },
+    { a: 'NH₄⁺', b: 'NH₃', pka: 9.25 },
+    { a: 'H₂O', b: 'HO⁻', pka: 14.0 }
+  ];
+
+  function sync() {
+    var kEl = document.getElementById('ch7-pka-k'), rEl = document.getElementById('ch7-pka-res');
+    if (mix === '1') {
+      kEl.textContent = 'K = 10^(9,25 − 4,76) = 3,1×10⁴';
+      rEl.textContent = 'Quasi totale (K > 10⁴) : sens direct favorisé';
+    } else if (mix === '2') {
+      kEl.textContent = 'K = 10^(4,76 − 9,25) = 3,2×10⁻⁵';
+      rEl.textContent = 'Très limitée (K ≪ 1) : pas d’avancée notable';
+    } else {
+      kEl.textContent = 'K = 10^(14,0 − 4,76) = 1,7×10⁹';
+      rEl.textContent = 'Totale ! Sert de réaction de titrage';
+    }
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function () {
+    var S = window.NB_SPC.setupCanvas(cv, 300), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var axX = w * 0.5, top = 34, bot = h - 30;
+    var Y = function (p) { return bot - (p / 14) * (bot - top); };
+
+    // Axe vertical des pKA
+    window.NB_SPC.arrow(g, axX, bot + 6, axX, top - 12, C.axis, 2, 'pKA', { dx: 10, dy: 4 });
+
+    COUPLES.forEach(function (cp) {
+      var y = Y(cp.pka);
+      g.strokeStyle = C.grid; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(axX - 10, y); g.lineTo(axX + 10, y); g.stroke();
+      g.fillStyle = C.mu; g.font = '700 10px ui-monospace, monospace'; g.textAlign = 'center';
+      g.fillText(cp.pka.toFixed(1).replace('.', ','), axX, y - 5);
+
+      g.fillStyle = C.rose; g.font = '800 12px system-ui'; g.textAlign = 'right';
+      g.fillText(cp.a, axX - 24, y + 4);
+      g.fillStyle = C.blue; g.textAlign = 'left';
+      g.fillText(cp.b, axX + 24, y + 4);
+    });
+
+    // Flèche de réaction selon mix
+    var aIdx = mix === '2' ? 2 : 1;
+    var bIdx = mix === '1' ? 2 : mix === '2' ? 1 : 3;
+    var ya = Y(COUPLES[aIdx].pka), yb = Y(COUPLES[bIdx].pka);
+    var favored = bIdx > aIdx;
+    var col = favored ? C.emerald : C.amber;
+    window.NB_SPC.arrow(g, axX - 88, ya, axX + 88, yb, col, 2.8);
+    g.fillStyle = col; g.font = '800 11px system-ui'; g.textAlign = 'center';
+    g.fillText(favored ? 'Réaction favorisée (γ direct)' : 'Défavorisée (K ≪ 1)', axX, h - 8);
+  });
+
+  root.querySelector('#ch7-pka-mix').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn');
+    if (!b) return;
+    mix = b.dataset.m;
+    root.querySelectorAll('#ch7-pka-mix .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  sync();
+})();
+</script>

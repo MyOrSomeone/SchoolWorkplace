@@ -1,0 +1,167 @@
+<div class="spc-chapter">
+  <div class="spc-theme-energie">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-wave-square"></i> Partie II · Les deux théorèmes énergétiques</span>
+        <h2>II. Théorème de l’énergie cinétique (TEC) &amp; Énergie mécanique</h2>
+      </div>
+      <p>Comment relier directement les travaux de forces au changement de vitesse ? Grâce au <b>TEC</b> ! Et lorsqu’on sépare forces conservatives et frottements, on obtient l’évolution de l’<b>énergie mécanique \(E_m\)</b>.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch12-roller">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Simulateur temps réel · Piste ondulée + Courbes Ec, Epp, Em</div>
+            <div class="spc-stage-title" id="ch12-rl-title">Sans frottements : Em = Ec + Epp reste rigoureusement constante !</div>
+          </div>
+          <span class="spc-stage-hint">Comparez l’échange pur Ec ↔ Epp à la dissipation par frottements</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch12-rl-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch12-rl-mode">
+            <button type="button" class="spc-btn on" data-f="0">Sans frottement (Em = cte)</button>
+            <button type="button" class="spc-btn" data-f="0.16">Avec frottements (ΔEm = W(f) &lt; 0)</button>
+          </div>
+          <button type="button" class="spc-btn on" id="ch12-rl-rst">↺ Relâcher en A</button>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Cinétique Ec</span><b id="ch12-rl-ec">—</b></div>
+          <div class="spc-metric"><span>Potentielle Epp</span><b id="ch12-rl-epp">—</b></div>
+          <div class="spc-metric"><span>Mécanique Em</span><b id="ch12-rl-em">—</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Théorème de l’énergie cinétique (TEC) — Toujours vrai !</h4>
+          <p>Dans un référentiel galiléen, la variation d’énergie cinétique d’un solide entre un point \(A\) et un point \(B\) est égale à la <b>somme des travaux de toutes les forces extérieures</b> (conservatives ou non !) appliquées entre \(A\) et \(B\) :</p>
+          <div class="spc-formula">
+            \[\Delta E_c = E_c(B) - E_c(A) = \frac{1}{2}mv_B^2 - \frac{1}{2}mv_A^2 = \sum W_{AB}(\vec{F}_{\text{ext}})\]
+          </div>
+          <p>Règle d’or : ne jamais oublier de compter <b>toutes</b> les forces (poids, réaction normale, frottements, force motrice, poussée…), même celles dont le travail vaut \(0\).</p>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>2. Théorème de l’énergie mécanique (\(E_m = E_c + E_{pp}\))</h4>
+          <p>On démontre en une ligne à partir du TEC en isolant le poids \(W_{AB}(\vec{P}) = -\Delta E_{pp}\) :</p>
+          <div class="spc-formula">
+            \[\Delta E_m = E_m(B) - E_m(A) = \sum W_{AB}(\vec{F}_{\text{non conservatives}})\]
+          </div>
+          <ul>
+            <li><b>Si aucun frottement (ou force non conservative à travail nul) :</b> \(\Delta E_m = 0 \implies \mathbf{E_m(A) = E_m(B)}\). Toute perte de hauteur \(E_{pp}\) devient immédiatement de l’énergie cinétique \(E_c\) !</li>
+            <li><b>Avec frottements \(\vec{f}\) :</b> \(W_{AB}(\vec{f}) &lt; 0 \implies \mathbf{E_m \text{ diminue}}\) (transfert thermique vers l’environnement).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Comment choisir le bon outil au Bac ?</h4>
+          <p>Si l’énoncé demande une <b>trajectoire</b> ou une <b>durée</b> \(t\), utilisez la 2e loi de Newton (Ch. 11). S’il relie directement deux positions \(A\) et \(B\) (trouver une vitesse \(v_B\), une altitude \(z_B\) ou une force de frottement \(f\)), le <b>TEC</b> ou la <b>variation de \(E_m\)</b> résout le problème en deux lignes !</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch12-roller');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var fric = 0, s = 0.05, vs = 0, hist = [], cv = document.getElementById('ch12-rl-cv');
+  // Profil y(s) normalisé entre 0 et 1 sur u in [0..1]
+  function trackH(u) {
+    return 0.85 * Math.pow(1 - u, 2) + 0.36 * Math.sin(u * Math.PI * 2.2) * Math.sin(u * Math.PI) + 0.14;
+  }
+  function slopeAt(u) {
+    var d = 0.004;
+    return (trackH(u + d) - trackH(u - d)) / (2 * d);
+  }
+
+  function reset() {
+    s = 0.05; vs = 0.0; hist = [];
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (_, dt) {
+    var S = window.NB_SPC.setupCanvas(cv, 320), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    // Intégration simple 4 sous-pas
+    for (var k = 0; k < 4; k++) {
+      var dsub = dt * 0.25;
+      var sl = slopeAt(s);
+      var a = -1.6 * sl - fric * vs;
+      vs += a * dsub;
+      s += vs * dsub;
+      if (s < 0.02) { s = 0.02; vs = Math.abs(vs) * 0.92; }
+      if (s > 0.98) { s = 0.98; vs = -Math.abs(vs) * 0.92; }
+    }
+
+    var epp = Math.max(0, trackH(s) * 100);
+    var ec = Math.max(0, 0.5 * (vs * vs / 1.6) * 100);
+    var em = epp + ec;
+    hist.push({ ec: ec, epp: epp, em: em });
+    if (hist.length > 140) hist.shift();
+
+    document.getElementById('ch12-rl-ec').textContent = ec.toFixed(0) + ' J';
+    document.getElementById('ch12-rl-epp').textContent = epp.toFixed(0) + ' J';
+    document.getElementById('ch12-rl-em').textContent = em.toFixed(0) + ' J';
+
+    // Haut : rampe (55% hauteur), Bas : graphe Ec/Epp/Em (40% hauteur)
+    var topH = h * 0.52, lx = 36, rx = w - 26;
+    var X = function (u) { return lx + u * (rx - lx); };
+    var Y = function (yVal) { return topH - 14 - yVal * (topH - 36); };
+
+    g.strokeStyle = C.axis; g.lineWidth = 3;
+    g.beginPath();
+    for (var i = 0; i <= 60; i++) {
+      var u = i / 60;
+      if (i === 0) g.moveTo(X(u), Y(trackH(u))); else g.lineTo(X(u), Y(trackH(u)));
+    }
+    g.stroke();
+
+    // Bille
+    var bx = X(s), by = Y(trackH(s)) - 7;
+    g.fillStyle = C.amber; g.beginPath(); g.arc(bx, by, 7.5, 0, Math.PI * 2); g.fill();
+
+    // Graphe des énergies en bas
+    var gTop = topH + 22, gBot = h - 22;
+    g.strokeStyle = C.grid; g.lineWidth = 1;
+    g.strokeRect(lx, gTop, rx - lx, gBot - gTop);
+    var YG = function (val) { return gBot - Math.min(1, val / 120) * (gBot - gTop - 6); };
+
+    if (hist.length > 1) {
+      [['epp', C.blue], ['ec', C.rose], ['em', C.emerald]].forEach(function (pair) {
+        g.strokeStyle = pair[1]; g.lineWidth = 2.2;
+        g.beginPath();
+        hist.forEach(function (pt, idx) {
+          var gx = lx + (idx / 139) * (rx - lx), gy = YG(pt[pair[0]]);
+          if (idx === 0) g.moveTo(gx, gy); else g.lineTo(gx, gy);
+        });
+        g.stroke();
+      });
+    }
+
+    g.font = '700 10px system-ui'; g.textAlign = 'left';
+    g.fillStyle = C.emerald; g.fillText('— Em', lx + 8, gTop + 14);
+    g.fillStyle = C.blue; g.fillText('— Epp', lx + 56, gTop + 14);
+    g.fillStyle = C.rose; g.fillText('— Ec', lx + 106, gTop + 14);
+  });
+
+  root.querySelector('#ch12-rl-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn'); if (!b) return;
+    fric = +b.dataset.f; reset();
+    root.querySelectorAll('#ch12-rl-mode .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.getElementById('ch12-rl-title').textContent = fric === 0 ? 'Sans frottements : Em = Ec + Epp reste rigoureusement constante !' : 'Avec frottements : Em décroît au profit de l’énergie thermique !';
+    ctrl.redraw();
+  });
+  document.getElementById('ch12-rl-rst').addEventListener('click', function () { reset(); ctrl.redraw(); });
+  reset();
+})();
+</script>

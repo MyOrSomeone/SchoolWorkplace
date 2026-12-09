@@ -1,35 +1,35 @@
 {
   "slug": "01-chapitre-1-transformations-acide-base",
   "title": "Chapitre 1 — Transformations acide-base",
-  "group": "Thème 1 — Constitution et transformations de la matière",
+  "group": "Chimie — Constitution et transformations de la matière",
   "parent": "",
-  "status": "in_progress",
-  "summary": "Couples acide/base, réaction acido-basique, eau amphotère, pH, sécurité.",
+  "status": "complete",
+  "summary": "Théorie de Brönsted, transfert de proton H+, caractère amphotère de l'eau, schémas de Lewis, pH logarithmique, dilutions et carte mentale.",
   "parts": [
     {
       "id": "p01-presentation-du-chapitre",
-      "title": "Présentation du chapitre 1",
+      "title": "Présentation du chapitre 1 : Transformations acide-base",
       "level": 1,
-      "summary": ""
+      "summary": "Objectifs, compétences attendues, schémas de Lewis et ressources TP1 pour aborder les réactions acido-basiques."
     },
     {
       "id": "p02-i-couples-acide-base-the",
       "title": "I. Couples acide/base (théorie de Brönsted)",
       "level": 1,
-      "summary": ""
+      "summary": "Définition d'un couple AH/A-, transfert de proton animé, espèce amphotère H2O, acides carboxyliques et amines."
     },
     {
       "id": "p03-ii-le-ph",
-      "title": "II. Le pH",
+      "title": "II. Le pH logarithmique, dilutions et sécurité",
       "level": 1,
-      "summary": ""
+      "summary": "Relation pH = -log([H3O+]/C°), visualisation de l'échelle logarithmique, dilutions d'un facteur 10 et sécurité exothermique."
     },
     {
       "id": "p04-le-film-du-chapitre-1",
-      "title": "Le film du chapitre 1",
+      "title": "Récapitulatif animé & Carte Mentale : Chapitre 1",
       "level": 1,
-      "summary": ""
+      "summary": "Film interactif sans bordure et carte mentale panoramique des réactions acide-base et du pH."
     }
   ],
-  "created_at": "2026-11-06T23:04:41"
+  "created_at": "2026-12-08T12:00:00"
 }

@@ -1,0 +1,35 @@
+{
+  "slug": "06-chapitre-11-forces-et-lois-de-newton",
+  "title": "Chapitre 11 — Lois de Newton & Champs uniformes",
+  "group": "Physique — Mouvement et interactions",
+  "parent": "",
+  "status": "complete",
+  "summary": "Référentiel galiléen, les trois lois de Newton, bilan des forces (plan incliné), intégration complète dans un champ de pesanteur uniforme g et un champ électrique uniforme E = U/d, exercices Bac et carte mentale.",
+  "parts": [
+    {
+      "id": "p01-presentation-du-chapitre",
+      "title": "Présentation : bilan des forces et les trois lois de Newton",
+      "level": 1,
+      "summary": "Quantité de mouvement p = mv, principe fondamental de la dynamique ΣF = ma, action-réaction et simulateur de plan incliné."
+    },
+    {
+      "id": "p02-i-champ-pesanteur-uniforme",
+      "title": "I. Mouvement dans un champ de pesanteur uniforme g",
+      "level": 1,
+      "summary": "Intégration pas à pas vers les équations horaires v(t), OM(t) et trajectoire parabolique z(x), flèche, portée et exercice Bac."
+    },
+    {
+      "id": "p03-ii-champ-electrique-uniforme",
+      "title": "II. Mouvement d’une particule chargée dans un champ électrique uniforme",
+      "level": 1,
+      "summary": "Condensateur plan E = U/d, comparaison Fe vs P, déflexion parabolique d'un électron ou d'un proton et sortie rectiligne."
+    },
+    {
+      "id": "p04-iii-exercices-et-carte-mentale",
+      "title": "III. Cas complexes, pièges Bac & Carte Mentale Lois de Newton",
+      "level": 1,
+      "summary": "Problèmes types Bac (plan incliné + cible parabolique), synthèse des erreurs fatales et carte mentale interactive du chapitre 11."
+    }
+  ],
+  "created_at": "2026-12-08T12:00:00"
+}

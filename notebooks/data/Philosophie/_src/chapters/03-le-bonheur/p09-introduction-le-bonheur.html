@@ -36,7 +36,8 @@
   .nb-part,
   .bon-part-header,
   .bon-split,
-  .bon-wrap {
+  .bon-wrap,
+  .bon-panorama {
     scroll-margin-top: 72px;
   }
 
@@ -72,8 +73,8 @@
 
   .bon-part-header {
     max-width: 1440px;
-    margin: 2.1rem auto 1.05rem;
-    padding: 0 clamp(1rem, 3vw, 2.75rem) 0.8rem;
+    margin: 2.3rem auto 1.15rem;
+    padding: 0 clamp(1rem, 3vw, 2.75rem) 0.85rem;
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
@@ -101,11 +102,11 @@
 
   .bon-split {
     max-width: 1440px;
-    margin: 1.4rem auto 2.8rem;
+    margin: 1.35rem auto 3rem;
     padding: 0 clamp(1rem, 3vw, 2.75rem);
     display: grid;
-    grid-template-columns: minmax(0, 1.56fr) minmax(300px, 1fr);
-    gap: 2.2rem;
+    grid-template-columns: minmax(0, 1.32fr) minmax(320px, 1fr);
+    gap: 1.75rem;
     align-items: start;
   }
 
@@ -114,7 +115,7 @@
   }
 
   .bon-split.rev {
-    grid-template-columns: minmax(300px, 1fr) minmax(0, 1.56fr);
+    grid-template-columns: minmax(320px, 1fr) minmax(0, 1.32fr);
   }
 
   .bon-open-stage {
@@ -131,8 +132,8 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.6rem 1.2rem;
-    padding: 0.25rem 0 0.65rem;
+    gap: 0.4rem 1.2rem;
+    padding: 0.25rem 0 0.6rem;
     border-bottom: 1px solid var(--bon-divider);
     margin-bottom: 0.45rem;
   }
@@ -151,34 +152,53 @@
     color: var(--nb-text);
   }
 
-  .bon-clean-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.95rem;
-    align-items: center;
-  }
-
-  .bon-clean-tab {
-    cursor: pointer;
-    border: none;
-    border-bottom: 2px solid transparent;
-    background: transparent;
+  .bon-open-hint {
+    font-size: 0.76rem;
+    font-style: italic;
     color: var(--nb-text-muted);
-    padding: 0.3rem 0.1rem;
-    font: inherit;
-    font-size: 0.78rem;
-    font-weight: 700;
+  }
+
+  /* Badges projetés en 3D (sans backdrop-filter pour la rapidité WebGL logicielle) */
+  .bon-hud-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 3;
+  }
+
+  .bon-3d-tag {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 0.24rem 0.62rem;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.2;
     white-space: nowrap;
-    transition: color 0.16s ease, border-color 0.16s ease;
+    background: rgba(250, 247, 242, 0.92);
+    color: #26201a;
+    border: 1px solid rgba(184, 144, 90, 0.45);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+    transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
   }
 
-  .bon-clean-tab:hover {
-    color: var(--nb-text);
+  html.dark .bon-3d-tag {
+    background: rgba(20, 18, 16, 0.9);
+    color: #f4efe6;
+    border-color: rgba(227, 198, 140, 0.35);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
   }
 
-  .bon-clean-tab.on {
-    color: var(--nb-gold-ink, var(--nb-gold));
-    border-bottom-color: var(--nb-gold-ink, var(--nb-gold));
+  .bon-3d-tag.is-dim {
+    opacity: 0.45;
+  }
+
+  .bon-3d-tag small {
+    display: block;
+    font-size: 0.63rem;
+    font-weight: 600;
+    opacity: 0.78;
   }
 
   .bon-side-notes {
@@ -188,7 +208,7 @@
   }
 
   .bon-note {
-    padding: 0.55rem 0.75rem 0.85rem 1rem;
+    padding: 0.6rem 0.8rem 0.85rem 1.05rem;
     border-left: 2px solid var(--bon-divider);
     border-bottom: 1px solid rgba(120, 113, 108, 0.14);
     background: transparent;
@@ -206,7 +226,7 @@
   .bon-note.is-linked {
     border-left-color: var(--nb-gold);
     border-left-width: 3px;
-    background: linear-gradient(90deg, rgba(184, 144, 90, 0.11) 0%, transparent 100%);
+    background: linear-gradient(90deg, rgba(184, 144, 90, 0.12) 0%, transparent 100%);
     transform: translateX(3px);
   }
 
@@ -254,34 +274,100 @@
 
   .bon-note strong {
     color: var(--nb-text);
+    font-weight: 800;
+    background: linear-gradient(transparent 60%, rgba(217, 119, 6, 0.22) 60%);
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+
+  html.dark .bon-note strong {
+    background: linear-gradient(transparent 60%, rgba(251, 191, 36, 0.22) 60%);
   }
 
   .bon-quote {
-    margin: 0.55rem 0 0;
-    padding: 0.55rem 0 0.45rem;
-    border-top: 1px dashed var(--bon-divider);
+    margin: 0.7rem 0 0;
+    padding: 0.7rem 0.95rem;
+    border-left: 3.5px solid var(--nb-gold);
+    border-radius: 0 10px 10px 0;
+    background: linear-gradient(90deg, rgba(184, 144, 90, 0.14) 0%, rgba(184, 144, 90, 0.03) 100%);
     font-style: italic;
-    font-size: 0.89rem;
+    font-size: 0.96rem;
+    font-weight: 600;
     line-height: 1.56;
     color: var(--nb-text);
   }
 
   .bon-quote cite {
     display: block;
-    margin-top: 0.22rem;
+    margin-top: 0.3rem;
     font-style: normal;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 800;
+    letter-spacing: 0.02em;
     color: var(--nb-gold-ink, var(--nb-gold));
   }
 
+  .bon-thesis-key {
+    margin-top: 0.7rem;
+    padding: 0.72rem 1rem;
+    border-left: 4px solid var(--nb-gold);
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(90deg, rgba(184, 144, 90, 0.16) 0%, rgba(184, 144, 90, 0.04) 100%);
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--nb-text);
+  }
+
+  .bon-thesis-key cite,
+  .bon-thesis-key span.k-tag {
+    display: inline-block;
+    font-style: normal;
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--nb-gold-ink, var(--nb-gold));
+    margin-right: 0.45rem;
+  }
+
+  /* Curseur fluide continu pour les ateliers 2D */
+  .bon-fluid-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.55rem 0.25rem 0.15rem;
+    border-top: 1px solid var(--bon-divider);
+    margin-top: 0.2rem;
+  }
+
+  .bon-fluid-edge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--nb-text-muted);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.16s ease;
+  }
+
+  .bon-fluid-edge.on {
+    color: var(--nb-gold-ink, var(--nb-gold));
+  }
+
+  .bon-fluid-range {
+    flex: 1;
+    accent-color: var(--nb-gold, #b8905a);
+    cursor: pointer;
+    height: 5px;
+  }
+
   /* ============================================================================
-     SCENE 1 : PARADOXE CONTEMPORAIN (3D) + SAGESSE ANTIQUE
+     SCENE 1 : PARADOXE CONTEMPORAIN (BALANCE 3D)
      ============================================================================ */
   #nb3d-bon-paradox-wrap {
     position: relative;
     width: 100%;
-    height: 365px;
+    height: 390px;
     background: transparent;
   }
 
@@ -351,7 +437,7 @@
   }
 
   /* ============================================================================
-     4 BULLES-MONDES 3D : PLAISIR, JOIE, BONHEUR, BEATITUDE (TITRES AU-DESSUS)
+     4 BULLES-MONDES 3D : PLAISIR, JOIE, BONHEUR, BEATITUDE
      ============================================================================ */
   .bon-notions-stage {
     position: relative;
@@ -398,16 +484,14 @@
     display: inline-block;
     padding: 0.34rem 0.72rem;
     border-radius: 11px;
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.88);
     border: 1px solid var(--orb-col, rgba(184, 144, 90, 0.45));
     color: var(--nb-text);
     box-shadow: 0 5px 18px rgba(15, 23, 42, 0.08);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
   }
 
   html.dark .bon-orb-chip {
-    background: rgba(15, 23, 42, 0.74);
+    background: rgba(18, 22, 30, 0.86);
     border-color: rgba(255, 255, 255, 0.22);
     color: #f8fafc;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -501,12 +585,12 @@
   }
 
   /* ============================================================================
-     ARISTOTE TELEOLOGIE 3D (MOYENS -> FIN + PUISSANCE -> ACTE)
+     ARISTOTE TELEOLOGIE 3D (MOYENS -> FIN + GRAINE -> CHENE)
      ============================================================================ */
   #nb3d-aristote-teleo-wrap {
     position: relative;
     width: 100%;
-    height: 410px;
+    height: 430px;
     background: transparent;
   }
 
@@ -553,7 +637,7 @@
     }
     #nb3d-bon-paradox-wrap,
     #nb3d-aristote-teleo-wrap {
-      height: 330px;
+      height: 345px;
     }
   }
 
@@ -563,6 +647,13 @@
     }
     .bon-paradox-meters {
       grid-template-columns: 1fr;
+    }
+    .bon-3d-tag {
+      max-width: 44vw;
+      white-space: normal;
+      text-align: center;
+      font-size: 0.66rem;
+      padding: 0.24rem 0.52rem;
     }
   }
 </style>
@@ -586,6 +677,87 @@
       blue: dark ? "#60a5fa" : "#1d4ed8",
       hairline: dark ? "rgba(237,230,218,0.16)" : "rgba(44,38,32,0.16)",
       subtleFill: dark ? "rgba(255,255,255,0.05)" : "rgba(44,38,32,0.055)"
+    };
+  };
+
+  window.__BON_IS_SW_GL__ = (function () {
+    try {
+      var c = document.createElement("canvas");
+      var gl = c.getContext("webgl2") || c.getContext("webgl");
+      if (!gl) return true;
+      var ext = gl.getExtension("WEBGL_debug_renderer_info");
+      var gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+      gl.getExtension("WEBGL_lose_context") && gl.getExtension("WEBGL_lose_context").loseContext();
+      return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+    } catch (e) {
+      return false;
+    }
+  })();
+
+  window.__BON_LOOP_3D__ = function (renderer, containerEl, stepFn) {
+    var sw = window.__BON_IS_SW_GL__;
+    var vis = true, alive = true, raf = 0, t0 = performance.now(), prevT = t0;
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+      vis = es[0].isIntersecting;
+      if (vis && alive && !raf) { prevT = performance.now(); schedule(); }
+    }, { threshold: 0.01, rootMargin: "220px 0px" }) : null;
+    if (io && containerEl) io.observe(containerEl);
+
+    function afterDraw(cb) {
+      var gl = renderer.getContext();
+      var sync = gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+      gl.flush();
+      if (!sync) { raf = setTimeout(cb, 75); return; }
+      function poll() {
+        if (!alive) { try { gl.deleteSync(sync); } catch (e) {} return; }
+        if (gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) raf = setTimeout(poll, 6);
+        else { try { gl.deleteSync(sync); } catch (e) {} raf = setTimeout(cb, 75); }
+      }
+      raf = setTimeout(poll, 6);
+    }
+
+    function tick() {
+      raf = 0;
+      if (!alive || !vis) return;
+      var now = performance.now();
+      var t = (now - t0) * 0.001;
+      var dt = Math.min(0.14, Math.max(0.008, (now - prevT) * 0.001));
+      prevT = now;
+      stepFn(t, dt);
+      if (sw) afterDraw(tick);
+      else raf = requestAnimationFrame(tick);
+    }
+    function schedule() {
+      if (sw) afterDraw(tick);
+      else raf = requestAnimationFrame(tick);
+    }
+    tick();
+    return function stop() {
+      alive = false;
+      clearTimeout(raf);
+      cancelAnimationFrame(raf);
+      if (io) io.disconnect();
+    };
+  };
+
+  window.__BON_LOOP_2D__ = function (canvasEl, drawFn) {
+    var sw = window.__BON_IS_SW_GL__;
+    var vis = true, alive = true, raf = 0;
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+      vis = es[0].isIntersecting;
+      if (vis && alive && !raf) tick();
+    }, { threshold: 0.01, rootMargin: "220px 0px" }) : null;
+    if (io && canvasEl) io.observe(canvasEl);
+    function tick() {
+      raf = 0;
+      if (!alive || !vis) return;
+      drawFn(performance.now());
+      if (sw) raf = setTimeout(tick, 45);
+      else raf = requestAnimationFrame(tick);
+    }
+    tick();
+    return function () {
+      alive = false; clearTimeout(raf); cancelAnimationFrame(raf); if (io) io.disconnect();
     };
   };
 
@@ -613,16 +785,11 @@
     els.forEach(function (el) {
       if (el.getAttribute("data-bon-reveal") === "shown") return;
       var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.95) {
-        el.setAttribute("data-bon-reveal", "shown");
-      } else {
-        el.setAttribute("data-bon-reveal", "pending");
-        io.observe(el);
-      }
+      if (r.top < window.innerHeight * 0.95) el.setAttribute("data-bon-reveal", "shown");
+      else { el.setAttribute("data-bon-reveal", "pending"); io.observe(el); }
     });
   };
 
-  // Pool de contextes WebGL (max 3 scènes 3D actives simultanément)
   var stageEntries = [];
   var stageActive = [];
   var stageCounter = 0;
@@ -692,45 +859,39 @@
     if (stageObs) {
       stageObs.observe(el);
       var r = el.getBoundingClientRect();
-      if (r.bottom >= -750 && r.top <= window.innerHeight + 750) {
-        ent.inView = true;
-        syncStage(ent);
-      }
-    } else {
-      ent.inView = true;
-      syncStage(ent);
-    }
+      if (r.bottom >= -750 && r.top <= window.innerHeight + 750) { ent.inView = true; syncStage(ent); }
+    } else { ent.inView = true; syncStage(ent); }
   };
 })();
 </script>
 
 <!-- ============================================================================
-     INTRODUCTION : INJONCTION MODERNE, SAGESSE ANTIQUE & PARADOXE CLINIQUE
+     INTRODUCTION : BALANCE CONCRETE DU PARADOXE & SAGESSE ANTIQUE
      ============================================================================ -->
 <header class="bon-part-header" style="margin-top:0.8rem;" data-bon-reveal>
   <div>
     <span class="bon-kicker"><i class="fas fa-sun"></i> Introduction · Morale &amp; Existence</span>
     <h2>Le Bonheur : injonction moderne, paradoxe et sagesse antique</h2>
   </div>
-  <p>Survolez ou cliquez les trois états ci-contre pour observer la bascule entre abondance marchande, anxiété et sérénité antique.</p>
+  <p>Survolez directement les paragraphes du cours à droite : la balance du bien-être bascule sous vos yeux entre surcharge marchande, gélules d'anxiété et temple du Jardin.</p>
 </header>
 
 <div class="bon-split is-centered" id="nbx-bon-paradox" data-testid="scene-3d-paradoxe" data-bon-reveal>
   <div class="bon-open-stage">
     <div class="bon-open-head">
       <div>
-        <div class="bon-open-kicker">Sculpture 3D · Le paradoxe du bien-être</div>
-        <div class="bon-open-title" id="px-title">1. L'injonction marchande : abondance sans ancrage</div>
+        <div class="bon-open-kicker">Diorama 3D · Le paradoxe du bien-être</div>
+        <div class="bon-open-title" id="px-title">1. Société marchande : la balance penche sous l'accumulation</div>
       </div>
-      <div class="bon-clean-tabs">
-        <button type="button" class="bon-clean-tab px-btn on" data-px="0">1. Société marchande</button>
-        <button type="button" class="bon-clean-tab px-btn" data-px="1">2. Paradoxe clinique</button>
-        <button type="button" class="bon-clean-tab px-btn" data-px="2">3. Sagesse antique</button>
-      </div>
+      <span class="bon-open-hint">Piloté par le texte ci-contre</span>
     </div>
 
     <div id="nb3d-bon-paradox-wrap">
       <div id="nb3d-bon-paradox-mount"></div>
+      <div class="bon-hud-layer">
+        <div class="bon-3d-tag" id="px-tag-left" style="left:26%;top:28%;">Surcharge de consommation<small>Paquets &amp; plaisirs immédiats</small></div>
+        <div class="bon-3d-tag" id="px-tag-right" style="left:75%;top:22%;">Bonheur durable<small>Plateau vide &amp; léger</small></div>
+      </div>
     </div>
 
     <div class="bon-paradox-meters">
@@ -751,17 +912,17 @@
 
   <div class="bon-side-notes">
     <div class="bon-note interactive is-linked" data-px-link="0">
-      <h4><i class="fas fa-shopping-bag c-amber"></i> L'injonction au bonheur individuel</h4>
+      <h4><i class="fas fa-shopping-bag c-amber"></i> 1. L'injonction au bonheur individuel</h4>
       <p>Notre société capitaliste, libérale et individualiste érige le bonheur en <strong>injonction sociale</strong> : recettes toutes faites du développement personnel (« voir la vie du bon côté ») et équation <strong>bonheur = consommation</strong> promettent un bien-être immédiat par l'assouvissement continu de nouveaux désirs.</p>
     </div>
 
     <div class="bon-note interactive" data-px-link="1" style="border-left-color:#e11d48;">
-      <h4><i class="fas fa-pills c-rose"></i> Le paradoxe du mal-être contemporain</h4>
+      <h4><i class="fas fa-pills c-rose"></i> 2. Le paradoxe du mal-être contemporain</h4>
       <p>Jamais une société n'a disposé d'autant de confort matériel — pourtant des pays comme la France battent des records d'anxiolytiques et d'antidépresseurs. <strong>Problème :</strong> ne confond-on pas la multiplication des <strong>plaisirs éphémères</strong> avec l'état durable du <strong>bonheur</strong> ?</p>
     </div>
 
     <div class="bon-note highlight interactive" data-px-link="2">
-      <h4><i class="fas fa-landmark c-emerald"></i> Regard rétrospectif : la sagesse antique</h4>
+      <h4><i class="fas fa-landmark c-emerald"></i> 3. Regard rétrospectif : la sagesse antique</h4>
       <p>Pour les Anciens, la philosophie est un <strong>art de vivre</strong> qui discipline le désir, source de manque et de souffrance :</p>
       <div class="bon-antique-grid">
         <div class="bon-antique-col">
@@ -791,7 +952,7 @@
 <div class="bon-wrap" style="margin-top:2.2rem;" id="nbx-bon-notions" data-bon-reveal>
   <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;margin-bottom:0.2rem;">
     <h3 style="margin:0;font-size:1.28rem;font-weight:800;"><i class="fas fa-layer-group c-blue" style="margin-right:0.45rem;"></i> Les 4 notions fondamentales : ne plus tout mélanger</h3>
-    <span style="font-size:0.84rem;color:var(--nb-text-muted);font-style:italic;">Survolez chaque bulle-monde : son mouvement 3D interne traduit la nature exacte de l'état affectif.</span>
+    <span style="font-size:0.84rem;color:var(--nb-text-muted);font-style:italic;">Survolez chaque bulle-monde ou sa colonne : son mouvement interne révèle la durée de chaque état.</span>
   </div>
 
   <div class="bon-notions-stage" id="nb3d-bon-notions-wrap">
@@ -856,14 +1017,14 @@
 </div>
 
 <!-- ============================================================================
-     GRAND I : KANT (IDEAL DE L'IMAGINATION)
+     GRAND I : KANT (PRISME SPECTRAL + ILLUSTRATIONS DES ANTINOMIES)
      ============================================================================ -->
 <header class="bon-part-header" data-bon-reveal>
   <div>
     <span class="bon-kicker"><i class="fas fa-compass"></i> I. 1 — Qu'est-ce qu'une vie heureuse ? (Emmanuel Kant)</span>
     <h2>L'impossibilité d'une définition rationnelle et universelle</h2>
   </div>
-  <p>Testez chacun des trois idéaux terrestres dans le prisme de l'imagination : aucun ne garantit la certitude rationnelle du bonheur.</p>
+  <p>Survolez chaque idéal à gauche pour le projeter dans le prisme de l'imagination : ses conséquences concrètes se dessinent en temps réel.</p>
 </header>
 
 <div class="bon-split rev is-centered" id="nbx-kant-imagination" data-bon-reveal>
@@ -896,45 +1057,50 @@
   <div class="bon-open-stage">
     <div class="bon-open-head">
       <div>
-        <div class="bon-open-kicker">Prisme 2D · Antinomies de l'expérience</div>
+        <div class="bon-open-kicker">Illustration spectrale · Antinomies de l'expérience</div>
         <div class="bon-open-title" id="kant-title">Richesse → Soucis, jalousie &amp; insécurité</div>
       </div>
-      <div class="bon-clean-tabs">
-        <button type="button" class="bon-clean-tab kt-b on" data-k="0">Richesse</button>
-        <button type="button" class="bon-clean-tab kt-b" data-k="1">Savoir</button>
-        <button type="button" class="bon-clean-tab kt-b" data-k="2">Longue vie</button>
-      </div>
+      <span class="bon-open-hint">Survolez une carte ou un dessin</span>
     </div>
-    <canvas id="kant-cv" style="width:100%;height:345px;display:block;"></canvas>
+    <canvas id="kant-cv" style="width:100%;height:380px;display:block;"></canvas>
   </div>
 </div>
 
 <!-- ============================================================================
-     GRAND I.2 : ARISTOTE (SOUVERAIN BIEN + PUISSANCE EN ACTE)
+     GRAND I.2 : ARISTOTE (SOUVERAIN BIEN + GRAINE EN CHÊNE : PUISSANCE -> ACTE)
      ============================================================================ -->
 <header class="bon-part-header" data-bon-reveal>
   <div>
     <span class="bon-kicker"><i class="fas fa-crown"></i> I. 2 — Aristote (Éthique à Nicomaque)</span>
     <h2>Le bonheur comme fin en soi et actualisation de notre nature</h2>
   </div>
-  <p>Basculez entre la chaîne téléologique (moyens vers le Souverain Bien) et le passage de nos facultés de la puissance à l'acte.</p>
+  <p>Survolez A ou B à droite pour voir la chaîne concrète des moyens vers le Souverain Bien, puis le gland qui s'épanouit en arbre humain accompli.</p>
 </header>
 
 <div class="bon-split is-centered" id="nbx-aristote-teleo" data-testid="scene-3d-aristote-teleo" data-bon-reveal>
   <div class="bon-open-stage">
     <div class="bon-open-head">
       <div>
-        <div class="bon-open-kicker">Architecture 3D · Éthique à Nicomaque</div>
-        <div class="bon-open-title" id="ar-t-title">A. Structure téléologique : tout converge vers le Bonheur</div>
+        <div class="bon-open-kicker">Diorama 3D · Éthique à Nicomaque</div>
+        <div class="bon-open-title" id="ar-t-title">A. Structure téléologique : les moyens convergent vers le Bonheur</div>
       </div>
-      <div class="bon-clean-tabs">
-        <button type="button" class="bon-clean-tab ar-b on" data-ar="0">A. Moyens → Fin en soi</button>
-        <button type="button" class="bon-clean-tab ar-b" data-ar="1">B. Puissance → Acte</button>
-      </div>
+      <span class="bon-open-hint">Piloté par A et B à droite</span>
     </div>
 
     <div id="nb3d-aristote-teleo-wrap">
       <div id="nb3d-aristote-teleo-mount"></div>
+      <div class="bon-hud-layer" id="ar-hud-a">
+        <div class="bon-3d-tag" id="ar-crown-tag" style="left:50%;top:14%;">LE BONHEUR<small>Souverain Bien · Fin en soi</small></div>
+        <div class="bon-3d-tag" id="ar-m0-tag" style="left:16%;top:79%;">Richesse<small>Moyen</small></div>
+        <div class="bon-3d-tag" id="ar-m1-tag" style="left:38%;top:84%;">Santé<small>Moyen</small></div>
+        <div class="bon-3d-tag" id="ar-m2-tag" style="left:62%;top:84%;">Succès<small>Moyen</small></div>
+        <div class="bon-3d-tag" id="ar-m3-tag" style="left:84%;top:79%;">Honneurs<small>Moyen</small></div>
+      </div>
+      <div class="bon-hud-layer" id="ar-hud-b" style="display:none;">
+        <div class="bon-3d-tag" id="ar-b-seed" style="left:22%;top:74%;">Graine (En puissance)<small>Potentialité latente</small></div>
+        <div class="bon-3d-tag" id="ar-b-trunk" style="left:72%;top:64%;">1. Facultés corporelles<small>Tronc &amp; vitalité (corps sain)</small></div>
+        <div class="bon-3d-tag" id="ar-b-canopy" style="left:68%;top:22%;">2. Facultés rationnelles<small>Frondaison en acte (propre humain)</small></div>
+      </div>
     </div>
   </div>
 
@@ -949,8 +1115,8 @@
     </div>
 
     <div class="bon-note interactive" data-ar-link="1" style="border-left-color:#10b981;">
-      <h4><i class="fas fa-dna c-emerald"></i> B. Réalisation de sa fin naturelle : Puissance → Acte</h4>
-      <p>Dans un cosmos ordonné, chaque être a une <strong>fonction propre</strong>. Le bonheur survient quand nos potentialités (<strong>en puissance</strong>) sont pleinement réalisées <strong>en acte</strong> — c'est alors l'état de perfection et de repos véritable.</p>
+      <h4><i class="fas fa-seedling c-emerald"></i> B. Réalisation de sa fin naturelle : Puissance → Acte</h4>
+      <p>Comme la graine destinée à devenir chêne, chaque être a une <strong>fonction propre</strong>. Le bonheur survient quand nos potentialités (<strong>en puissance</strong>) s'épanouissent pleinement <strong>en acte</strong> — c'est l'état de perfection et de repos véritable.</p>
       <ul>
         <li><strong>1. Facultés corporelles :</strong> nutrition, croissance, motricité, reproduction (corps sain).</li>
         <li><strong>2. Facultés rationnelles :</strong> raison, pensée et vertu — le propre de l'être humain.</li>
@@ -965,30 +1131,39 @@
   let THREE, RoomEnvironment;
   try { ({ THREE, RoomEnvironment } = await window.__BON_LOAD_THREE__()); } catch (e) { return; }
 
-  const isSoftwareGl = (() => {
-    const c = document.createElement("canvas");
-    const gl = c.getContext("webgl2") || c.getContext("webgl");
-    if (!gl) return true;
-    const ext = gl.getExtension("WEBGL_debug_renderer_info");
-    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
-    return /SwiftShader|llvmpipe|Software Rasterizer/i.test(gpu);
-  })();
-  const DPR = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+  const sw = window.__BON_IS_SW_GL__;
+  const DPR = sw ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
   /* --------------------------------------------------------------------------
-     1. SCENE 3D : PARADOXE CONTEMPORAIN (MARCHAND / ANXIEUX / ANTIQUE)
+     1. DIORAMA 3D : BALANCE DU PARADOXE (PAQUETS / GELULES / TEMPLE DU JARDIN)
      -------------------------------------------------------------------------- */
   const pxRoot = document.getElementById("nbx-bon-paradox");
   const pxMount = document.getElementById("nb3d-bon-paradox-mount");
   if (pxRoot && pxMount && !pxRoot.dataset.on) {
     pxRoot.dataset.on = "1";
     const pxData = [
-      { t: "1. L'injonction marchande : abondance sans ancrage", m1: 85, m2: 90 },
-      { t: "2. Paradoxe clinique : anxiété sous l'éclat extérieur", m1: 88, m2: 92 },
-      { t: "3. Sagesse antique : maîtrise des désirs & sérénité", m1: 42, m2: 12 }
+      {
+        t: "1. Société marchande : la balance penche sous l'accumulation",
+        m1: 85, m2: 90,
+        tl: "Surcharge marchande", tlSub: "Paquets & plaisirs immédiats",
+        tr: "Bonheur durable", trSub: "Plateau vide & négligé"
+      },
+      {
+        t: "2. Paradoxe clinique : anxiété et gélules sous l'opulence",
+        m1: 88, m2: 92,
+        tl: "Excès & saturation", tlSub: "Anxiolytiques & tension",
+        tr: "Sérénité intérieure", trSub: "Étouffée par l'agitation"
+      },
+      {
+        t: "3. Sagesse antique : équilibre du Jardin et temple apaisé",
+        m1: 42, m2: 12,
+        tl: "Désirs maîtrisés", tlSub: "Frugalité épicurienne",
+        tr: "Ataraxie & Apathie", trSub: "Équilibre parfait de l'âme"
+      }
     ];
     let pxIdx = 0;
+    const tagL = document.getElementById("px-tag-left");
+    const tagR = document.getElementById("px-tag-right");
     const setPx = (k) => {
       pxIdx = k;
       const d = pxData[k];
@@ -997,128 +1172,185 @@
       pxRoot.querySelector("#px-m1-f").style.width = d.m1 + "%";
       pxRoot.querySelector("#px-m2-v").textContent = d.m2 + " %";
       pxRoot.querySelector("#px-m2-f").style.width = d.m2 + "%";
-      pxRoot.querySelectorAll(".px-btn").forEach((b) => b.classList.toggle("on", +b.dataset.px === k));
+      tagL.innerHTML = d.tl + "<small>" + d.tlSub + "</small>";
+      tagR.innerHTML = d.tr + "<small>" + d.trSub + "</small>";
       pxRoot.querySelectorAll("[data-px-link]").forEach((n) => n.classList.toggle("is-linked", +n.dataset.pxLink === k));
     };
-    pxRoot.querySelectorAll(".px-btn").forEach((b) => {
-      b.addEventListener("mouseenter", () => setPx(+b.dataset.px));
-      b.addEventListener("click", () => setPx(+b.dataset.px));
-    });
     pxRoot.querySelectorAll("[data-px-link]").forEach((n) => {
       n.addEventListener("mouseenter", () => setPx(+n.dataset.pxLink));
       n.addEventListener("click", () => setPx(+n.dataset.pxLink));
     });
 
     window.__BON_STAGE__(pxMount, () => {
-      const w = pxMount.clientWidth || 560, h = pxMount.clientHeight || 410;
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      const w = pxMount.clientWidth || 600, h = pxMount.clientHeight || 390;
+      const renderer = new THREE.WebGLRenderer({ antialias: !sw, alpha: true });
       renderer.setPixelRatio(DPR);
       renderer.setSize(w, h, false);
       renderer.setClearColor(0x000000, 0);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
       pxMount.innerHTML = "";
       pxMount.appendChild(renderer.domElement);
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-      camera.position.set(0, 0.7, 7.6);
-      if (RoomEnvironment) {
+      const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
+      camera.position.set(0, 1.35, 8.2);
+      camera.lookAt(0, 0.1, 0);
+      if (RoomEnvironment && !sw) {
         const pmrem = new THREE.PMREMGenerator(renderer);
         scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       }
-      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-      const key = new THREE.DirectionalLight(0xfff1d6, 1.5); key.position.set(4, 6, 5); scene.add(key);
-      const rim = new THREE.PointLight(0x38bdf8, 1.8, 18); rim.position.set(-4, -2, 3); scene.add(rim);
+      scene.add(new THREE.HemisphereLight(0xfffbeb, 0x334155, 0.95));
+      const key = new THREE.DirectionalLight(0xfff1d6, 1.5); key.position.set(4, 7, 5); scene.add(key);
 
-      const grp = new THREE.Group();
-      scene.add(grp);
+      // Socle & colonne de balance en laiton doré
+      const brass = new THREE.MeshStandardMaterial({ color: 0xc5a059, metalness: 0.72, roughness: 0.22 });
+      const darkBronze = new THREE.MeshStandardMaterial({ color: 0x574c3f, metalness: 0.55, roughness: 0.35 });
+      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.28, 0.26, 24), darkBronze);
+      plinth.position.y = -1.75;
+      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 3.1, 16), brass);
+      pillar.position.y = -0.15;
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), brass);
+      cap.position.y = 1.42;
+      scene.add(plinth, pillar, cap);
 
-      // Noyau intérieur (creux en mode consommateur, fracturé en mode anxieux, cristal serein en mode antique)
-      const coreMat = new THREE.MeshPhysicalMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.35, roughness: 0.18, metalness: 0.15, transmission: 0.45, transparent: true, opacity: 0.9 });
-      const coreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.92, 1), coreMat);
-      grp.add(coreMesh);
+      // Fléau inclinable
+      const beamGrp = new THREE.Group();
+      beamGrp.position.set(0, 1.38, 0);
+      const beamBar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.4, 12), brass);
+      beamBar.rotation.z = Math.PI * 0.5;
+      beamGrp.add(beamBar);
+      scene.add(beamGrp);
 
-      const coreWire = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.05, 1),
-        new THREE.MeshBasicMaterial({ color: 0xf59e0b, wireframe: true, transparent: true, opacity: 0.45 })
-      );
-      grp.add(coreWire);
-
-      // Anneaux d'agitation / sérénité
-      const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.028, 12, 64), new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.8, roughness: 0.2 }));
-      const ringB = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.022, 12, 64), new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.75, roughness: 0.25 }));
-      grp.add(ringA, ringB);
-
-      // Prisme consommateurs / fragments flottants en orbite
-      const orbs = [];
-      const orbGeo = new THREE.OctahedronGeometry(0.22, 0);
-      for (let i = 0; i < 14; i++) {
-        const mat = new THREE.MeshStandardMaterial({ color: i % 2 ? 0xfbbf24 : 0xf43f5e, metalness: 0.82, roughness: 0.18 });
-        const m = new THREE.Mesh(orbGeo, mat);
-        grp.add(m);
-        orbs.push({ m, ang: (i / 14) * Math.PI * 2, rad: 1.9 + (i % 3) * 0.42, spd: 0.75 + (i % 4) * 0.25, yOff: ((i % 5) - 2) * 0.32 });
+      // Plateaux gauche & droite attachés en position monde (gardés horizontaux)
+      function makePan(col) {
+        const g = new THREE.Group();
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 0.88, 0.12, 24), new THREE.MeshStandardMaterial({ color: col, metalness: 0.5, roughness: 0.3 }));
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.03, 8, 32), brass);
+        rim.rotation.x = Math.PI * 0.5; rim.position.y = 0.06;
+        const rodL = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.55, 6), brass);
+        rodL.position.set(-0.62, 0.8, 0); rodL.rotation.z = -0.38;
+        const rodR = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.55, 6), brass);
+        rodR.position.set(0.62, 0.8, 0); rodR.rotation.z = 0.38;
+        g.add(disc, rim, rodL, rodR);
+        return g;
       }
+      const leftPan = makePan(0xb45309);
+      const rightPan = makePan(0x059669);
+      scene.add(leftPan, rightPan);
+
+      // Objets du plateau gauche : paquets de consommation dorés/rouges (shopping)
+      const boxesGrp = new THREE.Group();
+      const bagCols = [0xf59e0b, 0xe11d48, 0xfbbf24, 0x3b82f6, 0xf97316];
+      const boxes = [];
+      for (let i = 0; i < 6; i++) {
+        const b = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.36), new THREE.MeshStandardMaterial({ color: bagCols[i % 5], roughness: 0.28, metalness: 0.2 }));
+        const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.07, 0.38), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.25 }));
+        b.add(body, ribbon);
+        const col = i % 2, row = Math.floor(i / 2);
+        b.position.set((col - 0.5) * 0.48, 0.25 + row * 0.37, (row % 2 - 0.5) * 0.16);
+        b.rotation.y = (i - 2) * 0.24;
+        boxesGrp.add(b);
+        boxes.push(b);
+      }
+      leftPan.add(boxesGrp);
+
+      // Gélules anxiolytiques (mode 1) tombant & tourbillonnant sous la surcharge
+      const pillsGrp = new THREE.Group();
+      const pills = [];
+      const redMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.22 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2 });
+      for (let i = 0; i < 10; i++) {
+        const p = new THREE.Group();
+        const h1 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.14, 10), redMat);
+        h1.position.y = 0.07;
+        const h2 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.14, 10), whiteMat);
+        h2.position.y = -0.07;
+        p.add(h1, h2);
+        pillsGrp.add(p);
+        pills.push({ p, phase: i / 10, ang: (i / 10) * Math.PI * 2 });
+      }
+      leftPan.add(pillsGrp);
+
+      // Petit Temple du Jardin & Olivier sur le plateau droit (s'éclaire en mode 2)
+      const templeGrp = new THREE.Group();
+      const marbleMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.35, metalness: 0.1 });
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x047857, emissiveIntensity: 0.35, roughness: 0.45 });
+      const tBase = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.68, 0.1, 16), marbleMat);
+      tBase.position.y = 0.11;
+      templeGrp.add(tBase);
+      for (let c = 0; c < 4; c++) {
+        const a = (c / 4) * Math.PI * 2 + Math.PI * 0.25;
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.62, 10), marbleMat);
+        col.position.set(Math.cos(a) * 0.4, 0.46, Math.sin(a) * 0.4);
+        templeGrp.add(col);
+      }
+      const tRoof = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.3, 4), marbleMat);
+      tRoof.position.y = 0.92; tRoof.rotation.y = Math.PI * 0.25;
+      const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.9 }));
+      lantern.position.y = 0.44;
+      const olive = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), leafMat);
+      olive.position.set(0.42, 0.56, 0.15);
+      templeGrp.add(tRoof, lantern, olive);
+      rightPan.add(templeGrp);
 
       const ro = new ResizeObserver(() => {
-        const nw = pxMount.clientWidth || 560, nh = pxMount.clientHeight || 410;
+        const nw = pxMount.clientWidth || 600, nh = pxMount.clientHeight || 390;
         camera.aspect = nw / Math.max(1, nh);
         camera.updateProjectionMatrix();
         renderer.setSize(nw, nh, false);
       });
       ro.observe(pxMount);
 
-      let raf = 0, alive = true, t0 = performance.now();
-      let curCol = new THREE.Color(0xf59e0b);
-      const colTargets = [new THREE.Color(0xf59e0b), new THREE.Color(0xe11d48), new THREE.Color(0x10b981)];
-      function tick(now) {
-        if (!alive) return;
-        raf = requestAnimationFrame(tick);
-        const t = (now - t0) * 0.001;
-        curCol.lerp(colTargets[pxIdx], 0.08);
+      const _vL = new THREE.Vector3(), _vR = new THREE.Vector3();
+      let curTilt = 0.28;
+      const stopLoop = window.__BON_LOOP_3D__(renderer, pxMount, (t) => {
+        const targetTilt = pxIdx === 2 ? 0.0 : (pxIdx === 1 ? 0.34 : 0.27);
+        curTilt += (targetTilt - curTilt) * 0.09;
+        const jitter = pxIdx === 1 ? Math.sin(t * 7.5) * 0.025 : Math.sin(t * 1.4) * 0.012;
+        beamGrp.rotation.z = curTilt + jitter;
 
-        if (pxIdx === 0) {
-          coreMat.opacity = 0.22;
-          coreMat.emissive.setHex(0x451a03);
-          coreWire.scale.setScalar(1.02 + Math.sin(t * 3.5) * 0.04);
-          ringA.rotation.set(Math.PI * 0.32 + Math.sin(t * 2.2) * 0.25, t * 1.4, 0);
-          ringB.rotation.set(-Math.PI * 0.36, -t * 1.1, Math.cos(t) * 0.3);
-        } else if (pxIdx === 1) {
-          coreMat.opacity = 0.55;
-          coreMat.emissive.setHex(0x881337);
-          coreWire.scale.setScalar(1.12 + Math.sin(t * 7.5) * 0.09);
-          ringA.rotation.set(Math.sin(t * 3) * 0.8, t * 2.1, Math.cos(t * 2.4) * 0.5);
-          ringB.rotation.set(Math.cos(t * 2.6) * 0.7, -t * 1.9, Math.sin(t * 1.8) * 0.6);
-        } else {
-          coreMat.opacity = 0.94;
-          coreMat.emissive.setHex(0x065f46);
-          coreWire.scale.setScalar(1.0);
-          ringA.rotation.x += (Math.PI * 0.5 - ringA.rotation.x) * 0.06;
-          ringA.rotation.y = t * 0.22;
-          ringB.rotation.x += (Math.PI * 0.24 - ringB.rotation.x) * 0.06;
-          ringB.rotation.y = -t * 0.16;
-        }
-        coreMat.color.copy(curCol);
-        coreMesh.rotation.y = t * (pxIdx === 2 ? 0.28 : 0.95);
-        coreWire.rotation.y = -coreMesh.rotation.y * 0.7;
+        const arm = 2.1;
+        const ang = beamGrp.rotation.z;
+        leftPan.position.set(-Math.cos(ang) * arm, 1.38 - Math.sin(ang) * arm - 1.5, 0);
+        rightPan.position.set(Math.cos(ang) * arm, 1.38 + Math.sin(ang) * arm - 1.5, 0);
 
-        orbs.forEach((o, i) => {
-          const mul = pxIdx === 2 ? 0.32 : (pxIdx === 1 ? 1.55 : 1.15);
-          const a = o.ang + t * o.spd * mul;
-          const r = pxIdx === 2 ? 2.55 : o.rad + (pxIdx === 1 ? Math.sin(t * 4 + i) * 0.22 : 0);
-          const y = pxIdx === 2 ? Math.sin(t * 0.8 + i) * 0.18 : o.yOff + Math.sin(t * 2 + i) * 0.22;
-          o.m.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
-          o.m.rotation.set(t + i, t * 1.2, 0);
-          o.m.scale.setScalar(pxIdx === 2 ? 0.58 : 1.0);
+        const boxScale = pxIdx === 2 ? 0.28 : 1.0;
+        boxesGrp.scale.setScalar(boxScale);
+        boxes.forEach((b, i) => {
+          if (pxIdx === 1) b.rotation.z = Math.sin(t * 8 + i) * 0.06;
+          else b.rotation.z = 0;
         });
+
+        pillsGrp.visible = pxIdx === 1;
+        if (pxIdx === 1) {
+          pills.forEach((o) => {
+            const u = (o.phase + t * 0.55) % 1;
+            const a = o.ang + t * 1.6;
+            const r = 0.35 + u * 0.85;
+            o.p.position.set(Math.cos(a) * r, 0.9 - u * 1.65, Math.sin(a) * r);
+            o.p.rotation.set(t * 2.5, t * 1.8, o.phase * 4);
+          });
+        }
+
+        const tScale = pxIdx === 2 ? 1.15 : 0.45;
+        templeGrp.scale.setScalar(templeGrp.scale.x + (tScale - templeGrp.scale.x) * 0.1);
+        templeGrp.rotation.y = t * 0.25;
+
+        _vL.set(leftPan.position.x, leftPan.position.y + 2.05, 0).project(camera);
+        _vR.set(rightPan.position.x, rightPan.position.y + 1.95, 0).project(camera);
+        tagL.style.left = Math.max(25, Math.min(75, _vL.x * 50 + 50)).toFixed(1) + "%";
+        tagL.style.top = Math.max(12, Math.min(86, -_vL.y * 50 + 50)).toFixed(1) + "%";
+        tagR.style.left = Math.max(25, Math.min(75, _vR.x * 50 + 50)).toFixed(1) + "%";
+        tagR.style.top = Math.max(12, Math.min(86, -_vR.y * 50 + 50)).toFixed(1) + "%";
+
         renderer.render(scene, camera);
-      }
-      raf = requestAnimationFrame(tick);
+      });
 
       return () => {
-        alive = false; cancelAnimationFrame(raf); ro.disconnect();
-        renderer.dispose();
-        pxMount.innerHTML = "";
+        stopLoop(); ro.disconnect(); renderer.dispose(); pxMount.innerHTML = "";
       };
     });
   }
@@ -1146,7 +1378,7 @@
 
     window.__BON_STAGE__(notionsMount, () => {
       const w = notionsMount.clientWidth || 960, h = notionsMount.clientHeight || 365;
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      const renderer = new THREE.WebGLRenderer({ antialias: !sw, alpha: true });
       renderer.setPixelRatio(DPR);
       renderer.setSize(w, h, false);
       renderer.setClearColor(0x000000, 0);
@@ -1199,14 +1431,13 @@
           vertexShader: orbVert, fragmentShader: orbFrag, transparent: true, depthWrite: false,
           uniforms: { uTime: { value: 0 }, uHover: { value: 0 }, uMode: { value: sp.mode }, uC1: { value: new THREE.Color(sp.c1) }, uC2: { value: new THREE.Color(sp.c2) } }
         });
-        const shell = new THREE.Mesh(new THREE.SphereGeometry(1.02, 32, 32), mat);
+        const shell = new THREE.Mesh(new THREE.SphereGeometry(1.02, sw ? 20 : 32, sw ? 16 : 32), mat);
         shell.userData.orbIdx = idx;
         pickables.push(shell);
         grp.add(shell);
 
         const core = new THREE.Group();
         if (idx === 0) {
-          // Plaisir : étincelles rapides
           for (let i = 0; i < 8; i++) {
             const p = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), new THREE.MeshStandardMaterial({ color: 0xfb923c, emissive: 0xea580c, emissiveIntensity: 0.7 }));
             const a = (i / 8) * Math.PI * 2;
@@ -1214,22 +1445,19 @@
             core.add(p);
           }
         } else if (idx === 1) {
-          // Joie : spirale ascendante
           const pts = [];
           for (let i = 0; i <= 28; i++) {
             const u = i / 28, a = u * Math.PI * 4.5;
             pts.push(new THREE.Vector3(Math.cos(a) * (0.48 - u * 0.25), (u - 0.5) * 0.9, Math.sin(a) * (0.48 - u * 0.25)));
           }
-          core.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.055, 8, false), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.55 })));
+          core.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 36, 0.055, 8, false), new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.55 })));
         } else if (idx === 2) {
-          // Bonheur : gyroscope équilibré
           const r1 = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.04, 10, 32), new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.7, roughness: 0.2 }));
           const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.035, 10, 32), new THREE.MeshStandardMaterial({ color: 0x6ee7b7, metalness: 0.65, roughness: 0.25 }));
           r2.rotation.x = Math.PI * 0.45;
           const center = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.5 }));
           core.add(r1, r2, center);
         } else {
-          // Béatitude : étoile cosmique immobile
           core.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.44, 0), new THREE.MeshStandardMaterial({ color: 0x818cf8, emissive: 0x4f46e5, emissiveIntensity: 0.65, metalness: 0.45, roughness: 0.15 })));
           const halo = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.018, 8, 40), new THREE.MeshBasicMaterial({ color: 0xc7d2fe, transparent: true, opacity: 0.65 }));
           halo.rotation.x = Math.PI * 0.35;
@@ -1279,11 +1507,7 @@
       const ro = new ResizeObserver(syncLayout);
       ro.observe(notionsMount);
 
-      let raf = 0, alive = true, t0 = performance.now();
-      function tick(now) {
-        if (!alive) return;
-        raf = requestAnimationFrame(tick);
-        const t = (now - t0) * 0.001;
+      const stopLoop = window.__BON_LOOP_3D__(renderer, notionsMount, (t) => {
         orbMeshes.forEach((o, i) => {
           const isOn = activeOrb === i;
           o.hover += ((isOn ? 1 : 0) - o.hover) * 0.1;
@@ -1296,11 +1520,10 @@
           else o.core.rotation.y = t * 0.15;
         });
         renderer.render(scene, camera);
-      }
-      raf = requestAnimationFrame(tick);
+      });
 
       return () => {
-        alive = false; cancelAnimationFrame(raf); ro.disconnect();
+        stopLoop(); ro.disconnect();
         renderer.domElement.removeEventListener("pointermove", onMove);
         renderer.dispose();
         notionsMount.innerHTML = "";
@@ -1309,39 +1532,58 @@
   }
 
   /* --------------------------------------------------------------------------
-     3. KANT 2D PRISME : IDEAL DE L'IMAGINATION VS RAISON
+     3. KANT 2D PRISME AVEC VRAIES ILLUSTRATIONS PAR ANTINOMIE
      -------------------------------------------------------------------------- */
   const ktRoot = document.getElementById("nbx-kant-imagination");
   const ktCv = document.getElementById("kant-cv");
   if (ktRoot && ktCv && !ktRoot.dataset.on) {
     ktRoot.dataset.on = "1";
     const ktData = [
-      { t: "Richesse → Soucis, jalousie & insécurité", start: "Désir de richesse", outcomes: ["Soucis matériels", "Jalousie sociale", "Insécurité"] },
-      { t: "Savoir → Lucidité douloureuse & angoisse", start: "Désir de savoir", outcomes: ["Doute permanent", "Lucidité amère", "Angoisse"] },
-      { t: "Longue vie → Déchéance & souffrances prolongées", start: "Désir de longue vie", outcomes: ["Déchéance", "Solitude accrue", "Souffrances"] }
+      {
+        t: "Richesse → Soucis, jalousie & insécurité",
+        start: "Richesse", subStart: "Posséder des biens",
+        outcomes: [
+          { icon: "lock", lbl: "Soucis matériels", sub: "Protéger & gérer son coffre" },
+          { icon: "eye", lbl: "Jalousie sociale", sub: "Regards envieux & comparaisons" },
+          { icon: "shield", lbl: "Insécurité", sub: "Crainte constante de perdre" }
+        ]
+      },
+      {
+        t: "Savoir → Lucidité douloureuse & angoisse",
+        start: "Savoir", subStart: "Tout comprendre",
+        outcomes: [
+          { icon: "maze", lbl: "Doute sans fin", sub: "Chaque réponse ouvre un gouffre" },
+          { icon: "storm", lbl: "Lucidité amère", sub: "Voir les maux sans illusion" },
+          { icon: "weight", lbl: "Angoisse", sub: "Poids d'une conscience éveillée" }
+        ]
+      },
+      {
+        t: "Longue vie → Déchéance & souffrances prolongées",
+        start: "Longue vie", subStart: "Durée illimitée",
+        outcomes: [
+          { icon: "hourglass", lbl: "Déchéance", sub: "Usure lente des forces" },
+          { icon: "bench", lbl: "Solitude accrue", sub: "Voir disparaître ses proches" },
+          { icon: "flame", lbl: "Souffrances", sub: "Douleurs prolongées sans trêve" }
+        ]
+      }
     ];
-    let ktIdx = 0, ktHover = -1;
+    let ktIdx = 0, ktHoverRow = -1;
     const setKt = (k) => {
       ktIdx = k;
       ktRoot.querySelector("#kant-title").textContent = ktData[k].t;
-      ktRoot.querySelectorAll(".kt-b").forEach((b) => b.classList.toggle("on", +b.dataset.k === k));
       ktRoot.querySelectorAll("[data-k-idx]").forEach((n) => n.classList.toggle("is-linked", +n.dataset.kIdx === k));
     };
-    ktRoot.querySelectorAll(".kt-b").forEach((b) => {
-      b.addEventListener("mouseenter", () => setKt(+b.dataset.k));
-      b.addEventListener("click", () => setKt(+b.dataset.k));
-    });
     ktRoot.querySelectorAll("[data-k-idx]").forEach((n) => {
       n.addEventListener("mouseenter", () => setKt(+n.dataset.kIdx));
       n.addEventListener("click", () => setKt(+n.dataset.kIdx));
     });
 
     const g = ktCv.getContext("2d");
-    let ktW = 540, ktH = 345;
+    let ktW = 600, ktH = 380;
     const resizeKt = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      ktW = Math.max(300, ktCv.parentElement.clientWidth || 540);
-      ktH = 345;
+      ktW = Math.max(300, ktCv.parentElement.clientWidth || 600);
+      ktH = 380;
       ktCv.width = Math.round(ktW * dpr);
       ktCv.height = Math.round(ktH * dpr);
       ktCv.style.width = ktW + "px";
@@ -1351,204 +1593,412 @@
     resizeKt();
     new ResizeObserver(resizeKt).observe(ktCv.parentElement);
 
-    const drawKant = (now) => {
-      requestAnimationFrame(drawKant);
+    ktCv.addEventListener("mousemove", (e) => {
+      const r = ktCv.getBoundingClientRect();
+      const y = e.clientY - r.top, x = e.clientX - r.left;
+      if (x > ktW * 0.56) {
+        const idx = y < ktH * 0.35 ? 0 : (y > ktH * 0.65 ? 2 : 1);
+        ktHoverRow = idx;
+      } else ktHoverRow = -1;
+    });
+    ktCv.addEventListener("mouseleave", () => { ktHoverRow = -1; });
+
+    function drawIllustration(kind, cx, cy, col, T, t) {
+      g.save();
+      g.translate(cx, cy);
+      // Médaillon léger autour du dessin
+      g.strokeStyle = col; g.lineWidth = 1.6;
+      g.fillStyle = T.dark ? "rgba(255,255,255,0.04)" : "rgba(44,38,32,0.04)";
+      g.beginPath(); g.arc(0, 0, 23, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2; g.lineCap = "round"; g.lineJoin = "round";
+
+      if (kind === "lock") {
+        // Coffre + cadenas lourd
+        g.beginPath(); g.arc(0, -6, 6.5, Math.PI, 0); g.stroke();
+        g.fillRect(-10, -2, 20, 14);
+        g.fillStyle = T.bg; g.beginPath(); g.arc(0, 4, 2.2, 0, Math.PI * 2); g.fill();
+      } else if (kind === "eye") {
+        // Oeil envieux scrutateur
+        g.beginPath(); g.moveTo(-14, 0); g.quadraticCurveTo(0, -11, 14, 0); g.quadraticCurveTo(0, 11, -14, 0); g.stroke();
+        g.beginPath(); g.arc(Math.sin(t * 2) * 2.2, 0, 4.2, 0, Math.PI * 2); g.fill();
+      } else if (kind === "shield") {
+        // Bouclier fissuré (insécurité)
+        g.beginPath(); g.moveTo(0, -13); g.lineTo(11, -8); g.lineTo(9, 4); g.lineTo(0, 13); g.lineTo(-9, 4); g.lineTo(-11, -8); g.closePath(); g.stroke();
+        g.strokeStyle = T.rose;
+        g.beginPath(); g.moveTo(2, -9); g.lineTo(-3, -1); g.lineTo(3, 3); g.lineTo(-2, 10); g.stroke();
+      } else if (kind === "maze") {
+        // Labyrinthe spirale sans fin
+        g.beginPath();
+        for (let r = 2; r <= 13; r += 3.5) { g.arc(0, 0, r, 0, Math.PI * 1.65); }
+        g.stroke();
+      } else if (kind === "storm") {
+        // Nuage + éclair
+        g.beginPath(); g.arc(-5, -4, 6, Math.PI * 0.7, Math.PI * 1.9); g.arc(3, -6, 7, Math.PI * 1.1, Math.PI * 0.1); g.arc(8, -2, 4.5, -Math.PI * 0.4, Math.PI * 0.5); g.closePath(); g.stroke();
+        g.strokeStyle = T.amber;
+        g.beginPath(); g.moveTo(1, 2); g.lineTo(-4, 8); g.lineTo(1, 8); g.lineTo(-3, 15); g.stroke();
+      } else if (kind === "weight") {
+        // Poids / Ancre d'angoisse
+        g.beginPath(); g.arc(0, -9, 3.5, 0, Math.PI * 2); g.stroke();
+        g.beginPath(); g.moveTo(-7, -4); g.lineTo(7, -4); g.lineTo(11, 11); g.lineTo(-11, 11); g.closePath(); g.fill();
+      } else if (kind === "hourglass") {
+        // Sablier qui s'épuise
+        g.beginPath(); g.moveTo(-9, -12); g.lineTo(9, -12); g.lineTo(-9, 12); g.lineTo(9, 12); g.closePath(); g.stroke();
+        g.beginPath(); g.moveTo(-5, 10); g.lineTo(5, 10); g.lineTo(0, 4); g.closePath(); g.fill();
+      } else if (kind === "bench") {
+        // Banc solitaire sous la pluie
+        g.beginPath(); g.moveTo(-12, 4); g.lineTo(12, 4); g.moveTo(-10, -2); g.lineTo(10, -2); g.moveTo(-8, 4); g.lineTo(-8, 12); g.moveTo(8, 4); g.lineTo(8, 12); g.stroke();
+        g.strokeStyle = T.cyan;
+        for (let i = -8; i <= 8; i += 8) { g.beginPath(); g.moveTo(i, -12); g.lineTo(i - 2, -6); g.stroke(); }
+      } else if (kind === "flame") {
+        // Flamme oscillante / épines
+        g.beginPath(); g.moveTo(0, -13); g.quadraticCurveTo(10, -1, 0, 12); g.quadraticCurveTo(-10, -1, 0, -13); g.stroke();
+        g.beginPath(); g.moveTo(-9, 8); g.lineTo(9, -6); g.stroke();
+      }
+      g.restore();
+    }
+
+    let prevIdx = 0, transAlpha = 1;
+    window.__BON_LOOP_2D__(ktCv, (now) => {
       const T = window.__BON_THEME__();
       const t = now * 0.001;
       const d = ktData[ktIdx];
+      if (prevIdx !== ktIdx) { prevIdx = ktIdx; transAlpha = 0.25; }
+      transAlpha = Math.min(1, transAlpha + 0.08);
+
       g.clearRect(0, 0, ktW, ktH);
 
-      const startX = Math.max(85, ktW * 0.16);
-      const prismX = ktW * 0.48;
-      const endX = ktW - Math.max(95, ktW * 0.19);
-      const midY = ktH * 0.5;
+      const startX = Math.max(82, ktW * 0.145);
+      const prismX = ktW * 0.43;
+      const illX = ktW * 0.71;
+      const midY = ktH * 0.49;
 
-      // Raison (ligne barrée en haut) vs Imagination (prisme central)
-      g.save();
       g.fillStyle = T.muted; g.font = "700 11px sans-serif"; g.textAlign = "center";
-      g.fillText("Pas d'impératif certain de la Raison", prismX, 24);
-      g.fillStyle = T.gold; g.font = "800 12px sans-serif";
-      g.fillText("PRISME DE L'IMAGINATION (KANT)", prismX, 42);
+      g.fillText("Aucun impératif certain de la Raison", prismX, 22);
+      g.fillStyle = T.gold; g.font = "800 12.5px sans-serif";
+      g.fillText("PRISME DE L'IMAGINATION", prismX, 40);
+
+      // Source souhaitée à gauche : cartouche lisible (jamais traversée par un trait de cercle)
+      g.save();
+      const pulse = 28 + Math.sin(t * 2) * 3;
+      const sg = g.createRadialGradient(startX, midY, 6, startX, midY, pulse * 1.9);
+      sg.addColorStop(0, T.dark ? "rgba(251,191,36,0.3)" : "rgba(217,119,6,0.2)");
+      sg.addColorStop(1, "transparent");
+      g.fillStyle = sg; g.beginPath(); g.arc(startX, midY, pulse * 1.9, 0, Math.PI * 2); g.fill();
+
+      const pillW = 128, pillH = 52;
+      g.fillStyle = T.dark ? "rgba(28, 25, 23, 0.94)" : "rgba(255, 252, 246, 0.96)";
+      g.strokeStyle = T.amber; g.lineWidth = 2.2;
+      g.beginPath();
+      if (g.roundRect) g.roundRect(startX - pillW * 0.5, midY - pillH * 0.5, pillW, pillH, 14);
+      else g.rect(startX - pillW * 0.5, midY - pillH * 0.5, pillW, pillH);
+      g.fill(); g.stroke();
+
+      g.fillStyle = T.text; g.font = "800 13px sans-serif"; g.textAlign = "center";
+      g.fillText(d.start, startX, midY - 3);
+      g.fillStyle = T.amber; g.font = "700 10.5px sans-serif";
+      g.fillText(d.subStart, startX, midY + 14);
       g.restore();
 
-      // Rayon entrant (Souhait humain)
-      g.strokeStyle = T.amber; g.lineWidth = 3;
-      g.beginPath(); g.moveTo(startX, midY); g.lineTo(prismX - 24, midY); g.stroke();
-      g.fillStyle = T.text; g.font = "800 12px sans-serif"; g.textAlign = "center";
-      g.fillText(d.start, startX, midY - 18);
+      // Faisceau incident depuis le bord droit de la cartouche
+      const beamStartX = startX + pillW * 0.5 + 2;
+      const beamEndX = prismX - 32;
+      const bGrad = g.createLinearGradient(beamStartX, midY, beamEndX, midY);
+      bGrad.addColorStop(0, T.amber);
+      bGrad.addColorStop(1, T.gold);
+      g.strokeStyle = bGrad; g.lineWidth = 3.8;
+      g.beginPath(); g.moveTo(beamStartX, midY); g.lineTo(beamEndX, midY); g.stroke();
 
-      // Particule entrante
-      const uIn = (t * 0.65) % 1;
+      const uIn = (t * 0.68) % 1;
       g.fillStyle = T.amber;
-      g.beginPath(); g.arc(startX + (prismX - 24 - startX) * uIn, midY, 4.5, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(beamStartX + (beamEndX - beamStartX) * uIn, midY, 4.5, 0, Math.PI * 2); g.fill();
 
-      // Prisme losange central
-      const pr = 30;
-      const grad = g.createRadialGradient(prismX, midY, 4, prismX, midY, 54);
-      grad.addColorStop(0, T.dark ? "rgba(251,191,36,0.28)" : "rgba(217,119,6,0.22)");
+      // Prisme triangulaire cristallin
+      const pr = 36;
+      const grad = g.createRadialGradient(prismX, midY, 4, prismX, midY, 64);
+      grad.addColorStop(0, T.dark ? "rgba(251,191,36,0.32)" : "rgba(217,119,6,0.22)");
       grad.addColorStop(1, "transparent");
-      g.fillStyle = grad; g.beginPath(); g.arc(prismX, midY, 54, 0, Math.PI * 2); g.fill();
+      g.fillStyle = grad; g.beginPath(); g.arc(prismX, midY, 64, 0, Math.PI * 2); g.fill();
 
-      g.strokeStyle = T.gold; g.lineWidth = 2.2;
-      g.beginPath(); g.moveTo(prismX, midY - pr); g.lineTo(prismX + pr, midY); g.lineTo(prismX, midY + pr); g.lineTo(prismX - pr, midY); g.closePath();
-      g.stroke();
+      g.fillStyle = T.dark ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.65)";
+      g.strokeStyle = T.gold; g.lineWidth = 2.4;
+      g.beginPath(); g.moveTo(prismX, midY - pr); g.lineTo(prismX + pr * 0.92, midY + pr * 0.72); g.lineTo(prismX - pr * 0.92, midY + pr * 0.72); g.closePath();
+      g.fill(); g.stroke();
 
-      // 3 faisceaux divergents vers conséquences imprévisibles
-      const targetsY = [midY - 88, midY, midY + 88];
+      // 3 faisceaux spectres + illustrations complètes
+      const targetsY = [midY - 94, midY, midY + 94];
       const colors = [T.rose, T.cyan, T.amber];
+      g.save();
+      g.globalAlpha = transAlpha;
       targetsY.forEach((ty, i) => {
-        const wob = Math.sin(t * 1.9 + i * 2.1) * 10;
-        const p0x = prismX + 24, p0y = midY;
-        const p1x = prismX + (endX - prismX) * 0.45, p1y = midY + (ty - midY) * 0.2 + wob;
-        const p2x = prismX + (endX - prismX) * 0.72, p2y = ty + wob * 0.5;
-        const p3x = endX - 22, p3y = ty;
+        const isH = ktHoverRow === i;
+        const wob = Math.sin(t * 2.0 + i * 2.1) * 7;
+        const p0x = prismX + 20, p0y = midY;
+        const p1x = prismX + (illX - prismX) * 0.44, p1y = midY + (ty - midY) * 0.25 + wob;
+        const p2x = prismX + (illX - prismX) * 0.74, p2y = ty + wob * 0.4;
+        const p3x = illX - 34, p3y = ty;
 
-        g.strokeStyle = colors[i]; g.lineWidth = 2.2; g.setLineDash([5, 4]);
+        g.strokeStyle = colors[i]; g.lineWidth = isH ? 3.2 : 2.1;
         g.beginPath(); g.moveTo(p0x, p0y); g.bezierCurveTo(p1x, p1y, p2x, p2y, p3x, p3y); g.stroke();
-        g.setLineDash([]);
 
-        const u = (t * 0.55 + i * 0.31) % 1, iu = 1 - u;
+        const u = (t * 0.58 + i * 0.31) % 1, iu = 1 - u;
         const bx = iu * iu * iu * p0x + 3 * iu * iu * u * p1x + 3 * iu * u * u * p2x + u * u * u * p3x;
         const by = iu * iu * iu * p0y + 3 * iu * iu * u * p1y + 3 * iu * u * u * p2y + u * u * u * p3y;
         g.fillStyle = colors[i];
-        g.beginPath(); g.arc(bx, by, 4, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(bx, by, isH ? 5.2 : 3.8, 0, Math.PI * 2); g.fill();
 
-        g.fillStyle = colors[i];
-        g.beginPath(); g.arc(endX - 10, ty, 6, 0, Math.PI * 2); g.fill();
-        g.fillStyle = T.text; g.font = "700 11.5px sans-serif"; g.textAlign = "left";
-        g.fillText(d.outcomes[i], endX + 4, ty + 4);
+        drawIllustration(d.outcomes[i].icon, illX - 4, ty, colors[i], T, t);
+
+        g.fillStyle = T.text; g.font = "800 12.5px sans-serif"; g.textAlign = "left";
+        g.fillText(d.outcomes[i].lbl, illX + 28, ty - 3);
+        g.fillStyle = T.muted; g.font = "11px sans-serif";
+        g.fillText(d.outcomes[i].sub, illX + 28, ty + 14);
       });
+      g.restore();
 
-      g.fillStyle = T.muted; g.font = "italic 11px sans-serif"; g.textAlign = "center";
-      g.fillText("Seuls des conseils pragmatiques existent (régime, épargne, modération)", ktW * 0.5, ktH - 16);
-    };
-    requestAnimationFrame(drawKant);
+      // Thèse clé mise en valeur en bas du prisme
+      g.save();
+      const capText = "Thèse de Kant : l'imagination promet tout, seule la prudence donne des conseils";
+      g.font = "800 11.5px sans-serif";
+      const capW = Math.min(ktW - 24, g.measureText(capText).width + 26);
+      g.fillStyle = T.dark ? "rgba(251,191,36,0.14)" : "rgba(184,144,90,0.16)";
+      g.strokeStyle = T.gold; g.lineWidth = 1.2;
+      g.beginPath();
+      if (g.roundRect) g.roundRect(ktW * 0.5 - capW * 0.5, ktH - 34, capW, 24, 999);
+      else g.rect(ktW * 0.5 - capW * 0.5, ktH - 34, capW, 24);
+      g.fill(); g.stroke();
+      g.fillStyle = T.text; g.textAlign = "center";
+      g.fillText(capText, ktW * 0.5, ktH - 18);
+      g.restore();
+    });
   }
 
   /* --------------------------------------------------------------------------
-     4. SCENE 3D : ARISTOTE (MOYENS -> FIN EN SOI & PUISSANCE -> ACTE)
+     4. ARISTOTE 3D : MOYENS CONCRETS -> COURONNE & GRAINE -> CHENE ACCOMPLI
      -------------------------------------------------------------------------- */
   const arRoot = document.getElementById("nbx-aristote-teleo");
   const arMount = document.getElementById("nb3d-aristote-teleo-mount");
   if (arRoot && arMount && !arRoot.dataset.on) {
     arRoot.dataset.on = "1";
     let arMode = 0;
+    const hudA = document.getElementById("ar-hud-a");
+    const hudB = document.getElementById("ar-hud-b");
     const setAr = (k) => {
       arMode = k;
       arRoot.querySelector("#ar-t-title").textContent = k === 0
-        ? "A. Structure téléologique : tout converge vers le Bonheur"
-        : "B. De la puissance à l'acte : déploiement des facultés";
-      arRoot.querySelectorAll(".ar-b").forEach((b) => b.classList.toggle("on", +b.dataset.ar === k));
+        ? "A. Structure téléologique : les moyens convergent vers le Bonheur"
+        : "B. De la graine au chêne : nos facultés passent de la puissance à l'acte";
+      hudA.style.display = k === 0 ? "block" : "none";
+      hudB.style.display = k === 1 ? "block" : "none";
       arRoot.querySelectorAll("[data-ar-link]").forEach((n) => n.classList.toggle("is-linked", +n.dataset.arLink === k));
     };
-    arRoot.querySelectorAll(".ar-b").forEach((b) => {
-      b.addEventListener("mouseenter", () => setAr(+b.dataset.ar));
-      b.addEventListener("click", () => setAr(+b.dataset.ar));
-    });
     arRoot.querySelectorAll("[data-ar-link]").forEach((n) => {
       n.addEventListener("mouseenter", () => setAr(+n.dataset.arLink));
       n.addEventListener("click", () => setAr(+n.dataset.arLink));
     });
 
     window.__BON_STAGE__(arMount, () => {
-      const w = arMount.clientWidth || 560, h = arMount.clientHeight || 410;
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      const w = arMount.clientWidth || 600, h = arMount.clientHeight || 430;
+      const renderer = new THREE.WebGLRenderer({ antialias: !sw, alpha: true });
       renderer.setPixelRatio(DPR); renderer.setSize(w, h, false); renderer.setClearColor(0x000000, 0);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
       arMount.innerHTML = ""; arMount.appendChild(renderer.domElement);
       renderer.domElement.style.width = "100%"; renderer.domElement.style.height = "100%";
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-      camera.position.set(0, 0.4, 7.6);
-      if (RoomEnvironment) {
+      camera.position.set(0, 0.5, 8.2);
+      camera.lookAt(0, 0.1, 0);
+      if (RoomEnvironment && !sw) {
         const pmrem = new THREE.PMREMGenerator(renderer);
         scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       }
-      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-      const key = new THREE.DirectionalLight(0xfff1d6, 1.5); key.position.set(4, 6, 5); scene.add(key);
+      scene.add(new THREE.HemisphereLight(0xfef3c7, 0x1e293b, 0.95));
+      const key = new THREE.DirectionalLight(0xfff1d6, 1.5); key.position.set(4, 7, 5); scene.add(key);
 
-      // Mode A : Moyens inférieurs -> Couronne du Bonheur (Fin en soi)
+      // --- MODE A : 4 MOYENS CONCRETS -> COURONNE DU BONHEUR ---
       const teleoGrp = new THREE.Group();
-      const crownMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 0.4, metalness: 0.72, roughness: 0.16 });
-      const crown = new THREE.Mesh(new THREE.OctahedronGeometry(0.82, 0), crownMat);
-      crown.position.y = 1.45;
-      teleoGrp.add(crown);
-      const crownRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.025, 10, 48), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.7 }));
-      crownRing.position.y = 1.45; crownRing.rotation.x = Math.PI * 0.45;
-      teleoGrp.add(crownRing);
-
-      const means = [];
-      const meanColors = [0x38bdf8, 0x10b981, 0xa855f7, 0xfbbf24];
-      for (let i = 0; i < 4; i++) {
-        const a = (i / 4) * Math.PI * 2;
-        const m = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 20), new THREE.MeshStandardMaterial({ color: meanColors[i], metalness: 0.45, roughness: 0.25 }));
-        m.position.set(Math.cos(a) * 1.9, -1.25, Math.sin(a) * 1.9);
-        teleoGrp.add(m);
-        means.push({ m, baseA: a });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xb45309, emissiveIntensity: 0.35, metalness: 0.78, roughness: 0.16 });
+      const crownGrp = new THREE.Group();
+      crownGrp.position.y = 1.6;
+      // Anneau couronne + pointes royales + soleil intérieur
+      const crownRing = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.56, 0.28, 16, 1, true), goldMat);
+      crownGrp.add(crownRing);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.34, 6), goldMat);
+        tip.position.set(Math.cos(a) * 0.62, 0.25, Math.sin(a) * 0.62);
+        crownGrp.add(tip);
       }
+      const sunCore = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 20), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.85 }));
+      crownGrp.add(sunCore);
+      teleoGrp.add(crownGrp);
+
+      // 4 piédestaux de moyens en arc
+      const pedSpecs = [
+        { x: -2.4, z: 0.2, col: 0xf59e0b, kind: "coins" },
+        { x: -0.8, z: 0.65, col: 0x10b981, kind: "cup" },
+        { x: 0.8, z: 0.65, col: 0x3b82f6, kind: "pillar" },
+        { x: 2.4, z: 0.2, col: 0xa855f7, kind: "trophy" }
+      ];
+      const pedAnchors = [];
+      pedSpecs.forEach((sp) => {
+        const pg = new THREE.Group();
+        pg.position.set(sp.x, -1.25, sp.z);
+        const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.52, 0.2, 16), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6 }));
+        const mat = new THREE.MeshStandardMaterial({ color: sp.col, emissive: sp.col, emissiveIntensity: 0.25, metalness: 0.55, roughness: 0.22 });
+        pg.add(plinth);
+        if (sp.kind === "coins") {
+          for (let c = 0; c < 3; c++) {
+            const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.08, 16), mat);
+            coin.position.set((c - 1) * 0.14, 0.18 + c * 0.09, 0);
+            pg.add(coin);
+          }
+        } else if (sp.kind === "cup") {
+          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 0.24, 10), mat); stem.position.y = 0.22;
+          const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.1, 0.26, 14), mat); bowl.position.y = 0.44;
+          pg.add(stem, bowl);
+        } else if (sp.kind === "pillar") {
+          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.52, 12), mat); col.position.y = 0.36;
+          const capP = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.09, 0.38), mat); capP.position.y = 0.64;
+          pg.add(col, capP);
+        } else {
+          const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.26, 0), mat); star.position.y = 0.42;
+          pg.add(star);
+        }
+        teleoGrp.add(pg);
+        pedAnchors.push(pg);
+
+        // Arc lumineux montant vers la couronne
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(sp.x, -0.75, sp.z),
+          new THREE.Vector3(sp.x * 0.55, 0.55, sp.z * 0.5),
+          new THREE.Vector3(0, 1.35, 0)
+        ]);
+        teleoGrp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.022, 6, false), new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.42 })));
+      });
+
       const streamDots = [];
-      for (let i = 0; i < 20; i++) {
-        const d = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+      for (let i = 0; i < 16; i++) {
+        const d = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
         teleoGrp.add(d);
-        streamDots.push({ d, leg: i % 4, phase: (i / 20) });
+        streamDots.push({ d, leg: i % 4, phase: i / 16 });
       }
       scene.add(teleoGrp);
 
-      // Mode B : Graine en Puissance -> Floraison complète en Acte (Corps + Raison)
+      // --- MODE B : GRAINE EN PUISSANCE -> CHÊNE ACCOMPLI EN ACTE ---
       const actGrp = new THREE.Group();
-      const wireCore = new THREE.Mesh(new THREE.DodecahedronGeometry(1.1, 0), new THREE.MeshBasicMaterial({ color: 0x10b981, wireframe: true, transparent: true, opacity: 0.55 }));
-      const solidCore = new THREE.Mesh(new THREE.DodecahedronGeometry(1.05, 0), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x047857, emissiveIntensity: 0.35, metalness: 0.45, roughness: 0.2, transparent: true, opacity: 0.9 }));
-      const bodyRing = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.04, 12, 48), new THREE.MeshStandardMaterial({ color: 0xf97316, metalness: 0.6, roughness: 0.25 }));
-      const reasonRing = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.04, 12, 48), new THREE.MeshStandardMaterial({ color: 0x6366f1, metalness: 0.65, roughness: 0.2 }));
-      actGrp.add(wireCore, solidCore, bodyRing, reasonRing);
+      // Côté gauche : Graine / Gland en terre
+      const seedGrp = new THREE.Group();
+      seedGrp.position.set(-1.95, -1.05, 0);
+      const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.9, 0.22, 18), new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 }));
+      const acornBody = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 16), new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.45 }));
+      acornBody.scale.set(0.85, 1.15, 0.85); acornBody.position.y = 0.3;
+      const acornCap = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.85 }));
+      acornCap.position.y = 0.36;
+      const sprout = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.38, 8), new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.4 }));
+      sprout.position.y = 0.72;
+      seedGrp.add(soil, acornBody, acornCap, sprout);
+      actGrp.add(seedGrp);
+
+      // Arc de croissance fléché de la graine vers l'arbre
+      const growCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-1.35, -0.55, 0),
+        new THREE.Vector3(-0.35, 0.25, 0.25),
+        new THREE.Vector3(0.65, -0.2, 0)
+      ]);
+      actGrp.add(new THREE.Mesh(new THREE.TubeGeometry(growCurve, 28, 0.032, 8, false), new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.65 })));
+
+      // Côté droit : Grand Chêne accompli (Facultés corporelles = tronc & racines + Facultés rationnelles = couronne d'or & émeraude)
+      const treeGrp = new THREE.Group();
+      treeGrp.position.set(1.4, -1.45, 0);
+      const oakSoil = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.35, 0.2, 20), new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 }));
+      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.78 });
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.34, 1.85, 12), trunkMat);
+      trunk.position.y = 0.98;
+      treeGrp.add(oakSoil, trunk);
+
+      // Branches
+      [[-0.45, 1.55, 0.5], [0.48, 1.62, -0.55], [0, 1.75, 0.42]].forEach(([bx, by, rz]) => {
+        const br = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 0.85, 8), trunkMat);
+        br.position.set(bx * 0.55, by, 0); br.rotation.z = rz;
+        treeGrp.add(br);
+      });
+
+      // Frondaison rationnelle lumineuse (blocs émeraude + cœur doré de raison)
+      const canopyMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x047857, emissiveIntensity: 0.35, roughness: 0.38 });
+      const canopyParts = [
+        [0, 2.35, 0, 0.85], [-0.62, 2.05, 0.2, 0.6], [0.62, 2.05, -0.2, 0.6], [0, 2.15, 0.55, 0.55], [0, 2.15, -0.55, 0.55]
+      ];
+      canopyParts.forEach(([x, y, z, r]) => {
+        const lf = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), canopyMat);
+        lf.position.set(x, y, z);
+        treeGrp.add(lf);
+      });
+      const reasonHalo = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.025, 8, 48), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.75 }));
+      reasonHalo.position.y = 2.35; reasonHalo.rotation.x = Math.PI * 0.42;
+      treeGrp.add(reasonHalo);
+      actGrp.add(treeGrp);
       actGrp.visible = false;
       scene.add(actGrp);
 
       const ro = new ResizeObserver(() => {
-        const nw = arMount.clientWidth || 560, nh = arMount.clientHeight || 410;
+        const nw = arMount.clientWidth || 600, nh = arMount.clientHeight || 430;
         camera.aspect = nw / Math.max(1, nh);
         camera.updateProjectionMatrix();
         renderer.setSize(nw, nh, false);
       });
       ro.observe(arMount);
 
-      let raf = 0, alive = true, t0 = performance.now();
-      function tick(now) {
-        if (!alive) return;
-        raf = requestAnimationFrame(tick);
-        const t = (now - t0) * 0.001;
+      const _p = new THREE.Vector3();
+      const tagCrown = document.getElementById("ar-crown-tag");
+      const mTags = [0, 1, 2, 3].map((i) => document.getElementById("ar-m" + i + "-tag"));
+      const bSeedTag = document.getElementById("ar-b-seed");
+      const bTrunkTag = document.getElementById("ar-b-trunk");
+      const bCanopyTag = document.getElementById("ar-b-canopy");
+
+      const placeTag = (el, wx, wy, wz) => {
+        if (!el) return;
+        _p.set(wx, wy, wz).project(camera);
+        el.style.left = ((_p.x * 0.5 + 0.5) * 100).toFixed(1) + "%";
+        el.style.top = ((-_p.y * 0.5 + 0.5) * 100).toFixed(1) + "%";
+      };
+
+      const stopLoop = window.__BON_LOOP_3D__(renderer, arMount, (t) => {
         teleoGrp.visible = arMode === 0;
         actGrp.visible = arMode === 1;
 
         if (arMode === 0) {
-          crown.rotation.y = t * 0.7;
-          crownRing.rotation.z = t * 0.5;
-          means.forEach((o, i) => {
-            const a = o.baseA + t * 0.38;
-            o.m.position.set(Math.cos(a) * 1.85, -1.25 + Math.sin(t * 1.5 + i) * 0.1, Math.sin(a) * 1.85);
-          });
+          crownGrp.rotation.y = t * 0.45;
+          crownGrp.position.y = 1.6 + Math.sin(t * 1.4) * 0.06;
           streamDots.forEach((s) => {
-            const u = (s.phase + t * 0.45) % 1;
-            const src = means[s.leg].m.position;
-            s.d.position.lerpVectors(src, crown.position, u);
-            s.d.scale.setScalar(0.6 + Math.sin(u * Math.PI) * 0.8);
+            const u = (s.phase + t * 0.42) % 1;
+            const src = pedSpecs[s.leg];
+            const mx = src.x * 0.55, my = 0.55, mz = src.z * 0.5;
+            const iu = 1 - u;
+            s.d.position.set(
+              iu * iu * src.x + 2 * iu * u * mx,
+              iu * iu * (-0.75) + 2 * iu * u * my + u * u * 1.35,
+              iu * iu * src.z + 2 * iu * u * mz
+            );
+            s.d.scale.setScalar(0.65 + Math.sin(u * Math.PI) * 0.7);
           });
+          placeTag(tagCrown, 0, 2.38, 0);
+          pedSpecs.forEach((sp, i) => placeTag(mTags[i], sp.x, -1.88, sp.z));
         } else {
-          const bloom = 0.5 + 0.5 * Math.sin(t * 1.25);
-          solidCore.scale.setScalar(0.35 + bloom * 0.68);
-          solidCore.rotation.y = t * 0.55;
-          wireCore.rotation.y = -t * 0.3;
-          bodyRing.rotation.set(Math.PI * 0.35, t * 0.7, 0);
-          reasonRing.rotation.set(-Math.PI * 0.35, -t * 0.5, 0);
+          const pulse = 0.92 + Math.sin(t * 1.3) * 0.05;
+          sprout.scale.setScalar(0.85 + 0.25 * Math.sin(t * 2.2));
+          treeGrp.scale.setScalar(pulse);
+          treeGrp.rotation.y = Math.sin(t * 0.45) * 0.22;
+          reasonHalo.rotation.z = t * 0.45;
+          placeTag(bSeedTag, -1.95, -1.65, 0);
+          placeTag(bTrunkTag, 1.4, -0.35, 0.3);
+          placeTag(bCanopyTag, 1.4, 1.65, 0);
         }
         renderer.render(scene, camera);
-      }
-      raf = requestAnimationFrame(tick);
+      });
 
       return () => {
-        alive = false; cancelAnimationFrame(raf); ro.disconnect();
-        renderer.dispose();
-        arMount.innerHTML = "";
+        stopLoop(); ro.disconnect(); renderer.dispose(); arMount.innerHTML = "";
       };
     });
   }

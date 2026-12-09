@@ -1,97 +1,416 @@
+<style id="bon-p12-styles">
+  /* MISE EN PAGE PANORAMIQUE DU PENDULE DE SCHOPENHAUER (LES 3 TEXTES ALIGNES SOUS CHAQUE POLE) */
+  .bon-pendule-theater {
+    max-width: 1440px;
+    margin: 1.1rem auto 2.8rem;
+    padding: 0 clamp(1rem, 3vw, 2.75rem);
+  }
+
+  .bon-pendule-intro {
+    max-width: 820px;
+    margin: 0 auto 0.45rem;
+    text-align: center;
+  }
+
+  .bon-pendule-intro p {
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.56;
+    color: var(--nb-text-muted);
+  }
+
+  .bon-pendule-intro blockquote {
+    margin: 0.65rem auto 0;
+    padding: 0.68rem 1.1rem;
+    max-width: 680px;
+    border-left: 3.5px solid var(--nb-gold);
+    border-radius: 0 12px 12px 0;
+    background: linear-gradient(90deg, rgba(184, 144, 90, 0.14) 0%, rgba(184, 144, 90, 0.03) 100%);
+    font-style: italic;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--nb-text);
+  }
+
+  #nb3d-pendule-wrap {
+    position: relative;
+    width: 100%;
+    height: 390px;
+  }
+
+  #nb3d-pendule-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #nb3d-pendule-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+
+  /* 3 Colonnes alignées directement sous Gauche (Souffrance) · Centre (Plaisir) · Droite (Ennui) */
+  .bon-pendule-poles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem 2.2rem;
+    margin-top: -0.2rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--bon-divider);
+  }
+
+  .bon-pole-col {
+    position: relative;
+    padding: 0.85rem 0.95rem 0.9rem 1.05rem;
+    border-top: 3px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+  }
+
+  .bon-pole-col::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -32px;
+    width: 1.5px;
+    height: 32px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, transparent, var(--pole-col, var(--nb-gold)));
+    opacity: 0.48;
+  }
+
+  .bon-pole-col.is-linked,
+  .bon-pole-col:hover {
+    border-top-color: var(--pole-col, var(--nb-gold));
+    background: linear-gradient(180deg, rgba(184, 144, 90, 0.09) 0%, transparent 100%);
+    transform: translateY(-2px);
+  }
+
+  .bon-pole-col.is-linked::before,
+  .bon-pole-col:hover::before {
+    opacity: 1;
+  }
+
+  .bon-pole-step {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pole-col, var(--nb-gold));
+    margin-bottom: 0.25rem;
+  }
+
+  .bon-pole-col h4 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--nb-text);
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+  }
+
+  .bon-pole-col p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.56;
+    color: var(--nb-text-muted);
+  }
+
+  /* ============================================================================
+     PASCAL EN GRAND SCROLLYTELLING : CHAMBRE SOLITAIRE -> TOURBILLON (*)
+     ============================================================================ */
+  .pascal-band {
+    position: relative;
+    width: 100%;
+    margin: 1.4rem 0 2.6rem;
+  }
+
+  .pascal-stage-col {
+    position: sticky;
+    top: 48px;
+    width: 100%;
+    height: calc(100vh - 48px);
+    min-height: 560px;
+    overflow: hidden;
+    z-index: 1;
+    background: transparent;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 88%, transparent 100%);
+  }
+
+  .pascal-stage-col::before,
+  .pascal-stage-col::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 78px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .pascal-stage-col::before {
+    top: 0;
+    background: linear-gradient(to bottom, var(--nb-bg, #e2e0dc) 0%, transparent 100%);
+  }
+
+  .pascal-stage-col::after {
+    bottom: 0;
+    background: linear-gradient(to top, var(--nb-bg, #e2e0dc) 0%, transparent 100%);
+  }
+
+  #nb3d-pascal-sky {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 68% 66% at 38% 48%, rgba(45, 29, 68, 0.52) 0%, rgba(20, 17, 36, 0.68) 46%, rgba(12, 11, 22, 0.25) 76%, transparent 100%);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  #nb3d-pascal-mount {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  #nb3d-pascal-mount canvas {
+    display: block;
+    touch-action: pan-y !important;
+  }
+
+  .pascal-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .pascal-status-pill {
+    position: absolute;
+    bottom: 78px;
+    left: 26px;
+    z-index: 6;
+    padding: 0.48rem 0.95rem;
+    border-radius: 12px;
+    background: rgba(250, 247, 242, 0.94);
+    border: 1px solid var(--bon-divider);
+    color: var(--nb-text);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    pointer-events: none;
+  }
+
+  html.dark .pascal-status-pill,
+  .pascal-stage-col.is-divert .pascal-status-pill {
+    background: rgba(17, 15, 31, 0.84);
+    border-color: rgba(251, 191, 36, 0.32);
+    color: #f8fafc;
+  }
+
+  .pascal-rail {
+    position: relative;
+    z-index: 4;
+    pointer-events: none;
+    max-width: 1440px;
+    margin: calc(-1 * clamp(390px, 54vh, 520px)) auto 0;
+    padding: 2vh clamp(1rem, 3vw, 2.75rem) 14vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .pascal-beat {
+    pointer-events: auto;
+    width: min(445px, 37vw);
+    min-width: 280px;
+    margin-bottom: 28vh;
+    padding: 0.95rem 1.1rem 1.05rem 1.25rem;
+    border-left: 3.5px solid var(--p-col, var(--bon-divider));
+    background: rgba(250, 247, 242, 0.93);
+    border-radius: 0 14px 14px 0;
+    color: var(--nb-text);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.09);
+    cursor: pointer;
+    opacity: 0.74;
+    transition: opacity 0.24s ease, transform 0.24s ease, border-color 0.24s ease;
+  }
+
+  html.dark .pascal-beat {
+    background: rgba(24, 21, 18, 0.9);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  }
+
+  .pascal-beat:last-child {
+    margin-bottom: 8vh;
+  }
+
+  .pascal-beat.is-active,
+  .pascal-beat:hover {
+    opacity: 1;
+    transform: translateX(-4px);
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+  }
+
+  .pascal-beat h4 {
+    margin: 0 0 0.38rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--nb-text);
+    line-height: 1.32;
+  }
+
+  .pascal-beat h4 i {
+    margin-right: 0.4rem;
+  }
+
+  .pascal-beat p {
+    margin: 0;
+    font-size: 0.91rem;
+    line-height: 1.58;
+    color: var(--nb-text-muted);
+  }
+
+  .pascal-beat strong {
+    color: var(--nb-text);
+    font-weight: 800;
+    background: linear-gradient(transparent 60%, rgba(217, 119, 6, 0.22) 60%);
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+
+  @media (max-width: 1023px) {
+    .pascal-stage-col {
+      position: relative;
+      top: 0;
+      height: 410px;
+      min-height: 360px;
+    }
+    .pascal-rail {
+      margin-top: 0.6rem;
+      padding: 0.6rem 1rem 1.5rem;
+      align-items: stretch;
+    }
+    .pascal-beat {
+      width: 100%;
+      min-width: 0;
+      margin-bottom: 1rem;
+      opacity: 1;
+    }
+    .pascal-beat:last-child {
+      margin-bottom: 0;
+    }
+    .pascal-status-pill {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    #nb3d-pendule-wrap {
+      height: 320px;
+    }
+    .bon-pendule-poles {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    .bon-pole-col::before {
+      display: none;
+    }
+  }
+</style>
+
 <header class="bon-part-header" data-bon-reveal>
   <div>
     <span class="bon-kicker"><i class="fas fa-hourglass-half"></i> II. C &amp; D — Désir comme poison &amp; Condition humaine</span>
     <h2>Le pendule de Schopenhauer et la fuite du divertissement (Pascal)</h2>
   </div>
-  <p>Survolez chaque pôle du pendule ou entrez dans la chambre de Pascal pour observer pourquoi l'agitation masque la souffrance et la mort.</p>
+  <p>Survolez Souffrance, Plaisir ou Ennui sous le pendule, puis défilez en grand dans la chambre de Pascal jusqu'au tourbillon du divertissement.</p>
 </header>
 
-<!-- II.C : SCHOPENHAUER - LE PENDULE 3D -->
-<div class="bon-split is-centered" id="nbx-schopenhauer-pendule" data-testid="scene-3d-pendule" data-bon-reveal>
-  <div class="bon-open-stage">
-    <div class="bon-open-head">
-      <div>
-        <div class="bon-open-kicker">Physique 3D · Le Monde comme volonté et représentation</div>
-        <div class="bon-open-title" id="pn-title">Oscillation perpétuelle : Souffrance ↔ Plaisir furtif ↔ Ennui</div>
-      </div>
-      <div class="bon-clean-tabs">
-        <button type="button" class="bon-clean-tab pn-b on" data-pn="0">Oscillation libre</button>
-        <button type="button" class="bon-clean-tab pn-b" data-pn="1">Manque (Souffrance)</button>
-        <button type="button" class="bon-clean-tab pn-b" data-pn="2">Satiété (Ennui)</button>
-      </div>
-    </div>
+<!-- II.C : SCHOPENHAUER - GRAND PENDULE PANORAMIQUE ALIGNE AUX 3 COLONNES -->
+<section class="bon-pendule-theater" id="nbx-schopenhauer-pendule" data-testid="scene-3d-pendule" data-bon-reveal>
+  <div class="bon-pendule-intro">
+    <div class="bon-open-kicker">C. Le désir comme poison · Arthur Schopenhauer</div>
+    <p>Mue par un <strong>Vouloir-vivre</strong> aveugle et insatiable, l'existence humaine ne connaît jamais le repos stable :</p>
+    <blockquote>« La vie donc oscille, comme un pendule, de droite à gauche, entre la souffrance et l'ennui. » — Schopenhauer</blockquote>
+  </div>
 
-    <div id="nb3d-pendule-wrap" style="position:relative;width:100%;height:405px;">
-      <div id="nb3d-pendule-mount" style="position:absolute;inset:0;width:100%;height:100%;"></div>
-      <div style="position:absolute;left:4%;bottom:12px;pointer-events:none;font-size:0.74rem;font-weight:800;color:#e11d48;">← SOUFFRANCE (Manque)</div>
-      <div style="position:absolute;left:50%;bottom:12px;transform:translateX(-50%);pointer-events:none;font-size:0.72rem;font-weight:800;color:#d97706;">Plaisir (Furtif)</div>
-      <div style="position:absolute;right:4%;bottom:12px;pointer-events:none;font-size:0.74rem;font-weight:800;color:#64748b;">ENNUI (Satiété) →</div>
+  <div id="nb3d-pendule-wrap">
+    <div id="nb3d-pendule-mount"></div>
+    <div class="bon-hud-layer">
+      <div class="bon-3d-tag" id="pn-tag-left" style="left:19%;top:36%;border-color:rgba(225,29,72,0.55);">← SOUFFRANCE<small>Vaisseau fissuré du manque</small></div>
+      <div class="bon-3d-tag" id="pn-tag-mid" style="left:50%;top:76%;border-color:rgba(217,119,6,0.55);">Plaisir furtif<small>Passage sans repos</small></div>
+      <div class="bon-3d-tag" id="pn-tag-right" style="left:81%;top:36%;border-color:rgba(100,116,139,0.55);">ENNUI MORTEL →<small>Poids de la satiété</small></div>
     </div>
   </div>
 
-  <div class="bon-side-notes">
-    <div class="bon-note highlight">
-      <h4><i class="fas fa-skull c-amber"></i> C. Le désir comme poison (Arthur Schopenhauer)</h4>
-      <p>Mue par un <strong>Vouloir-vivre</strong> aveugle et insatiable, la satisfaction temporaire ne répond jamais à l'exigence de plénitude du bonheur :</p>
-      <blockquote class="bon-quote">
-        « La vie donc oscille, comme un pendule, de droite à gauche, entre la souffrance et l'ennui. »
-        <cite>— Arthur Schopenhauer</cite>
-      </blockquote>
-    </div>
-
-    <div class="bon-note interactive" data-pn-link="1" style="border-left-color:#e11d48;">
+  <div class="bon-pendule-poles">
+    <article class="bon-pole-col" data-pn-link="1" style="--pole-col:#e11d48;">
+      <div class="bon-pole-step">Pôle gauche · Manque</div>
       <h4><i class="fas fa-heart-crack c-rose"></i> 1. Le Désir est un Manque</h4>
       <p>Tout désir naît d'une privation, et <strong>tout manque est une souffrance</strong> : vouloir, c'est ressentir un vide qu'on cherche désespérément à combler.</p>
-    </div>
+    </article>
 
-    <div class="bon-note interactive" data-pn-link="0" style="border-left-color:#d97706;">
-      <h4><i class="fas fa-fire-burner c-amber"></i> 2. Une Soif Inextinguible (plaisir = pause négative)</h4>
+    <article class="bon-pole-col is-linked" data-pn-link="0" style="--pole-col:#d97706;">
+      <div class="bon-pole-step">Point bas · Passage fugace</div>
+      <h4><i class="fas fa-bolt c-amber"></i> 2. Une Soif Inextinguible (plaisir = pause négative)</h4>
       <p>Dès qu'un désir s'apaise, un autre surgit aussitôt. Le plaisir n'est qu'un bref passage sans repos au bas de l'arc.</p>
-    </div>
+    </article>
 
-    <div class="bon-note interactive" data-pn-link="2" style="border-left-color:#64748b;">
+    <article class="bon-pole-col" data-pn-link="2" style="--pole-col:#64748b;">
+      <div class="bon-pole-step">Pôle droit · Satiété vide</div>
       <h4><i class="fas fa-face-meh-blank c-muted"></i> 3. Le Piège de l'Ennui</h4>
       <p>Si le désir s'éteint sans qu'un autre prenne le relais, l'homme ne trouve pas la paix : il sombre aussitôt dans un <strong>ennui mortel</strong>.</p>
+    </article>
+  </div>
+</section>
+
+<!-- II.D : BLAISE PASCAL - EN GRAND SCROLLYTELLING (PENSEE GRAVEE SUR LE MUR -> DIVERTISSEMENT *) -->
+<section class="pascal-band" id="nbx-pascal-chambre" data-testid="scene-3d-pascal" data-bon-reveal>
+  <div class="pascal-stage-col" id="pascal-stage-col">
+    <div id="nb3d-pascal-sky"></div>
+    <div id="nb3d-pascal-mount"></div>
+    <div class="pascal-hud">
+      <div class="bon-3d-tag" id="ps-tag-in" style="left:36%;top:18%;border-color:rgba(139,92,246,0.55);">La Chambre &amp; Le Mur<small>Seul face à notre mortalité</small></div>
+      <div class="bon-3d-tag" id="ps-tag-out" style="left:36%;top:80%;opacity:0.42;border-color:rgba(245,158,11,0.55);">* Tourbillon du Divertissement<small>Jeux, chasse &amp; agitation</small></div>
+    </div>
+    <div class="pascal-status-pill">
+      <div style="font-size:10px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;opacity:0.75;">Blaise Pascal · Pensées</div>
+      <div id="ps-title" style="font-size:13px;font-weight:800;">1. La chambre au repos : texte gravé sur le mur face au sablier</div>
     </div>
   </div>
-</div>
 
-<!-- II.D : BLAISE PASCAL - LA CHAMBRE SEULE VS DIVERTISSEMENT (SCENE 3D) -->
-<div class="bon-split rev is-centered" id="nbx-pascal-chambre" data-testid="scene-3d-pascal" data-bon-reveal>
-  <div class="bon-side-notes">
-    <div class="bon-note highlight" style="border-left-color:#7c3aed;">
-      <h4><i class="fas fa-ghost c-violet"></i> D. La condition mortelle et la fuite (Blaise Pascal)</h4>
+  <div class="pascal-rail" id="pascal-rail">
+    <article class="pascal-beat is-active" data-ps-link="0" style="--p-col:#7c3aed;">
+      <div class="bon-open-kicker" style="color:#7c3aed;">D. Condition humaine · Blaise Pascal</div>
+      <h4><i class="fas fa-ghost c-violet"></i> Conscience de la mortalité et fuite</h4>
       <p>Dans ses <em>Pensées</em>, Pascal montre que l'homme connaît sa propre mortalité : aucune possession terrestre ni aucune gloire ne peuvent abolir cette angoisse lucide.</p>
-    </div>
+      <div class="bon-thesis-key" style="border-left-color:#7c3aed;">
+        <span class="k-tag">Constat</span> Face au silence, notre <strong>finitude</strong> redevient impossible à ignorer.
+      </div>
+    </article>
 
-    <div class="bon-note interactive is-linked" data-ps-link="0" style="border-left-color:#3b82f6;">
+    <article class="pascal-beat" data-ps-link="0" style="--p-col:#3b82f6;">
+      <div class="bon-open-kicker" style="color:#3b82f6;">Étape 1 · Dans la chambre</div>
       <h4><i class="fas fa-door-closed c-blue"></i> 1. Demeurer au repos dans une chambre</h4>
-      <p>Tout le malheur des hommes vient de ne pas savoir rester seuls en repos dans une chambre : sans occupation, l'homme se retrouve face à son néant, son abandon et sa mort inéluctable.</p>
-    </div>
+      <blockquote class="bon-quote" style="border-left-color:#3b82f6;">
+        « Tout le malheur des hommes vient d'une seule chose, qui est de ne savoir pas demeurer en repos dans une chambre. »
+        <cite>— Blaise Pascal, Pensées</cite>
+      </blockquote>
+      <p style="margin-top:0.5rem;">Sans occupation, l'homme se retrouve seul face à son <strong>néant</strong>, son abandon et sa <strong>mort inéluctable</strong>.</p>
+    </article>
 
-    <div class="bon-note interactive" data-ps-link="1" style="border-left-color:#d97706;">
-      <h4><i class="fas fa-dice c-amber"></i> 2. Le stratagème du Divertissement (<em>divertere</em>)</h4>
+    <article class="pascal-beat" data-ps-link="1" style="--p-col:#d97706;">
+      <div class="bon-open-kicker" style="color:#d97706;">* Étape 2 · Au scroll : le stratagème</div>
+      <h4><i class="fas fa-dice c-amber"></i> 2. * Le stratagème du Divertissement (<em>divertere</em>)</h4>
       <p>Pour <strong>se détourner de soi</strong>, l'homme multiplie jeu, guerre, chasse, travail et bruit. Ce n'est pas le lièvre pris qui compte, mais <strong>l'agitation même de la chasse</strong> — illusion tragique qui masque la mort sans jamais la guérir.</p>
-    </div>
+    </article>
   </div>
-
-  <div class="bon-open-stage">
-    <div class="bon-open-head">
-      <div>
-        <div class="bon-open-kicker">Scène 3D · Pascal, Pensées</div>
-        <div class="bon-open-title" id="ps-title">1. La chambre au repos : face au sablier de la mortalité</div>
-      </div>
-      <div class="bon-clean-tabs">
-        <button type="button" class="bon-clean-tab ps-b on" data-ps="0">1. Chambre au repos</button>
-        <button type="button" class="bon-clean-tab ps-b" data-ps="1">2. Divertissement (Chasse)</button>
-      </div>
-    </div>
-
-    <div id="nb3d-pascal-wrap" style="position:relative;width:100%;height:400px;">
-      <div id="nb3d-pascal-mount" style="position:absolute;inset:0;width:100%;height:100%;"></div>
-    </div>
-  </div>
-</div>
+</section>
 
 <script type="module">
 (async function () {
@@ -99,240 +418,380 @@
   let THREE, RoomEnvironment;
   try { ({ THREE, RoomEnvironment } = await window.__BON_LOAD_THREE__()); } catch (e) { return; }
 
-  const isSoftwareGl = (() => {
-    const c = document.createElement("canvas");
-    const gl = c.getContext("webgl2") || c.getContext("webgl");
-    if (!gl) return true;
-    const ext = gl.getExtension("WEBGL_debug_renderer_info");
-    const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
-    return /SwiftShader|llvmpipe|Software Rasterizer/i.test(gpu);
-  })();
-  const DPR = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+  const sw = window.__BON_IS_SW_GL__;
+  const DPR = sw ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
-  /* II.C SCHOPENHAUER PENDULE 3D */
+  /* II.C SCHOPENHAUER PENDULE PANORAMIQUE 3D (VAISSEAU FISSURE DU MANQUE + MONOLITHE D'ENNUI) */
   const pnRoot = document.getElementById("nbx-schopenhauer-pendule");
   const pnMount = document.getElementById("nb3d-pendule-mount");
   if (pnRoot && pnMount && !pnRoot.dataset.on) {
     pnRoot.dataset.on = "1";
     let pnMode = 0;
-    const pnTitles = [
-      "Oscillation perpétuelle : Souffrance ↔ Plaisir furtif ↔ Ennui",
-      "Pôle du Manque : la soif du Vouloir-vivre crée la souffrance",
-      "Pôle de l'Ennui : quand aucun nouveau désir ne relance l'élan"
-    ];
     const setPn = (k) => {
       pnMode = k;
-      pnRoot.querySelector("#pn-title").textContent = pnTitles[k];
-      pnRoot.querySelectorAll(".pn-b").forEach((b) => b.classList.toggle("on", +b.dataset.pn === k));
       pnRoot.querySelectorAll("[data-pn-link]").forEach((n) => n.classList.toggle("is-linked", +n.dataset.pnLink === k));
     };
-    pnRoot.querySelectorAll(".pn-b").forEach((b) => {
-      b.addEventListener("mouseenter", () => setPn(+b.dataset.pn));
-      b.addEventListener("click", () => setPn(+b.dataset.pn));
-    });
     pnRoot.querySelectorAll("[data-pn-link]").forEach((n) => {
       n.addEventListener("mouseenter", () => setPn(+n.dataset.pnLink));
+      n.addEventListener("mouseleave", () => setPn(0));
       n.addEventListener("click", () => setPn(+n.dataset.pnLink));
     });
 
     window.__BON_STAGE__(pnMount, () => {
-      const w = pnMount.clientWidth || 560, h = pnMount.clientHeight || 405;
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      const w = pnMount.clientWidth || 1000, h = pnMount.clientHeight || 390;
+      const renderer = new THREE.WebGLRenderer({ antialias: !sw, alpha: true });
       renderer.setPixelRatio(DPR); renderer.setSize(w, h, false); renderer.setClearColor(0x000000, 0);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
       pnMount.innerHTML = ""; pnMount.appendChild(renderer.domElement);
       renderer.domElement.style.width = "100%"; renderer.domElement.style.height = "100%";
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-      camera.position.set(0, 0.25, 7.6);
-      if (RoomEnvironment) {
+      const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+      camera.position.set(0, 0.1, 8.6);
+      if (RoomEnvironment && !sw) {
         const pmrem = new THREE.PMREMGenerator(renderer);
         scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       }
-      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-      const key = new THREE.DirectionalLight(0xfff1d6, 1.5); key.position.set(4, 6, 5); scene.add(key);
+      scene.add(new THREE.HemisphereLight(0xfef3c7, 0x1e293b, 0.98));
+      const key = new THREE.DirectionalLight(0xfff1d6, 1.55); key.position.set(4, 7, 5); scene.add(key);
 
-      // Pivot & arc
-      const pivot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), new THREE.MeshStandardMaterial({ color: 0xc5a059, metalness: 0.85, roughness: 0.18 }));
-      pivot.position.set(0, 2.0, 0);
+      const brass = new THREE.MeshStandardMaterial({ color: 0xc5a059, metalness: 0.85, roughness: 0.18 });
+      const pivot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 20), brass);
+      pivot.position.set(0, 2.25, 0);
       scene.add(pivot);
 
       const arcPts = [];
-      for (let i = 0; i <= 36; i++) {
-        const a = -0.82 + (i / 36) * 1.64;
-        arcPts.push(new THREE.Vector3(Math.sin(a) * 3.1, 2.0 - Math.cos(a) * 3.1, 0));
+      for (let i = 0; i <= 48; i++) {
+        const a = -0.95 + (i / 48) * 1.9;
+        arcPts.push(new THREE.Vector3(Math.sin(a) * 3.5, 2.25 - Math.cos(a) * 3.5, 0));
       }
       scene.add(new THREE.Mesh(
-        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts), 40, 0.018, 8, false),
-        new THREE.MeshBasicMaterial({ color: 0xc5a059, transparent: true, opacity: 0.45 })
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts), 56, 0.022, 10, false),
+        new THREE.MeshBasicMaterial({ color: 0xc5a059, transparent: true, opacity: 0.48 })
       ));
 
-      // Balancier
-      const armGrp = new THREE.Group();
-      armGrp.position.set(0, 2.0, 0);
-      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 3.1, 10), new THREE.MeshStandardMaterial({ color: 0xc5a059, metalness: 0.8, roughness: 0.2 }));
-      rod.position.y = -1.55;
-      const bobMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0x78350f, emissiveIntensity: 0.4, metalness: 0.72, roughness: 0.18 });
-      const bob = new THREE.Mesh(new THREE.SphereGeometry(0.42, 28, 28), bobMat);
-      bob.position.y = -3.1;
+      const armGrp = new THREE.Group(); armGrp.position.set(0, 2.25, 0);
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 3.5, 12), brass);
+      rod.position.y = -1.75;
+      const bobMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0x92400e, emissiveIntensity: 0.42, metalness: 0.62, roughness: 0.22 });
+      const bob = new THREE.Mesh(new THREE.SphereGeometry(0.44, 32, 32), bobMat);
+      bob.position.y = -3.5;
       armGrp.add(rod, bob);
       scene.add(armGrp);
 
-      // Pôles gauche (Souffrance) et droite (Ennui) + point furtif au centre
-      const leftPole = new THREE.Mesh(new THREE.OctahedronGeometry(0.46, 0), new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 0.5, metalness: 0.5, roughness: 0.25 }));
-      leftPole.position.set(-2.3, -0.35, -0.35);
-      const rightPole = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.68, 0.68), new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85, metalness: 0.15 }));
-      rightPole.position.set(2.3, -0.35, -0.35);
-      const midFlash = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.03, 10, 32), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.35 }));
-      midFlash.position.set(0, -1.1, -0.3);
-      scene.add(leftPole, rightPole, midFlash);
+      // Pôle Gauche : Vaisseau / Coupe d'obsidienne cramoisie fendue en deux révélant un vide ardent (x = -3.2)
+      const lackGrp = new THREE.Group(); lackGrp.position.set(-3.2, -0.02, -0.2);
+      const halfProf = [
+        new THREE.Vector2(0.08, -0.52),
+        new THREE.Vector2(0.28, -0.48),
+        new THREE.Vector2(0.54, -0.05),
+        new THREE.Vector2(0.46, 0.42),
+        new THREE.Vector2(0.58, 0.56)
+      ];
+      const obsMat = new THREE.MeshPhysicalMaterial({ color: 0x9f1239, emissive: 0x881337, emissiveIntensity: 0.35, metalness: 0.48, roughness: 0.22, clearcoat: 0.7, side: THREE.DoubleSide });
+      const halfL = new THREE.Mesh(new THREE.LatheGeometry(halfProf, 24, 0.18, Math.PI - 0.36), obsMat);
+      halfL.position.x = -0.1; halfL.rotation.z = 0.14;
+      const halfR = new THREE.Mesh(new THREE.LatheGeometry(halfProf, 24, Math.PI + 0.18, Math.PI - 0.36), obsMat);
+      halfR.position.x = 0.1; halfR.rotation.z = -0.14;
+      const voidCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), new THREE.MeshStandardMaterial({ color: 0xfb7185, emissive: 0xe11d48, emissiveIntensity: 0.95, roughness: 0.15 }));
+      const fractureRing = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.024, 10, 40), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe123c, emissiveIntensity: 0.55 }));
+      fractureRing.rotation.x = Math.PI * 0.44; fractureRing.rotation.y = 0.25;
+      lackGrp.add(halfL, halfR, voidCore, fractureRing);
+      scene.add(lackGrp);
+
+      // Pôle Centre : Éclat fugace
+      const midFlash = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.032, 12, 40), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.48 }));
+      midFlash.position.set(0, -1.25, -0.2);
+      scene.add(midFlash);
+
+      // Pôle Droit : Monolithe facetté d'obsidienne grise & anneaux pesants de l'Ennui (x = +3.2)
+      const boredomGrp = new THREE.Group(); boredomGrp.position.set(3.2, -0.02, -0.2);
+      const monoPlinth = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.68, 0.16, 8), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.72 }));
+      monoPlinth.position.y = -0.52;
+      const mono = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.48, 1.05, 8), new THREE.MeshStandardMaterial({ color: 0x64748b, emissive: 0x334155, emissiveIntensity: 0.28, roughness: 0.58, metalness: 0.28 }));
+      const weightRing = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.036, 12, 40), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.4, roughness: 0.5 }));
+      weightRing.rotation.x = Math.PI * 0.48;
+      boredomGrp.add(monoPlinth, mono, weightRing);
+      scene.add(boredomGrp);
 
       const ro = new ResizeObserver(() => {
-        const nw = pnMount.clientWidth || 560, nh = pnMount.clientHeight || 405;
+        const nw = pnMount.clientWidth || 1000, nh = pnMount.clientHeight || 390;
         camera.aspect = nw / Math.max(1, nh);
         camera.updateProjectionMatrix();
         renderer.setSize(nw, nh, false);
       });
       ro.observe(pnMount);
 
-      let raf = 0, alive = true, t0 = performance.now();
+      const _p = new THREE.Vector3();
+      const tagL = document.getElementById("pn-tag-left");
+      const tagM = document.getElementById("pn-tag-mid");
+      const tagR = document.getElementById("pn-tag-right");
+      const place = (el, wx, wy) => {
+        _p.set(wx, wy, 0).project(camera);
+        el.style.left = ((_p.x * 0.5 + 0.5) * 100).toFixed(1) + "%";
+        el.style.top = ((-_p.y * 0.5 + 0.5) * 100).toFixed(1) + "%";
+      };
+
       let curAngle = 0;
       const cRose = new THREE.Color(0xe11d48), cGold = new THREE.Color(0xf59e0b), cGray = new THREE.Color(0x64748b);
-      function tick(now) {
-        if (!alive) return;
-        raf = requestAnimationFrame(tick);
-        const t = (now - t0) * 0.001;
-        const targetAngle = pnMode === 0 ? Math.sin(t * 1.55) * 0.78 : (pnMode === 1 ? -0.76 + Math.sin(t * 3) * 0.05 : 0.76 + Math.sin(t * 1.2) * 0.03);
+      const stopLoop = window.__BON_LOOP_3D__(renderer, pnMount, (t) => {
+        const targetAngle = pnMode === 0 ? Math.sin(t * 1.45) * 0.92 : (pnMode === 1 ? -0.9 + Math.sin(t * 3.2) * 0.04 : 0.9 + Math.sin(t * 1.1) * 0.02);
         curAngle += (targetAngle - curAngle) * 0.1;
         armGrp.rotation.z = curAngle;
 
-        if (curAngle < -0.22) bobMat.color.lerp(cRose, 0.14);
-        else if (curAngle > 0.22) bobMat.color.lerp(cGray, 0.14);
-        else bobMat.color.lerp(cGold, 0.2);
+        if (curAngle < -0.28) bobMat.color.lerp(cRose, 0.14);
+        else if (curAngle > 0.28) bobMat.color.lerp(cGray, 0.14);
+        else bobMat.color.lerp(cGold, 0.22);
 
-        midFlash.scale.setScalar(Math.abs(curAngle) < 0.2 ? 1.35 : 0.85);
-        leftPole.rotation.y = t * 1.1;
-        rightPole.rotation.y = t * 0.25;
+        midFlash.scale.setScalar(Math.abs(curAngle) < 0.22 ? 1.45 : 0.85);
+        lackGrp.rotation.y = Math.sin(t * 0.65) * 0.4;
+        voidCore.rotation.y = t * 1.6;
+        voidCore.scale.setScalar(0.92 + Math.sin(t * 3) * 0.14);
+        boredomGrp.rotation.y = t * 0.18;
+
+        place(tagL, -3.2, -1.02);
+        place(tagM, 0, -1.9);
+        place(tagR, 3.2, -1.02);
         renderer.render(scene, camera);
-      }
-      raf = requestAnimationFrame(tick);
+      });
 
       return () => {
-        alive = false; cancelAnimationFrame(raf); ro.disconnect();
-        renderer.dispose(); pnMount.innerHTML = "";
+        stopLoop(); ro.disconnect(); renderer.dispose(); pnMount.innerHTML = "";
       };
     });
   }
 
-  /* II.D PASCAL CHAMBRE VS DIVERTISSEMENT 3D */
+  /* II.D PASCAL EN GRAND SCROLLYTELLING : PENSEE GRAVEE SUR LE MUR -> TOURBILLON (*) */
   const psRoot = document.getElementById("nbx-pascal-chambre");
   const psMount = document.getElementById("nb3d-pascal-mount");
+  const psStageCol = document.getElementById("pascal-stage-col");
+  const psSky = document.getElementById("nb3d-pascal-sky");
   if (psRoot && psMount && !psRoot.dataset.on) {
     psRoot.dataset.on = "1";
-    let psMode = 0;
-    const setPs = (k) => {
+    let psMode = 0, manualUntil = 0;
+    const tagIn = document.getElementById("ps-tag-in");
+    const tagOut = document.getElementById("ps-tag-out");
+    const beats = Array.from(psRoot.querySelectorAll(".pascal-beat"));
+    const titleEl = document.getElementById("ps-title");
+
+    function setPs(k, beatIndex) {
       psMode = k;
-      psRoot.querySelector("#ps-title").textContent = k === 0
-        ? "1. La chambre au repos : face au sablier de la mortalité"
-        : "2. Divertissement (divertere) : l'agitation détourne le regard du moi";
-      psRoot.querySelectorAll(".ps-b").forEach((b) => b.classList.toggle("on", +b.dataset.ps === k));
-      psRoot.querySelectorAll("[data-ps-link]").forEach((n) => n.classList.toggle("is-linked", +n.dataset.psLink === k));
-    };
-    psRoot.querySelectorAll(".ps-b").forEach((b) => {
-      b.addEventListener("mouseenter", () => setPs(+b.dataset.ps));
-      b.addEventListener("click", () => setPs(+b.dataset.ps));
-    });
-    psRoot.querySelectorAll("[data-ps-link]").forEach((n) => {
-      n.addEventListener("mouseenter", () => setPs(+n.dataset.psLink));
-      n.addEventListener("click", () => setPs(+n.dataset.psLink));
+      titleEl.textContent = k === 0
+        ? "1. La chambre au repos : la pensée de Pascal inscrite sur le mur face au sablier"
+        : "2. * Divertissement (divertere) : le tourbillon masque notre finitude";
+      tagIn.style.opacity = k === 0 ? "1" : "0.42";
+      tagOut.style.opacity = k === 1 ? "1" : "0.42";
+      psSky.style.opacity = k === 1 ? "0.78" : "0.14";
+      psStageCol.classList.toggle("is-divert", k === 1);
+      beats.forEach((b, idx) => b.classList.toggle("is-active", beatIndex !== undefined ? idx === beatIndex : +b.dataset.psLink === k));
+    }
+
+    beats.forEach((b, idx) => {
+      b.addEventListener("mouseenter", () => { manualUntil = performance.now() + 700; setPs(+b.dataset.psLink, idx); });
+      b.addEventListener("click", () => { manualUntil = performance.now() + 950; setPs(+b.dataset.psLink, idx); });
     });
 
+    let rafPs = 0;
+    function syncPascalScroll() {
+      rafPs = 0;
+      if (window.innerWidth < 1024 || performance.now() < manualUntil) return;
+      const rr = psRoot.getBoundingClientRect();
+      if (rr.bottom < 80 || rr.top > window.innerHeight - 80) return;
+      const anchor = window.innerHeight * 0.52;
+      let bestIdx = 0, bestD = Infinity;
+      beats.forEach((el, idx) => {
+        const r = el.getBoundingClientRect();
+        const d = Math.abs((r.top + r.bottom) * 0.5 - anchor);
+        if (d < bestD) { bestD = d; bestIdx = idx; }
+      });
+      setPs(+beats[bestIdx].dataset.psLink, bestIdx);
+    }
+    window.addEventListener("scroll", () => { if (!rafPs) rafPs = requestAnimationFrame(syncPascalScroll); }, { passive: true });
+
+    // Texture murale haute définition avec la pensée gravée de Pascal
+    function makeWallInscriptionTexture() {
+      const c = document.createElement("canvas");
+      c.width = 1024; c.height = 640;
+      const g = c.getContext("2d");
+      const bg = g.createLinearGradient(0, 0, 0, 640);
+      bg.addColorStop(0, "#1f2437");
+      bg.addColorStop(1, "#141826");
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 1024, 640);
+
+      // Cadre architectural doré gravé sur le mur
+      g.strokeStyle = "rgba(227, 198, 140, 0.55)";
+      g.lineWidth = 6;
+      g.strokeRect(36, 36, 952, 568);
+      g.strokeStyle = "rgba(227, 198, 140, 0.22)";
+      g.lineWidth = 2;
+      g.strokeRect(52, 52, 920, 536);
+
+      g.fillStyle = "#e3c68c";
+      g.font = "800 22px sans-serif";
+      g.textAlign = "center";
+      g.fillText("BLAISE PASCAL · PENSÉES", 468, 108);
+
+      g.fillStyle = "#faf5eb";
+      g.font = "italic 600 37px Georgia, serif";
+      const lines = [
+        "« Tout le malheur des hommes",
+        "vient d'une seule chose :",
+        "qui est de ne savoir pas demeurer",
+        "en repos dans une chambre. »"
+      ];
+      lines.forEach((ln, i) => g.fillText(ln, 468, 206 + i * 58));
+
+      g.strokeStyle = "rgba(227, 198, 140, 0.4)";
+      g.lineWidth = 2;
+      g.beginPath(); g.moveTo(250, 466); g.lineTo(686, 466); g.stroke();
+
+      g.fillStyle = "#c4b5fd";
+      g.font = "700 22px sans-serif";
+      g.fillText("Seul face au néant, à l'abandon et à la mortalité", 468, 514);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
     window.__BON_STAGE__(psMount, () => {
-      const w = psMount.clientWidth || 560, h = psMount.clientHeight || 400;
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      const w = psMount.clientWidth || 1000, h = psMount.clientHeight || 620;
+      const renderer = new THREE.WebGLRenderer({ antialias: !sw, alpha: true });
       renderer.setPixelRatio(DPR); renderer.setSize(w, h, false); renderer.setClearColor(0x000000, 0);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
       psMount.innerHTML = ""; psMount.appendChild(renderer.domElement);
       renderer.domElement.style.width = "100%"; renderer.domElement.style.height = "100%";
 
+      syncPascalScroll();
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-      camera.position.set(0, 1.4, 6.8);
-      if (RoomEnvironment) {
+      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+      const isDesk = (psMount.clientWidth || 1000) >= 1024;
+      camera.position.set(isDesk ? 1.15 : 0, 1.35, 7.6);
+      if (RoomEnvironment && !sw) {
         const pmrem = new THREE.PMREMGenerator(renderer);
         scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       }
-      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-      const key = new THREE.DirectionalLight(0xe0e7ff, 1.4); key.position.set(3, 6, 4); scene.add(key);
+      scene.add(new THREE.HemisphereLight(0xe0e7ff, 0x1e293b, 0.92));
+      const key = new THREE.DirectionalLight(0xfff1d6, 1.48); key.position.set(3, 7, 5); scene.add(key);
 
-      // Sol de la chambre
+      // Décalage léger à gauche sur desktop pour respirer face aux cartes à droite
+      const world = new THREE.Group();
+      world.position.x = isDesk ? -1.15 : 0;
+      scene.add(world);
+
+      // Grande Chambre solitaire + Mur arrière inscrit
+      const roomGrp = new THREE.Group();
       const floor = new THREE.Mesh(
-        new THREE.CircleGeometry(1.95, 36),
-        new THREE.MeshStandardMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.14, roughness: 0.7 })
+        new THREE.BoxGeometry(5.2, 0.16, 4.2),
+        new THREE.MeshStandardMaterial({ color: 0x6b472b, roughness: 0.72 })
       );
-      floor.rotation.x = -Math.PI * 0.5; floor.position.y = -1.25;
-      scene.add(floor);
+      floor.position.set(0, -1.55, 0);
 
-      // Sablier (deux cônes inversés) au centre : conscience de la mort
-      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x8b5cf6, emissive: 0x4c1d95, emissiveIntensity: 0.3, transmission: 0.4, transparent: true, opacity: 0.85, roughness: 0.15 });
-      const hgTop = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.85, 20), glassMat);
-      hgTop.rotation.x = Math.PI; hgTop.position.y = 0.42;
-      const hgBot = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.85, 20), glassMat);
-      hgBot.position.y = -0.42;
-      const hgGrp = new THREE.Group(); hgGrp.add(hgTop, hgBot);
-      scene.add(hgGrp);
+      const wallTex = makeWallInscriptionTexture();
+      const backWallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.65, transparent: true, opacity: 0.96 });
+      const wallBack = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.25, 0.14), backWallMat);
+      wallBack.position.set(0, 0.15, -2.02);
 
-      // Anneaux d'agitation / divertissement tournant vers l'extérieur
+      const sideWallMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.78, transparent: true, opacity: 0.34 });
+      const wallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.25, 4.2), sideWallMat);
+      wallLeft.position.set(-2.54, 0.15, 0);
+      roomGrp.add(floor, wallBack, wallLeft);
+
+      // Chaise et guéridon de méditation à gauche dans la chambre
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0x7c3e18, roughness: 0.62 });
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.09, 0.66), woodMat); seat.position.set(-1.68, -0.92, -0.45);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.78, 0.08), woodMat); back.position.set(-1.68, -0.52, -0.74);
+      const legOffsets = [[-0.26, -0.26], [0.26, -0.26], [-0.26, 0.26], [0.26, 0.26]];
+      legOffsets.forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.025, 0.56, 10), woodMat);
+        leg.position.set(-1.68 + lx, -1.2, -0.45 + lz);
+        roomGrp.add(leg);
+      });
+      roomGrp.add(seat, back);
+
+      // Grand Sablier de mortalité posé sur le coin avant droit devant le mur
+      const hgGrp = new THREE.Group(); hgGrp.position.set(1.88, -0.48, 0.85);
+      const brass = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.82, roughness: 0.18 });
+      const hgGlass = new THREE.MeshPhysicalMaterial({ color: 0x8b5cf6, emissive: 0x4c1d95, emissiveIntensity: 0.38, transparent: true, opacity: 0.82, roughness: 0.14 });
+      const hgTop = new THREE.Mesh(new THREE.ConeGeometry(0.48, 0.88, 32), hgGlass); hgTop.rotation.x = Math.PI; hgTop.position.y = 0.44;
+      const hgBot = new THREE.Mesh(new THREE.ConeGeometry(0.48, 0.88, 32), hgGlass); hgBot.position.y = -0.44;
+      const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.54, 0.08, 32), brass); capTop.position.y = 0.92;
+      const capBot = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.54, 0.08, 32), brass); capBot.position.y = -0.92;
+      const hgPed = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.72, 0.16, 32), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5 }));
+      hgPed.position.y = -1.02;
+      for (let p = 0; p < 3; p++) {
+        const a = (p / 3) * Math.PI * 2;
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 1.84, 10), brass);
+        rod.position.set(Math.cos(a) * 0.46, 0, Math.sin(a) * 0.46);
+        hgGrp.add(rod);
+      }
+      hgGrp.add(hgTop, hgBot, capTop, capBot, hgPed);
+      roomGrp.add(hgGrp);
+      world.add(roomGrp);
+
+      // Tourbillon extérieur du Divertissement (*) : dés, couronnes, anneaux & cibles de chasse
       const divGrp = new THREE.Group();
       const divItems = [];
-      const colors = [0xf59e0b, 0xe11d48, 0x38bdf8, 0x10b981];
-      for (let i = 0; i < 16; i++) {
-        const m = new THREE.Mesh(
-          i % 2 ? new THREE.OctahedronGeometry(0.18, 0) : new THREE.TorusGeometry(0.18, 0.045, 8, 20),
-          new THREE.MeshStandardMaterial({ color: colors[i % 4], emissive: colors[i % 4], emissiveIntensity: 0.35, metalness: 0.6, roughness: 0.25 })
+      const cols = [0xf59e0b, 0xe11d48, 0x38bdf8, 0x10b981];
+      for (let i = 0; i < 18; i++) {
+        const gItem = new THREE.Mesh(
+          i % 3 === 0 ? new THREE.BoxGeometry(0.32, 0.32, 0.32) : (i % 3 === 1 ? new THREE.TorusGeometry(0.26, 0.055, 10, 28) : new THREE.OctahedronGeometry(0.24, 0)),
+          new THREE.MeshStandardMaterial({ color: cols[i % 4], emissive: cols[i % 4], emissiveIntensity: 0.42, metalness: 0.58, roughness: 0.22 })
         );
-        divGrp.add(m);
-        divItems.push({ m, ang: (i / 16) * Math.PI * 2, rad: 2.0 + (i % 3) * 0.45, spd: 1.25 + (i % 4) * 0.35, y: ((i % 5) - 2) * 0.38 });
+        divGrp.add(gItem);
+        divItems.push({ m: gItem, ang: (i / 18) * Math.PI * 2, rad: 2.95 + (i % 3) * 0.65, spd: 1.05 + (i % 4) * 0.28, y: ((i % 5) - 2) * 0.52 });
       }
-      scene.add(divGrp);
+      const ribbonOrb = new THREE.Mesh(
+        new THREE.TorusGeometry(3.2, 0.028, 10, 64),
+        new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.0 })
+      );
+      ribbonOrb.rotation.x = Math.PI * 0.45;
+      divGrp.add(ribbonOrb);
+      world.add(divGrp);
 
       const ro = new ResizeObserver(() => {
-        const nw = psMount.clientWidth || 560, nh = psMount.clientHeight || 400;
+        const nw = psMount.clientWidth || 1000, nh = psMount.clientHeight || 620;
         camera.aspect = nw / Math.max(1, nh);
         camera.updateProjectionMatrix();
         renderer.setSize(nw, nh, false);
+        world.position.x = nw >= 1024 ? -1.15 : 0;
       });
       ro.observe(psMount);
 
-      let raf = 0, alive = true, t0 = performance.now();
-      let camR = 0;
-      function tick(now) {
-        if (!alive) return;
-        raf = requestAnimationFrame(tick);
-        const t = (now - t0) * 0.001;
-        hgGrp.rotation.y = t * 0.45;
-        hgGrp.scale.setScalar(psMode === 0 ? 1.12 : 0.62);
+      let divBlend = 0;
+      const stopLoop = window.__BON_LOOP_3D__(renderer, psMount, (t, dt) => {
+        const k = Math.min(1, (dt || 0.04) * 5.2);
+        divBlend += ((psMode === 1 ? 1 : 0) - divBlend) * k;
+
+        hgGrp.rotation.y = t * 0.36;
+        roomGrp.scale.setScalar(1.0 - divBlend * 0.16);
+        backWallMat.opacity = 0.96 - divBlend * 0.42;
+        sideWallMat.opacity = 0.34 - divBlend * 0.16;
+        ribbonOrb.material.opacity = divBlend * 0.52;
+        ribbonOrb.rotation.z = t * 0.45;
 
         divItems.forEach((o, i) => {
-          const mul = psMode === 1 ? 1.35 : 0.12;
+          const mul = 0.08 + divBlend * 1.15;
           const a = o.ang + t * o.spd * mul;
-          const r = psMode === 1 ? o.rad : o.rad * 1.35;
-          o.m.position.set(Math.cos(a) * r, o.y + Math.sin(t * 2 + i) * 0.14, Math.sin(a) * r);
-          o.m.rotation.set(t + i, t * 1.4, 0);
-          o.m.scale.setScalar(psMode === 1 ? 1.0 : 0.18);
+          const r = o.rad + (1 - divBlend) * 1.45;
+          o.m.position.set(Math.cos(a) * r, o.y + Math.sin(t * 2 + i) * 0.18, Math.sin(a) * r);
+          o.m.rotation.set(t + i, t * 1.2, 0);
+          o.m.scale.setScalar(0.05 + divBlend * 0.95);
         });
 
-        // En mode Divertissement, la caméra tourne à l'extérieur au lieu de contempler le centre
-        camR += ((psMode === 1 ? 1 : 0) - camR) * 0.06;
-        camera.position.set(Math.sin(t * 0.55) * 1.8 * camR, 1.15, 6.4);
-        camera.lookAt(camR * 0.7 * Math.cos(t * 0.55), 0, 0);
+        const baseCamX = (psMount.clientWidth || 1000) >= 1024 ? 0.85 : 0;
+        camera.position.set(
+          baseCamX + Math.sin(t * 0.45) * 1.4 * divBlend,
+          1.12 + divBlend * 0.35,
+          7.3 + divBlend * 1.65
+        );
+        camera.lookAt(world.position.x + 0.35, -0.05, -0.2);
         renderer.render(scene, camera);
-      }
-      raf = requestAnimationFrame(tick);
+      });
 
       return () => {
-        alive = false; cancelAnimationFrame(raf); ro.disconnect();
-        renderer.dispose(); psMount.innerHTML = "";
+        stopLoop(); ro.disconnect(); renderer.dispose(); psMount.innerHTML = "";
       };
     });
   }

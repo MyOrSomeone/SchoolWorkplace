@@ -1,0 +1,180 @@
+<div class="spc-chapter">
+  <div class="spc-theme-orga">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-sitemap"></i> Synthèse panoramique · Chimie organique</span>
+        <h2>Carte Mentale Interactive : Nomenclature &amp; Fonctions</h2>
+      </div>
+      <p>Toutes les règles IUPAC, les 7 familles fonctionnelles, leurs terminaisons et les pièges d’examen en un seul coup d’œil.</p>
+    </header>
+
+    <section class="spc-wrap" id="spc-bilan-formules">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Formulaire complet &amp; Compétences · Chapitre 0</span>
+            <h3>Tout le chapitre en un coup d’œil</h3>
+          </div>
+          <p class="spc-sheet-sub">Formules générales, valences et tableau des 7 familles exigibles</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Hydrogènes implicites (topologique)</div>
+            <div class="spc-formula-big">\[N_{\text{H}} = 4 - k\]</div>
+            <div class="spc-formula-units">\(k\) : nombre total de traits attachés au carbone (simple \(=1\), double \(=2\), triple \(=3\)).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Alcane acyclique saturé</div>
+            <div class="spc-formula-big">\[\text{C}_n\text{H}_{2n+2}\]</div>
+            <div class="spc-formula-units">Squelette sans cycle ni liaison multiple (\(109{,}5^\circ\) autour de chaque carbone).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Valences des atomes neutres</div>
+            <div class="spc-formula-big">\[\text{C}=4 \quad;\quad \text{N}=3 \quad;\quad \text{O}=2 \quad;\quad \text{H}=1\]</div>
+            <div class="spc-formula-units">Doublets non liants : \(1\) sur \(\text{N}\), \(2\) sur \(\text{O}\), \(0\) sur \(\text{C}\) et \(\text{H}\).</div>
+          </div>
+        </div>
+        <div class="spc-table-wrap">
+          <table class="spc-table">
+            <thead>
+              <tr><th>Famille</th><th>Groupe caractéristique</th><th>Terminaison IUPAC</th><th>Signature IR clé</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Alcool</b></td><td>\(\text{–OH}\)</td><td><code>-ol</code> (indice prioritaire)</td><td>\(\text{O–H}\) large : \(3200–3600\text{ cm}^{-1}\)</td></tr>
+              <tr><td><b>Aldéhyde</b></td><td>\(\text{–CH=O}\) (bout)</td><td><code>-al</code> (C1 implicite)</td><td>\(\text{C=O}\) : \(1720–1740\text{ cm}^{-1}\)</td></tr>
+              <tr><td><b>Cétone</b></td><td>\(\text{–C(=O)–}\) (interne)</td><td><code>-one</code> (indice dès 5 C)</td><td>\(\text{C=O}\) : \(\sim 1715\text{ cm}^{-1}\)</td></tr>
+              <tr><td><b>Acide carboxylique</b></td><td>\(\text{–COOH}\)</td><td><code>acide ...-oïque</code></td><td>\(\text{C=O}\) ~1710 + \(\text{O–H}\) très large \(2500–3300\text{ cm}^{-1}\)</td></tr>
+              <tr><td><b>Ester</b></td><td>\(\text{–C(=O)–O–}\)</td><td><code>...-oate d’...-yle</code></td><td>\(\text{C=O}\) : \(1735–1750\text{ cm}^{-1}\) (pas de \(\text{O–H}\))</td></tr>
+              <tr><td><b>Amine / Amide</b></td><td>\(\text{–NH}_2\) / \(\text{–CONH}_2\)</td><td><code>-amine</code> / <code>-amide</code> (indices <code>N-</code>)</td><td>\(\text{N–H}\) : \(3300–3500\text{ cm}^{-1}\) (+ \(\text{C=O}\) amide ~1670)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="spc-skills">
+          <h4>Compétences attendues au Baccalauréat</h4>
+          <ul>
+            <li>Traduire instantanément formule brute, semi-développée et écriture topologique.</li>
+            <li>Repérer la chaîne principale (même coudée) et minimiser les indices avant l’ordre alphabétique.</li>
+            <li>Identifier classe d’alcool (I, II, III), familles organiques et bandes IR associées.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="spc-wrap">
+      <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-3 bg-[var(--nb-gold-soft)] p-4 rounded-xl border border-[var(--nb-border)]">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--nb-gold)] flex items-center gap-2 m-0">
+            <i class="fas fa-brain"></i> Mémo Visuel : 6 Axes Clés
+          </h3>
+          <p class="text-xs text-[var(--nb-text-muted)] mt-0.5 mb-0">
+            Glissez pour déplacer · Molette ou +/- pour zoomer · Cliquez sur une branche pour réviser
+          </p>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--nb-bg-card)] p-1.5 rounded-lg border border-[var(--nb-border)] shadow-sm shrink-0">
+          <button id="mm-zoom-in" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer" title="Zoomer"><i class="fas fa-search-plus"></i></button>
+          <button id="mm-zoom-out" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer" title="Dézoomer"><i class="fas fa-search-minus"></i></button>
+          <button id="mm-reset" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer" title="Réinitialiser"><i class="fas fa-compress-arrows-alt"></i></button>
+          <div class="w-[1px] h-4 bg-[var(--nb-border)] mx-1"></div>
+          <button id="mm-toggle-all" type="button" class="px-3 py-1 text-xs font-semibold rounded bg-[var(--nb-gold)] text-white cursor-pointer"><i class="fas fa-layer-group mr-1"></i> Unfold All</button>
+        </div>
+      </div>
+
+      <div id="mm-viewport" class="relative w-full h-[640px] sm:h-[740px] overflow-hidden rounded-2xl border-2 border-[var(--nb-border)] bg-[var(--nb-bg-card)] cursor-grab active:cursor-grabbing select-none shadow-inner touch-none overscroll-none">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(var(--nb-gold) 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div id="mm-canvas" class="absolute left-1/2 top-1/2 w-[1260px] h-[880px] origin-center will-change-transform" style="transform: translate3d(-50%, -50%, 0) scale(0.9);">
+          <svg id="mm-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+
+          <div id="mm-node-center" class="absolute left-[490px] top-[350px] z-20 cursor-pointer group">
+            <div class="relative px-6 py-5 rounded-3xl shadow-2xl border-4 border-[var(--nb-bg-card)] text-center w-[280px]" style="background-color:#065f46;background-image:linear-gradient(135deg,#10b981 0%,#065f46 100%);color:#ffffff;">
+              <div class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#d1fae5;">Chapitre 0 · Chimie</div>
+              <h3 class="text-xl font-black m-0" style="color:#ffffff;">CHIMIE ORGANIQUE</h3>
+              <p class="text-[11px] mt-1 mb-0" style="color:#ecfdf5;">Squelettes, Topologie, IUPAC &amp; Fonctions</p>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[30px] top-[70px] z-10 w-[355px]" data-node="1">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-red-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(1)">
+                <div><span class="text-[10px] font-bold text-red-500 uppercase">Axe 1 · Formules</span><h4 class="font-bold text-sm m-0">Brute → Topologique</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-1"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0"><b>C=4, N=3, O=2, H=1</b> · \(n(\text{H}) = 4 - k\) sur chaque sommet.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• En topologique : sommets = C, H implicites, sauf \(\text{–OH}\) et \(\text{–NH}_2\).</p>
+                <p class="m-0">• Angles : \(109{,}5^\circ\) (tétraèdre) ; \(120^\circ\) sur \(\text{C=O}\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[875px] top-[70px] z-10 w-[355px]" data-node="2">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-blue-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(2)">
+                <div><span class="text-[10px] font-bold text-blue-500 uppercase">Axe 2 · Règles IUPAC</span><h4 class="font-bold text-sm m-0">Alcanes &amp; Ramifications</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-2"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">Chaîne max (même coudée) · Plus petits indices · Ordre alpha.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• 1 méth · 2 éth · 3 prop · 4 but · 5 pent · 6 hex · 7 hept · 8 oct.</p>
+                <p class="m-0">• Préfixes <em>di-, tri-</em> ignorés dans l’ordre alphabétique.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[24px] top-[355px] z-10 w-[355px]" data-node="3">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-emerald-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(3)">
+                <div><span class="text-[10px] font-bold text-emerald-500 uppercase">Axe 3 · Alcools &amp; Carbonyles</span><h4 class="font-bold text-sm m-0">-ol · -al · -one</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-3"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">Alcool I/II/III (\(\text{–OH}\)) · Aldéhyde en C1 · Cétone interne.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• C fonctionnel = priorité sur les alkyles.</p>
+                <p class="m-0">• IR : \(\text{O–H}\) alcool large ~3350 cm⁻¹ · \(\text{C=O}\) ~1720 cm⁻¹.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[881px] top-[355px] z-10 w-[355px]" data-node="4">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-amber-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(4)">
+                <div><span class="text-[10px] font-bold text-amber-500 uppercase">Axe 4 · Acides &amp; Esters</span><h4 class="font-bold text-sm m-0">-oïque &amp; -oate d’...yle</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-4"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\text{–COOH}\) toujours en C1 · Ester en deux mots : R₁-oate de R₂-yle.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Acide carboxylique = acide faible (Ch. 1 &amp; 7).</p>
+                <p class="m-0">• Ester = \(\text{C=O}\) donne le -oate, \(\text{–O–}\) donne le -yle.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[180px] top-[640px] z-10 w-[370px]" data-node="5">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-purple-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(5)">
+                <div><span class="text-[10px] font-bold text-purple-500 uppercase">Axe 5 · Azotés</span><h4 class="font-bold text-sm m-0">Amines &amp; Amides</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-5"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">Amine (\(\text{–NH}_2\), base faible) vs Amide (\(\text{–CONH}_2\), neutre).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Substituants sur N notés avec l’indice <b>N-</b> (ex : N-méthyl...).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[710px] top-[640px] z-10 w-[370px]" data-node="6">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-cyan-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(6)">
+                <div><span class="text-[10px] font-bold text-cyan-500 uppercase">Axe 6 · Réflexes Bac</span><h4 class="font-bold text-sm m-0">Les 4 Pièges à Éviter</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-6"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">1. Chaîne coudée · 2. Carbone sous –OH · 3. Ester inversé · 4. Alphabet di-.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Toujours compter les carbones après avoir plié la chaîne au maximum.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

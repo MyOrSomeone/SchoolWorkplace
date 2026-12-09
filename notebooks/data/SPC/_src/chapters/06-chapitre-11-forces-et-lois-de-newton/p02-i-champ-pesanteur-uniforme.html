@@ -1,0 +1,167 @@
+<div class="spc-chapter">
+  <div class="spc-theme-newton">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-basketball"></i> Partie I · Chute libre &amp; Tir parabolique</span>
+        <h2>I. Mouvement dans un champ de pesanteur uniforme \(\vec{g}\)</h2>
+      </div>
+      <p>Quand un projectile (ballon, boulet, goutte) n’est soumis qu’à son poids \(\vec{P} = m\vec{g}\), sa masse \(m\) disparaît des équations ! Apprenons l’intégration pas à pas comme au Bac.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch11-grav">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Simulateur de tir parabolique · Champ \(\vec{g}\) uniforme</div>
+            <div class="spc-stage-title">Suivi simultané de \(\vec{v}_x = \text{cte}\) et \(v_z(t) = -gt + v_{0z}\)</div>
+          </div>
+          <span class="spc-stage-hint">Réglez l’angle \(\alpha\) et \(v_0\) pour optimiser portée et flèche</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch11-gr-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-slider-row">
+            <label for="ch11-gr-a">Angle de tir α (°)</label>
+            <input type="range" id="ch11-gr-a" min="15" max="75" step="1" value="45">
+            <span class="spc-val" id="ch11-gr-av">45°</span>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch11-gr-v0">Vitesse initiale v₀ (m·s⁻¹)</label>
+            <input type="range" id="ch11-gr-v0" min="8" max="20" step="0.5" value="14">
+            <span class="spc-val" id="ch11-gr-v0v">14,0 m·s⁻¹</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Flèche (sommet z_max)</span><b id="ch11-gr-top">—</b></div>
+          <div class="spc-metric"><span>Portée (à z = 0)</span><b id="ch11-gr-rng">—</b></div>
+          <div class="spc-metric"><span>Vitesse au sommet</span><b id="ch11-gr-vsom">—</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Intégration complète pas à pas (à savoir refaire sans hésiter !)</h4>
+          <p>En <b>chute libre</b> (frottements et poussée d’Archimède négligés), la seule force est \(\vec{P} = m\vec{g}\). Dans un repère \((O,\vec{i},\vec{k})\) avec \(Oz\) vertical vers le haut, le projectile part à \(t=0\) de \((0, h_0)\) avec \(\vec{v}_0\) incliné de \(\alpha\) :</p>
+          <div class="spc-formula">
+            \[\begin{gathered} \vec{a} = \vec{g} \quad;\quad \begin{cases} x(t) = (v_0 \cos\alpha)\,t \\ z(t) = -\frac{1}{2}g\,t^2 + (v_0 \sin\alpha)\,t + h_0 \end{cases} \\[4pt] \Longrightarrow\quad \mathbf{z(x) = -\frac{g}{2\,v_0^2 \cos^2\alpha}\,x^2 + (\tan\alpha)\,x + h_0} \end{gathered}\]
+          </div>
+          <div class="spc-deriv">
+            <div class="spc-step"><b>1) Vecteur accélération :</b> \(m\vec{a} = m\vec{g} \implies \vec{a} = \vec{g}\), soit \(a_x = 0\) et \(a_z = -g\).</div>
+            <div class="spc-step"><b>2) Vecteur vitesse (1re primitive) :</b> \(v_x(t) = C_1\) et \(v_z(t) = -g t + C_2\). À \(t=0\) : \(v_x(0) = v_0 \cos\alpha\) et \(v_z(0) = v_0 \sin\alpha\). D’où :
+            \[\begin{cases} v_x(t) = v_0 \cos\alpha \\ v_z(t) = -g\,t + v_0 \sin\alpha \end{cases}\]</div>
+            <div class="spc-step"><b>3) Vecteur position (2e primitive) :</b> À \(t=0\) : \(x(0)=0\) et \(z(0)=h_0\). D’où les <b>équations horaires</b> :
+            \[\begin{cases} x(t) = (v_0 \cos\alpha)\,t \\ z(t) = -\frac{1}{2}g\,t^2 + (v_0 \sin\alpha)\,t + h_0 \end{cases}\]</div>
+            <div class="spc-step"><b>4) Équation de la trajectoire \(z(x)\) :</b> On isole \(t = \dfrac{x}{v_0 \cos\alpha}\) et on remplace dans \(z(t)\) :
+            \[\mathbf{z(x) = -\frac{g}{2\,v_0^2 \cos^2\alpha}\,x^2 + (\tan\alpha)\,x + h_0}\]</div>
+          </div>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Piège fatal au sommet (la flèche) !</div>
+          Au sommet de la parabole, le projectile ne monte plus ni ne descend : <b>\(v_z = 0\)</b> (ce qui donne \(t_S = \frac{v_0 \sin\alpha}{g}\)). Mais sa vitesse totale <b>n’est PAS nulle</b> ! Elle reste purement horizontale : \(\vec{v}_S = v_0 \cos\alpha\,\vec{i}\).
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 1 · Tir au panier de basket (vérifier si le ballon passe !)</span>
+          <span class="spc-exo-lvl">Niveau : Bac complet</span>
+        </div>
+        <h4>Lancer franc de basketball</h4>
+        <p>Un joueur lance un ballon depuis \(x_0 = 0\), \(h_0 = 2{,}10\text{ m}\) avec \(v_0 = 8{,}0\text{ m}\cdot\text{s}^{-1}\) et \(\alpha = 50^\circ\) (\(g = 9{,}81\text{ m}\cdot\text{s}^{-2}\)). Le centre du panier est situé à \(x_P = 4{,}60\text{ m}\) et \(z_P = 3{,}05\text{ m}\).<br>1) Calculer l’altitude \(z(x_P)\) du ballon à la verticale du panier. Le tir est-il réussi (à \(\pm 0{,}15\text{ m}\) près) ?<br>2) Calculer l’instant \(t_S\) et l’altitude maximale \(z_S\) atteints par le ballon.</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>En utilisant \(z(x) = -\dfrac{g}{2 v_0^2 \cos^2\alpha} x^2 + (\tan\alpha)x + h_0\) pour \(x_P = 4{,}60\text{ m}\) :<br>
+              \(\cos 50^\circ \approx 0{,}6428\) et \(\tan 50^\circ \approx 1{,}1918\).<br>
+              \(z(4{,}60) = -\dfrac{9{,}81}{2 \times 8{,}0^2 \times 0{,}6428^2} \times 4{,}60^2 + 1{,}1918 \times 4{,}60 + 2{,}10 = -3{,}92 + 5{,}48 + 2{,}10 = \mathbf{3{,}66\text{ m}}\). Trop haut de \(61\text{ cm}\) : il passe au-dessus du cerceau !</li>
+              <li>Au sommet, \(v_z(t_S) = 0 \implies t_S = \dfrac{v_0 \sin\alpha}{g} = \dfrac{8{,}0 \sin 50^\circ}{9{,}81} = \mathbf{0{,}625\text{ s}}\).<br>
+              D’où \(z_S = -\frac{1}{2}(9{,}81)(0{,}625)^2 + (8{,}0\sin 50^\circ)(0{,}625) + 2{,}10 = \mathbf{4{,}01\text{ m}}\).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch11-grav');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var aEl = document.getElementById('ch11-gr-a'), vEl = document.getElementById('ch11-gr-v0'), cv = document.getElementById('ch11-gr-cv');
+  var g0 = 9.81, tSim = 0;
+
+  function calc() {
+    var rad = (+aEl.value) * Math.PI / 180, v0 = +vEl.value;
+    var vx = v0 * Math.cos(rad), vz0 = v0 * Math.sin(rad);
+    var tMax = (2 * vz0) / g0, tTop = vz0 / g0;
+    var zTop = (vz0 * vz0) / (2 * g0), rng = vx * tMax;
+    return { rad: rad, v0: v0, vx: vx, vz0: vz0, tMax: tMax, tTop: tTop, zTop: zTop, rng: rng };
+  }
+
+  function sync() {
+    var r = calc();
+    document.getElementById('ch11-gr-av').textContent = aEl.value + '°';
+    document.getElementById('ch11-gr-v0v').textContent = r.v0.toFixed(1).replace('.', ',') + ' m·s⁻¹';
+    document.getElementById('ch11-gr-top').textContent = r.zTop.toFixed(2).replace('.', ',') + ' m';
+    document.getElementById('ch11-gr-rng').textContent = r.rng.toFixed(2).replace('.', ',') + ' m';
+    document.getElementById('ch11-gr-vsom').textContent = r.vx.toFixed(1).replace('.', ',') + ' m·s⁻¹ (≠ 0 !)';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (_, dt) {
+    var S = window.NB_SPC.setupCanvas(cv, 300), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var r = calc();
+    tSim = (tSim + dt) % (r.tMax + 0.6);
+    var t = Math.min(tSim, r.tMax);
+
+    var ox = 44, oy = h - 36, sc = Math.min((w - 86) / 42, (h - 70) / 18);
+    var X = function (x) { return ox + x * sc; };
+    var Z = function (z) { return oy - z * sc; };
+
+    window.NB_SPC.drawGrid(g, w, h, C, { ox: ox, oy: oy, step: 40 });
+
+    // Parabole complète
+    g.strokeStyle = C.blue; g.lineWidth = 2.6;
+    g.beginPath();
+    for (var k = 0; k <= 50; k++) {
+      var tk = (k / 50) * r.tMax;
+      var px = r.vx * tk, pz = r.vz0 * tk - 0.5 * g0 * tk * tk;
+      if (k === 0) g.moveTo(X(px), Z(pz)); else g.lineTo(X(px), Z(pz));
+    }
+    g.stroke();
+
+    // Sommet marqué
+    var xs = r.vx * r.tTop, zs = r.zTop;
+    g.strokeStyle = C.amber; g.setLineDash([4, 3]);
+    g.beginPath(); g.moveTo(X(xs), oy); g.lineTo(X(xs), Z(zs)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = C.amber; g.font = '700 10px system-ui'; g.textAlign = 'center';
+    g.fillText('Flèche (vz = 0)', X(xs), Z(zs) - 10);
+
+    // Mobile et vecteurs v_x, v_z, v, g
+    var x = r.vx * t, z = r.vz0 * t - 0.5 * g0 * t * t, vz = r.vz0 - g0 * t;
+    var pxM = X(x), pzM = Z(z), vSc = 4.2;
+    window.NB_SPC.arrow(g, pxM, pzM, pxM + r.vx * vSc, pzM, C.emerald, 1.8, 'vx', { dash: [3, 3], dx: 6, dy: -6 });
+    if (Math.abs(vz) > 0.3) window.NB_SPC.arrow(g, pxM, pzM, pxM, pzM - vz * vSc, C.amber, 1.8, 'vz', { dash: [3, 3], dx: -18, dy: 0 });
+    window.NB_SPC.arrow(g, pxM, pzM, pxM + r.vx * vSc, pzM - vz * vSc, C.blue, 2.8, 'v', { dx: 8, dy: 8 });
+    window.NB_SPC.arrow(g, pxM, pzM, pxM, pzM + 32, C.rose, 2.4, 'g', { dx: 8, dy: 4 });
+
+    g.fillStyle = C.tx; g.beginPath(); g.arc(pxM, pzM, 5.5, 0, Math.PI * 2); g.fill();
+  });
+
+  aEl.addEventListener('input', function () { tSim = 0; sync(); ctrl.redraw(); });
+  vEl.addEventListener('input', function () { tSim = 0; sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>

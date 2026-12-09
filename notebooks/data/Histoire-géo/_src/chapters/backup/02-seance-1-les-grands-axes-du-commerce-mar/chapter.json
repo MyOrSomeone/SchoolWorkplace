@@ -1,0 +1,35 @@
+{
+  "slug": "02-seance-1-les-grands-axes-du-commerce-mar",
+  "title": "Séance 1 — Les grands axes du commerce maritime",
+  "group": "",
+  "parent": "01-theme-1-mers-et-oceans-au-coeur-de-la-mo",
+  "status": "done",
+  "summary": "Conteneurisation, canaux et détroits, courbe du sourire, mer de Chine méridionale et UNCLOS.",
+  "parts": [
+    {
+      "id": "p01-seance-1-problematique",
+      "title": "Séance 1 · Problématique",
+      "level": 1,
+      "summary": "Titre de la séance et problématique."
+    },
+    {
+      "id": "p02-i-le-conteneur-coffre-au",
+      "title": "I. Le conteneur, coffre au trésor de la mondialisation",
+      "level": 1,
+      "summary": ""
+    },
+    {
+      "id": "p03-ii-les-acteurs-vitaux-du",
+      "title": "II. Les acteurs vitaux du commerce mondial",
+      "level": 1,
+      "summary": ""
+    },
+    {
+      "id": "p04-iii-la-mer-de-chine-meri",
+      "title": "III. La mer de Chine méridionale, un espace géostratégique",
+      "level": 1,
+      "summary": ""
+    }
+  ],
+  "created_at": "2026-10-15T19:53:31"
+}

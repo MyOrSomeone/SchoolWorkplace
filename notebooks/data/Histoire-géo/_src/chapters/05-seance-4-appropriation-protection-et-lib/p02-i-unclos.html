@@ -1,9 +1,104 @@
-<section class="part" id="s4-1"><h3 class="part-heading"><span class="num">I.</span> UNCLOS</h3>
-      <div class="nb-box formule"><div class="nb-box-title"><i class="fas fa-scale-balanced"></i> Convention des Nations Unies sur le droit de la mer</div><p>La <span data-term="cnudm" class="def-term">CNUDM / UNCLOS</span> adoptée en 1982 fixe les grands repères des espaces maritimes&nbsp;: <strong>12 <span class="def-term" data-term="nm">NM</span></strong> pour la <span class="def-term" data-term="mer-territoriale">mer territoriale</span>, <strong>24 NM</strong> pour la <span class="def-term" data-term="zone-contigue" data-def="Espace de 12 à 24 NM des côtes où l’État peut exercer certains contrôles (douane, immigration, santé, fiscalité).">zone contiguë</span> et <strong>200 NM</strong> pour la <span class="def-term" data-term="zee">ZEE</span>. <span class="source-note">ONU · Convention des Nations Unies sur le droit de la mer</span></p></div>
-      <div class="unclos-widget" id="unclos-widget"><div class="nb-box-title"><i class="fas fa-ruler-horizontal"></i> Curseur de distance</div><p class="chart-caption">Fais glisser pour voir changer le statut juridique.</p><input class="unclos-slider" type="range" min="0" max="350" value="12" id="unclos-range" oninput="updateUnclosWidget(this.value)"><div class="unclos-ruler"><span></span><span></span><span></span><span></span></div><div class="unclos-ruler-labels"><span>0–12 NM</span><span>12–24 NM</span><span>24–200 NM</span><span>Au-delà de 200 NM</span></div><div id="unclos-result-box" class="nb-box formule"><div class="nb-box-title" id="unclos-zone-title"><i class="fas fa-anchor"></i> Mer territoriale</div><p id="unclos-zone-desc">Souveraineté de l’État côtier, sous réserve des règles de la Convention et du droit de <span class="def-term" data-term="passage-inoffensif" data-def="Droit d’un navire étranger de traverser la mer territoriale d’un État sans porter atteinte à sa paix, à son ordre ni à sa sécurité.">passage inoffensif</span>.</p><p><strong>Repère :</strong> <span id="unclos-souverainete-pct">0–12 NM</span></p></div></div>
-      <div class="nb-chart">
-        <h4><i class="fas fa-water"></i> Les eaux internationales</h4>
-        <div class="international-stat"><div class="international-donut"><div><strong>64&nbsp;%</strong><small>des eaux<br>internationales</small></div></div><div><p style="margin-top:0"><strong>64&nbsp;% des eaux</strong> relèvent des espaces internationaux&nbsp;: elles ne peuvent pas être appropriées comme un territoire national.</p></div></div>
+<div class="hg-chapter">
+  <div class="hg-sec-head">
+    <span class="hg-sec-num">I</span>
+    <h3>Le droit de la mer : UNCLOS / CNUDM (1982)</h3>
+  </div>
+  <p class="hg-sec-sub">Gradation de la souveraineté depuis le littoral jusqu'à la haute mer et statut de bien commun.</p>
+
+  <div class="hg-note">
+    <div class="hg-note-title"><i class="fas fa-scale-balanced"></i> Convention des Nations unies sur le droit de la mer (Montego Bay, 1982)</div>
+    La <span class="def-term" data-term="cnudm">CNUDM / UNCLOS</span> fixe les grands repères des espaces maritimes à partir des côtes : <strong>12 <span class="def-term" data-term="nm">NM</span></strong> pour la <span class="def-term" data-term="mer-territoriale">mer territoriale</span>, <strong>24 NM</strong> pour la <span class="def-term" data-term="zone-contigue" data-def="Espace de 12 à 24 NM des côtes où l’État peut exercer certains contrôles (douane, immigration, santé, fiscalité).">zone contiguë</span>, <strong>200 NM</strong> pour la <span class="def-term" data-term="zee">ZEE</span> et jusqu'à <strong>350 NM</strong> pour le plateau continental étendu (article 76).
+  </div>
+
+  <!-- Curseur UNCLOS connecté à une coupe bathymétrique SVG -->
+  <div class="hg-stage" id="unclos-widget">
+    <div class="hg-stage-head">
+      <h4 class="hg-stage-title"><i class="fas fa-ruler-horizontal"></i> Coupe bathymétrique interactive UNCLOS</h4>
+      <span class="hg-tag" id="unclos-range-readout">12 NM</span>
+    </div>
+
+    <div class="hg-unclos-stage">
+      <svg viewBox="0 0 720 220" role="img" aria-label="Coupe maritime interactive des zones UNCLOS de 0 à plus de 350 NM">
+        <!-- Ciel et surface eau -->
+        <rect x="0" y="0" width="720" height="68" fill="var(--hg-ocean-soft)" />
+        <line x1="0" y1="68" x2="720" y2="68" stroke="#0369a1" stroke-width="2" />
+
+        <!-- Zones maritimes colorées en bande verticale d'eau -->
+        <rect class="hg-unclos-zone is-active" data-unclos-zone="territoriale" x="90" y="68" width="54" height="122" fill="#be123c" fill-opacity="0.24" />
+        <rect class="hg-unclos-zone" data-unclos-zone="contigue" x="144" y="68" width="54" height="122" fill="#b45309" fill-opacity="0.22" />
+        <rect class="hg-unclos-zone" data-unclos-zone="zee" x="198" y="68" width="236" height="122" fill="#0369a1" fill-opacity="0.20" />
+        <rect class="hg-unclos-zone" data-unclos-zone="plateau" x="434" y="68" width="170" height="122" fill="#0f766e" fill-opacity="0.20" />
+        <rect class="hg-unclos-zone" data-unclos-zone="hautemer" x="604" y="68" width="116" height="122" fill="#475569" fill-opacity="0.20" />
+
+        <!-- Plateau continental et fond marin -->
+        <path d="M 0 36 L 78 36 L 95 68 L 195 112 L 434 128 L 520 175 L 720 175 L 720 220 L 0 220 Z" fill="#92400e" fill-opacity="0.24" stroke="#92400e" stroke-opacity="0.5" stroke-width="1.5" />
+        <text x="45" y="128" text-anchor="middle" fill="var(--nb-text)" font-size="11.5" font-weight="800">CÔTE</text>
+
+        <!-- Lignes verticales de délimitation -->
+        <g stroke="var(--nb-text-muted)" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1">
+          <line x1="90" y1="30" x2="90" y2="190" />
+          <line x1="144" y1="30" x2="144" y2="190" />
+          <line x1="198" y1="30" x2="198" y2="190" />
+          <line x1="434" y1="30" x2="434" y2="190" />
+          <line x1="604" y1="30" x2="604" y2="190" />
+        </g>
+
+        <!-- Libellés zones -->
+        <text x="117" y="24" text-anchor="middle" fill="var(--nb-text)" font-size="10" font-weight="800">12 NM</text>
+        <text x="171" y="24" text-anchor="middle" fill="var(--nb-text)" font-size="10" font-weight="800">24 NM</text>
+        <text x="316" y="24" text-anchor="middle" fill="var(--nb-text)" font-size="11" font-weight="800">ZEE (200 NM)</text>
+        <text x="519" y="24" text-anchor="middle" fill="var(--nb-text)" font-size="10.5" font-weight="800">Plateau étendu (350 NM)</text>
+        <text x="662" y="24" text-anchor="middle" fill="var(--nb-text)" font-size="10.5" font-weight="800">Haute mer</text>
+
+        <!-- Navire / curseur mobile -->
+        <g id="unclos-marker" transform="translate(108, 0)">
+          <line x1="0" y1="48" x2="0" y2="176" stroke="var(--hg-coral)" stroke-width="2" />
+          <path d="M -14 68 L 14 68 L 10 56 L -10 56 Z" fill="var(--hg-coral)" />
+          <circle cx="0" cy="48" r="5" fill="var(--hg-coral)" />
+        </g>
+
+        <text x="360" y="206" text-anchor="middle" fill="var(--nb-text-muted)" font-size="10.5" font-weight="700">Distance en milles marins (1 NM = 1 852 m) — Faites glisser le curseur ci-dessous</text>
+      </svg>
+    </div>
+
+    <input class="unclos-slider" type="range" min="0" max="380" value="12" id="unclos-range" oninput="updateUnclosWidget(this.value)" aria-label="Distance en milles marins depuis la côte">
+
+    <div id="unclos-result-box" class="hg-note" style="margin-bottom:0">
+      <div class="hg-note-title" id="unclos-zone-title"><i class="fas fa-anchor"></i> Mer territoriale</div>
+      <p id="unclos-zone-desc" style="margin:0 0 .35rem">
+        L’État côtier exerce sa souveraineté sur cette zone, sous réserve des règles de la Convention et du droit de <span class="def-term" data-term="passage-inoffensif" data-def="Droit d’un navire étranger de traverser la mer territoriale d’un État sans porter atteinte à sa paix, à son ordre ni à sa sécurité.">passage inoffensif</span>.
+      </p>
+      <p style="margin:0;font-size:.82rem"><strong>Repère :</strong> <span id="unclos-souverainete-pct">0–12 NM (12 NM)</span></p>
+    </div>
+  </div>
+
+  <!-- 64 % eaux internationales -->
+  <div class="hg-split">
+    <div class="hg-prose">
+      <h4 style="margin:0 0 .5rem;font-size:1.1rem;font-weight:800;">Les <span class="def-term" data-term="eaux-internationales">eaux internationales</span> : bien commun de l'humanité</h4>
+      <p>
+        Au-delà des juridictions nationales (ZEE et plateau continental étendu), environ <strong>64 % des eaux</strong> de la planète relèvent de la haute mer. Aucun État ne peut se les approprier comme un territoire national.
+      </p>
+      <div class="hg-note is-sea">
+        <div class="hg-note-title"><i class="fas fa-globe"></i> Notion clé</div>
+        Les eaux internationales constituent un <strong><span class="def-term" data-term="bien-commun" data-def="Espace ou ressource qui n’appartient à personne en particulier et qu’il faut gérer pour l’ensemble de l’humanité.">bien commun</span> de l'humanité</strong>, placé sous le principe de liberté de navigation et d'utilisation pacifique.
       </div>
-      <div class="nb-quote-bubble">Les <span class="def-term" data-term="eaux-internationales">eaux internationales</span> sont un <strong><span class="def-term" data-term="bien-commun" data-def="Espace ou ressource qui n’appartient à personne en particulier et qu’il faut gérer pour l’ensemble de l’humanité.">bien commun</span> de l’humanité</strong>.</div>
-    </section>
+    </div>
+
+    <div class="hg-stage">
+      <div class="hg-stage-head">
+        <h4 class="hg-stage-title"><i class="fas fa-water"></i> Part des eaux internationales</h4>
+      </div>
+      <div class="international-stat">
+        <div class="international-donut" style="background:conic-gradient(var(--hg-ocean) 0 64%, var(--hg-ocean-soft) 64% 100%)">
+          <div><strong style="color:var(--hg-ocean)">64 %</strong><small>haute mer<br>(hors ZEE)</small></div>
+        </div>
+        <div>
+          <p style="margin:0;font-size:.88rem;line-height:1.55">
+            <strong>64 % des océans</strong> échappent à toute souveraineté étatique nationale, contre environ 36 % inclus dans les ZEE côtières et insulaires.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

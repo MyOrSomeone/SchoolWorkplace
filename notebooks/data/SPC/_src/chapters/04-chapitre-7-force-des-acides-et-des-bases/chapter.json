@@ -1,0 +1,47 @@
+{
+  "slug": "04-chapitre-7-force-des-acides-et-des-bases",
+  "title": "Chapitre 7 — Force des acides et des bases",
+  "group": "Chimie — Constitution et transformations de la matière",
+  "parent": "",
+  "status": "complete",
+  "summary": "Autoprotolyse de l'eau (Ke), tableau d'avancement et taux d'avancement final τ = xf/xmax, acides/bases forts et faibles, Qr, KA, pKA, domaines de prédominance, solutions tampons (sang) et exercices du second degré.",
+  "parts": [
+    {
+      "id": "p01-presentation-du-chapitre",
+      "title": "Présentation & Autoprotolyse de l’eau (Ke = 10⁻¹⁴)",
+      "level": 1,
+      "summary": "Programme Hatier, espèces fortes et faibles à connaître par cœur, et équilibre d'autoprotolyse de l'eau pure."
+    },
+    {
+      "id": "p02-i-differents-acides-et-b",
+      "title": "I. Avancement, taux d’avancement final τ, acides forts & faibles",
+      "level": 1,
+      "summary": "Méthode du tableau d'avancement, distinction xf vs xmax, taux τ = xf/xmax, formules de pH et effet de la dilution."
+    },
+    {
+      "id": "p03-ii-constante-dacidite-du",
+      "title": "II. Quotient de réaction Qr, KA, pKA et sens d’évolution",
+      "level": 1,
+      "summary": "Définition du quotient de réaction Qr, constante d'acidité KA, démonstration d'Henderson-Hasselbalch et critère Qr vs K."
+    },
+    {
+      "id": "p04-iii-domaines-de-predomin",
+      "title": "III. Domaines de prédominance, diagrammes de distribution & polyacides",
+      "level": 1,
+      "summary": "Diagramme de distribution interactif %AH/%A⁻, justification mathématique des zones à ±1 unité et application aux indicateurs colorés."
+    },
+    {
+      "id": "p05-iv-controle-du-ph",
+      "title": "IV. Solution tampon (sang), exercice du 2nd degré et pièges Bac",
+      "level": 1,
+      "summary": "Propriétés des solutions tampons, régulation du pH sanguin (acidose) et résolution exacte de l'équation du second degré."
+    },
+    {
+      "id": "p06-le-film-de-la-force-des",
+      "title": "Synthèse animée & Carte Mentale : Force des acides et des bases",
+      "level": 1,
+      "summary": "Film récapitulatif en 5 scènes animées et carte mentale interactive complète du chapitre 7."
+    }
+  ],
+  "created_at": "2026-12-08T12:00:00"
+}

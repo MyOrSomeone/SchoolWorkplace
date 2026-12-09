@@ -1,7 +1,10 @@
 {
-  "resume_position": "Cours complet et interactif des 4 chapitres (1, 2, 7, 16A). Reste : activité documentaire du ch.1 (partie III).",
-  "regles_specifiques": [],
+  "resume_position": "Matière SPC (Terminale Spécialité Physique-Chimie) importée et structurée avec 4 chapitres : Chapitre 1 (Transformations acide-base), Chapitre 2 (Méthodes physiques d'analyse), Chapitre 7 (Force des acides et des bases) et Chapitre 16A (Diffraction et interférences).",
+  "regles_specifiques": [
+    "Formules rédigées avec MathJax (\\( ... \\) en ligne et \\[ ... \\] centré dans .nb-formula).",
+    "Chaque chapitre se termine par un film interactif récapitulatif (.nbx)."
+  ],
   "points_importants": [],
   "definitions": {},
-  "updated_at": "2026-11-04T13:34:26"
+  "updated_at": "2026-12-08T10:35:00"
 }

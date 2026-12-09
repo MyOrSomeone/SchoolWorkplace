@@ -1,0 +1,159 @@
+<div class="spc-chapter">
+  <div class="spc-theme-newton">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-sitemap"></i> Partie III · Cas complexes &amp; Carte Mentale</span>
+        <h2>III. Cas complexes, pièges Bac &amp; Carte Mentale : Lois de Newton</h2>
+      </div>
+      <p>Entraînez-vous sur un problème combinant <b>plan incliné + vol parabolique</b> (le grand classique du Bac), puis verrouillez toutes les lois grâce à la carte mentale.</p>
+    </header>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 3 · Problème complet : Tremplin de ski (plan incliné + chute libre)</span>
+          <span class="spc-exo-lvl">Niveau : Bac complet</span>
+        </div>
+        <h4>Du départ sur la piste jusqu’à l’atterrissage</h4>
+        <p>Un skieur de masse \(m = 75\text{ kg}\) part sans vitesse initiale au sommet \(A\) d’une piste rectiligne inclinée d’un angle \(\beta = 30^\circ\) et parcourt \(AB = 40\text{ m}\) avec une force de frottement constante \(f = 60\text{ N}\). Au point \(B\), il décolle d’un tremplin incliné vers le haut de \(\alpha = 20^\circ\) à la vitesse \(v_B = 18{,}0\text{ m}\cdot\text{s}^{-1}\) depuis une hauteur \(h_B = 2{,}5\text{ m}\) au-dessus de la zone de réception horizontale (\(z = 0\)).<br>1) Calculer l’accélération \(a\) sur la piste \(AB\).<br>2) Écrire les équations horaires après le décollage en \(B\) (\(t=0\) en \(B\)).<br>3) Calculer la durée de vol jusqu’à l’impact en \(z=0\), puis la distance horizontale \(x_C\) parcourue dans les airs.</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>Dans le référentiel terrestre galiléen, projection sur l’axe \(Ox\) descendant la pente : \(P_x - f = m\,a \implies a = g\sin\beta - \dfrac{f}{m} = 9{,}81 \sin 30^\circ - \dfrac{60}{75} = 4{,}905 - 0{,}80 = \mathbf{4{,}11\text{ m}\cdot\text{s}^{-2}}\).</li>
+              <li>Après \(B\), chute libre (\(a_x = 0\), \(a_z = -g\)) avec \(x(0)=0, z(0)=2{,}5\text{ m}\), \(v_{Bx}=v_B\cos\alpha\) et \(v_{Bz}=+v_B\sin\alpha\) :<br>
+              \(x(t) = (18{,}0\cos 20^\circ)\,t = \mathbf{16{,}91\,t}\) et \(z(t) = -4{,}905\,t^2 + (18{,}0\sin 20^\circ)\,t + 2{,}5 = \mathbf{-4{,}905\,t^2 + 6{,}156\,t + 2{,}5}\).</li>
+              <li>Impact au sol quand \(z(t_C) = 0\) : équation du 2nd degré avec \(\Delta = 6{,}156^2 - 4(-4{,}905)(2{,}5) = 86{,}95 \implies \sqrt{\Delta} = 9{,}325\).<br>
+              Racine positive : \(t_C = \dfrac{-6{,}156 - 9{,}325}{-9{,}81} = \mathbf{1{,}58\text{ s}}\).<br>
+              D’où la portée horizontale \(x_C = 16{,}91 \times 1{,}58 = \mathbf{26{,}7\text{ m}}\).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <section class="spc-wrap" id="spc-bilan-formules" style="margin-top:2rem">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Formulaire complet &amp; Compétences · Chapitre 11</span>
+            <h3>Toutes les formules des Lois de Newton</h3>
+          </div>
+          <p class="spc-sheet-sub">Dynamique, chute libre balistique et particule chargée dans \(\vec{E}\)</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">2e loi de Newton &amp; Plan incliné</div>
+            <div class="spc-formula-big">\[\sum \vec{F}_{\text{ext}} = m\,\vec{a} \quad;\quad P_x = mg\sin\alpha\]</div>
+            <div class="spc-formula-units">\(P_y = -mg\cos\alpha\) · Référentiel supposé galiléen.</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Champ uniforme \(\vec{g}\) (trajectoire)</div>
+            <div class="spc-formula-big">\[z(x) = -\frac{g}{2\,v_0^2 \cos^2\alpha}\,x^2 + (\tan\alpha)\,x + h_0\]</div>
+            <div class="spc-formula-units">Au sommet (flèche) : \(v_z = 0\) mais \(v_x = v_0\cos\alpha \neq 0\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Condensateur plan &amp; force électrique</div>
+            <div class="spc-formula-big">\[E = \frac{U}{d} \quad;\quad \vec{F}_e = q\,\vec{E}\]</div>
+            <div class="spc-formula-units">\(\vec{E}\) de la plaque \(+\) vers \(-\) · Si \(q&lt;0\), \(\vec{F}_e\) opposée à \(\vec{E}\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Trajectoire dans \(\vec{E}\) (\(\vec{v}_0 \perp \vec{E}\))</div>
+            <div class="spc-formula-big">\[y(x) = -\frac{q\,E}{2\,m\,v_0^2}\,x^2 \quad (x \le L)\]</div>
+            <div class="spc-formula-units">À la sortie (\(x &gt; L\)) : mouvement rectiligne uniforme (1re loi).</div>
+          </div>
+        </div>
+        <div class="spc-skills">
+          <h4>Compétences attendues au Baccalauréat</h4>
+          <ul>
+            <li>Rédiger les 5 étapes obligatoires : système, référentiel galiléen, bilan des forces, 2e loi de Newton et projection.</li>
+            <li>Intégrer deux fois \(\vec{a}\) avec les conditions initiales pour établir les équations horaires puis la trajectoire.</li>
+            <li>Justifier que le poids est négligeable devant \(\vec{F}_e\) et calculer portée, flèche ou ordonnée de sortie.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="spc-wrap" style="margin-top:1.5rem">
+      <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-3 bg-[var(--nb-gold-soft)] p-4 rounded-xl border border-[var(--nb-border)]">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--nb-gold)] flex items-center gap-2 m-0"><i class="fas fa-brain"></i> Carte Mentale Interactive · Chapitre 11</h3>
+          <p class="text-xs text-[var(--nb-text-muted)] mt-0.5 mb-0">Glissez pour déplacer · Molette ou +/- pour zoomer · Cliquez sur un axe</p>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--nb-bg-card)] p-1.5 rounded-lg border border-[var(--nb-border)] shadow-sm shrink-0">
+          <button id="mm-zoom-in" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-plus"></i></button>
+          <button id="mm-zoom-out" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-minus"></i></button>
+          <button id="mm-reset" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-compress-arrows-alt"></i></button>
+          <div class="w-[1px] h-4 bg-[var(--nb-border)] mx-1"></div>
+          <button id="mm-toggle-all" type="button" class="px-3 py-1 text-xs font-semibold rounded bg-[var(--nb-gold)] text-white cursor-pointer"><i class="fas fa-layer-group mr-1"></i> Unfold All</button>
+        </div>
+      </div>
+
+      <div id="mm-viewport" class="relative w-full h-[600px] sm:h-[650px] overflow-hidden rounded-2xl border-2 border-[var(--nb-border)] bg-[var(--nb-bg-card)] cursor-grab active:cursor-grabbing select-none shadow-inner touch-none overscroll-none">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(var(--nb-gold) 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div id="mm-canvas" class="absolute left-1/2 top-1/2 w-[1240px] h-[820px] origin-center will-change-transform" style="transform: translate3d(-50%, -50%, 0) scale(0.9);">
+          <svg id="mm-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+          <div id="mm-node-center" class="absolute left-[480px] top-[330px] z-20 cursor-pointer">
+            <div class="px-6 py-5 rounded-3xl shadow-2xl border-4 border-[var(--nb-bg-card)] text-center w-[280px]" style="background-color:#b91c1c;background-image:linear-gradient(135deg,#ef4444 0%,#b91c1c 100%);color:#ffffff;">
+              <div class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#fee2e2;">Chapitre 11 · Physique</div>
+              <h3 class="text-xl font-black m-0" style="color:#ffffff;">LOIS DE NEWTON</h3>
+              <p class="text-[11px] mt-1 mb-0" style="color:#fef2f2;">ΣF = ma, Champ g &amp; Champ électrique E</p>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[70px] z-10 w-[355px]" data-node="1">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-red-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(1)">
+                <div><span class="text-[10px] font-bold text-red-500 uppercase">Axe 1 · Les 3 Lois</span><h4 class="font-bold text-sm m-0">Principes fondamentaux</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-1"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">1) \(\sum\vec{F}=\vec{0} \iff \vec{v}=\overrightarrow{\text{cte}}\) · 2) \(\sum\vec{F}=m\vec{a}\) · 3) \(\vec{F}_{A/B}=-\vec{F}_{B/A}\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Toujours valables uniquement dans un <b>référentiel galiléen</b>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[70px] z-10 w-[355px]" data-node="2">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-blue-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(2)">
+                <div><span class="text-[10px] font-bold text-blue-500 uppercase">Axe 2 · Champ g</span><h4 class="font-bold text-sm m-0">Parabole balistique</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-2"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\vec{a}=\vec{g}\) (indépendant de \(m\)) · Flèche : \(v_z=0\) mais \(v_x=v_0\cos\alpha\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• \(z(x) = -\frac{g}{2v_0^2\cos^2\alpha}x^2 + (\tan\alpha)x + h_0\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[510px] z-10 w-[355px]" data-node="3">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-emerald-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(3)">
+                <div><span class="text-[10px] font-bold text-emerald-500 uppercase">Axe 3 · Champ E</span><h4 class="font-bold text-sm m-0">Particule chargée</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-3"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(E=U/d\) (de \(+\) vers \(-\)) · \(\vec{F}_e = q\vec{E}\) · Hors plaques : droite !</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Toujours justifier \(P \ll F_e\) avant de négliger le poids.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[510px] z-10 w-[355px]" data-node="4">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-amber-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(4)">
+                <div><span class="text-[10px] font-bold text-amber-500 uppercase">Axe 4 · Méthode Bac</span><h4 class="font-bold text-sm m-0">Plan incliné &amp; Constantes</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-4"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(P_x = mg\sin\alpha\), \(P_y = -mg\cos\alpha\) · Constantes d’intégration à \(t=0\).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Si \(\Delta t\) de sortie demandé : \(t_S = L / (v_0\cos\alpha)\).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

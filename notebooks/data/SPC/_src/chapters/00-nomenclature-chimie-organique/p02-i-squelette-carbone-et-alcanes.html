@@ -1,0 +1,317 @@
+<div class="spc-chapter">
+  <div class="spc-theme-orga">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-code-branch"></i> Partie I · Règles IUPAC systématiques</span>
+        <h2>I. Squelettes carbonés &amp; Alcanes ramifiés</h2>
+      </div>
+      <p>Ne devinez jamais le nom d’une molécule au feeling : la méthode IUPAC tient en 3 règles strictes qui marchent même quand la chaîne est volontairement pliée pour vous piéger.</p>
+    </header>
+
+    <div class="spc-wrap">
+      <div class="spc-table-wrap">
+        <table class="spc-table">
+          <thead>
+            <tr>
+              <th>Nombre de C</th>
+              <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Préfixe (racine)</b></td>
+              <td>méth-</td><td>éth-</td><td>prop-</td><td>but-</td><td>pent-</td><td>hex-</td><td>hept-</td><td>oct-</td>
+            </tr>
+            <tr>
+              <td><b>Alcane linéaire</b></td>
+              <td>méthane</td><td>éthane</td><td>propane</td><td>butane</td><td>pentane</td><td>hexane</td><td>heptane</td><td>octane</td>
+            </tr>
+            <tr>
+              <td><b>Ramification (alkyle)</b></td>
+              <td>méthyl-</td><td>éthyl-</td><td>propyl-</td><td>butyl-</td><td>pentyl-</td><td>hexyl-</td><td>heptyl-</td><td>octyl-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="spc-split" id="spc-ch0-iupac">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Atelier visuel IUPAC · Comparateur en direct</div>
+            <div class="spc-stage-title" id="ch0-iup-title">3-éthyl-2-méthylhexane</div>
+          </div>
+          <span class="spc-stage-hint">Observez la chaîne colorée et le choix du sens</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch0-iup-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch0-iup-cases">
+            <button type="button" class="spc-btn on" data-case="0">Cas 1 : Chaîne droite simple</button>
+            <button type="button" class="spc-btn" data-case="1">Cas 2 : Chaîne coudée (piège !)</button>
+            <button type="button" class="spc-btn" data-case="2">Cas 3 : 2 ramifications &amp; ordre alpha</button>
+            <button type="button" class="spc-btn" data-case="3">Cas 4 : Préfixe di- (diméthyl)</button>
+          </div>
+          <div class="spc-seg">
+            <button type="button" class="spc-btn on" id="ch0-iup-good">Sens optimal (indices min)</button>
+            <button type="button" class="spc-btn" id="ch0-iup-bad">Tester sens inverse (faux)</button>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Longueur max</span><b id="ch0-iup-len">6 carbones (hex-)</b></div>
+          <div class="spc-metric"><span>Indices comparés</span><b id="ch0-iup-idx">(2, 3) vs (4, 5)</b></div>
+          <div class="spc-metric"><span>Verdict IUPAC</span><b id="ch0-iup-verdict">2-méthyl... gagne</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight" data-link="step1">
+          <h4>Étape 1 — Trouver la chaîne carbonée la plus longue</h4>
+          <p>Tracez le chemin continu de carbones le plus long possible sans jamais lever le stylo. <b>Attention :</b> la chaîne principale n’est pas forcément horizontale ! Si une branche part vers le haut ou le bas avec plus de carbones que le bout horizontal, la vraie chaîne principale tourne.</p>
+          <p>Cette longueur fixe le radical : <b>méth, éth, prop, but, pent, hex, hept, oct</b>, suivi du suffixe <b>-ane</b> s’il n’y a que des liaisons simples \(\text{C–C}\).</p>
+        </div>
+
+        <div class="spc-note is-cours" data-link="step2">
+          <h4>Étape 2 — Numéroter pour minimiser l’ensemble des indices</h4>
+          <p>On compare toujours les deux sens de lecture (\(1 \to N\) et \(N \to 1\)). On classe la liste des indices de position dans l’ordre croissant et on choisit le sens qui donne le <b>premier chiffre le plus petit</b> au premier point de différence (ex : \((2, 5)\) bat \((3, 6)\) ; et \((2, 3, 5)\) bat \((2, 4, 5)\)).</p>
+        </div>
+
+        <div class="spc-note is-cours" data-link="step3">
+          <h4>Étape 3 — Assembler le nom : ordre alphabétique strict</h4>
+          <p>On place devant la chaîne principale les substituants alkyles avec leur indice, séparés par des tirets et rangés par <b>ordre alphabétique</b> (ex : <b>é</b>thyl avant <b>m</b>éthyl).</p>
+          <p>Si un même groupe apparaît plusieurs fois, on utilise <b>di-, tri-, tétra-</b> devant son nom et on liste tous ses indices séparés par une virgule (ex : <code>2,4-diméthyl</code>).</p>
+        </div>
+
+        <div class="spc-note is-explication" data-link="step1">
+          <h4>Pour comprendre · Pourquoi la chaîne tourne-t-elle et ignore-t-on « di- » ?</h4>
+          <p>En 3D, toutes les liaisons simples \(\text{C–C}\) tournent librement : écrire une branche « vers le bas » sur la copie n’a aucune réalité géométrique particulière. Le chemin le plus long reste identique quel que soit l’angle du dessin.</p>
+          <p>De même, <b>di-</b> ou <b>tri-</b> ne désignent pas une nouvelle fonction chimique mais un simple <em>compteur de quantité</em> : on classe donc toujours selon la première lettre du groupe réel (<b>m</b>éthyl, <b>é</b>thyl, <b>p</b>ropyl).</p>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Piège n°2 — Les préfixes di-, tri- ne comptent PAS dans l’ordre alphabétique !</div>
+          Comparez toujours les lettres de la racine du substituant : <b>éthyl</b> commence par <b>E</b>, <b>diméthyl</b> commence pour l’alphabet par le <b>M</b> de méthyl ! On écrit donc <code>4-éthyl-2,2-diméthylhexane</code> (E avant M), jamais l’inverse.
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-grid-2">
+        <div class="spc-exo">
+          <div class="spc-exo-head">
+            <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 1 · Débusquer la fausse chaîne horizontale</span>
+            <span class="spc-exo-lvl">Niveau : Contrôle</span>
+          </div>
+          <h4>Nommer la molécule piégée suivante :</h4>
+          <p>On donne la formule semi-développée : \(\text{CH}_3–\text{CH}_2–\text{CH}(\text{CH}_2\text{CH}_3)–\text{CH}_2–\text{CH}_3\), où un élève a proposé « 3-éthylpentane » puis un autre cas : \(\text{CH}_3–\text{CH}(\text{C}_2\text{H}_5)–\text{CH}_2–\text{CH}(\text{CH}_3)–\text{CH}_3\). Vérifiez ces deux cas !</p>
+          <details>
+            <summary><i class="fas fa-eye"></i> Voir la correction détaillée étape par étape</summary>
+            <div class="spc-exo-sol">
+              <ol>
+                <li><b>Premier cas :</b> \(\text{CH}_3–\text{CH}_2–\text{CH}(\text{CH}_2\text{CH}_3)–\text{CH}_2–\text{CH}_3\). Tous les bras autour du \(\text{C}_3\) ont 2 carbones : la chaîne maximale mesure bien \(2 + 1 + 2 = 5\) carbones (<b>pentane</b>), avec un groupe éthyle en 3 : <b>3-éthylpentane</b> est juste.</li>
+                <li><b>Second cas (piège classique) :</b> \(\text{CH}_3–\text{CH}(\text{C}_2\text{H}_5)–\text{CH}_2–\text{CH}(\text{CH}_3)–\text{CH}_3\). Sur la ligne horizontale, on compte 5 carbones. Mais si on part du groupe \(\text{–C}_2\text{H}_5\) (= 2 carbones) en bas, la chaîne continue compte \(2 + 1 + 1 + 2 = 6\) carbones (<b>hexane</b>) !</li>
+                <li>En numérotant depuis la droite : \(\text{C}_1\text{H}_3–\text{C}_2\text{H}(\text{CH}_3)–\text{C}_3\text{H}_2–\text{C}_4\text{H}(\text{CH}_3)–\text{C}_5\text{H}_2–\text{C}_6\text{H}_3\). Les deux méthyles sont en <b>2</b> et <b>4</b> (au lieu de 3 et 5 dans l’autre sens).</li>
+                <li>Nom exact : <b>2,4-diméthylhexane</b> (et surtout pas « 2-éthyl-4-méthylpentane » !).</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="spc-exo">
+          <div class="spc-exo-head">
+            <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 2 · De la formule brute / nom vers le squelette</span>
+            <span class="spc-exo-lvl">Niveau : Bac</span>
+          </div>
+          <h4>Reconstruire et corriger un nom erroné</h4>
+          <p>Un énoncé mentionne par erreur le « <b>2-éthyl-4-méthylhexane</b> ». Pourquoi ce nom est-il impossible selon les règles IUPAC ? Écrivez la formule semi-développée correspondante et donnez son vrai nom.</p>
+          <details>
+            <summary><i class="fas fa-eye"></i> Voir la correction détaillée étape par étape</summary>
+            <div class="spc-exo-sol">
+              <ol>
+                <li>Plaçons un squelette d’hexane (6 C) avec un groupe éthyle (\(\text{–CH}_2–\text{CH}_3\)) sur \(\text{C}_2\) et un méthyle sur \(\text{C}_4\) :</li>
+                <li>Le chemin qui part du bout de l’éthyle (\(2\text{ C}\)), passe par \(\text{C}_2\), puis continue jusqu’à \(\text{C}_6\) (\(5\text{ C}\)) contient \(2 + 5 = \mathbf{7}\) carbones : c’est un <b>heptane</b> !</li>
+                <li>L’ancien \(\text{C}_1\) devient alors une ramification <b>méthyl</b> portée par le nouveau carbone \(\text{C}_3\), et l’ancien méthyle en \(\text{C}_4\) se retrouve sur \(\text{C}_5\) : indices \((3, 5)\), symétriques dans les deux sens !</li>
+                <li>Vrai nom IUPAC : <b>3,5-diméthylheptane</b> (formule brute \(\text{C}_9\text{H}_{20}\)).</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch0-iupac');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var CASES = [
+    {
+      name: '2-méthylpentane',
+      len: '5 carbones (pent-)',
+      idxGood: '[2] (G→D) vs [4] (D→G)',
+      verdict: 'Sens G→D gagne (2 < 4)',
+      pts: [[0, 0.5], [1, -0.5], [2, 0.5], [3, -0.5], [4, 0.5]],
+      main: [0, 1, 2, 3, 4],
+      subs: [{ parent: 1, pos: [1, -1.55], label: 'méthyl' }],
+      goodNums: [1, 2, 3, 4, 5],
+      badNums: [5, 4, 3, 2, 1]
+    },
+    {
+      name: '3-méthylhexane (chaîne coudée)',
+      len: '6 carbones (hex-)',
+      idxGood: '[3] vs [4]',
+      verdict: 'La chaîne descend vers le bas !',
+      pts: [[0, 0.4], [1, -0.4], [2, 0.4], [3, -0.4], [3, -1.45], [4.05, -2.0], [1.9, 1.35]],
+      main: [6, 2, 3, 4, 5, 0, 1].slice(0, 6),
+      customMain: [0, 1, 2, 3, 4, 5],
+      subs: [{ parent: 2, pos: [2, 1.4], label: 'méthyl (car branche C1 reste courte)' }],
+      goodNums: [1, 2, 3, 4, 5, 6],
+      badNums: [6, 5, 4, 3, 2, 1]
+    },
+    {
+      name: '3-éthyl-2-méthylhexane',
+      len: '6 carbones (hex-)',
+      idxGood: '(2, 3) vs (4, 5)',
+      verdict: 'Éthyl avant Méthyl (ordre alpha)',
+      pts: [[0, 0.4], [1, -0.4], [2, 0.4], [3, -0.4], [4, 0.4], [5, -0.4]],
+      main: [0, 1, 2, 3, 4, 5],
+      subs: [
+        { parent: 1, pos: [1, -1.4], label: 'méthyl (C2)' },
+        { parent: 2, pos: [2, 1.4], extra: [2.85, 1.85], label: 'éthyl (C3)' }
+      ],
+      goodNums: [1, 2, 3, 4, 5, 6],
+      badNums: [6, 5, 4, 3, 2, 1]
+    },
+    {
+      name: '2,4-diméthylpentane',
+      len: '5 carbones (pent-)',
+      idxGood: '(2, 4) identique dans les 2 sens',
+      verdict: '2 groupes identiques → préfixe di-',
+      pts: [[0, 0.45], [1, -0.45], [2, 0.45], [3, -0.45], [4, 0.45]],
+      main: [0, 1, 2, 3, 4],
+      subs: [
+        { parent: 1, pos: [1, -1.45], label: 'méthyl' },
+        { parent: 3, pos: [3, -1.45], label: 'méthyl' }
+      ],
+      goodNums: [1, 2, 3, 4, 5],
+      badNums: [5, 4, 3, 2, 1]
+    }
+  ];
+  // Corriger cas 2 pour chaîne coudée nette de 6 carbones (2 horizontaux puis coude vers le bas)
+  CASES[1] = {
+    name: '3-méthylhexane (chaîne coudée)',
+    len: '6 carbones (hex-)',
+    idxGood: '[3] (haut→bas) vs [4] (bas→haut)',
+    verdict: 'Ne suivez pas la ligne droite !',
+    pts: [[0.2, 0.6], [1.1, 0.0], [2.0, 0.6], [2.9, 0.0], [2.9, -1.05], [3.8, -1.6]],
+    main: [0, 1, 2, 3, 4, 5],
+    subs: [{ parent: 2, pos: [2.0, 1.65], label: 'méthyl (C3)' }],
+    fakeBranch: [2, [3.0, 1.2], 'Fausse fin (1 C seulement)'],
+    goodNums: [1, 2, 3, 4, 5, 6],
+    badNums: [6, 5, 4, 3, 2, 1]
+  };
+
+  var cur = 0, useGood = true, cv = document.getElementById('ch0-iup-cv');
+
+  function updateReadout() {
+    var c = CASES[cur];
+    document.getElementById('ch0-iup-title').textContent = (useGood ? '' : 'Faux si inversé : ') + c.name;
+    document.getElementById('ch0-iup-len').textContent = c.len;
+    document.getElementById('ch0-iup-idx').textContent = c.idxGood;
+    document.getElementById('ch0-iup-verdict').textContent = useGood ? c.verdict : 'Indices plus grands : rejeté par IUPAC !';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (t) {
+    var S = window.NB_SPC.setupCanvas(cv, 290), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+    var c = CASES[cur];
+
+    var scaleX = Math.min(82, (w - 130) / 5.2);
+    var scaleY = 58;
+    var ox = w * 0.5 - 2.3 * scaleX;
+    var oy = cur === 1 ? h * 0.42 : h * 0.52;
+    var P = function (pt) { return [ox + pt[0] * scaleX, oy - pt[1] * scaleY]; };
+
+    // Dessiner les ramifications
+    c.subs.forEach(function (sb) {
+      var a = P(c.pts[sb.parent]), b = P(sb.pos);
+      g.strokeStyle = C.amber;
+      g.lineWidth = 3.2;
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+      if (sb.extra) {
+        var e = P(sb.extra);
+        g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(e[0], e[1]); g.stroke();
+      }
+      g.fillStyle = C.amber;
+      g.font = '700 12px system-ui';
+      g.textAlign = 'center';
+      g.fillText(sb.label, b[0], b[1] + (sb.pos[1] < 0 ? 22 : -14));
+    });
+
+    // Dessiner le squelette principal avec halo animé le long du chemin
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.strokeStyle = useGood ? C.emerald : C.rose;
+    g.lineWidth = 5;
+    g.beginPath();
+    c.main.forEach(function (idx, k) {
+      var pt = P(c.pts[idx]);
+      if (k === 0) g.moveTo(pt[0], pt[1]); else g.lineTo(pt[0], pt[1]);
+    });
+    g.stroke();
+
+    // Tracer un point lumineux qui parcourt la chaîne principale
+    var segCount = c.main.length - 1;
+    var u = ((t * 0.45) % 1) * segCount;
+    var i0 = Math.min(segCount - 1, Math.floor(u)), frac = u - i0;
+    var q0 = P(c.pts[c.main[i0]]), q1 = P(c.pts[c.main[i0 + 1]]);
+    g.fillStyle = useGood ? C.emerald : C.rose;
+    g.beginPath();
+    g.arc(q0[0] + (q1[0] - q0[0]) * frac, q0[1] + (q1[1] - q0[1]) * frac, 5.5, 0, Math.PI * 2);
+    g.fill();
+
+    // Pastilles numérotées sur chaque carbone de la chaîne principale
+    var nums = useGood ? c.goodNums : c.badNums;
+    c.main.forEach(function (idx, k) {
+      var pt = P(c.pts[idx]);
+      g.fillStyle = C.card;
+      g.strokeStyle = useGood ? C.emerald : C.rose;
+      g.lineWidth = 2.2;
+      g.beginPath(); g.arc(pt[0], pt[1], 12, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = C.tx;
+      g.font = '800 12px ui-monospace, monospace';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('C' + nums[k], pt[0], pt[1] + 0.5);
+    });
+  });
+
+  root.querySelector('#ch0-iup-cases').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn');
+    if (!b) return;
+    cur = +b.dataset.case;
+    root.querySelectorAll('#ch0-iup-cases .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    updateReadout();
+    ctrl.redraw();
+  });
+
+  function setDir(good) {
+    useGood = good;
+    document.getElementById('ch0-iup-good').classList.toggle('on', good);
+    document.getElementById('ch0-iup-bad').classList.toggle('on', !good);
+    updateReadout();
+    ctrl.redraw();
+  }
+  document.getElementById('ch0-iup-good').addEventListener('click', function () { setDir(true); });
+  document.getElementById('ch0-iup-bad').addEventListener('click', function () { setDir(false); });
+  updateReadout();
+})();
+</script>

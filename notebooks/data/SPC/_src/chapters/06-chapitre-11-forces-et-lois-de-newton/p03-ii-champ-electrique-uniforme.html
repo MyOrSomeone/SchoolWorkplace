@@ -1,0 +1,179 @@
+<div class="spc-chapter">
+  <div class="spc-theme-newton">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-bolt-lightning"></i> Partie II · Condensateur plan &amp; Déflexion</span>
+        <h2>II. Mouvement d’une particule chargée dans un champ électrique uniforme \(\vec{E}\)</h2>
+      </div>
+      <p>Remplaçons le champ \(\vec{g}\) par un condensateur plan : le mécanisme mathématique est rigoureusement identique, mais la force peut maintenant tirer vers le haut <b>ou</b> vers le bas selon le signe de \(q\) !</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch11-elec">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Condensateur plan (E = U / d) + Écran fluorescent</div>
+            <div class="spc-stage-title" id="ch11-el-title">Électron (q = −e) : dévié vers la plaque positive (+) !</div>
+          </div>
+          <span class="spc-stage-hint">Observez la parabole dans les plaques suivie de la droite jusqu’à l’écran</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch11-el-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch11-el-part">
+            <button type="button" class="spc-btn on" data-q="-1">Électron (q = −e)</button>
+            <button type="button" class="spc-btn" data-q="1">Proton (q = +e)</button>
+            <button type="button" class="spc-btn" data-q="0">Neutron (q = 0)</button>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch11-el-u">Tension U (V)</label>
+            <input type="range" id="ch11-el-u" min="100" max="600" step="50" value="350">
+            <span class="spc-val" id="ch11-el-uv">350 V</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Champ électrique E = U/d</span><b id="ch11-el-e">E = 7,0 kV·m⁻¹</b></div>
+          <div class="spc-metric"><span>Sens de Fe = q·E</span><b id="ch11-el-f">Vers le haut (+), opposé à E</b></div>
+          <div class="spc-metric"><span>Hors des plaques</span><b>Rectiligne uniforme !</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight">
+          <h4>1. Champ uniforme entre deux plaques planes parallèles</h4>
+          <p>Lorsqu’on applique une tension \(U = V_+ - V_- &gt; 0\) entre deux armatures distantes de \(d\), il règne entre elles un <b>champ électrique uniforme</b> \(\vec{E}\) :</p>
+          <ul>
+            <li><b>Direction :</b> perpendiculaire aux armatures.</li>
+            <li><b>Sens :</b> des potentiels décroissants (de la plaque <b>\(+\)</b> vers la plaque <b>\(-\)</b>).</li>
+            <li><b>Norme :</b> \(\mathbf{E = \dfrac{U}{d}}\) (en \(\text{V}\cdot\text{m}^{-1}\)).</li>
+          </ul>
+          <p>Une particule de charge \(q\) subit la force électrique \(\mathbf{\vec{F}_e = q\,\vec{E}}\). Pour un électron ou un ion accéléré, on vérifie toujours que le poids est totalement négligeable (\(P / F_e \sim 10^{-14}\)).</p>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>2. Équation de trajectoire dans les plaques (si \(\vec{v}_0 \perp \vec{E}\))</h4>
+          <p>Si la particule entre en \(O(0,0)\) à \(\vec{v}_0 = v_0\,\vec{i}\) et que \(\vec{E} = -E\,\vec{j}\) (plaque \(+\) en haut, \(-\) en bas) : \(a_x = 0\) et \(a_y = \dfrac{-qE}{m}\).</p>
+          <div class="spc-formula">
+            \[\begin{gathered} x(t) = v_0\,t \quad;\quad y(t) = -\frac{q\,E}{2m}\,t^2 \\[4pt] \Longrightarrow\quad \mathbf{y(x) = -\frac{q\,E}{2\,m\,v_0^2}\,x^2} \end{gathered}\]
+          </div>
+          <ul>
+            <li>Si <b>\(q &lt; 0\)</b> (électron) : \(-q &gt; 0\), la courbe dévie vers le <b>haut</b> (plaque \(+\)).</li>
+            <li>Si <b>\(q &gt; 0\)</b> (proton) : \(-q &lt; 0\), la courbe dévie vers le <b>bas</b> (plaque \(-\)).</li>
+          </ul>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> À la sortie des plaques (\(x &gt; L\)) : plus de parabole !</div>
+          Dès que la particule sort du condensateur (\(x &gt; L\)), il n’y a plus de champ électrique (\(\sum \vec{F} = \vec{0}\)) : d’après la <b>1re loi de Newton</b>, sa trajectoire jusqu’à l’écran devient une <b>droite tangente</b> à la parabole au point de sortie \(S\) !
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 2 · Déviation d’un faisceau d’électrons</span>
+          <span class="spc-exo-lvl">Niveau : Bac</span>
+        </div>
+        <h4>Calculer le champ \(E\), vérifier \(P \ll F_e\) et trouver l’ordonnée de sortie \(y_S\)</h4>
+        <p>Un électron (\(m = 9{,}11\times 10^{-31}\text{ kg}\), \(q = -e = -1{,}60\times 10^{-19}\text{ C}\)) entre horizontalement à \(v_0 = 2{,}0 \times 10^7\text{ m}\cdot\text{s}^{-1}\) dans un condensateur de longueur \(L = 8{,}0\text{ cm}\), d’écartement \(d = 4{,}0\text{ cm}\), soumis à \(U = 400\text{ V}\) (plaque \(+\) en haut).<br>1) Calculer \(E\), \(F_e\) et comparer au poids \(P = mg\).<br>2) Calculer la déviation verticale \(y_S\) à la sortie des plaques (\(x = L\)).</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>\(E = \dfrac{U}{d} = \dfrac{400}{0{,}040} = \mathbf{1{,}00 \times 10^4\text{ V}\cdot\text{m}^{-1}}\).<br>
+              \(F_e = |q|E = 1{,}60\times 10^{-19} \times 1{,}00\times 10^4 = \mathbf{1{,}60 \times 10^{-15}\text{ N}}\), alors que \(P = 9{,}11\times 10^{-31} \times 9{,}81 \approx 8{,}9\times 10^{-30}\text{ N}\) (\(F_e / P \approx 1{,}8\times 10^{14}\) : poids totalement négligeable !).</li>
+              <li>Pour \(x = L = 0{,}080\text{ m}\) :<br>
+              \(y_S = \dfrac{|q| E}{2 m v_0^2}\,L^2 = \dfrac{1{,}60\times 10^{-15}}{2 \times 9{,}11\times 10^{-31} \times (2{,}0\times 10^7)^2} \times (0{,}080)^2 = \mathbf{+1{,}40 \times 10^{-2}\text{ m} = +1{,}40\text{ cm}}\) vers le haut (plaque \(+\)).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch11-elec');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var qSgn = -1, uEl = document.getElementById('ch11-el-u'), cv = document.getElementById('ch11-el-cv');
+
+  function sync() {
+    var U = +uEl.value, E = U / 0.05;
+    document.getElementById('ch11-el-uv').textContent = U + ' V';
+    document.getElementById('ch11-el-e').textContent = 'E = ' + (E / 1000).toFixed(1).replace('.', ',') + ' kV·m⁻¹';
+    document.getElementById('ch11-el-title').textContent = qSgn === -1 ? 'Électron (q = −e) : dévié vers la plaque positive (+) !' : qSgn === 1 ? 'Proton (q = +e) : dévié dans le sens de E vers (−)' : 'Neutron (q = 0) : aucune force électrique, tout droit !';
+    document.getElementById('ch11-el-f').textContent = qSgn === -1 ? 'Vers le haut (+), opposé à E' : qSgn === 1 ? 'Vers le bas (−), sens de E' : 'Nulle (Fe = 0)';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (t) {
+    var S = window.NB_SPC.setupCanvas(cv, 300), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var lx = 60, pLen = Math.min(260, w * 0.45), rx = lx + pLen, scrX = w - 46;
+    var cy = h * 0.52, pTop = cy - 68, pBot = cy + 68;
+
+    // Plaques + en haut, - en bas
+    g.strokeStyle = C.rose; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(lx, pTop); g.lineTo(rx, pTop); g.stroke();
+    g.strokeStyle = C.blue;
+    g.beginPath(); g.moveTo(lx, pBot); g.lineTo(rx, pBot); g.stroke();
+    g.fillStyle = C.rose; g.font = '800 12px system-ui'; g.textAlign = 'left'; g.fillText('+ + + + (V+)', lx + 8, pTop - 10);
+    g.fillStyle = C.blue; g.fillText('− − − − (V−)', lx + 8, pBot + 18);
+
+    // Vecteurs champ E uniformes (de + vers -)
+    for (var i = 1; i <= 3; i++) {
+      window.NB_SPC.arrow(g, lx + pLen * (i / 4), pTop + 14, lx + pLen * (i / 4), pBot - 14, 'rgba(148,163,184,0.55)', 1.5, i === 2 ? 'E' : '', { dx: 6, dy: 0 });
+    }
+
+    // Écran à droite
+    g.strokeStyle = C.axis; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(scrX, 24); g.lineTo(scrX, h - 24); g.stroke();
+    g.fillStyle = C.mu; g.font = '700 11px system-ui'; g.textAlign = 'center'; g.fillText('Écran', scrX, 16);
+
+    // Trajectoire parabole puis droite tangente
+    var U = +uEl.value, kDef = qSgn * (U / 600) * 52; // deflection en px à la sortie x=rx (vers le haut si q<0 donc y -= -kDef)
+    var yAtX = function (x) {
+      if (x <= lx) return cy;
+      if (x <= rx) {
+        var u = (x - lx) / pLen;
+        return cy + kDef * u * u;
+      }
+      // Tangente en rx : pente dy/dx = 2*kDef / pLen
+      var slope = (2 * kDef) / pLen;
+      return cy + kDef + slope * (x - rx);
+    };
+
+    g.strokeStyle = qSgn === -1 ? C.emerald : qSgn === 1 ? C.amber : C.tx;
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(20, cy); g.lineTo(lx, cy);
+    for (var xx = lx; xx <= scrX; xx += 4) g.lineTo(xx, yAtX(xx));
+    g.stroke();
+
+    // Particule animée
+    var px = 20 + ((t * 140) % (scrX - 20)), py = yAtX(px);
+    g.fillStyle = qSgn === -1 ? C.emerald : qSgn === 1 ? C.amber : C.tx;
+    g.beginPath(); g.arc(px, py, 6.5, 0, Math.PI * 2); g.fill();
+    if (px >= lx && px <= rx && qSgn !== 0) {
+      window.NB_SPC.arrow(g, px, py, px, py + (qSgn > 0 ? 34 : -34), C.rose, 2.5, 'Fe', { dx: 8, dy: 0 });
+    }
+  });
+
+  root.querySelector('#ch11-el-part').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn'); if (!b) return;
+    qSgn = +b.dataset.q;
+    root.querySelectorAll('#ch11-el-part .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  uEl.addEventListener('input', function () { sync(); ctrl.redraw(); });
+  sync();
+})();
+</script>
