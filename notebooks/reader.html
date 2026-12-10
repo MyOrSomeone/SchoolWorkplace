@@ -6,6 +6,11 @@
 <title>Cours</title>
 <link rel="stylesheet" href="notebooks.css" />
 <script>
+  try {
+    if (window.parent && window.parent !== window && window.parent.document.documentElement.classList.contains('dark')) {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
   window.__nbTailwindCfg = {
     darkMode: 'class',
     theme: {

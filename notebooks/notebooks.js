@@ -68,15 +68,19 @@
             if (du !== u) keys.push(du);
         } catch (e) { /* ignore */ }
         var sources = [P && P.files];
-        try {
-            if (window.parent && window.parent !== window) {
-                sources.push(window.parent.__NB_FILES__);
-                if (window.parent.__NB_PRELOAD__) sources.push(window.parent.__NB_PRELOAD__.files);
+        var w = window;
+        for (var depth = 0; depth < 4; depth++) {
+            try {
+                if (w !== window) {
+                    if (w.__NB_FILES__) sources.push(w.__NB_FILES__);
+                    if (w.__NB_PRELOAD__ && w.__NB_PRELOAD__.files) sources.push(w.__NB_PRELOAD__.files);
+                }
+                if (!w.parent || w.parent === w) break;
+                w = w.parent;
+            } catch (e) {
+                break;
             }
-            if (window.top && window.top !== window && window.top !== window.parent) {
-                sources.push(window.top.__NB_FILES__);
-            }
-        } catch (e) { /* cross-origin */ }
+        }
         for (var s = 0; s < sources.length; s++) {
             var map = sources[s];
             if (!map) continue;
@@ -789,7 +793,7 @@ NB.register("themeguard", function () {
         var seen = new Set(), walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         while (walker.nextNode()) {
             var n = walker.currentNode, el = n.parentElement;
-            if (!el || seen.has(el) || n.textContent.trim().length < 2 || el.closest("svg, script, style, .mp, canvas, [data-nb-no-tg]")) continue;
+            if (!el || seen.has(el) || n.textContent.trim().length < 2 || el.closest("svg, script, style, .mp, canvas, .pm-stage, [data-nb-no-tg]")) continue;
             seen.add(el);
             var cs = getComputedStyle(el);
             if (cs.display === "none" || cs.visibility === "hidden") continue;
@@ -1416,76 +1420,146 @@ vec3 nb_scene(vec2 p, vec2 m) {
         return pick;
     }
 
+    function getLoadedThreeLib() {
+        var sources = [window];
+        try { if (window.parent && window.parent !== window) sources.push(window.parent); } catch (e) { /* ignore */ }
+        try { if (window.parent && window.parent.parent && window.parent.parent !== window.parent) sources.push(window.parent.parent); } catch (e) { /* ignore */ }
+        for (var i = 0; i < sources.length; i++) {
+            try {
+                var lib = sources[i] && sources[i].__NB_THREE__;
+                if (lib && lib.THREE) return lib;
+            } catch (e) { /* ignore */ }
+        }
+        return null;
+    }
+
+    function loadThreeLib() {
+        var sync = getLoadedThreeLib();
+        if (sync) return Promise.resolve(sync);
+        if (window.__NB_THREE_PROMISE__) return window.__NB_THREE_PROMISE__;
+
+        function fromCdn(base) {
+            return Promise.all([
+                import(base),
+                import(base + "/examples/jsm/controls/OrbitControls.js"),
+                import(base + "/examples/jsm/environments/RoomEnvironment.js")
+            ]).then(function (mods) {
+                var lib = {
+                    THREE: mods[0],
+                    OrbitControls: mods[1].OrbitControls,
+                    RoomEnvironment: mods[2].RoomEnvironment
+                };
+                window.__NB_THREE__ = lib;
+                return lib;
+            });
+        }
+
+        window.__NB_THREE_PROMISE__ = fromCdn("https://esm.sh/three@0.170.0")
+            .catch(function () {
+                return Promise.all([
+                    import("https://cdn.jsdelivr.net/npm/three@0.170.0/+esm"),
+                    import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm"),
+                    import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js/+esm")
+                ]).then(function (mods) {
+                    var lib = {
+                        THREE: mods[0],
+                        OrbitControls: mods[1].OrbitControls,
+                        RoomEnvironment: mods[2].RoomEnvironment
+                    };
+                    window.__NB_THREE__ = lib;
+                    return lib;
+                });
+            })
+            .catch(function (err) {
+                window.__NB_THREE_PROMISE__ = null;
+                throw err;
+            });
+        return window.__NB_THREE_PROMISE__;
+    }
+
     function mount3D(wrap, initScene) {
         if (!wrap || wrap.dataset.spc3d) return;
         wrap.dataset.spc3d = "1";
-        var lib = (window.parent && window.parent.__NB_THREE__) || window.__NB_THREE__;
-        if (!lib || !lib.THREE) return;
-        var THREE = lib.THREE, OrbitControls = lib.OrbitControls, RoomEnvironment = lib.RoomEnvironment;
         var mount = wrap.querySelector(".spc-3d-mount") || wrap;
-        var w = Math.max(260, mount.clientWidth || 560), h = Math.max(240, mount.clientHeight || 360);
-        var renderer;
-        try {
-            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-        } catch (e) {
-            return;
-        }
-        var gl = renderer.getContext();
-        var dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
-        var rendStr = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
-        var isSW = /SwiftShader|llvmpipe|Software/i.test(rendStr);
-        renderer.setPixelRatio(isSW ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
-        renderer.setSize(w, h);
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.08;
-        mount.innerHTML = "";
-        mount.appendChild(renderer.domElement);
 
-        var scene = new THREE.Scene();
-        var pmrem = new THREE.PMREMGenerator(renderer);
-        var envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        scene.environment = envTex;
-
-        var camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 120);
-        camera.position.set(0, 1.8, 6.2);
-
-        var controls = OrbitControls ? new OrbitControls(camera, renderer.domElement) : null;
-        if (controls) {
-            controls.enableDamping = true;
-            controls.dampingFactor = 0.07;
-            controls.enableZoom = false;
-            controls.enablePan = false;
-        }
-
-        var api = initScene({ THREE: THREE, scene: scene, camera: camera, renderer: renderer, controls: controls, isSW: isSW });
-        var vis = true, last = 0, alive = true;
-        var io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { rootMargin: "120px" });
-        io.observe(wrap);
-        var ro = new ResizeObserver(function () {
-            var nw = Math.max(240, mount.clientWidth || 560), nh = Math.max(220, mount.clientHeight || 360);
-            camera.aspect = nw / nh;
-            camera.updateProjectionMatrix();
-            renderer.setSize(nw, nh);
-        });
-        ro.observe(mount);
-
-        var minDt = isSW ? 1000 / 16 : 1000 / 60;
-        function tick(t) {
-            if (!alive || !wrap.isConnected) {
-                io.disconnect(); ro.disconnect(); envTex.dispose(); pmrem.dispose(); renderer.dispose();
-                return;
+        function startWithLib(lib) {
+            if (!lib || !lib.THREE || !wrap.isConnected) return null;
+            var THREE = lib.THREE, OrbitControls = lib.OrbitControls, RoomEnvironment = lib.RoomEnvironment;
+            var w = Math.max(260, mount.clientWidth || 560), h = Math.max(240, mount.clientHeight || 360);
+            var renderer;
+            try {
+                renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+            } catch (e) {
+                mount.innerHTML = '<p style="margin:0;padding:1rem;text-align:center;font-size:.86rem;color:var(--nb-text-muted)">Rendu WebGL indisponible sur ce navigateur.</p>';
+                return null;
             }
-            if (vis && (t - last >= minDt)) {
-                var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
-                last = t;
-                if (api && api.update && !RM.matches) api.update(t / 1000, dt);
-                if (controls) controls.update();
-                renderer.render(scene, camera);
+            var gl = renderer.getContext();
+            var dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+            var rendStr = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
+            var isSW = /SwiftShader|llvmpipe|Software/i.test(rendStr);
+            renderer.setPixelRatio(isSW ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
+            renderer.setSize(w, h);
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.08;
+            mount.innerHTML = "";
+            mount.appendChild(renderer.domElement);
+
+            var scene = new THREE.Scene();
+            var pmrem = new THREE.PMREMGenerator(renderer);
+            var envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+            scene.environment = envTex;
+
+            var camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 120);
+            camera.position.set(0, 1.8, 6.2);
+
+            var controls = OrbitControls ? new OrbitControls(camera, renderer.domElement) : null;
+            if (controls) {
+                controls.enableDamping = true;
+                controls.dampingFactor = 0.07;
+                controls.enableZoom = false;
+                controls.enablePan = false;
+            }
+
+            var api = initScene({ THREE: THREE, scene: scene, camera: camera, renderer: renderer, controls: controls, isSW: isSW });
+            var vis = true, last = 0, alive = true;
+            var io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { rootMargin: "120px" });
+            io.observe(wrap);
+            var ro = new ResizeObserver(function () {
+                var nw = Math.max(240, mount.clientWidth || 560), nh = Math.max(220, mount.clientHeight || 360);
+                camera.aspect = nw / nh;
+                camera.updateProjectionMatrix();
+                renderer.setSize(nw, nh);
+            });
+            ro.observe(mount);
+
+            var minDt = isSW ? 1000 / 16 : 1000 / 60;
+            function tick(t) {
+                if (!alive || !wrap.isConnected) {
+                    io.disconnect(); ro.disconnect(); envTex.dispose(); pmrem.dispose(); renderer.dispose();
+                    return;
+                }
+                if (vis && (t - last >= minDt)) {
+                    var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+                    last = t;
+                    if (api && api.update && !RM.matches) api.update(t / 1000, dt);
+                    if (controls) controls.update();
+                    renderer.render(scene, camera);
+                }
+                requestAnimationFrame(tick);
             }
             requestAnimationFrame(tick);
+            return api;
         }
-        requestAnimationFrame(tick);
-        return api;
+
+        var syncLib = getLoadedThreeLib();
+        if (syncLib) return startWithLib(syncLib);
+
+        mount.innerHTML = '<div style="display:grid;place-items:center;height:100%;padding:1rem;text-align:center;font-size:.86rem;color:var(--nb-text-muted)">Chargement du modèle 3D…</div>';
+        loadThreeLib().then(startWithLib).catch(function () {
+            if (wrap.isConnected) {
+                mount.innerHTML = '<div style="display:grid;place-items:center;height:100%;padding:1rem;text-align:center;font-size:.86rem;color:var(--nb-text-muted)">Impossible de charger la scène 3D (Three.js nécessite un accès Internet).</div>';
+            }
+        });
     }
 
     function classifySpcNotes(box) {
