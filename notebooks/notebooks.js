@@ -1681,11 +1681,94 @@ vec3 nb_scene(vec2 p, vec2 m) {
 // @endblock nb-spc
 
 // @block nb-pm
-/* Utilitaires paraMath (Maths Expertes) : scène ardoise sombre (#0b0f19), lecteur d'étapes animé,
-   modes de lecture (Tout / Vu en cours / Essentiel & Formules / Exos & CG) et bandeau avancement.json. */
+/* Utilitaires paraMath (Maths Expertes) : scène adaptative clair/sombre harmonisée avec le thème de base,
+   lecteur d'étapes animé, modes de lecture et bandeau avancement.json. */
 (function () {
     "use strict";
     var RM = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+    function isDark() {
+        return document.documentElement.classList.contains("dark");
+    }
+
+    function getTheme() {
+        if (isDark()) {
+            return {
+                dark: true,
+                bg: "#171512",
+                panel: "#221f1a",
+                panelAlt: "rgba(34, 31, 26, 0.88)",
+                panelBorder: "#3b352c",
+                grid: "rgba(197, 160, 89, 0.10)",
+                axis: "rgba(229, 220, 204, 0.38)",
+                circle: "#524a3e",
+                mutedLine: "#8d8375",
+                cellBg: "rgba(44, 40, 34, 0.88)",
+                cellDimBg: "rgba(28, 25, 21, 0.55)",
+                cellDimBorder: "#2b2721",
+                ink: "#f3efe7",
+                inkSoft: "#bcb3a6",
+                pillBg: "rgba(23, 21, 18, 0.90)",
+                pillText: "#f3efe7",
+                primary: "#2dd4bf",
+                primarySoft: "rgba(45, 212, 191, 0.16)",
+                primaryMid: "rgba(45, 212, 191, 0.50)",
+                primaryFill: "#0f766e",
+                gold: "#fbbf24",
+                goldSoft: "rgba(251, 191, 36, 0.16)",
+                goldText: "#fde68a",
+                goldFill: "#b45309",
+                emerald: "#34d399",
+                emeraldSoft: "rgba(52, 211, 153, 0.16)",
+                rose: "#fb7185",
+                roseSoft: "rgba(251, 113, 133, 0.18)",
+                roseBorder: "rgba(251, 113, 133, 0.70)",
+                roseText: "#fda4af",
+                roseFill: "#be123c",
+                violet: "#c4b5fd",
+                violetSoft: "rgba(196, 181, 253, 0.16)",
+                nodeStroke: "#f3efe7",
+                onPrimary: "#0b1413"
+            };
+        }
+        return {
+            dark: false,
+            bg: "#fcfaf6",
+            panel: "#f3eee5",
+            panelAlt: "rgba(243, 238, 229, 0.92)",
+            panelBorder: "#d5cab8",
+            grid: "rgba(154, 116, 50, 0.12)",
+            axis: "rgba(44, 38, 32, 0.44)",
+            circle: "#c0b5a4",
+            mutedLine: "#8a8073",
+            cellBg: "#f5f1e9",
+            cellDimBg: "#ece6da",
+            cellDimBorder: "#d9d0c1",
+            ink: "#2c2620",
+            inkSoft: "#6b6257",
+            pillBg: "rgba(44, 38, 32, 0.88)",
+            pillText: "#ffffff",
+            primary: "#0f766e",
+            primarySoft: "rgba(15, 118, 110, 0.13)",
+            primaryMid: "rgba(15, 118, 110, 0.45)",
+            primaryFill: "#0f766e",
+            gold: "#b45309",
+            goldSoft: "rgba(180, 83, 9, 0.14)",
+            goldText: "#92400e",
+            goldFill: "#b45309",
+            emerald: "#047857",
+            emeraldSoft: "rgba(4, 120, 87, 0.13)",
+            rose: "#be123c",
+            roseSoft: "rgba(190, 18, 60, 0.12)",
+            roseBorder: "rgba(190, 18, 60, 0.58)",
+            roseText: "#be123c",
+            roseFill: "#be123c",
+            violet: "#6d28d9",
+            violetSoft: "rgba(109, 40, 217, 0.13)",
+            nodeStroke: "#ffffff",
+            onPrimary: "#ffffff"
+        };
+    }
 
     function ease(t) {
         t = Math.max(0, Math.min(1, t));
@@ -1706,20 +1789,21 @@ vec3 nb_scene(vec2 p, vec2 m) {
 
     function drawGrid(g, w, h, opts) {
         opts = opts || {};
+        var T = getTheme();
         var step = opts.step || 30;
         var ox = opts.ox != null ? opts.ox : w * 0.5;
         var oy = opts.oy != null ? opts.oy : h * 0.5;
         g.save();
-        g.fillStyle = "#0b0f19";
+        g.fillStyle = T.bg;
         g.fillRect(0, 0, w, h);
-        g.strokeStyle = "rgba(30, 41, 59, 0.55)";
+        g.strokeStyle = T.grid;
         g.lineWidth = 1;
         g.beginPath();
         for (var x = ((ox % step) + step) % step; x < w; x += step) { g.moveTo(x, 0); g.lineTo(x, h); }
         for (var y = ((oy % step) + step) % step; y < h; y += step) { g.moveTo(0, y); g.lineTo(w, y); }
         g.stroke();
         if (opts.axes) {
-            g.strokeStyle = "rgba(148, 163, 184, 0.42)";
+            g.strokeStyle = T.axis;
             g.lineWidth = 1.4;
             g.beginPath();
             g.moveTo(14, oy); g.lineTo(w - 14, oy);
@@ -1918,9 +2002,17 @@ vec3 nb_scene(vec2 p, vec2 m) {
             var ro = new ResizeObserver(function () { state.dirty = true; });
             ro.observe(root);
         }
+        var mo = null;
+        if (window.MutationObserver) {
+            mo = new MutationObserver(function () { state.dirty = true; });
+            mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+        }
 
         function tick(now) {
-            if (!alive || !root.isConnected) return;
+            if (!alive || !root.isConnected) {
+                if (mo) mo.disconnect();
+                return;
+            }
             var dt = last == null ? 0.016 : Math.min(0.05, (now - last) / 1000);
             last = now;
             var moving = false;
@@ -1935,8 +2027,11 @@ vec3 nb_scene(vec2 p, vec2 m) {
             if (vis && (moving || state.dirty) && cv) {
                 state.dirty = false;
                 var S = setupCanvas(cv, spec.height || 360);
+                var T = getTheme();
                 try {
                     spec.draw(S.g, S.w, S.h, state, {
+                        dark: T.dark,
+                        c: T,
                         ease: ease,
                         drawGrid: drawGrid,
                         arrow: arrow,
@@ -1955,7 +2050,7 @@ vec3 nb_scene(vec2 p, vec2 m) {
             state: state,
             redraw: function () { state.dirty = true; },
             sync: syncUI,
-            stop: function () { alive = false; }
+            stop: function () { alive = false; if (mo) mo.disconnect(); }
         };
     }
 
@@ -2044,6 +2139,8 @@ vec3 nb_scene(vec2 p, vec2 m) {
     }
 
     window.NB_PM = {
+        isDark: isDark,
+        getTheme: getTheme,
         ease: ease,
         roundRect: roundRectPath,
         drawGrid: drawGrid,

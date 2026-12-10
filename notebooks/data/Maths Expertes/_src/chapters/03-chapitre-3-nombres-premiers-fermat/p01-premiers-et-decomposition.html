@@ -162,13 +162,14 @@
       }
     },
     draw: function (g, w, h, st, H) {
+      var C = H.c;
       H.drawGrid(g, w, h);
       var pPrime = st.params.pVal === 9 ? 11 : st.params.pVal;
       var a = st.params.aVal;
 
       if (st.mode === "fermat") {
         var cx = w * 0.42, cy = h * 0.52, R = Math.min(w * 0.28, h * 0.35);
-        g.strokeStyle = "#334155"; g.lineWidth = 1.5;
+        g.strokeStyle = C.circle; g.lineWidth = 1.5;
         g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
 
         var pts = [];
@@ -185,7 +186,7 @@
           for (var e = 0; e < stepsToDraw; e++) {
             var nxt = (cur * a) % pPrime;
             var p1 = pts[cur], p2 = pts[nxt];
-            H.arrow(g, p1[0], p1[1], p2[0], p2[1], e === pPrime - 2 ? "#34d399" : "#38bdf8", 2);
+            H.arrow(g, p1[0], p1[1], p2[0], p2[1], e === pPrime - 2 ? C.emerald : C.primary, 2);
             cur = nxt;
           }
         }
@@ -194,31 +195,31 @@
           var pt = pts[k2];
           var isOne = k2 === 1, isZero = k2 === 0;
           g.beginPath(); g.arc(pt[0], pt[1], isOne ? 16 : 12.5, 0, Math.PI * 2);
-          g.fillStyle = isZero ? "#1e293b" : isOne ? "#fbbf24" : "#0f172a";
+          g.fillStyle = isZero ? C.cellDimBg : isOne ? C.gold : C.panel;
           g.fill();
-          g.strokeStyle = isZero ? "#475569" : isOne ? "#ffffff" : "#38bdf8";
+          g.strokeStyle = isZero ? C.mutedLine : isOne ? C.nodeStroke : C.primary;
           g.lineWidth = isOne ? 2.4 : 1.5;
           g.stroke();
-          g.fillStyle = isOne ? "#090d16" : (isZero ? "#64748b" : "#f8fafc");
+          g.fillStyle = isOne ? (C.dark ? "#171512" : "#ffffff") : (isZero ? C.inkSoft : C.ink);
           g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
           g.fillText(String(k2), pt[0], pt[1] + 4);
         }
 
         var bx = w * 0.72, by = h * 0.25;
-        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+        g.fillStyle = C.panel; g.strokeStyle = C.panelBorder;
         H.roundRect(g, bx, by, w - bx - 22, 178, 12); g.fill(); g.stroke();
         g.textAlign = "left";
-        g.fillStyle = "#38bdf8"; g.font = '700 13px "JetBrains Mono", monospace';
+        g.fillStyle = C.primary; g.font = '700 13px "JetBrains Mono", monospace';
         g.fillText("p = " + pPrime + " (premier)", bx + 14, by + 28);
-        g.fillStyle = "#fbbf24";
+        g.fillStyle = C.gold;
         g.fillText("a = " + a + " , p-1 = " + (pPrime - 1), bx + 14, by + 54);
         var val = 1;
         for (var j = 1; j <= Math.min(5, pPrime - 1); j++) {
           val = (val * a) % pPrime;
-          g.fillStyle = "#cbd5e1"; g.font = '600 11.5px "JetBrains Mono", monospace';
+          g.fillStyle = C.inkSoft; g.font = '600 11.5px "JetBrains Mono", monospace';
           g.fillText(a + "^" + j + " ≡ " + val + " [" + pPrime + "]", bx + 14, by + 64 + j * 18);
         }
-        g.fillStyle = "#34d399"; g.font = '800 12.5px "JetBrains Mono", monospace';
+        g.fillStyle = C.emerald; g.font = '800 12.5px "JetBrains Mono", monospace';
         g.fillText(a + "^" + (pPrime - 1) + " ≡ 1 [" + pPrime + "] !", bx + 14, by + 166);
         return;
       }
@@ -235,20 +236,20 @@
         var y = padY + r * cellH + 3;
         var bw = cellW - 6, bh = cellH - 6;
 
-        var crossed = false, crossCol = "#475569", isP = false;
+        var crossed = false, crossCol = C.mutedLine, isP = false;
         if (num === 1) { crossed = true; }
-        else if (st.step >= 0 && num > 2 && num % 2 === 0) { crossed = true; crossCol = "#38bdf8"; }
-        else if (st.step >= 1 && num > 3 && num % 3 === 0) { crossed = true; crossCol = "#fbbf24"; }
-        else if (st.step >= 1 && num > 5 && num % 5 === 0) { crossed = true; crossCol = "#a78bfa"; }
-        else if (st.step >= 2 && num > 7 && num % 7 === 0) { crossed = true; crossCol = "#fb7185"; }
+        else if (st.step >= 0 && num > 2 && num % 2 === 0) { crossed = true; crossCol = C.primary; }
+        else if (st.step >= 1 && num > 3 && num % 3 === 0) { crossed = true; crossCol = C.gold; }
+        else if (st.step >= 1 && num > 5 && num % 5 === 0) { crossed = true; crossCol = C.violet; }
+        else if (st.step >= 2 && num > 7 && num % 7 === 0) { crossed = true; crossCol = C.rose; }
         if (isPrime(num) && (st.step === 2 || num <= (st.step === 0 ? 2 : 5))) isP = true;
 
-        g.fillStyle = isP ? "rgba(52, 211, 153, 0.22)" : crossed ? "rgba(15, 23, 42, 0.45)" : "rgba(30, 41, 59, 0.85)";
-        g.strokeStyle = isP ? "#34d399" : crossed ? "#1e293b" : "#475569";
+        g.fillStyle = isP ? C.emeraldSoft : crossed ? C.cellDimBg : C.cellBg;
+        g.strokeStyle = isP ? C.emerald : crossed ? C.cellDimBorder : C.circle;
         g.lineWidth = isP ? 2 : 1;
         H.roundRect(g, x, y, bw, bh, 6); g.fill(); g.stroke();
 
-        g.fillStyle = isP ? "#34d399" : crossed ? "#475569" : "#f8fafc";
+        g.fillStyle = isP ? C.emerald : crossed ? C.mutedLine : C.ink;
         g.font = (isP ? "800" : "600") + ' 13px "JetBrains Mono", monospace';
         g.textAlign = "center";
         g.fillText(String(num), x + bw / 2, y + bh / 2 + 4.5);
@@ -258,8 +259,8 @@
           g.beginPath(); g.moveTo(x + 6, y + bh - 6); g.lineTo(x + bw - 6, y + 6); g.stroke();
         }
       }
-      g.fillStyle = "#fde68a"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
-      g.fillText("Vert = Nombres premiers · Couleurs = multiples de 2 (bleu), 3 (ambre), 5 (violet), 7 (rose)", w / 2, h - 10);
+      g.fillStyle = C.goldText; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+      g.fillText("Vert = Nombres premiers · Couleurs = multiples de 2 (sarcelle), 3 (ambre), 5 (violet), 7 (rose)", w / 2, h - 10);
     }
   });
 })();

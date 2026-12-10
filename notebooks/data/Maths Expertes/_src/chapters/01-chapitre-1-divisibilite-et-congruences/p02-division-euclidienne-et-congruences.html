@@ -149,7 +149,7 @@
             badge: "Étape 1 : Placer a sur la droite Z",
             title: "Le dividende a et la grille des multiples de n",
             formula: "\\[a = \\text{dividende}, \\qquad n = \\text{pas des sauts}\\quad (0, \\pm n, \\pm 2n, \\dots)\\]",
-            body: "<p>Bouge les curseurs <strong>a</strong> (même vers les négatifs !) et <strong>n</strong>.</p><p>Les graduations bleues découpent la droite des entiers en intervalles réguliers de longueur \\(n\\).</p>",
+            body: "<p>Bouge les curseurs <strong>a</strong> (même vers les négatifs !) et <strong>n</strong>.</p><p>Les graduations colorées découpent la droite des entiers en intervalles réguliers de longueur \\(n\\).</p>",
             btnText: "Trouver le multiple q·n →"
           },
           {
@@ -190,6 +190,7 @@
       }
     },
     draw: function (g, w, h, st, H) {
+      var C = H.c;
       H.drawGrid(g, w, h);
       var a = st.params.aVal;
       var n = st.params.bVal;
@@ -199,7 +200,7 @@
 
       if (st.mode === "horloge") {
         var cx = w * 0.42, cy = h * 0.52, R = Math.min(w * 0.28, h * 0.35);
-        g.strokeStyle = "#334155"; g.lineWidth = 2;
+        g.strokeStyle = C.circle; g.lineWidth = 2;
         g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
 
         for (var k = 0; k < n; k++) {
@@ -208,12 +209,12 @@
           var y = cy + Math.sin(ang) * R;
           var isR = k === r;
           g.beginPath(); g.arc(x, y, isR ? 18 : 13, 0, Math.PI * 2);
-          g.fillStyle = isR ? "#38bdf8" : "#0f172a";
+          g.fillStyle = isR ? C.primary : C.panel;
           g.fill();
-          g.strokeStyle = isR ? "#ffffff" : "#475569";
+          g.strokeStyle = isR ? C.nodeStroke : C.mutedLine;
           g.lineWidth = isR ? 2.4 : 1.5;
           g.stroke();
-          g.fillStyle = isR ? "#090d16" : "#e2e8f0";
+          g.fillStyle = isR ? C.onPrimary : C.ink;
           g.font = (isR ? "800" : "600") + ' 13px "JetBrains Mono", monospace';
           g.textAlign = "center";
           g.fillText(String(k), x, y + 4.5);
@@ -221,21 +222,21 @@
 
         // Flèche du centre vers r
         var angR = -Math.PI / 2 + (r / n) * Math.PI * 2;
-        H.arrow(g, cx, cy, cx + Math.cos(angR) * (R - 22) * t, cy + Math.sin(angR) * (R - 22) * t, "#fbbf24", 2.5);
+        H.arrow(g, cx, cy, cx + Math.cos(angR) * (R - 22) * t, cy + Math.sin(angR) * (R - 22) * t, C.gold, 2.5);
 
         // Cartouche à droite
         var bx = w * 0.72, by = h * 0.28;
-        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b"; g.lineWidth = 1.5;
+        g.fillStyle = C.panel; g.strokeStyle = C.panelBorder; g.lineWidth = 1.5;
         H.roundRect(g, bx, by, w - bx - 22, 162, 12); g.fill(); g.stroke();
         g.textAlign = "left";
-        g.fillStyle = "#38bdf8"; g.font = '700 13px "JetBrains Mono", monospace';
+        g.fillStyle = C.primary; g.font = '700 13px "JetBrains Mono", monospace';
         g.fillText("a = " + a + " , mod " + n, bx + 14, by + 30);
-        g.fillStyle = "#fbbf24"; g.font = '800 15px "JetBrains Mono", monospace';
+        g.fillStyle = C.gold; g.font = '800 15px "JetBrains Mono", monospace';
         g.fillText("a ≡ " + r + " [" + n + "]", bx + 14, by + 62);
         if (st.step >= 1) {
-          g.fillStyle = "#34d399"; g.font = '700 13px "JetBrains Mono", monospace';
+          g.fillStyle = C.emerald; g.font = '700 13px "JetBrains Mono", monospace';
           g.fillText("Ou négatif : " + (r - n), bx + 14, by + 92);
-          g.fillStyle = "#94a3b8"; g.font = '600 11.5px "JetBrains Mono", monospace';
+          g.fillStyle = C.inkSoft; g.font = '600 11.5px "JetBrains Mono", monospace';
           g.fillText("Tours complets q = " + q, bx + 14, by + 124);
           g.fillText(a + " = " + q + "×" + n + " + " + r, bx + 14, by + 144);
         }
@@ -248,21 +249,21 @@
       var padX = 36, axisY = h * 0.62;
       function mapX(v) { return padX + ((v - minV) / (maxV - minV)) * (w - padX * 2); }
 
-      g.strokeStyle = "#475569"; g.lineWidth = 2;
+      g.strokeStyle = C.axis; g.lineWidth = 2;
       g.beginPath(); g.moveTo(padX, axisY); g.lineTo(w - padX, axisY); g.stroke();
 
       // Graduations & multiples de n
       for (var v = Math.ceil(minV); v <= Math.floor(maxV); v++) {
         var vx = mapX(v);
         var isMult = ((v % n) + n) % n === 0;
-        g.strokeStyle = isMult ? "#38bdf8" : "#334155";
+        g.strokeStyle = isMult ? C.primary : C.circle;
         g.lineWidth = isMult ? 2 : 1;
         g.beginPath();
         g.moveTo(vx, axisY - (isMult ? 11 : 4));
         g.lineTo(vx, axisY + (isMult ? 11 : 4));
         g.stroke();
         if (isMult) {
-          g.fillStyle = v === 0 ? "#ffffff" : "#7dd3fc";
+          g.fillStyle = v === 0 ? C.ink : C.primary;
           g.font = '700 11px "JetBrains Mono", monospace';
           g.textAlign = "center";
           g.fillText(String(v), vx, axisY + 28);
@@ -273,12 +274,12 @@
       var x0 = mapX(0), xqn = mapX(q * n), xa = mapX(a);
       if (st.step >= 1 && q !== 0) {
         var curX = x0 + (xqn - x0) * (st.step === 1 ? t : 1);
-        g.strokeStyle = "#fbbf24"; g.lineWidth = 2.6;
+        g.strokeStyle = C.gold; g.lineWidth = 2.6;
         g.beginPath();
         g.moveTo(x0, axisY - 14);
         g.quadraticCurveTo((x0 + curX) / 2, axisY - 82, curX, axisY - 14);
         g.stroke();
-        g.fillStyle = "#fbbf24"; g.font = '700 12px "JetBrains Mono", monospace';
+        g.fillStyle = C.gold; g.font = '700 12px "JetBrains Mono", monospace';
         g.textAlign = "center";
         g.fillText("q·n = " + q + "×" + n + " = " + (q * n), (x0 + curX) / 2, axisY - 62);
       }
@@ -286,24 +287,24 @@
       // Saut vert r depuis q*n vers a
       if (st.step >= 2 && r > 0) {
         var endR = xqn + (xa - xqn) * t;
-        H.arrow(g, xqn, axisY - 18, endR, axisY - 18, "#34d399", 3);
-        g.fillStyle = "#34d399"; g.font = '800 12px "JetBrains Mono", monospace';
+        H.arrow(g, xqn, axisY - 18, endR, axisY - 18, C.emerald, 3);
+        g.fillStyle = C.emerald; g.font = '800 12px "JetBrains Mono", monospace';
         g.textAlign = "center";
         g.fillText("r = +" + r, (xqn + endR) / 2, axisY - 30);
       }
 
       // Point a
       g.beginPath(); g.arc(xa, axisY, 7.5, 0, Math.PI * 2);
-      g.fillStyle = "#f43f5e"; g.fill();
-      g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.stroke();
-      g.fillStyle = "#ffffff"; g.font = '800 13px "JetBrains Mono", monospace';
+      g.fillStyle = C.rose; g.fill();
+      g.strokeStyle = C.nodeStroke; g.lineWidth = 2; g.stroke();
+      g.fillStyle = C.ink; g.font = '800 13px "JetBrains Mono", monospace';
       g.textAlign = "center";
       g.fillText("a = " + a, xa, axisY + 52);
 
       // Formule en haut
-      g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+      g.fillStyle = C.panel; g.strokeStyle = C.panelBorder;
       H.roundRect(g, 36, 22, w - 72, 44, 10); g.fill(); g.stroke();
-      g.fillStyle = "#fde68a"; g.font = '700 15px "JetBrains Mono", monospace';
+      g.fillStyle = C.goldText; g.font = '700 15px "JetBrains Mono", monospace';
       g.fillText(a + "  =  (" + q + ") × " + n + "  +  " + r + "     [ 0 ≤ " + r + " < " + n + " ]", w / 2, 49);
     }
   });

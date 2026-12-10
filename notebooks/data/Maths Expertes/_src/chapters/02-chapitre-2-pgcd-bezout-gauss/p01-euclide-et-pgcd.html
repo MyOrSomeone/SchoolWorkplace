@@ -139,7 +139,7 @@
             badge: "Étape 2 : Retirer q carrés b × b",
             title: "Il ne reste qu’un petit rectangle b × r",
             formula: "\\[a = q\\,b + r \\quad\\implies\\quad \\text{reste un rectangle } b \\times r\\]",
-            body: "<p>On place \\(q = \\lfloor a/b \\rfloor\\) grands carrés bleus de côté \\(b\\). Si \\(r = 0\\), c’est fini : \\(b\\) est le PGCD !</p><p>Sinon, tout carreau qui pave le rectangle restant \\(b \\times r\\) pave forcément les carrés \\(b \\times b\\).</p>",
+            body: "<p>On place \\(q = \\lfloor a/b \\rfloor\\) grands carrés de côté \\(b\\). Si \\(r = 0\\), c’est fini : \\(b\\) est le PGCD !</p><p>Sinon, tout carreau qui pave le rectangle restant \\(b \\times r\\) pave forcément les carrés \\(b \\times b\\).</p>",
             btnText: "Itérer jusqu’au PGCD →"
           },
           {
@@ -166,13 +166,14 @@
             badge: "Étape 2 : Famille infinie de solutions",
             title: "Translation périodique sur la droite",
             formula: "\\[(x_k, y_k) = (x_0 + k\\,b',\\ y_0 - k\\,a')\\quad \\text{avec } a' = \\frac{a}{d},\\ b' = \\frac{b}{d}\\]",
-            body: "<p>Dès qu’on connaît un point entier (bleu), on atteint tous les autres points entiers (ambre) en ajoutant le vecteur minimal \\((-b', a')\\) ou \\((b', -a')\\).</p>",
+            body: "<p>Dès qu’on connaît un point entier (sarcelle), on atteint tous les autres points entiers (ambre) en ajoutant le vecteur minimal \\((-b', a')\\) ou \\((b', -a')\\).</p>",
             btnText: "Recommencer ↺"
           }
         ]
       }
     },
     draw: function (g, w, h, st, H) {
+      var C = H.c;
       H.drawGrid(g, w, h);
       var a = st.params.aVal, b = st.params.bVal;
       var big = Math.max(a, b), small = Math.min(a, b);
@@ -192,28 +193,28 @@
             var isSol = (ap * ix + bp * iy) === 1;
             g.beginPath(); g.arc(px, py, isSol ? (st.step >= 1 || Math.abs(ix) <= 2 ? 6 : 2.5) : 2.2, 0, Math.PI * 2);
             if (isSol) {
-              g.fillStyle = (Math.abs(ix) <= bp && Math.abs(iy) <= ap) ? "#38bdf8" : (st.step >= 1 ? "#fbbf24" : "#334155");
+              g.fillStyle = (Math.abs(ix) <= bp && Math.abs(iy) <= ap) ? C.primary : (st.step >= 1 ? C.gold : C.circle);
             } else {
-              g.fillStyle = "#334155";
+              g.fillStyle = C.circle;
             }
             g.fill();
           }
         }
         // Axes
-        g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+        g.strokeStyle = C.axis; g.lineWidth = 1.5;
         g.beginPath(); g.moveTo(40, oy); g.lineTo(w - 40, oy); g.stroke();
         g.beginPath(); g.moveTo(ox, 28); g.lineTo(ox, h - 28); g.stroke();
 
         // Droite ap*x + bp*y = 1 -> y = (1 - ap*x)/bp
-        g.strokeStyle = "#38bdf8"; g.lineWidth = 2.2;
+        g.strokeStyle = C.primary; g.lineWidth = 2.2;
         g.beginPath();
         g.moveTo(ox - 7 * sc, oy - ((1 - ap * (-7)) / bp) * sc);
         g.lineTo(ox + 7 * sc, oy - ((1 - ap * 7) / bp) * sc);
         g.stroke();
 
-        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+        g.fillStyle = C.panel; g.strokeStyle = C.panelBorder;
         H.roundRect(g, 24, 18, 250, 42, 9); g.fill(); g.stroke();
-        g.fillStyle = "#fde68a"; g.font = '700 13px "JetBrains Mono", monospace'; g.textAlign = "left";
+        g.fillStyle = C.goldText; g.font = '700 13px "JetBrains Mono", monospace'; g.textAlign = "left";
         g.fillText("Droite : " + ap + "x + " + bp + "y = 1", 36, 44);
         return;
       }
@@ -225,14 +226,14 @@
       var sx = (w - rectW) / 2, sy = (h - rectH) / 2 - 12;
 
       // Contour du rectangle complet
-      g.fillStyle = "rgba(15, 23, 42, 0.85)";
-      g.strokeStyle = "#475569"; g.lineWidth = 2;
+      g.fillStyle = C.panel;
+      g.strokeStyle = C.axis; g.lineWidth = 2;
       g.fillRect(sx, sy, rectW, rectH);
       g.strokeRect(sx, sy, rectW, rectH);
 
       // Découpage itératif
       var curX = sx, curY = sy, rw = big, rh = small, iter = 0;
-      var palette = ["#38bdf8", "#fbbf24", "#34d399", "#a78bfa", "#fb7185"];
+      var palette = [C.primary, C.gold, C.emerald, C.violet, C.rose];
       var maxIter = st.step === 0 ? 0 : st.step === 1 ? 1 : 20;
 
       while (rw > 0 && rh > 0 && iter < maxIter) {
@@ -242,13 +243,13 @@
           for (var k = 0; k < q; k++) {
             var sidePx = rh * sc2;
             g.fillStyle = col;
-            g.globalAlpha = 0.28;
+            g.globalAlpha = C.dark ? 0.26 : 0.16;
             g.fillRect(curX, curY, sidePx, sidePx);
             g.globalAlpha = 1;
             g.strokeStyle = col; g.lineWidth = 2;
             g.strokeRect(curX, curY, sidePx, sidePx);
             if (sidePx > 26) {
-              g.fillStyle = "#f8fafc"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+              g.fillStyle = C.ink; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
               g.fillText(rh + "×" + rh, curX + sidePx / 2, curY + sidePx / 2 + 4);
             }
             curX += sidePx;
@@ -259,13 +260,13 @@
           for (var k2 = 0; k2 < q2; k2++) {
             var sidePx2 = rw * sc2;
             g.fillStyle = col;
-            g.globalAlpha = 0.28;
+            g.globalAlpha = C.dark ? 0.26 : 0.16;
             g.fillRect(curX, curY, sidePx2, sidePx2);
             g.globalAlpha = 1;
             g.strokeStyle = col; g.lineWidth = 2;
             g.strokeRect(curX, curY, sidePx2, sidePx2);
             if (sidePx2 > 26) {
-              g.fillStyle = "#f8fafc"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+              g.fillStyle = C.ink; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
               g.fillText(rw + "×" + rw, curX + sidePx2 / 2, curY + sidePx2 / 2 + 4);
             }
             curY += sidePx2;
@@ -275,7 +276,7 @@
         iter++;
       }
 
-      g.fillStyle = "#fde68a"; g.font = '700 14px "JetBrains Mono", monospace'; g.textAlign = "center";
+      g.fillStyle = C.goldText; g.font = '700 14px "JetBrains Mono", monospace'; g.textAlign = "center";
       g.fillText("Rectangle " + big + " × " + small + "   →   PGCD(" + big + ", " + small + ") = " + d, w / 2, h - 22);
     }
   });

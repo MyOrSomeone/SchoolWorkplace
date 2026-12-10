@@ -150,7 +150,7 @@
             badge: "Étape 1 : Le carré unité initial",
             title: "Base canonique (e₁, e₂) d’aire 1",
             formula: "\\[I_2 = \\begin{pmatrix}1 & 0\\\\ 0 & 1\\end{pmatrix}, \\quad \\text{Aire} = 1\\]",
-            body: "<p>Au départ, \\(\\vec{e}_1\\) (bleu) et \\(\\vec{e}_2\\) (ambre) forment un carré unité de surface \\(1\\).</p><p>On applique la matrice \\(A = \\begin{pmatrix}a & b\\\\ 0.5 & 1.5\\end{pmatrix}\\).</p>",
+            body: "<p>Au départ, \\(\\vec{e}_1\\) (sarcelle) et \\(\\vec{e}_2\\) (ambre) forment un carré unité de surface \\(1\\).</p><p>On applique la matrice \\(A = \\begin{pmatrix}a & b\\\\ 0.5 & 1.5\\end{pmatrix}\\).</p>",
             btnText: "Appliquer la matrice A →"
           },
           {
@@ -170,26 +170,27 @@
             badge: "Étape 1 : Appliquer A puis B (produit BA)",
             title: "Étirement horizontal puis rotation de 45°",
             formula: "\\[B A \\vec{v} = R_{45^\\circ}(S(\\vec{v}))\\]",
-            body: "<p>On étire d’abord le carré bleu horizontalement (\\(a = 2\\)), puis on pivote l’ensemble de \\(45^\\circ\\).</p>",
+            body: "<p>On étire d’abord le carré horizontalement (\\(a = 2\\)), puis on pivote l’ensemble de \\(45^\\circ\\).</p>",
             btnText: "Inverser l’ordre (faire B puis A) →"
           },
           {
             badge: "Étape 2 : Comparer BA et AB",
             title: "AB ≠ BA visible immédiatement !",
             formula: "\\[AB\\vec{v} = S(R_{45^\\circ}(\\vec{v})) \\neq BA\\vec{v}\\]",
-            body: "<p>Le parallélogramme ambre (\\(AB\\)) n’est pas superposable au cyan (\\(BA\\)) : les transformations du plan ne commutent pas en général.</p>",
+            body: "<p>Le parallélogramme ambre (\\(AB\\)) n’est pas superposable au sarcelle (\\(BA\\)) : les transformations du plan ne commutent pas en général.</p>",
             btnText: "Recommencer ↺"
           }
         ]
       }
     },
     draw: function (g, w, h, st, H) {
+      var C = H.c;
       H.drawGrid(g, w, h);
       var ox = w * 0.44, oy = h * 0.62, sc = 48;
       var t = H.ease(st.anim);
 
       // Axes
-      g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+      g.strokeStyle = C.axis; g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(30, oy); g.lineTo(w - 30, oy); g.stroke();
       g.beginPath(); g.moveTo(ox, 20); g.lineTo(ox, h - 20); g.stroke();
 
@@ -208,15 +209,15 @@
           g.fillStyle = fill; g.fill();
           g.strokeStyle = stroke; g.lineWidth = 2; g.stroke();
         }
-        drawPoly(sq, "rgba(148,163,184,0.12)", "#475569");
-        drawPoly(sq.map(applyS).map(applyR), "rgba(56,189,248,0.28)", "#38bdf8");
+        drawPoly(sq, C.cellDimBg, C.mutedLine);
+        drawPoly(sq.map(applyS).map(applyR), C.primarySoft, C.primary);
         if (st.step >= 1) {
-          drawPoly(sq.map(applyR).map(applyS), "rgba(251,191,36,0.25)", "#fbbf24");
+          drawPoly(sq.map(applyR).map(applyS), C.goldSoft, C.gold);
         }
-        g.fillStyle = "#38bdf8"; g.font = '700 12.5px "JetBrains Mono", monospace'; g.textAlign = "left";
-        g.fillText("Cyan : R(S(carré)) = BA", 26, 36);
+        g.fillStyle = C.primary; g.font = '700 12.5px "JetBrains Mono", monospace'; g.textAlign = "left";
+        g.fillText("Sarcelle : R(S(carré)) = BA", 26, 36);
         if (st.step >= 1) {
-          g.fillStyle = "#fbbf24";
+          g.fillStyle = C.goldText;
           g.fillText("Ambre : S(R(carré)) = AB  (≠ BA !)", 26, 56);
         }
         return;
@@ -238,19 +239,19 @@
       g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.lineTo(p3[0], p3[1]);
       g.closePath();
       var isSing = st.step >= 1 && Math.abs(det) < 0.05;
-      g.fillStyle = isSing ? "rgba(244,63,94,0.25)" : "rgba(56,189,248,0.2)";
+      g.fillStyle = isSing ? C.roseSoft : C.primarySoft;
       g.fill();
-      g.strokeStyle = isSing ? "#fb7185" : "#38bdf8"; g.lineWidth = 2; g.stroke();
+      g.strokeStyle = isSing ? C.rose : C.primary; g.lineWidth = 2; g.stroke();
 
-      H.arrow(g, p0[0], p0[1], p1[0], p1[1], "#38bdf8", 3);
-      H.arrow(g, p0[0], p0[1], p3[0], p3[1], "#fbbf24", 3);
+      H.arrow(g, p0[0], p0[1], p1[0], p1[1], C.primary, 3);
+      H.arrow(g, p0[0], p0[1], p3[0], p3[1], C.gold, 3);
 
-      g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+      g.fillStyle = C.panel; g.strokeStyle = C.panelBorder;
       H.roundRect(g, 22, 18, 260, 62, 10); g.fill(); g.stroke();
       g.textAlign = "left";
-      g.fillStyle = "#e2e8f0"; g.font = '700 12.5px "JetBrains Mono", monospace';
+      g.fillStyle = C.ink; g.font = '700 12.5px "JetBrains Mono", monospace';
       g.fillText("A = [[" + a + ", " + b + "], [0.5, 1.5]]", 34, 42);
-      g.fillStyle = isSing ? "#fb7185" : "#34d399";
+      g.fillStyle = isSing ? C.roseText : C.emerald;
       g.fillText("det(A) = " + det.toFixed(2) + (isSing ? " (NON INVERSIBLE !)" : " ≠ 0 (inversible)"), 34, 64);
     }
   });

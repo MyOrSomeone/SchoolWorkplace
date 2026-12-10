@@ -138,13 +138,14 @@
             badge: "Étape 2 : Indépendance de l’état initial !",
             title: "Deux départs différents convergent vers le même Π",
             formula: "\\[\\lim_{n\\to+\\infty} P_n = \\Pi \\text{ quel que soit } P_0\\]",
-            body: "<p>La courbe ambre partant de \\(a_0 = 0\\) et la courbe bleue partant de \\(a_0 = 1\\) se rejoignent asymptotiquement sur l’état stable \\(\\Pi\\) !</p>",
+            body: "<p>La courbe ambre partant de \\(a_0 = 0\\) et la courbe sarcelle partant de \\(a_0 = 1\\) se rejoignent asymptotiquement sur l’état stable \\(\\Pi\\) !</p>",
             btnText: "Recommencer ↺"
           }
         ]
       }
     },
     draw: function (g, w, h, st, H) {
+      var C = H.c;
       H.drawGrid(g, w, h);
       var p = st.params.pVal, q = st.params.qVal;
       var piA = q / (p + q), piB = p / (p + q);
@@ -155,14 +156,14 @@
         function mx(n) { return padL + (n / 12) * pw; }
         function my(v) { return padT + (1 - v) * ph; }
 
-        g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+        g.strokeStyle = C.axis; g.lineWidth = 1.5;
         g.beginPath(); g.moveTo(padL, padT); g.lineTo(padL, padT + ph); g.lineTo(padL + pw, padT + ph); g.stroke();
 
         // Asymptote piA
-        g.setLineDash([5, 5]); g.strokeStyle = "#34d399"; g.lineWidth = 2;
+        g.setLineDash([5, 5]); g.strokeStyle = C.emerald; g.lineWidth = 2;
         g.beginPath(); g.moveTo(padL, my(piA)); g.lineTo(padL + pw, my(piA)); g.stroke();
         g.setLineDash([]);
-        g.fillStyle = "#34d399"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "right";
+        g.fillStyle = C.emerald; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "right";
         g.fillText("π_A = " + piA.toFixed(2), padL + pw, my(piA) - 8);
 
         function plotStart(a0, col) {
@@ -175,13 +176,13 @@
           }
           g.strokeStyle = col; g.lineWidth = 2.6; g.stroke();
         }
-        plotStart(1, "#38bdf8");
-        if (st.step >= 1) plotStart(0, "#fbbf24");
+        plotStart(1, C.primary);
+        if (st.step >= 1) plotStart(0, C.gold);
 
-        g.fillStyle = "#38bdf8"; g.textAlign = "left";
+        g.fillStyle = C.primary; g.textAlign = "left";
         g.fillText("Départ a₀ = 1", padL + 12, padT + 20);
         if (st.step >= 1) {
-          g.fillStyle = "#fbbf24";
+          g.fillStyle = C.goldText;
           g.fillText("Départ a₀ = 0 (même limite !)", padL + 12, padT + 40);
         }
         return;
@@ -190,52 +191,52 @@
       // Graphe 2 états A <-> B
       var Ax = w * 0.25, Ay = h * 0.52, Bx = w * 0.56, By = h * 0.52, R = 30;
       // Boucle A
-      g.strokeStyle = "#38bdf8"; g.lineWidth = 2.2;
+      g.strokeStyle = C.primary; g.lineWidth = 2.2;
       g.beginPath(); g.arc(Ax - 34, Ay, 24, 0, Math.PI * 2); g.stroke();
-      g.fillStyle = "#7dd3fc"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+      g.fillStyle = C.primary; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
       g.fillText((1 - p).toFixed(2), Ax - 68, Ay - 26);
 
       // Boucle B
-      g.strokeStyle = "#fbbf24";
+      g.strokeStyle = C.gold;
       g.beginPath(); g.arc(Bx + 34, By, 24, 0, Math.PI * 2); g.stroke();
-      g.fillStyle = "#fde68a";
+      g.fillStyle = C.goldText;
       g.fillText((1 - q).toFixed(2), Bx + 68, By - 26);
 
       // Flèche A -> B (arc haut)
-      g.strokeStyle = "#38bdf8"; g.lineWidth = 2.5;
+      g.strokeStyle = C.primary; g.lineWidth = 2.5;
       g.beginPath(); g.moveTo(Ax + 18, Ay - 24); g.quadraticCurveTo((Ax + Bx) / 2, Ay - 76, Bx - 18, By - 24); g.stroke();
-      g.fillStyle = "#38bdf8"; g.fillText("p = " + p.toFixed(2), (Ax + Bx) / 2, Ay - 62);
+      g.fillStyle = C.primary; g.fillText("p = " + p.toFixed(2), (Ax + Bx) / 2, Ay - 62);
 
       // Flèche B -> A (arc bas)
-      g.strokeStyle = "#fbbf24";
+      g.strokeStyle = C.gold;
       g.beginPath(); g.moveTo(Bx - 18, By + 24); g.quadraticCurveTo((Ax + Bx) / 2, Ay + 76, Ax + 18, Ay + 24); g.stroke();
-      g.fillStyle = "#fbbf24"; g.fillText("q = " + q.toFixed(2), (Ax + Bx) / 2, Ay + 74);
+      g.fillStyle = C.goldText; g.fillText("q = " + q.toFixed(2), (Ax + Bx) / 2, Ay + 74);
 
       // Sommets A et B
-      [[Ax, Ay, "A", "#0284c7", "#38bdf8"], [Bx, By, "B", "#b45309", "#fbbf24"]].forEach(function (n) {
+      [[Ax, Ay, "A", C.primaryFill], [Bx, By, "B", C.goldFill]].forEach(function (n) {
         g.beginPath(); g.arc(n[0], n[1], R, 0, Math.PI * 2);
         g.fillStyle = n[3]; g.fill();
-        g.strokeStyle = "#ffffff"; g.lineWidth = 2.2; g.stroke();
+        g.strokeStyle = C.nodeStroke; g.lineWidth = 2.2; g.stroke();
         g.fillStyle = "#ffffff"; g.font = '800 18px "JetBrains Mono", monospace';
         g.fillText(n[2], n[0], n[1] + 6);
       });
 
       // Panneau droite : Matrice M & État stable
       var px = w * 0.70, py = 38;
-      g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+      g.fillStyle = C.panel; g.strokeStyle = C.panelBorder;
       H.roundRect(g, px, py, w - px - 20, 232, 12); g.fill(); g.stroke();
       g.textAlign = "left";
-      g.fillStyle = "#38bdf8"; g.font = '700 13px "JetBrains Mono", monospace';
+      g.fillStyle = C.primary; g.font = '700 13px "JetBrains Mono", monospace';
       g.fillText("Matrice M :", px + 14, py + 28);
-      g.fillStyle = "#f8fafc"; g.font = '700 14px "JetBrains Mono", monospace';
+      g.fillStyle = C.ink; g.font = '700 14px "JetBrains Mono", monospace';
       g.fillText("[ " + (1 - p).toFixed(2) + "   " + p.toFixed(2) + " ]", px + 18, py + 58);
       g.fillText("[ " + q.toFixed(2) + "   " + (1 - q).toFixed(2) + " ]", px + 18, py + 84);
-      g.fillStyle = "#34d399"; g.font = '700 13px "JetBrains Mono", monospace';
+      g.fillStyle = C.emerald; g.font = '700 13px "JetBrains Mono", monospace';
       g.fillText("État stable Π :", px + 14, py + 132);
-      g.fillStyle = "#fde68a";
+      g.fillStyle = C.goldText;
       g.fillText("π_A = " + piA.toFixed(3), px + 18, py + 160);
       g.fillText("π_B = " + piB.toFixed(3), px + 18, py + 184);
-      g.fillStyle = "#94a3b8"; g.font = '600 11px "JetBrains Mono", monospace';
+      g.fillStyle = C.inkSoft; g.font = '600 11px "JetBrains Mono", monospace';
       g.fillText("Raison r = " + (1 - p - q).toFixed(2), px + 18, py + 214);
     }
   });

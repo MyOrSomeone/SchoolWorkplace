@@ -107,14 +107,14 @@
           {
             badge: "Étape 1 : L’axe des réels R",
             title: "Multiplier par −1 = rotation de 180°",
-            formula: "\\[1 \\xrightarrow{\\times(-1)} -1 \\qquad (\\text{demi-tour sur la droite réelle})\\]",
+            formula: "\\[1 \\xrightarrow{\\times(-1)} -1 \\quad (\\text{demi-tour sur }\\mathbb{R})\\]",
             body: "<p>Sur la droite réelle horizontale, il est impossible de trouver \\(x\\) tel que \\(x^2 = -1\\) car deux sauts du même sens restent positifs (\\(+\\times+=+\\) et \\(-\\times-=+\\)).</p>",
             btnText: "Sortir dans la 2ᵉ dimension (× i) →"
           },
           {
             badge: "Étape 2 : Le quart de tour × i",
             title: "Un nouvel axe vertical : les imaginaires purs",
-            formula: "\\[1 \\xrightarrow{\\times i} i \\qquad (\\text{rotation de }+90^\\circ\\text{ anti-horaire})\\]",
+            formula: "\\[1 \\xrightarrow{\\times i} i \\quad (\\text{rotation }+90^\\circ)\\]",
             body: "<p>On ajoute l’axe vertical \\(i\\mathbb{R}\\). Le vecteur \\(1\\) pivoté de \\(+90^\\circ\\) devient \\(i\\).</p><p>De même, n’importe quel complexe \\(z = a + ib\\) multiplié par \\(i\\) donne \\(iz = -b + ia\\), soit son image pivotée de \\(90^\\circ\\) !</p>",
             btnText: "Appliquer × i une seconde fois →"
           },
@@ -149,6 +149,7 @@
       }
     },
     draw: function (g, w, h, st, H) {
+      var C = H.c;
       H.drawGrid(g, w, h);
       var ox = w * 0.5, oy = h * 0.52;
       var t = H.ease(st.anim);
@@ -156,10 +157,10 @@
       if (st.mode === "conj") {
         var sc = 36;
         // Axes
-        g.strokeStyle = "#475569"; g.lineWidth = 1.6;
+        g.strokeStyle = C.axis; g.lineWidth = 1.6;
         g.beginPath(); g.moveTo(30, oy); g.lineTo(w - 30, oy); g.stroke();
         g.beginPath(); g.moveTo(ox, 20); g.lineTo(ox, h - 20); g.stroke();
-        g.fillStyle = "#94a3b8"; g.font = '600 11px "JetBrains Mono", monospace';
+        g.fillStyle = C.inkSoft; g.font = '600 11px "JetBrains Mono", monospace';
         g.textAlign = "right"; g.fillText("Re", w - 34, oy - 8);
         g.textAlign = "left"; g.fillText("Im", ox + 8, 34);
 
@@ -169,51 +170,51 @@
         var mod = Math.hypot(a, b).toFixed(2);
 
         // Triangle rectangle Pythagore
-        g.fillStyle = "rgba(56, 189, 248, 0.14)";
+        g.fillStyle = C.primarySoft;
         g.beginPath(); g.moveTo(ox, oy); g.lineTo(zx, oy); g.lineTo(zx, zy); g.closePath(); g.fill();
-        g.setLineDash([4, 4]); g.strokeStyle = "#64748b";
+        g.setLineDash([4, 4]); g.strokeStyle = C.mutedLine;
         g.beginPath(); g.moveTo(zx, zy); g.lineTo(zx, oy); g.stroke();
         g.setLineDash([]);
 
-        H.arrow(g, ox, oy, zx, zy, "#38bdf8", 2.8);
-        g.fillStyle = "#38bdf8"; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "left";
+        H.arrow(g, ox, oy, zx, zy, C.primary, 2.8);
+        g.fillStyle = C.primary; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "left";
         g.fillText("z = " + a + (b >= 0 ? "+" + b : b) + "i", zx + 10, zy - 6);
 
         if (st.step >= 1) {
           g.save(); g.globalAlpha = t;
-          g.setLineDash([4, 4]); g.strokeStyle = "#fbbf24";
+          g.setLineDash([4, 4]); g.strokeStyle = C.gold;
           g.beginPath(); g.moveTo(zx, zy); g.lineTo(zbx, zby); g.stroke();
           g.setLineDash([]);
-          H.arrow(g, ox, oy, zbx, zby, "#fbbf24", 2.4);
-          g.fillStyle = "#fbbf24";
+          H.arrow(g, ox, oy, zbx, zby, C.gold, 2.4);
+          g.fillStyle = C.goldText;
           g.fillText("z̄ = " + a + (-b >= 0 ? "+" + (-b) : (-b)) + "i", zbx + 10, zby + 14);
           g.restore();
         }
 
-        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+        g.fillStyle = C.panel; g.strokeStyle = C.panelBorder;
         H.roundRect(g, 20, 18, 225, 56, 10); g.fill(); g.stroke();
-        g.fillStyle = "#fde68a"; g.font = '700 12.5px "JetBrains Mono", monospace'; g.textAlign = "left";
+        g.fillStyle = C.goldText; g.font = '700 12.5px "JetBrains Mono", monospace'; g.textAlign = "left";
         g.fillText("|z|² = z·z̄ = " + (a * a + b * b), 32, 40);
-        g.fillStyle = "#34d399";
+        g.fillStyle = C.emerald;
         g.fillText("|z| = √" + (a * a + b * b) + " ≈ " + mod, 32, 60);
         return;
       }
 
       // Mode rot90
       var R = Math.min(w, h) * 0.34;
-      g.strokeStyle = "#334155"; g.lineWidth = 1.5;
+      g.strokeStyle = C.circle; g.lineWidth = 1.5;
       g.beginPath(); g.arc(ox, oy, R, 0, Math.PI * 2); g.stroke();
-      g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+      g.strokeStyle = C.axis; g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(ox - R - 34, oy); g.lineTo(ox + R + 34, oy); g.stroke();
       g.beginPath(); g.moveTo(ox, oy - R - 26); g.lineTo(ox, oy + R + 26); g.stroke();
 
       // Points 1, i, -1, -i
-      var pts = [[1, "1", "#38bdf8", 0], [0, "i", "#fbbf24", -Math.PI / 2], [-1, "-1", "#f43f5e", Math.PI], [0, "-i", "#64748b", Math.PI / 2]];
+      var pts = [[1, "1", C.primary, 0], [0, "i", C.gold, -Math.PI / 2], [-1, "-1", C.rose, Math.PI], [0, "-i", C.mutedLine, Math.PI / 2]];
       var coords = [[ox + R, oy], [ox, oy - R], [ox - R, oy], [ox, oy + R]];
       for (var k = 0; k < 4; k++) {
         g.beginPath(); g.arc(coords[k][0], coords[k][1], 7, 0, Math.PI * 2);
         g.fillStyle = pts[k][2]; g.fill();
-        g.fillStyle = "#f8fafc"; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "center";
+        g.fillStyle = C.ink; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "center";
         var offX = k === 0 ? 18 : k === 2 ? -20 : 0;
         var offY = k === 1 ? -14 : k === 3 ? 22 : 4;
         g.fillText(pts[k][1], coords[k][0] + offX, coords[k][1] + offY);
@@ -221,20 +222,20 @@
 
       var angle = 0;
       if (st.step === 0) {
-        H.arrow(g, ox, oy, ox + R, oy, "#38bdf8", 3);
+        H.arrow(g, ox, oy, ox + R, oy, C.primary, 3);
       } else if (st.step === 1) {
         angle = -Math.PI / 2 * t;
-        g.strokeStyle = "#fbbf24"; g.lineWidth = 2;
+        g.strokeStyle = C.gold; g.lineWidth = 2;
         g.beginPath(); g.arc(ox, oy, R * 0.45, 0, angle, true); g.stroke();
-        H.arrow(g, ox, oy, ox + Math.cos(angle) * R, oy + Math.sin(angle) * R, "#fbbf24", 3);
-        g.fillStyle = "#fde68a"; g.font = '700 12px "JetBrains Mono", monospace';
+        H.arrow(g, ox, oy, ox + Math.cos(angle) * R, oy + Math.sin(angle) * R, C.gold, 3);
+        g.fillStyle = C.goldText; g.font = '700 12px "JetBrains Mono", monospace';
         g.fillText("× i (+90°)", ox + R * 0.48, oy - R * 0.48);
       } else {
         angle = -Math.PI / 2 - Math.PI / 2 * t;
-        g.strokeStyle = "#f43f5e"; g.lineWidth = 2;
+        g.strokeStyle = C.rose; g.lineWidth = 2;
         g.beginPath(); g.arc(ox, oy, R * 0.55, 0, angle, true); g.stroke();
-        H.arrow(g, ox, oy, ox + Math.cos(angle) * R, oy + Math.sin(angle) * R, "#f43f5e", 3);
-        g.fillStyle = "#fda4af"; g.font = '800 13px "JetBrains Mono", monospace';
+        H.arrow(g, ox, oy, ox + Math.cos(angle) * R, oy + Math.sin(angle) * R, C.rose, 3);
+        g.fillStyle = C.roseText; g.font = '800 13px "JetBrains Mono", monospace';
         g.fillText("× i² (+180°) = −1", ox - R * 0.65, oy - R * 0.62);
       }
     }

@@ -141,7 +141,7 @@
             badge: "Étape 1 : Initialisation P(0)",
             title: "Pousser le tout premier domino",
             formula: "\\[\\text{Initialisation : vérifier } P(n_0)\\]",
-            body: "<p>Sans initialisation, l’hérédité tourne dans le vide (ex. la propriété fausse « \\(10^n + 1\\) divisible par \\(9\\) » est héréditaire, mais jamais initialisée !).</p><p>Le domino bleu \\(n_0\\) bascule en premier.</p>",
+            body: "<p>Sans initialisation, l’hérédité tourne dans le vide (ex. la propriété fausse « \\(10^n + 1\\) divisible par \\(9\\) » est héréditaire, mais jamais initialisée !).</p><p>Le premier domino \\(n_0\\) bascule en premier.</p>",
             btnText: "Vérifier l’hérédité →"
           },
           {
@@ -182,23 +182,24 @@
       }
     },
     draw: function (g, w, h, st, H) {
+      var C = H.c;
       H.drawGrid(g, w, h);
       if (st.mode === "disjonction") {
         var ox = w * 0.45, oy = h * 0.78, sc = 56;
-        g.strokeStyle = "#475569"; g.lineWidth = 1.5;
+        g.strokeStyle = C.axis; g.lineWidth = 1.5;
         g.beginPath(); g.moveTo(30, oy); g.lineTo(w - 30, oy); g.stroke();
         g.beginPath(); g.moveTo(ox, 20); g.lineTo(ox, h - 20); g.stroke();
         // Ligne x = 1
         var x1 = ox + 1 * sc;
         g.save();
         g.setLineDash([5, 5]);
-        g.strokeStyle = st.step >= 1 ? "#a78bfa" : "#334155";
+        g.strokeStyle = st.step >= 1 ? C.violet : C.mutedLine;
         g.beginPath(); g.moveTo(x1, 24); g.lineTo(x1, h - 24); g.stroke();
         g.restore();
 
-        // Courbe bleue : x^2 - x + 1
+        // Courbe principale : x^2 - x + 1
         g.beginPath();
-        g.strokeStyle = "#38bdf8"; g.lineWidth = 3;
+        g.strokeStyle = C.primary; g.lineWidth = 3;
         for (var px = 30; px <= w - 30; px += 3) {
           var xv = (px - ox) / sc;
           var yv = xv * xv - xv + 1;
@@ -209,7 +210,7 @@
 
         // Courbe ambre : |x - 1|
         g.beginPath();
-        g.strokeStyle = "#fbbf24"; g.lineWidth = 2.6;
+        g.strokeStyle = C.gold; g.lineWidth = 2.6;
         for (var px2 = 30; px2 <= w - 30; px2 += 3) {
           var xv2 = (px2 - ox) / sc;
           var yv2 = Math.abs(xv2 - 1);
@@ -219,16 +220,16 @@
         g.stroke();
 
         g.font = '700 12px "JetBrains Mono", monospace';
-        g.fillStyle = "#38bdf8"; g.textAlign = "left";
+        g.fillStyle = C.primary; g.textAlign = "left";
         g.fillText("y = x² - x + 1", 40, 42);
-        g.fillStyle = "#fbbf24";
+        g.fillStyle = C.gold;
         g.fillText("y = |x - 1|", 40, 62);
-        g.fillStyle = "#a78bfa";
+        g.fillStyle = C.violet;
         g.fillText("Coupure x = 1", x1 + 8, 42);
         // Point de contact (0, 1)
         g.beginPath(); g.arc(ox, oy - sc, 5.5, 0, Math.PI * 2);
-        g.fillStyle = "#f43f5e"; g.fill();
-        g.fillStyle = "#fda4af";
+        g.fillStyle = C.rose; g.fill();
+        g.fillStyle = C.roseText;
         g.fillText("(0, 1) égalité", ox + 8, oy - sc + 4);
         return;
       }
@@ -241,7 +242,7 @@
       var startX = (w - (N - 1) * spacing) / 2;
       var domW = 16, domH = 96;
 
-      g.strokeStyle = "#334155"; g.lineWidth = 2;
+      g.strokeStyle = C.axis; g.lineWidth = 2;
       g.beginPath(); g.moveTo(32, baseY); g.lineTo(w - 32, baseY); g.stroke();
 
       for (var i = 0; i < N; i++) {
@@ -258,22 +259,22 @@
         g.save();
         g.translate(cx, baseY);
         g.rotate(ang);
-        g.fillStyle = i === 0 ? "rgba(56, 189, 248, 0.9)" : (ang > 0.1 ? "rgba(251, 191, 36, 0.88)" : "rgba(30, 41, 59, 0.95)");
-        g.strokeStyle = i === 0 ? "#7dd3fc" : (ang > 0.1 ? "#fde68a" : "#64748b");
+        g.fillStyle = i === 0 ? C.primary : (ang > 0.1 ? C.gold : C.cellBg);
+        g.strokeStyle = i === 0 ? C.primaryFill : (ang > 0.1 ? C.goldFill : C.mutedLine);
         g.lineWidth = 1.8;
         H.roundRect(g, -domW / 2, -domH, domW, domH, 4);
         g.fill(); g.stroke();
         g.restore();
 
-        g.fillStyle = i === 0 ? "#38bdf8" : "#94a3b8";
+        g.fillStyle = i === 0 ? C.primary : C.inkSoft;
         g.font = '700 12px "JetBrains Mono", monospace';
         g.textAlign = "center";
         g.fillText("P(" + i + ")", cx, baseY + 22);
       }
 
       if (st.step === 1) {
-        H.arrow(g, startX + spacing + 10, baseY - domH - 18, startX + 2 * spacing - 6, baseY - domH - 18, "#fbbf24", 2);
-        g.fillStyle = "#fbbf24";
+        H.arrow(g, startX + spacing + 10, baseY - domH - 18, startX + 2 * spacing - 6, baseY - domH - 18, C.gold, 2);
+        g.fillStyle = C.gold;
         g.font = '700 12px "JetBrains Mono", monospace';
         g.textAlign = "center";
         g.fillText("P(k) ⇒ P(k+1)", startX + 1.5 * spacing, baseY - domH - 28);

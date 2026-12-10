@@ -179,6 +179,7 @@
       }
     },
     draw: function (g, w, h, st, H) {
+      var C = H.c;
       H.drawGrid(g, w, h);
       if (st.mode === "konigsberg") {
         // 4 sommets: N (top), P (center), S (bottom), E (right)
@@ -194,41 +195,41 @@
           g.strokeStyle = col; g.lineWidth = 2.6; g.stroke();
         }
         // 7 ponts
-        curveEdge(pos.N, pos.P, [-32, 0], "#38bdf8");
-        curveEdge(pos.N, pos.P, [32, 0], "#38bdf8");
-        curveEdge(pos.S, pos.P, [-32, 0], "#38bdf8");
-        curveEdge(pos.S, pos.P, [32, 0], "#38bdf8");
-        curveEdge(pos.N, pos.E, [18, -18], "#fbbf24");
-        curveEdge(pos.S, pos.E, [18, 18], "#fbbf24");
-        curveEdge(pos.P, pos.E, [0, 0], "#fbbf24");
+        curveEdge(pos.N, pos.P, [-32, 0], C.primary);
+        curveEdge(pos.N, pos.P, [32, 0], C.primary);
+        curveEdge(pos.S, pos.P, [-32, 0], C.primary);
+        curveEdge(pos.S, pos.P, [32, 0], C.primary);
+        curveEdge(pos.N, pos.E, [18, -18], C.gold);
+        curveEdge(pos.S, pos.E, [18, 18], C.gold);
+        curveEdge(pos.P, pos.E, [0, 0], C.gold);
 
         var degs = { N: ["Nord", 3], P: ["Île P", 5], S: ["Sud", 3], E: ["Est", 3] };
         Object.keys(pos).forEach(function (k) {
           var pt = pos[k];
           g.beginPath(); g.arc(pt[0], pt[1], 19, 0, Math.PI * 2);
-          g.fillStyle = st.step >= 1 ? "#be123c" : "#0f172a";
+          g.fillStyle = st.step >= 1 ? C.roseFill : C.panel;
           g.fill();
-          g.strokeStyle = st.step >= 1 ? "#fda4af" : "#38bdf8";
+          g.strokeStyle = st.step >= 1 ? C.roseBorder : C.primary;
           g.lineWidth = 2.2; g.stroke();
-          g.fillStyle = "#ffffff"; g.font = '800 11.5px "JetBrains Mono", monospace'; g.textAlign = "center";
+          g.fillStyle = st.step >= 1 ? "#ffffff" : C.ink; g.font = '800 11.5px "JetBrains Mono", monospace'; g.textAlign = "center";
           g.fillText(degs[k][0], pt[0], pt[1] + 4);
           if (st.step >= 1) {
-            g.fillStyle = "#fde68a"; g.font = '800 12px "JetBrains Mono", monospace';
+            g.fillStyle = C.goldText; g.font = '800 12px "JetBrains Mono", monospace';
             g.fillText("deg=" + degs[k][1], pt[0], pt[1] - 25);
           }
         });
 
-        g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+        g.fillStyle = C.panel; g.strokeStyle = C.panelBorder;
         H.roundRect(g, w * 0.64, 48, w * 0.32, 200, 12); g.fill(); g.stroke();
         g.textAlign = "left";
-        g.fillStyle = "#38bdf8"; g.font = '700 13px "JetBrains Mono", monospace';
+        g.fillStyle = C.primary; g.font = '700 13px "JetBrains Mono", monospace';
         g.fillText("Bilan des degrés :", w * 0.66, 78);
-        g.fillStyle = "#e2e8f0"; g.font = '600 12px "JetBrains Mono", monospace';
+        g.fillStyle = C.ink; g.font = '600 12px "JetBrains Mono", monospace';
         g.fillText("• Nord : 3 (impair)", w * 0.66, 108);
         g.fillText("• Sud  : 3 (impair)", w * 0.66, 130);
         g.fillText("• Est  : 3 (impair)", w * 0.66, 152);
         g.fillText("• Île P: 5 (impair)", w * 0.66, 174);
-        g.fillStyle = st.step >= 1 ? "#fb7185" : "#94a3b8";
+        g.fillStyle = st.step >= 1 ? C.roseText : C.inkSoft;
         g.fillText("4 impairs > 2 ⇒ IMPOSSIBLE", w * 0.66, 212);
         return;
       }
@@ -237,9 +238,9 @@
       var p = st.params.pLen;
       var M = [[0,1,1,0],[1,0,1,1],[1,1,0,1],[0,1,1,0]];
       function mul(A, B) {
-        var C = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
-        for (var i=0;i<4;i++) for (var j=0;j<4;j++) for (var k=0;k<4;k++) C[i][j]+=A[i][k]*B[k][j];
-        return C;
+        var R = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+        for (var i=0;i<4;i++) for (var j=0;j<4;j++) for (var k=0;k<4;k++) R[i][j]+=A[i][k]*B[k][j];
+        return R;
       }
       var Mp = M;
       for (var t=1;t<p;t++) Mp = mul(Mp, M);
@@ -254,34 +255,35 @@
       edges.forEach(function (e) {
         var a = nodes[e[0]], b = nodes[e[1]];
         g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]);
-        g.strokeStyle = st.step >= 1 && p === 2 && (e[0] === 0 || e[1] === 3) && !(e[0] === 1 && e[1] === 2) ? "#fbbf24" : "#38bdf8";
+        g.strokeStyle = st.step >= 1 && p === 2 && (e[0] === 0 || e[1] === 3) && !(e[0] === 1 && e[1] === 2) ? C.gold : C.primary;
         g.lineWidth = 2.6; g.stroke();
       });
       nodes.forEach(function (pt, idx) {
+        var isEndpoint = (idx === 0 || idx === 3);
         g.beginPath(); g.arc(pt[0], pt[1], 18, 0, Math.PI * 2);
-        g.fillStyle = (idx === 0 || idx === 3) ? "#0284c7" : "#0f172a"; g.fill();
-        g.strokeStyle = (idx === 0 || idx === 3) ? "#ffffff" : "#38bdf8"; g.lineWidth = 2; g.stroke();
-        g.fillStyle = "#ffffff"; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "center";
+        g.fillStyle = isEndpoint ? C.primaryFill : C.panel; g.fill();
+        g.strokeStyle = isEndpoint ? C.nodeStroke : C.primary; g.lineWidth = 2; g.stroke();
+        g.fillStyle = isEndpoint ? "#ffffff" : C.ink; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "center";
         g.fillText(String(idx + 1), pt[0], pt[1] + 5);
       });
 
       // Matrice M^p affichée à droite
       var mx = w * 0.56, my = 44, mw = w - mx - 20;
-      g.fillStyle = "#0f172a"; g.strokeStyle = "#1e293b";
+      g.fillStyle = C.panel; g.strokeStyle = C.panelBorder;
       H.roundRect(g, mx, my, mw, 244, 12); g.fill(); g.stroke();
-      g.fillStyle = "#38bdf8"; g.font = '800 14px "JetBrains Mono", monospace'; g.textAlign = "left";
+      g.fillStyle = C.primary; g.font = '800 14px "JetBrains Mono", monospace'; g.textAlign = "left";
       g.fillText("Matrice M^" + p + " :", mx + 18, my + 32);
       var colSpan = (mw - 76) / 3;
       for (var r = 0; r < 4; r++) {
         for (var c = 0; c < 4; c++) {
           var isTarget = (r === 0 && c === 3);
-          g.fillStyle = isTarget ? "#fbbf24" : "#e2e8f0";
+          g.fillStyle = isTarget ? C.goldText : C.ink;
           g.font = (isTarget ? "800" : "600") + ' 15px "JetBrains Mono", monospace';
           g.textAlign = "center";
           g.fillText(String(Mp[r][c]), mx + 38 + c * colSpan, my + 78 + r * 34);
         }
       }
-      g.fillStyle = "#34d399"; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
+      g.fillStyle = C.emerald; g.font = '700 12px "JetBrains Mono", monospace'; g.textAlign = "center";
       g.fillText("Chemins 1 → 4 (p = " + p + ") : " + Mp[0][3], mx + mw / 2, my + 222, mw - 24);
     }
   });

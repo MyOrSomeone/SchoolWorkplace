@@ -129,7 +129,7 @@
         </thead>
         <tbody>
           <tr><td>V</td><td>V</td><td><strong>V</strong></td><td>F</td><td>F</td><td><strong>V</strong></td></tr>
-          <tr><td>V</td><td>F</td><td><strong style="color:#e11d48">F</strong></td><td>F</td><td>V</td><td><strong style="color:#e11d48">F</strong></td></tr>
+          <tr><td>V</td><td>F</td><td><strong style="color:var(--pm-rose)">F</strong></td><td>F</td><td>V</td><td><strong style="color:var(--pm-rose)">F</strong></td></tr>
           <tr><td>F</td><td>V</td><td><strong>V</strong></td><td>V</td><td>F</td><td><strong>V</strong></td></tr>
           <tr><td>F</td><td>F</td><td><strong>V</strong></td><td>V</td><td>V</td><td><strong>V</strong></td></tr>
         </tbody>
@@ -161,7 +161,7 @@
             badge: "Étape 2 : Le piège de la réciproque",
             title: "Pourquoi la réciproque Q ⇒ P échoue",
             formula: "\\[x = -4 \\implies x^2 = 16 > 9 \\text{ mais } -4 \\not> 3\\]",
-            body: "<p>Être dans la grande bulle jaune <strong>Q</strong> ne garantit pas d’être dans la petite bulle bleue <strong>P</strong>.</p><p>Mets le curseur sur <code>x = -4</code> ou <code>-5</code> : le point tombe dans la zone jaune extérieure à la bulle bleue. C’est un <strong>contre-exemple</strong> à \\(Q \\Rightarrow P\\).</p>",
+            body: "<p>Être dans la grande bulle ambre <strong>Q</strong> ne garantit pas d’être dans la petite bulle <strong>P</strong>.</p><p>Mets le curseur sur <code>x = -4</code> ou <code>-5</code> : le point tombe dans la zone ambre extérieure à la bulle <strong>P</strong>. C’est un <strong>contre-exemple</strong> à \\(Q \\Rightarrow P\\).</p>",
             btnText: "Voir la contraposée →"
           },
           {
@@ -195,6 +195,7 @@
       }
     },
     draw: function (g, w, h, st, H) {
+      var C = H.c;
       H.drawGrid(g, w, h);
       if (st.mode === "verite") {
         var t = H.ease(st.anim);
@@ -209,7 +210,7 @@
         g.font = '700 13px "JetBrains Mono", monospace';
         g.textAlign = "center";
         for (var c = 0; c < 6; c++) {
-          g.fillStyle = (c === 2 || c === 5) ? "#38bdf8" : "#94a3b8";
+          g.fillStyle = (c === 2 || c === 5) ? C.primary : C.inkSoft;
           g.fillText(cols[c], padX + cw * c + cw / 2, padY - 12);
         }
         for (var r = 0; r < 4; r++) {
@@ -217,30 +218,33 @@
           var isFail = r === 1;
           g.save();
           if (st.step >= 1 && isFail) {
-            g.fillStyle = "rgba(244, 63, 94, 0.16)";
-            g.strokeStyle = "rgba(244, 63, 94, 0.7)";
+            g.fillStyle = C.roseSoft;
+            g.strokeStyle = C.roseBorder;
             g.lineWidth = 2;
             H.roundRect(g, padX, y + 4, w - padX * 2, rh - 8, 8);
             g.fill();
             g.stroke();
           } else {
-            g.fillStyle = "rgba(15, 23, 42, 0.85)";
+            g.fillStyle = C.panel;
+            g.strokeStyle = C.panelBorder;
+            g.lineWidth = 1;
             H.roundRect(g, padX, y + 4, w - padX * 2, rh - 8, 8);
             g.fill();
+            g.stroke();
           }
           for (var c2 = 0; c2 < 6; c2++) {
             var showCol = c2 <= 2 || st.step >= 1;
             if (!showCol) continue;
             g.globalAlpha = c2 > 2 ? t : 1;
             var val = rows[r][c2];
-            g.fillStyle = (c2 === 2 || c2 === 5) ? (val === "F" ? "#fb7185" : "#34d399") : "#e2e8f0";
+            g.fillStyle = (c2 === 2 || c2 === 5) ? (val === "F" ? C.rose : C.emerald) : C.ink;
             g.font = (c2 === 2 || c2 === 5 ? "800" : "600") + ' 15px "JetBrains Mono", monospace';
             g.fillText(val, padX + cw * c2 + cw / 2, y + rh / 2 + 5);
           }
           g.restore();
         }
         if (st.step >= 1) {
-          g.fillStyle = "#fbbf24";
+          g.fillStyle = C.gold;
           g.font = '700 13px "JetBrains Mono", monospace';
           g.textAlign = "center";
           g.fillText("Colonnes 3 et 6 strictement identiques : (P ⇒ Q) ⇔ (¬Q ⇒ ¬P)", w / 2, h - 24);
@@ -256,12 +260,12 @@
       var cx = w * 0.5, cy = h * 0.43;
 
       // Zone ¬Q (extérieur)
-      g.fillStyle = st.step === 2 ? "rgba(52, 211, 153, 0.1)" : "rgba(15, 23, 42, 0.4)";
-      g.strokeStyle = st.step === 2 ? "#34d399" : "#334155";
+      g.fillStyle = st.step === 2 ? C.emeraldSoft : C.panelAlt;
+      g.strokeStyle = st.step === 2 ? C.emerald : C.panelBorder;
       g.lineWidth = 1.5;
       H.roundRect(g, 28, 22, w - 56, h - 108, 16);
       g.fill(); g.stroke();
-      g.fillStyle = st.step === 2 ? "#34d399" : "#94a3b8";
+      g.fillStyle = st.step === 2 ? C.emerald : C.inkSoft;
       g.font = '700 12px "JetBrains Mono", monospace';
       g.textAlign = "left";
       g.fillText("¬Q : x² ≤ 9  (x ∈ [-3 ; 3])", 42, 44);
@@ -270,25 +274,25 @@
       g.save();
       g.beginPath();
       g.ellipse(cx, cy + 8, Math.min(w * 0.34, 210), 96, 0, 0, Math.PI * 2);
-      g.fillStyle = "rgba(251, 191, 36, 0.16)";
-      g.strokeStyle = "#fbbf24";
+      g.fillStyle = C.goldSoft;
+      g.strokeStyle = C.gold;
       g.lineWidth = 2.2;
       g.fill(); g.stroke();
-      g.fillStyle = "#fde68a";
+      g.fillStyle = C.goldText;
       g.font = '700 13px "JetBrains Mono", monospace';
-      g.textAlign = "left";
-      g.fillText("Q : x² > 9   (x < -3 ou x > 3)", cx - 150, cy - 54);
+      g.textAlign = "center";
+      g.fillText("Q : x² > 9   (x < -3 ou x > 3)", cx - 10, cy - 54);
       g.restore();
 
       // Petite bulle P à droite dans Q
       g.save();
       g.beginPath();
       g.ellipse(cx + 76, cy + 16, 86, 56, 0, 0, Math.PI * 2);
-      g.fillStyle = "rgba(56, 189, 248, 0.24)";
-      g.strokeStyle = "#38bdf8";
+      g.fillStyle = C.primarySoft;
+      g.strokeStyle = C.primary;
       g.lineWidth = 2.4;
       g.fill(); g.stroke();
-      g.fillStyle = "#7dd3fc";
+      g.fillStyle = C.primary;
       g.font = '700 13px "JetBrains Mono", monospace';
       g.textAlign = "center";
       g.fillText("P : x > 3", cx + 76, cy - 16);
@@ -299,37 +303,37 @@
       var py = inP ? (cy + 42) : inQ ? (cy + 26) : 54;
       g.beginPath();
       g.arc(px, py, 9, 0, Math.PI * 2);
-      g.fillStyle = inP ? "#38bdf8" : inQ ? "#fbbf24" : "#34d399";
+      g.fillStyle = inP ? C.primary : inQ ? C.gold : C.emerald;
       g.fill();
-      g.strokeStyle = "#ffffff";
+      g.strokeStyle = C.nodeStroke;
       g.lineWidth = 2;
       g.stroke();
-      g.fillStyle = "rgba(11, 15, 25, 0.85)";
+      g.fillStyle = C.pillBg;
       H.roundRect(g, px - 58, py - 32, 116, 19, 5);
       g.fill();
-      g.fillStyle = "#ffffff";
+      g.fillStyle = C.pillText;
       g.font = '700 11.5px "JetBrains Mono", monospace';
       g.textAlign = "center";
       g.fillText("x=" + x + " (x²=" + x2 + ")", px, py - 18);
 
       // Droite graduée en bas
       var lineY = h - 42, lx0 = 56, lx1 = w - 56;
-      g.strokeStyle = "#475569";
+      g.strokeStyle = C.axis;
       g.lineWidth = 2;
       g.beginPath(); g.moveTo(lx0, lineY); g.lineTo(lx1, lineY); g.stroke();
       for (var k = -5; k <= 5; k++) {
         var tx = lx0 + ((k + 5) / 10) * (lx1 - lx0);
-        g.strokeStyle = "#64748b";
+        g.strokeStyle = C.mutedLine;
         g.beginPath(); g.moveTo(tx, lineY - 5); g.lineTo(tx, lineY + 5); g.stroke();
-        g.fillStyle = k === x ? "#ffffff" : "#94a3b8";
+        g.fillStyle = k === x ? C.ink : C.inkSoft;
         g.font = (k === x ? "800" : "500") + ' 11px "JetBrains Mono", monospace';
         g.fillText(String(k), tx, lineY + 20);
       }
       var curX = lx0 + ((x + 5) / 10) * (lx1 - lx0);
       g.beginPath(); g.arc(curX, lineY, 7, 0, Math.PI * 2);
-      g.fillStyle = inP ? "#38bdf8" : inQ ? "#fbbf24" : "#34d399";
+      g.fillStyle = inP ? C.primary : inQ ? C.gold : C.emerald;
       g.fill();
-      g.strokeStyle = "#ffffff"; g.lineWidth = 1.8; g.stroke();
+      g.strokeStyle = C.nodeStroke; g.lineWidth = 1.8; g.stroke();
     }
   });
 })();
