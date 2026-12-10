@@ -52,6 +52,137 @@
     </ul>
   </article>
 
+  <!-- Complément 1 : Second exemple Gauss 3×3 + Deuxième méthode par la comatrice -->
+  <div class="pm-grid-2">
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-layer-group"></i> Approfondissement (3×3) · Application du Pivot de Gauss</div>
+      <h4>Inverser \(B = \begin{pmatrix}1 & 1 & 2 \\ 2 & 3 & 5 \\ 3 & 4 & 8\end{pmatrix}\) par \((B \mid I_3) \to (I_3 \mid B^{-1})\)</h4>
+      <p><strong>1. Test de Sarrus :</strong>
+        \[\det(B) = (24 + 15 + 16) - (18 + 20 + 16) = 55 - 54 = 1 \neq 0\]
+        Donc \(B\) est inversible.</p>
+      <p><strong>2. Pivot de Gauss augmenté :</strong></p>
+      <ul>
+        <li>Départ : \(\left(\begin{array}{ccc|ccc}1&1&2&1&0&0\\2&3&5&0&1&0\\3&4&8&0&0&1\end{array}\right)\)</li>
+        <li>\(L_2 \leftarrow L_2 - 2L_1\) et \(L_3 \leftarrow L_3 - 3L_1\) : \(\left(\begin{array}{ccc|ccc}1&1&2&1&0&0\\0&1&1&-2&1&0\\0&1&2&-3&0&1\end{array}\right)\)</li>
+        <li>\(L_3 \leftarrow L_3 - L_2\) : \(\left(\begin{array}{ccc|ccc}1&1&2&1&0&0\\0&1&1&-2&1&0\\0&0&1&-1&-1&1\end{array}\right)\)</li>
+        <li>Remontée \(L_1 \leftarrow L_1 - L_2 - L_3\) et \(L_2 \leftarrow L_2 - L_3\) :
+          \[\left(\begin{array}{ccc|ccc}1&0&0&4&0&-1\\0&1&0&-1&2&-1\\0&0&1&-1&-1&1\end{array}\right) \implies B^{-1} = \begin{pmatrix} 4 & 0 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 1 \end{pmatrix}.\]
+        </li>
+      </ul>
+    </article>
+
+    <article class="pm-card is-cours">
+      <div class="pm-card-kicker"><i class="fa-solid fa-border-all"></i> Deuxième méthode (3×3) · Formule par la comatrice</div>
+      <h4>Propriété : \(A^{-1} = \dfrac{1}{\det(A)} \, {}^t\bigl(\operatorname{com}(A)\bigr)\)</h4>
+      <p>Si \(A\) est inversible, on calcule sa <dfn data-def="Matrice com(A) dont le coefficient (i, j) vaut (-1)^(i+j) fois le déterminant obtenu en barrant la ligne i et la colonne j de A.">comatrice</dfn> \(\operatorname{com}(A)\) en appliquant la règle des signes en damier \((-1)^{i+j}\) (\(+\) si \(i+j\) est pair, \(-\det\) si \(i+j\) est impair) au sous-déterminant obtenu en barrant la ligne \(i\) et la colonne \(j\).</p>
+      <p><strong>Exemple sur \(A = \begin{pmatrix}1 & 2 & 1 \\ 2 & 5 & 3 \\ 1 & 3 & 3\end{pmatrix}\) (\(\det A = 1\)) :</strong></p>
+      <ul>
+        <li>\((1,1)\) pair (\(1+1=2\)) : \(+\det\begin{pmatrix}5&3\\3&3\end{pmatrix} = 15 - 9 = 6\) ; \((1,2)\) impair (\(1+2=3\)) : \(-\det\begin{pmatrix}2&3\\1&3\end{pmatrix} = -(6-3) = -3\) ; \((1,3)\) : \(+\det\begin{pmatrix}2&5\\1&3\end{pmatrix} = 1\).</li>
+        <li>Ligne 2 : \(-(6-3) = -3\), \(+(3-1) = 2\), \(-(3-2) = -1\). Ligne 3 : \(+(6-5) = 1\), \(-(3-2) = -1\), \(+(5-4) = 1\).</li>
+      </ul>
+      <div class="pm-formula-big">\[\begin{gathered}\operatorname{com}(A) = \begin{pmatrix} 6 & -3 & 1 \\ -3 & 2 & -1 \\ 1 & -1 & 1 \end{pmatrix} \\[6pt] \implies A^{-1} = \frac{1}{\det A}\,{}^t\operatorname{com}(A) = \begin{pmatrix} 6 & -3 & 1 \\ -3 & 2 & -1 \\ 1 & -1 & 1 \end{pmatrix}\end{gathered}\]</div>
+      <p><em>Attention :</em> ici \(\operatorname{com}(A)\) est symétrique, mais en général il ne faut jamais oublier de <strong>transposer</strong> \(\operatorname{com}(A)\) !</p>
+    </article>
+  </div>
+
+  <!-- Complément 2 : Diagonalisation d'une matrice d'ordre 2 -->
+  <article class="pm-card is-cours">
+    <div class="pm-card-kicker"><i class="fa-solid fa-diagram-project"></i> Approfondissement · 2) Diagonalisation d’une matrice d’ordre 2</div>
+    <h4>Méthode générale : trouver \(D\) (valeurs propres) et \(P\) (vecteurs propres) pour écrire \(A = PDP^{-1}\)</h4>
+    <p>Une matrice \(A \in \mathcal{M}_2(\mathbb{R})\) est <dfn data-def="Une matrice A est diagonalisable lorsqu'il existe une matrice inversible P et une matrice diagonale D telles que A = P D P⁻¹.">diagonalisable</dfn> s’il existe une matrice inversible \(P\) et une matrice diagonale \(D\) telles que \(A = P D P^{-1}\) (ce qui donne aussitôt \(\forall n \in \mathbb{N}^*,\; A^n = P D^n P^{-1}\)).</p>
+    <ol>
+      <li><strong>Valeurs propres \(\lambda_1, \lambda_2\) :</strong> Calculer le déterminant de \(A - \lambda I_2\) et résoudre \(\det(A - \lambda I_2) = 0\). Les racines \(\lambda_1, \lambda_2\) forment la diagonale de \(D = \begin{pmatrix}\lambda_1 & 0 \\ 0 & \lambda_2\end{pmatrix}\).</li>
+      <li><strong>Vecteurs propres (colonnes de \(P\)) :</strong> Pour chaque \(\lambda_i\), résoudre l’équation \(AX = \lambda_i X\) pour choisir un vecteur colonne non nul \(X_i = \begin{pmatrix}x\\y\end{pmatrix}\), puis poser \(P = (X_1 \mid X_2)\).</li>
+      <li><strong>Critère pratique à retenir :</strong> Une matrice carrée d’ordre \(2\) est toujours diagonalisable lorsqu’elle admet <strong>\(2\) valeurs propres distinctes</strong>.</li>
+    </ol>
+
+    <div class="pm-grid-2">
+      <div class="pm-card">
+        <div class="pm-card-kicker"><i class="fa-solid fa-pen"></i> Exemple 1 · \(A = \begin{pmatrix}4 & 1 \\ 2 & 3\end{pmatrix}\)</div>
+        <p><strong>1. Valeurs propres :</strong> \(A - \lambda I_2 = \begin{pmatrix}4-\lambda & 1 \\ 2 & 3-\lambda\end{pmatrix}\), donc :</p>
+        \[\det(A - \lambda I_2) = (4-\lambda)(3-\lambda) - 2 = \lambda^2 - 7\lambda + 10.\]
+        <p>\(\Delta = (-7)^2 - 40 = 9 = 3^2 \implies \lambda_1 = 2\) et \(\lambda_2 = 5\), d’où \(D = \begin{pmatrix}2 & 0 \\ 0 & 5\end{pmatrix}\).</p>
+        <p><strong>2. Vecteurs propres \(AX = \lambda_i X\) :</strong></p>
+        <ul>
+          <li>Pour \(\lambda_1 = 2\) : \(\begin{cases}4x + y = 2x \\ 2x + 3y = 2y\end{cases} \iff 2x + y = 0\). Choix \(x = 1 \implies y = -2\), donc \(X_1 = \begin{pmatrix}1\\-2\end{pmatrix}\).</li>
+          <li>Pour \(\lambda_2 = 5\) : \(\begin{cases}4x + y = 5x \\ 2x + 3y = 5y\end{cases} \iff x - y = 0\). Choix \(x = 3 \implies y = 3\), donc \(X_2 = \begin{pmatrix}3\\3\end{pmatrix}\).</li>
+        </ul>
+        <p><strong>Résultat :</strong> \(P = \begin{pmatrix}1 & 3 \\ -2 & 3\end{pmatrix}\) et \(A = PDP^{-1}\).</p>
+      </div>
+
+      <div class="pm-card">
+        <div class="pm-card-kicker"><i class="fa-solid fa-pen"></i> Exemple 2 · \(A = \begin{pmatrix}5 & -6 \\ 3 & -4\end{pmatrix}\)</div>
+        <p><strong>1. Valeurs propres :</strong> \(A - \lambda I_2 = \begin{pmatrix}5-\lambda & -6 \\ 3 & -4-\lambda\end{pmatrix}\), donc :</p>
+        \[\det(A - \lambda I_2) = (5-\lambda)(-4-\lambda) + 18 = \lambda^2 - \lambda - 2.\]
+        <p>\(\Delta = (-1)^2 + 8 = 9 = 3^2 \implies \lambda_1 = -1\) et \(\lambda_2 = 2\), d’où \(D = \begin{pmatrix}-1 & 0 \\ 0 & 2\end{pmatrix}\).</p>
+        <p><strong>2. Vecteurs propres \(AX = \lambda_i X\) :</strong></p>
+        <ul>
+          <li>Pour \(\lambda_1 = -1\) : \(\begin{cases}5x - 6y = -x \\ 3x - 4y = -y\end{cases} \iff x - y = 0\). Choix \(x = 1 \implies y = 1\), donc \(X_1 = \begin{pmatrix}1\\1\end{pmatrix}\).</li>
+          <li>Pour \(\lambda_2 = 2\) : \(\begin{cases}5x - 6y = 2x \\ 3x - 4y = 2y\end{cases} \iff 3x - 6y = 0\). Choix \(x = 2 \implies y = 1\), donc \(X_2 = \begin{pmatrix}2\\1\end{pmatrix}\).</li>
+        </ul>
+        <p><strong>Résultat :</strong> \(P = \begin{pmatrix}1 & 2 \\ 1 & 1\end{pmatrix}\) et \(A = PDP^{-1}\).</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Visualiseur paraMath : Comatrice 3×3 & Directions propres 2×2 -->
+  <div id="pm-lab-diag" class="pm-lab">
+    <div class="pm-stage-col">
+      <div class="pm-stage">
+        <div class="pm-stage-top">
+          <span class="pm-stage-badge">Étape 1</span>
+          <div class="pm-stage-tabs" role="group" aria-label="Choisir la visualisation">
+            <button type="button" class="pm-stage-tab on" data-pm-tab="diag" aria-pressed="true">1. Diagonalisation \(AX = \lambda X\)</button>
+            <button type="button" class="pm-stage-tab" data-pm-tab="comatrice" aria-pressed="false">2. Comatrice \(3\times 3\)</button>
+          </div>
+        </div>
+        <div class="pm-canvas-wrap">
+          <canvas class="pm-canvas" height="360"></canvas>
+        </div>
+        <div class="pm-stage-bar">
+          <div class="pm-step-btns">
+            <button type="button" class="pm-btn-prev">← Précédent</button>
+            <button type="button" class="pm-btn-next">Étape suivante →</button>
+          </div>
+          <div class="pm-sliders">
+            <div class="pm-slider-item" data-pm-slider="angDeg">
+              <label for="pm-diag-ang">\(\theta =\) <span class="pm-slider-val" data-pm-val="angDeg">45°</span></label>
+              <input id="pm-diag-ang" type="range" min="0" max="180" step="3" value="45" data-pm-param="angDeg">
+            </div>
+            <div class="pm-slider-item" data-pm-slider="cellK" style="display:none">
+              <label for="pm-com-k">Coef <span class="pm-slider-val" data-pm-val="cellK">(1, 1)</span></label>
+              <input id="pm-com-k" type="range" min="1" max="9" step="1" value="1" data-pm-param="cellK">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-mnemonic">
+        <div class="pm-mnemonic-ico">💡</div>
+        <div>
+          <div class="pm-mnemonic-kicker">Le déclic visuel (à retenir)</div>
+          <p>Chargement…</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="pm-narration">
+      <div>
+        <div class="pm-narr-head">
+          <span class="pm-narr-label">Narration &amp; Déduction</span>
+          <div class="pm-dots"></div>
+        </div>
+        <h3 class="pm-narr-title">Chargement…</h3>
+        <div class="pm-formula-box"></div>
+        <div class="pm-narr-body"></div>
+      </div>
+      <div class="pm-narr-foot">
+        <div class="pm-narr-foot-lbl">Formule maîtresse à retenir :</div>
+        <div class="pm-universal-box"></div>
+      </div>
+    </aside>
+  </div>
+
   <article class="pm-exo">
     <div class="pm-exo-head">
       <span class="pm-exo-kicker"><i class="fa-solid fa-flask"></i> Exercice MG1 · Modélisation d’une réaction chimique \(X, Y \to A, B\)</span>
@@ -70,3 +201,270 @@
     </details>
   </article>
 </div>
+
+<script>
+(function () {
+  var A_COM = [[1, 2, 1], [2, 5, 3], [1, 3, 3]];
+  var COM_RES = [[6, -3, 1], [-3, 2, -1], [1, -1, 1]];
+
+  function toggleSliders(mode, root) {
+    if (!root) return;
+    var angBox = root.querySelector('[data-pm-slider="angDeg"]');
+    var comBox = root.querySelector('[data-pm-slider="cellK"]');
+    if (angBox) angBox.style.display = mode === "diag" ? "" : "none";
+    if (comBox) comBox.style.display = mode === "comatrice" ? "" : "none";
+  }
+
+  var rootEl = document.getElementById("pm-lab-diag");
+  toggleSliders("diag", rootEl);
+
+  NB_PM.mountLab("pm-lab-diag", {
+    height: 360,
+    defaultMode: "diag",
+    defaultParams: { angDeg: 45, cellK: 1 },
+    formatParam: function (k, v) {
+      if (k === "angDeg") return v + "°";
+      var idx = Math.max(1, Math.min(9, Math.round(v))) - 1;
+      var r = Math.floor(idx / 3) + 1, c = (idx % 3) + 1;
+      return "(" + r + ", " + c + ")";
+    },
+    onModeChange: function (mode, st, root) {
+      toggleSliders(mode, root);
+    },
+    modes: {
+      diag: {
+        universal: "\\[A = P D P^{-1} \\;\\Longrightarrow\\; \\forall n \\in \\mathbb{N}^*,\\; A^n = P D^n P^{-1}\\]",
+        mnemonic: "En général, une matrice <strong>A</strong> fait <strong>tourner</strong> le vecteur <strong>u</strong>. Mais sur les deux <em>droites propres</em>, <strong>Au</strong> reste pile aligné avec <strong>u</strong> (juste étiré par λ₁ ou λ₂) : ce sont les colonnes de <strong>P</strong> !",
+        steps: [
+          {
+            badge: "Étape 1 : Exemple 1 — A = [[4,1],[2,3]]",
+            title: "Valeurs propres λ₁ = 2 et λ₂ = 5 (directions propres)",
+            formula: "\\[\\det(A - \\lambda I_2) = \\lambda^2 - 7\\lambda + 10 = 0 \\implies \\lambda_1 = 2,\\ \\lambda_2 = 5\\]",
+            body: "<p>Fais tourner \\(\\vec{u}(\\theta)\\) (sarcelle) avec le curseur et observe \\(A\\vec{u}\\) (ambre).</p><p>À \\(\\theta = 45^\\circ\\) (vecteur \\(X_2 = (3,3)\\)), \\(A\\vec{u} = 5\\vec{u}\\) ; à \\(\\theta \\approx 117^\\circ\\) (vecteur \\(X_1 = (1,-2)\\)), \\(A\\vec{u} = 2\\vec{u}\\) !</p>",
+            btnText: "Passer à l’Exemple 2 →"
+          },
+          {
+            badge: "Étape 2 : Exemple 2 — A = [[5,-6],[3,-4]]",
+            title: "Valeurs propres λ₁ = −1 (sens inversé !) et λ₂ = 2",
+            formula: "\\[\\det(A - \\lambda I_2) = \\lambda^2 - \\lambda - 2 = 0 \\implies \\lambda_1 = -1,\\ \\lambda_2 = 2\\]",
+            body: "<p>À \\(\\theta = 45^\\circ\\) (vecteur \\(X_1 = (1,1)\\)), \\(A\\vec{u} = -\\vec{u}\\) : même droite, mais sens opposé car \\(\\lambda_1 = -1 < 0\\) !</p><p>À \\(\\theta \\approx 27^\\circ\\) (vecteur \\(X_2 = (2,1)\\)), \\(A\\vec{u} = 2\\vec{u}\\).</p>",
+            btnText: "Revenir à l’Exemple 1 ↺"
+          }
+        ]
+      },
+      comatrice: {
+        universal: "\\[A^{-1} = \\frac{1}{\\det(A)} \\, {}^t\\bigl(\\operatorname{com}(A)\\bigr)\\]",
+        mnemonic: "Pour chaque case <strong>(i, j)</strong>, on barre la ligne <strong>i</strong> et la colonne <strong>j</strong>, on calcule le déterminant <strong>2×2</strong> du bloc vert/sarcelle restant, et on multiplie par le signe en damier <strong>(−1)<sup>i+j</sup></strong> (puis on transpose !).",
+        steps: [
+          {
+            badge: "Étape 1 : Cofacteurs et damier (−1)^(i+j)",
+            title: "Barrer ligne i & colonne j pour lire le mineur 2×2",
+            formula: "\\[c_{ij} = (-1)^{i+j} \\det(A_{i,j})\\]",
+            body: "<p>Déplace le curseur <strong>Coef (i, j)</strong> de 1 à 9.</p><p>En rouge : la ligne et la colonne barrées. En sarcelle : le sous-déterminant \\(2\\times 2\\) restant, affecté du signe en damier.</p>",
+            btnText: "Transposer et diviser par det(A) →"
+          },
+          {
+            badge: "Étape 2 : Transposer com(A) pour obtenir A⁻¹",
+            title: "A⁻¹ = (1 / det A) · ᵗcom(A)",
+            formula: "\\[\\det(A) = 1 \\implies A^{-1} = {}^t\\operatorname{com}(A) = \\begin{pmatrix}6&-3&1\\\\-3&2&-1\\\\1&-1&1\\end{pmatrix}\\]",
+            body: "<p>On transpose la comatrice (échange lignes ↔ colonnes) puis on divise par \\(\\det(A) = 1\\). On retrouve exactement le même inverse que par le pivot de Gauss !</p>",
+            btnText: "Revenir au damier ↺"
+          }
+        ]
+      }
+    },
+    draw: function (g, w, h, st, H) {
+      var C = H.c;
+      H.drawGrid(g, w, h);
+
+      if (st.mode === "comatrice") {
+        var idx = Math.max(0, Math.min(8, Math.round(st.params.cellK) - 1));
+        var ri = Math.floor(idx / 3), cj = idx % 3;
+        var sign = ((ri + cj) % 2 === 0) ? 1 : -1;
+
+        var cell = Math.min(44, Math.floor((h - 140) / 3));
+        var gap = 6;
+        var matW = cell * 3 + gap * 2;
+        var xA = Math.max(24, w * 0.08), yMat = 76;
+
+        // Titre Matrice A
+        g.fillStyle = C.primary; g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "center";
+        g.fillText("Matrice A (barrer L" + (ri + 1) + " & C" + (cj + 1) + ")", xA + matW / 2, 48);
+
+        var minor = [];
+        for (var r = 0; r < 3; r++) {
+          for (var c = 0; c < 3; c++) {
+            var bx = xA + c * (cell + gap), by = yMat + r * (cell + gap);
+            var isPivot = (r === ri && c === cj);
+            var isCross = (r === ri || c === cj);
+            if (!isCross) minor.push(A_COM[r][c]);
+
+            g.fillStyle = isPivot ? C.goldSoft : isCross ? C.roseSoft : C.primarySoft;
+            g.strokeStyle = isPivot ? C.gold : isCross ? C.roseBorder : C.primary;
+            g.lineWidth = isPivot ? 2.2 : 1.4;
+            H.roundRect(g, bx, by, cell, cell, 8); g.fill(); g.stroke();
+
+            g.fillStyle = isCross && !isPivot ? C.roseText : C.ink;
+            g.font = '800 15px "JetBrains Mono", monospace'; g.textAlign = "center";
+            g.fillText(String(A_COM[r][c]), bx + cell / 2, by + cell / 2 + 5);
+          }
+        }
+
+        // Lignes barrées sur L_ri et C_cj
+        g.save();
+        g.strokeStyle = C.rose; g.lineWidth = 2; g.setLineDash([4, 3]);
+        var lineY = yMat + ri * (cell + gap) + cell / 2;
+        g.beginPath(); g.moveTo(xA - 6, lineY); g.lineTo(xA + matW + 6, lineY); g.stroke();
+        var colX = xA + cj * (cell + gap) + cell / 2;
+        g.beginPath(); g.moveTo(colX, yMat - 6); g.lineTo(colX, yMat + matW + 6); g.stroke();
+        g.restore();
+
+        // Matrice com(A) ou A^-1 à droite
+        var xC = w - matW - Math.max(24, w * 0.08);
+        g.fillStyle = st.step >= 1 ? C.emerald : C.goldText;
+        g.font = '800 13px "JetBrains Mono", monospace'; g.textAlign = "center";
+        g.fillText(st.step >= 1 ? "A⁻¹ = ᵗcom(A) / det(A)" : "com(A) — Damier (-1)^(i+j)", xC + matW / 2, 48);
+
+        for (var r2 = 0; r2 < 3; r2++) {
+          for (var c2 = 0; c2 < 3; c2++) {
+            var bx2 = xC + c2 * (cell + gap), by2 = yMat + r2 * (cell + gap);
+            var active2 = (st.step === 0 && r2 === ri && c2 === cj);
+            var s2 = ((r2 + c2) % 2 === 0) ? "+" : "−";
+            g.fillStyle = active2 ? C.goldSoft : (st.step >= 1 ? C.emeraldSoft : C.panel);
+            g.strokeStyle = active2 ? C.gold : (st.step >= 1 ? C.emerald : C.panelBorder);
+            g.lineWidth = active2 ? 2.2 : 1.4;
+            H.roundRect(g, bx2, by2, cell, cell, 8); g.fill(); g.stroke();
+
+            g.fillStyle = active2 ? C.goldText : C.ink;
+            g.font = '800 14px "JetBrains Mono", monospace'; g.textAlign = "center";
+            g.fillText(String(COM_RES[r2][c2]), bx2 + cell / 2, by2 + cell / 2 + 5);
+
+            if (st.step === 0) {
+              g.fillStyle = C.inkSoft; g.font = '700 10px "JetBrains Mono", monospace';
+              g.fillText(s2, bx2 + 9, by2 + 12);
+            }
+          }
+        }
+
+        // Flèche centrale + Détail calcul du cofacteur en bas
+        var midX = (xA + matW + xC) / 2;
+        H.arrow(g, xA + matW + 14, yMat + matW / 2, xC - 14, yMat + matW / 2, st.step >= 1 ? C.emerald : C.gold, 2.5);
+
+        var det2 = minor[0] * minor[3] - minor[1] * minor[2];
+        var cofVal = sign * det2;
+        var footY = yMat + matW + 24;
+        g.fillStyle = C.panel; g.strokeStyle = C.panelBorder;
+        H.roundRect(g, 24, footY, w - 48, 66, 10); g.fill(); g.stroke();
+        g.textAlign = "center";
+        g.fillStyle = C.goldText; g.font = '700 12.5px "JetBrains Mono", monospace';
+        g.fillText(
+          "Coef (" + (ri + 1) + "," + (cj + 1) + ") · i+j=" + (ri + cj + 2) + (sign > 0 ? " (pair ⇒ +det)" : " (impair ⇒ −det)"),
+          w / 2, footY + 24
+        );
+        g.fillStyle = C.primary; g.font = '800 13px "JetBrains Mono", monospace';
+        g.fillText(
+          (sign > 0 ? "+" : "−") + " det([[" + minor[0] + "," + minor[1] + "],[" + minor[2] + "," + minor[3] + "]]) = " +
+          (sign > 0 ? "" : "−") + "(" + (minor[0] * minor[3]) + " − " + (minor[1] * minor[2]) + ") = " + cofVal,
+          w / 2, footY + 48
+        );
+        return;
+      }
+
+      // Mode Diagonalisation AX = λX
+      var isEx2 = st.step >= 1;
+      var mat = isEx2 ? [[5, -6], [3, -4]] : [[4, 1], [2, 3]];
+      var eig1 = isEx2 ? { l: -1, vx: 1, vy: 1, lbl: "λ₁ = -1 (X₁=(1,1))" } : { l: 2, vx: 1, vy: -2, lbl: "λ₁ = 2 (X₁=(1,-2))" };
+      var eig2 = isEx2 ? { l: 2, vx: 2, vy: 1, lbl: "λ₂ = 2 (X₂=(2,1))" } : { l: 5, vx: 1, vy: 1, lbl: "λ₂ = 5 (X₂=(3,3))" };
+
+      var ox = w * 0.34, oy = h * 0.54;
+      var sc = isEx2 ? 17 : 26;
+
+      // Axes
+      g.strokeStyle = C.axis; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(20, oy); g.lineTo(w * 0.64, oy); g.stroke();
+      g.beginPath(); g.moveTo(ox, 18); g.lineTo(ox, h - 18); g.stroke();
+
+      // Droites propres
+      function drawEigenLine(ev, col, active) {
+        var norm = Math.hypot(ev.vx, ev.vy);
+        var dx = (ev.vx / norm) * 155, dy = (ev.vy / norm) * 155;
+        g.save();
+        g.strokeStyle = col;
+        g.lineWidth = active ? 2.6 : 1.5;
+        if (!active) g.setLineDash([5, 5]);
+        g.beginPath();
+        g.moveTo(ox - dx, oy + dy);
+        g.lineTo(ox + dx, oy - dy);
+        g.stroke();
+        g.restore();
+      }
+
+      var rad = (st.params.angDeg * Math.PI) / 180;
+      var ux = Math.cos(rad), uy = Math.sin(rad);
+      var ax = mat[0][0] * ux + mat[0][1] * uy;
+      var ay = mat[1][0] * ux + mat[1][1] * uy;
+
+      var normA = Math.hypot(ax, ay);
+      var cross1 = Math.abs(ux * eig1.vy - uy * eig1.vx) / Math.hypot(eig1.vx, eig1.vy);
+      var cross2 = Math.abs(ux * eig2.vy - uy * eig2.vx) / Math.hypot(eig2.vx, eig2.vy);
+      var on1 = cross1 < 0.065;
+      var on2 = cross2 < 0.065;
+
+      drawEigenLine(eig1, C.emerald, on1);
+      drawEigenLine(eig2, C.violet, on2);
+
+      // Cercle unité (rayon 1)
+      g.strokeStyle = C.circle; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(ox, oy, sc, 0, Math.PI * 2); g.stroke();
+
+      // Vecteur Au puis vecteur u
+      var aEndX = ox + ax * sc, aEndY = oy - ay * sc;
+      var uEndX = ox + ux * sc, uEndY = oy - uy * sc;
+      H.arrow(g, ox, oy, aEndX, aEndY, (on1 || on2) ? C.emerald : C.gold, 2.8);
+      H.arrow(g, ox, oy, uEndX, uEndY, C.primary, 3);
+
+      g.fillStyle = C.primary; g.font = '800 12px "JetBrains Mono", monospace'; g.textAlign = "left";
+      g.fillText("u", uEndX + 6, uEndY - 4);
+      g.fillStyle = (on1 || on2) ? C.emerald : C.goldText;
+      g.fillText("Au", aEndX + 6, aEndY + (ay < 0 ? 14 : -4));
+
+      // Panneau droite : Matrice & test de colinéarité
+      var px = w * 0.65, py = 26, pw = w - px - 18;
+      g.fillStyle = C.panel; g.strokeStyle = C.panelBorder;
+      H.roundRect(g, px, py, pw, h - 52, 12); g.fill(); g.stroke();
+
+      g.textAlign = "left";
+      g.fillStyle = C.primary; g.font = '800 12.5px "JetBrains Mono", monospace';
+      g.fillText(isEx2 ? "Exemple 2 : A" : "Exemple 1 : A", px + 14, py + 28);
+      g.fillStyle = C.ink; g.font = '700 13px "JetBrains Mono", monospace';
+      g.fillText("[ " + mat[0][0] + "   " + mat[0][1] + " ]", px + 16, py + 54);
+      g.fillText("[ " + mat[1][0] + "   " + mat[1][1] + " ]", px + 16, py + 76);
+
+      g.fillStyle = C.emerald; g.font = '700 11.5px "JetBrains Mono", monospace';
+      g.fillText("• " + eig1.lbl, px + 14, py + 114, pw - 24);
+      g.fillStyle = C.violet;
+      g.fillText("• " + eig2.lbl, px + 14, py + 136, pw - 24);
+
+      g.fillStyle = C.inkSoft; g.font = '600 11.5px "JetBrains Mono", monospace';
+      g.fillText("u = (" + ux.toFixed(2) + ", " + uy.toFixed(2) + ")", px + 14, py + 174, pw - 24);
+      g.fillText("Au = (" + ax.toFixed(2) + ", " + ay.toFixed(2) + ")", px + 14, py + 196, pw - 24);
+      g.fillText("||Au|| = " + normA.toFixed(2), px + 14, py + 218, pw - 24);
+
+      var badgeY = py + 242;
+      g.fillStyle = (on1 || on2) ? C.emeraldSoft : C.goldSoft;
+      g.strokeStyle = (on1 || on2) ? C.emerald : C.gold;
+      g.lineWidth = 1.5;
+      H.roundRect(g, px + 12, badgeY, pw - 24, 44, 8); g.fill(); g.stroke();
+      g.fillStyle = (on1 || on2) ? C.emerald : C.goldText;
+      g.font = '800 11.5px "JetBrains Mono", monospace'; g.textAlign = "center";
+      g.fillText(
+        on1 ? "COLINÉAIRE ! Au ≈ " + eig1.l + "·u" :
+        on2 ? "COLINÉAIRE ! Au ≈ " + eig2.l + "·u" :
+        "Non colinéaire (tourne)",
+        px + pw / 2, badgeY + 26, pw - 32
+      );
+    }
+  });
+})();
+</script>
+
