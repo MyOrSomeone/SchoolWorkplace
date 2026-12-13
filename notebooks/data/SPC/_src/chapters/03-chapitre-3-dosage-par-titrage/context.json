@@ -23,7 +23,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-  <script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+  <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

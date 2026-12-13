@@ -1,0 +1,271 @@
+<div class="spc-chapter">
+  <div class="spc-theme-nucleaire">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-chart-line"></i> Partie II · Loi temporelle &amp; Activité</span>
+        <h2>II. Loi de décroissance radioactive, constante \(\lambda\), \(\tau\), demi-vie \(t_{1/2}\) et activité</h2>
+      </div>
+      <p>Impossible de prédire quand un noyau isolé va se désintégrer ; mais sur une population de \(N_0\) noyaux identiques, la loi statistique devient parfaitement déterministe et suit une exponentielle décroissante.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch5-decay">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Simulation Monte-Carlo (100 noyaux) + Courbe \(N(t)/N_0\)</div>
+            <div class="spc-stage-title" id="ch5-dc-title">Iode 131 (t₁/₂ = 8,02 j) · Décroissance statistique &amp; tangente en τ</div>
+          </div>
+          <span class="spc-stage-hint">Observez chaque palier t₁/₂, 2t₁/₂, 3t₁/₂ et la tangente à l’origine</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch5-dc-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch5-dc-iso">
+            <button type="button" class="spc-btn on" data-i="i131">¹³¹I (8,02 j)</button>
+            <button type="button" class="spc-btn" data-i="tc99">⁹⁹ᵐTc (6,01 h)</button>
+            <button type="button" class="spc-btn" data-i="rn222">²²²Rn (3,82 j)</button>
+            <button type="button" class="spc-btn" data-i="c14">¹⁴C (5 730 ans)</button>
+          </div>
+          <div class="spc-seg">
+            <button type="button" class="spc-btn on" id="ch5-dc-play">▶ Lecture</button>
+            <button type="button" class="spc-btn" id="ch5-dc-reset">↺ t = 0</button>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch5-dc-t">Temps \(t / t_{1/2}\)</label>
+            <input type="range" id="ch5-dc-t" min="0" max="5" step="0.05" value="1">
+            <span class="spc-val" id="ch5-dc-tv">1,00 t₁/₂</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Fraction restante N(t)/N₀</span><b id="ch5-dc-frac">50,0 %</b></div>
+          <div class="spc-metric"><span>Constante λ (SI)</span><b id="ch5-dc-lam">1,00×10⁻⁶ s⁻¹</b></div>
+          <div class="spc-metric"><span>Temps caractéristique τ</span><b id="ch5-dc-tau">11,57 j</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight" data-link="ed">
+          <h4>1. Équation différentielle et loi de décroissance radioactive</h4>
+          <p>Pendant une durée élémentaire \(\mathrm{d}t\), le nombre moyen de désintégrations \(-\mathrm{d}N\) est proportionnel à la population présente \(N(t)\) et à \(\mathrm{d}t\) via la <b>constante radioactive \(\lambda\)</b> (en \(\text{s}^{-1}\)), caractéristique du noyau :</p>
+          <div class="spc-formula">
+            \[\frac{\mathrm{d}N(t)}{\mathrm{d}t} = -\lambda\,N(t) \quad\Longrightarrow\quad \mathbf{N(t) = N_0\,e^{-\lambda t}}\]
+          </div>
+          <p>Comme la masse d’un échantillon est proportionnelle au nombre de noyaux (\(m = N\cdot m_{\text{noyau}}\)), on a également \(m(t) = m_0\,e^{-\lambda t}\).</p>
+        </div>
+
+        <div class="spc-deriv">
+          <div class="spc-step"><b>Vérification (programme Terminale) :</b> posons \(N(t) = C\,e^{-\lambda t}\). À \(t = 0\), \(N(0) = C = N_0\). En dérivant, \(\dfrac{\mathrm{d}N}{\mathrm{d}t} = -\lambda\,N_0\,e^{-\lambda t} = -\lambda\,N(t)\) : la fonction vérifie bien l’équation différentielle !</div>
+        </div>
+
+        <div class="spc-note is-cours" data-link="demivie">
+          <h4>2. Temps de demi-vie \(t_{1/2}\) et constante de temps \(\tau\)</h4>
+          <p>Le <b>temps de demi-vie \(t_{1/2}\)</b> est la durée au bout de laquelle la moitié des noyaux initialement présents se sont désintégrés : \(N(t_{1/2}) = \dfrac{N_0}{2}\).</p>
+          <div class="spc-formula">
+            \[\begin{gathered} N_0\,e^{-\lambda t_{1/2}} = \frac{N_0}{2} \;\Longleftrightarrow\; e^{\lambda t_{1/2}} = 2 \;\Longleftrightarrow\; \mathbf{t_{1/2} = \frac{\ln 2}{\lambda}} \\[4pt] \tau = \frac{1}{\lambda} = \frac{t_{1/2}}{\ln 2} \approx 1{,}44\,t_{1/2} \quad\text{et}\quad N(\tau) = \frac{N_0}{e} \approx 0{,}368\,N_0 \end{gathered}\]
+          </div>
+          <p>Graphiquement, la <b>tangente à l’origine</b> de la courbe \(N(t)\) coupe l’axe des abscisses à \(t = \tau\) (car sa pente vaut \(-\lambda N_0 = -N_0/\tau\)).</p>
+        </div>
+
+        <div class="spc-note is-cours" data-link="activite">
+          <h4>3. Activité radioactive \(A(t)\) en Becquerels</h4>
+          <p>L’<b>activité \(A(t)\)</b> est le nombre moyen de désintégrations par seconde (mesurée avec un compteur Geiger-Müller) :</p>
+          <div class="spc-formula">
+            \[A(t) = -\frac{\mathrm{d}N}{\mathrm{d}t} = \lambda\,N(t) = A_0\,e^{-\lambda t} \quad (\text{avec } A_0 = \lambda\,N_0)\]
+          </div>
+          <ul>
+            <li><b>Unité SI :</b> le <b>becquerel (\(\text{Bq}\))</b>, \(1\text{ Bq} = 1\text{ désintégration}\cdot\text{s}^{-1}\).</li>
+            <li><b>Méthode linéaire :</b> \(\ln\!\left(\dfrac{N(t)}{N_0}\right) = -\lambda t\) (ou \(\ln A(t) = \ln A_0 - \lambda t\)) est une droite de coefficient directeur \(-\lambda\).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Pourquoi \(N(t)\) met-il toujours le même temps \(t_{1/2}\) pour être divisé par 2 ?</h4>
+          <p>Un noyau radioactif ne « vieillit » pas : sa probabilité de désintégration pendant la prochaine seconde est strictement constante quelle que soit son histoire. Au bout de \(t_{1/2}\) il reste \(50\%\) des noyaux ; après un second \(t_{1/2}\) il reste la moitié de la moitié (\(25\%\)) ; après \(k\,t_{1/2}\) il reste \(N_0 / 2^k\).</p>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Double piège du Bac : unités de \(\lambda\) et confusion \(\tau / t_{1/2}\) !</div>
+          1) Pour calculer \(A = \lambda\,N\) en <b>Becquerels (\(\text{s}^{-1}\))</b>, il faut impérativement convertir \(t_{1/2}\) en <b>secondes</b> avant de faire \(\lambda = \frac{\ln 2}{t_{1/2}}\) !<br>
+          2) La tangente à l’origine coupe l’axe des temps en <b>\(\tau = 1/\lambda\)</b> (où il reste \(37\%\)), jamais en \(t_{1/2}\) (\(50\%\)).
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 2 · Scintigraphie thyroïdienne à l’iode 131</span>
+          <span class="spc-exo-lvl">Niveau : Complet Bac</span>
+        </div>
+        <h4>Calculer \(\lambda\), la masse injectée et la durée d’isolation</h4>
+        <p>On injecte à un patient une dose d’iode \({}^{131}_{53}\text{I}\) (\(t_{1/2} = 8{,}02\text{ jours}\), masse molaire \(M = 131\text{ g}\cdot\text{mol}^{-1}\)) d’activité initiale \(A_0 = 1{,}50 \times 10^8\text{ Bq}\). On donne \(N_A = 6{,}02 \times 10^{23}\text{ mol}^{-1}\).<br>
+        1) Calculer la constante radioactive \(\lambda\) en \(\text{s}^{-1}\).<br>
+        2) En déduire le nombre initial de noyaux \(N_0\) puis la masse \(m_0\) d’iode 131 injectée.<br>
+        3) Au bout de combien de jours l’activité aura-t-elle chuté à \(1\%\) de sa valeur initiale ?</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>On convertit \(t_{1/2}\) en secondes : \(t_{1/2} = 8{,}02 \times 24 \times 3600 = 6{,}93 \times 10^5\text{ s}\).<br>
+              \(\lambda = \dfrac{\ln 2}{t_{1/2}} = \dfrac{\ln 2}{6{,}93 \times 10^5} = \mathbf{1{,}00 \times 10^{-6}\text{ s}^{-1}}\).</li>
+              <li>\(N_0 = \dfrac{A_0}{\lambda} = \dfrac{1{,}50 \times 10^8}{1{,}00 \times 10^{-6}} = \mathbf{1{,}50 \times 10^{14}\text{ noyaux}}\).<br>
+              D’où \(m_0 = \dfrac{N_0}{N_A}\,M = \dfrac{1{,}50 \times 10^{14}}{6{,}02 \times 10^{23}} \times 131 = \mathbf{3{,}26 \times 10^{-8}\text{ g} = 32{,}6\text{ ng}}\) (une masse infime !).</li>
+              <li>On résout \(A(t) = 0{,}01\,A_0 \iff e^{-\lambda t} = 0{,}01 \iff t = -\dfrac{\ln(0{,}01)}{\lambda} = \dfrac{\ln(100)}{\ln 2}\,t_{1/2}\).<br>
+              Numériquement : \(t = 6{,}644 \times 8{,}02 = \mathbf{53{,}3\text{ jours}}\).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch5-decay');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var isoKey = 'i131', playing = false, cv = document.getElementById('ch5-dc-cv');
+  var tSlider = document.getElementById('ch5-dc-t');
+
+  var ISO = {
+    i131: { name: 'Iode 131', thLabel: '8,02 j', thSec: 8.02 * 86400, tauLabel: '11,57 j' },
+    tc99: { name: 'Technétium 99m', thLabel: '6,01 h', thSec: 6.01 * 3600, tauLabel: '8,67 h' },
+    rn222: { name: 'Radon 222', thLabel: '3,82 j', thSec: 3.82 * 86400, tauLabel: '5,51 j' },
+    c14: { name: 'Carbone 14', thLabel: '5 730 ans', thSec: 5730 * 365.25 * 86400, tauLabel: '8 267 ans' }
+  };
+
+  // Seuils aléatoires déterministes pour 100 noyaux (Monte-Carlo visuel reproductible)
+  var SEED_U = [];
+  for (var k = 0; k < 100; k++) {
+    var x = Math.sin((k + 1) * 12.9898) * 43758.5453;
+    var u = x - Math.floor(x);
+    SEED_U.push(-Math.log(Math.max(0.005, u)) / Math.LN2); // temps de désintégration en t/t1/2
+  }
+
+  function sync() {
+    var d = ISO[isoKey];
+    var r = +tSlider.value; // t / t1/2
+    var lam = Math.LN2 / d.thSec;
+    var frac = Math.pow(0.5, r) * 100;
+    document.getElementById('ch5-dc-tv').textContent = r.toFixed(2).replace('.', ',') + ' t₁/₂';
+    document.getElementById('ch5-dc-frac').textContent = frac.toFixed(1).replace('.', ',') + ' %';
+    document.getElementById('ch5-dc-lam').textContent = window.NB_SPC.fmt(lam, 3) + ' s⁻¹';
+    document.getElementById('ch5-dc-tau').textContent = d.tauLabel;
+    document.getElementById('ch5-dc-title').textContent = d.name + ' (t₁/₂ = ' + d.thLabel + ') · Décroissance exponentielle & tangente en τ';
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (_, dt) {
+    if (playing) {
+      var nv = +tSlider.value + dt * 0.65;
+      if (nv > 5) nv = 0;
+      tSlider.value = nv.toFixed(2);
+      sync();
+    }
+    var S = window.NB_SPC.setupCanvas(cv, 310), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var r = +tSlider.value;
+
+    // 1. Grille 10x10 noyaux à gauche
+    var gridSize = Math.min(185, w * 0.31);
+    var gx0 = 20, gy0 = (h - gridSize) * 0.52;
+    var step = gridSize / 10;
+    var aliveCount = 0;
+    for (var i = 0; i < 100; i++) {
+      var row = Math.floor(i / 10), colIdx = i % 10;
+      var cx = gx0 + (colIdx + 0.5) * step, cy = gy0 + (row + 0.5) * step;
+      var alive = SEED_U[i] > r;
+      if (alive) aliveCount++;
+      g.fillStyle = alive ? C.emerald : (C.dark ? 'rgba(255,255,255,0.16)' : 'rgba(28,25,23,0.16)');
+      g.beginPath(); g.arc(cx, cy, step * 0.34, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = C.tx; g.font = '800 11px system-ui'; g.textAlign = 'center';
+    g.fillText('Échantillon : ' + aliveCount + ' / 100 noyaux restants', gx0 + gridSize * 0.5, gy0 - 14);
+
+    // 2. Courbe exponentielle à droite
+    var px0 = gx0 + gridSize + 44, py0 = 28, pw = Math.max(150, w - px0 - 22), ph = h - 68;
+    function tx(u) { return px0 + (u / 5) * pw; }
+    function ty(f) { return py0 + ph - f * ph; }
+
+    // Grille et paliers 1/2, 1/4, 1/8
+    g.strokeStyle = C.grid; g.lineWidth = 1;
+    g.beginPath();
+    [1, 2, 3, 4, 5].forEach(function (k) { g.moveTo(tx(k), py0); g.lineTo(tx(k), py0 + ph); });
+    [0.5, 0.25, 0.125].forEach(function (f) { g.moveTo(px0, ty(f)); g.lineTo(px0 + pw, ty(f)); });
+    g.stroke();
+
+    // Tangente à l'origine coupant t = τ (= 1 / ln2 ≈ 1.4427 t1/2)
+    var tauR = 1 / Math.LN2;
+    g.strokeStyle = C.amber; g.lineWidth = 1.8; g.setLineDash([5, 4]);
+    g.beginPath(); g.moveTo(tx(0), ty(1)); g.lineTo(tx(tauR), ty(0)); g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = C.amber; g.beginPath(); g.arc(tx(tauR), ty(0), 4.5, 0, Math.PI * 2); g.fill();
+    g.font = '800 11px system-ui'; g.textAlign = 'center';
+    g.fillText('τ = 1/λ', tx(tauR), ty(0) + 15);
+
+    // Axes
+    g.strokeStyle = C.axis; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(px0, py0); g.lineTo(px0, py0 + ph); g.lineTo(px0 + pw, py0 + ph); g.stroke();
+
+    // Courbe N(t)/N0 = 2^(-r)
+    g.strokeStyle = C.emerald; g.lineWidth = 3;
+    g.beginPath();
+    for (var s = 0; s <= 100; s++) {
+      var ur = (s / 100) * 5;
+      var x = tx(ur), y = ty(Math.pow(0.5, ur));
+      if (s === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+
+    // Labels axes
+    g.fillStyle = C.mu; g.font = '600 10px ui-monospace, monospace'; g.textAlign = 'right';
+    g.fillText('N₀', px0 - 6, ty(1) + 4);
+    g.fillText('N₀/2', px0 - 6, ty(0.5) + 4);
+    g.fillText('N₀/4', px0 - 6, ty(0.25) + 4);
+    g.textAlign = 'center';
+    [1, 2, 3, 4].forEach(function (k) { g.fillText(k + 't₁/₂', tx(k), py0 + ph + 15); });
+
+    // Point courant
+    var cf = Math.pow(0.5, r);
+    var curX = tx(r), curY = ty(cf);
+    g.strokeStyle = C.blue; g.lineWidth = 1.3; g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(curX, py0 + ph); g.lineTo(curX, curY); g.lineTo(px0, curY); g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = C.blue; g.beginPath(); g.arc(curX, curY, 6, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = C.card; g.lineWidth = 2; g.stroke();
+  });
+
+  root.querySelector('#ch5-dc-iso').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn'); if (!b) return;
+    isoKey = b.dataset.i;
+    root.querySelectorAll('#ch5-dc-iso .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  document.getElementById('ch5-dc-play').addEventListener('click', function () {
+    playing = !playing;
+    this.classList.toggle('on', playing);
+    this.textContent = playing ? '❚❚ Pause' : '▶ Lecture';
+    ctrl.redraw();
+  });
+  document.getElementById('ch5-dc-reset').addEventListener('click', function () {
+    playing = false;
+    var pb = document.getElementById('ch5-dc-play');
+    pb.classList.remove('on'); pb.textContent = '▶ Lecture';
+    tSlider.value = '0'; sync(); ctrl.redraw();
+  });
+  tSlider.addEventListener('input', function () {
+    playing = false;
+    var pb = document.getElementById('ch5-dc-play');
+    pb.classList.remove('on'); pb.textContent = '▶ Lecture';
+    sync(); ctrl.redraw();
+  });
+  window.NB_SPC.linkNotes(root);
+  sync();
+})();
+</script>

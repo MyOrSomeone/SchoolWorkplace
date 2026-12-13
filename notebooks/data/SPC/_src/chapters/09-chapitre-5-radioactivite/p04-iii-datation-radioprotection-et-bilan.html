@@ -1,0 +1,427 @@
+<div class="spc-chapter">
+  <div class="spc-theme-nucleaire">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-sitemap"></i> Partie III · Datation, Radioprotection &amp; Synthèse</span>
+        <h2>III. Datation au carbone 14, radioprotection, film animé &amp; Carte Mentale</h2>
+      </div>
+      <p>Appliquez la loi de décroissance pour dater des vestiges archéologiques ou des roches géologiques, maîtrisez les enjeux médicaux et révisez tout le chapitre sur le film interactif et la carte mentale.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch5-c14">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Simulateur archéologique · Horloge au Carbone 14</div>
+            <div class="spc-stage-title" id="ch5-c14-title">Datation ¹⁴C (t₁/₂ = 5 730 ans) : de l’activité résiduelle à l’âge</div>
+          </div>
+          <span class="spc-stage-hint">Réglez le pourcentage d’activité résiduelle A / A₀ mesurée dans l’échantillon</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch5-c14-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-slider-row">
+            <label for="ch5-c14-pct">Activité relative \(A / A_0\)</label>
+            <input type="range" id="ch5-c14-pct" min="2" max="100" step="1" value="65">
+            <span class="spc-val" id="ch5-c14-pctv">65 %</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Âge calculé t</span><b id="ch5-c14-age">3 560 ans</b></div>
+          <div class="spc-metric"><span>Nombre de demi-vies</span><b id="ch5-c14-k">0,62 t₁/₂</b></div>
+          <div class="spc-metric"><span>Fiabilité méthode ¹⁴C</span><b id="ch5-c14-ok">Optimale (&lt; 50 000 ans)</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight" data-link="datation">
+          <h4>1. Principe de la datation par radioactivité</h4>
+          <p>Un organisme vivant échange continuellement du carbone avec l’atmosphère : la proportion \({}^{14}_{6}\text{C} / {}^{12}_{6}\text{C}\) (et donc l’activité massique \(a_0\)) reste constante tant qu’il est en vie. À sa mort, les échanges s’arrêtent et le \({}^{14}\text{C}\) (\(t_{1/2} = 5\,730\text{ ans}\)) décroît selon \(A(t) = A_0\,e^{-\lambda t}\) :</p>
+          <div class="spc-formula">
+            \[\mathbf{t = -\frac{1}{\lambda}\ln\!\left(\frac{A(t)}{A_0}\right) = -\frac{t_{1/2}}{\ln 2}\ln\!\left(\frac{A(t)}{A_0}\right)}\]
+          </div>
+          <ul>
+            <li><b>Limite du \({}^{14}\text{C}\) :</b> au-delà d’environ \(8\) à \(10\,t_{1/2}\) (\(\approx 50\,000\text{ ans}\)), l’activité résiduelle devient trop faible pour être mesurée avec précision.</li>
+            <li><b>Datation géologique (millions/milliards d’années) :</b> on utilise des isotopes à très longue demi-vie comme le couple Uranium 238 / Plomb 206 (\(t_{1/2} = 4{,}47\times 10^9\text{ ans}\)) ou Potassium 40 / Argon 40 (\(1{,}25\times 10^9\text{ ans}\)).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-cours" data-link="radio">
+          <h4>2. Applications &amp; Radioprotection</h4>
+          <ul>
+            <li><b>Médecine :</b> scintigraphie et imagerie TEP (\({}^{99\text{m}}\text{Tc}\), \({}^{18}\text{F}\) à courte demi-vie pour limiter la dose), radiothérapie pour détruire des cellules cancéreuses.</li>
+            <li><b>Radioprotection (3 règles d’or) :</b> réduire la <b>durée</b> d’exposition, augmenter la <b>distance</b> à la source et interposer un <b>écran</b> adapté (\(\alpha\) : papier, \(\beta\) : aluminium, \(\gamma\) : plomb/béton).</li>
+            <li><b>Gestion des déchets :</b> décroissance sur site pour les périodes courtes (\(&lt; 100\) jours), confinement et stockage géologique profond pour les déchets à vie longue.</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Pourquoi choisir un isotope de demi-vie adaptée au problème ?</h4>
+          <p>Si \(t_{1/2}\) est trop court devant l’âge étudié, l’isotope a totalement disparu (\(A \approx 0\)). Inversement, si \(t_{1/2}\) est beaucoup trop grand, \(A(t) \approx A_0\) n’a quasiment pas baissé et l’incertitude relative sur \(\ln(A/A_0)\) explose ! On choisit toujours une horloge radioactive dont \(t_{1/2}\) est du même ordre de grandeur que la durée à mesurer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 3 · Datation d’une pirogue néolithique au carbone 14</span>
+          <span class="spc-exo-lvl">Niveau : Classique Bac</span>
+        </div>
+        <h4>Retrouver l’âge d’un bois ancien et vérifier l’hypothèse du modèle</h4>
+        <p>Un morceau de bois ancien prélevé sur une pirogue présente une activité massique en \({}^{14}\text{C}\) de \(a(t) = 0{,}165\text{ Bq}\cdot\text{g}^{-1}\) de carbone. Un échantillon de bois vivant actuel présente une activité de référence \(a_0 = 0{,}255\text{ Bq}\cdot\text{g}^{-1}\). On donne \(t_{1/2}({}^{14}\text{C}) = 5\,730\text{ ans}\).<br>
+        1) Établir l’expression littérale de l’âge \(t\) de la pirogue en fonction de \(t_{1/2}\), \(a(t)\) et \(a_0\).<br>
+        2) Calculer l’âge \(t\) en années.<br>
+        3) Pourquoi utilise-t-on le \({}^{14}\text{C}\) plutôt que l’uranium 238 pour cette datation ?</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>Comme \(a(t) = a_0\,e^{-\lambda t}\), on isole \(e^{-\lambda t} = \dfrac{a(t)}{a_0}\), puis on applique le logarithme népérien :
+              \[-\lambda t = \ln\!\left(\frac{a(t)}{a_0}\right) \implies \mathbf{t = -\frac{t_{1/2}}{\ln 2}\,\ln\!\left(\frac{a(t)}{a_0}\right)}\]</li>
+              <li>Numériquement : \(t = -\dfrac{5\,730}{\ln 2}\ln\!\left(\dfrac{0{,}165}{0{,}255}\right) = 8\,267 \times 0{,}4353 \approx \mathbf{3\,600\text{ ans}}\).</li>
+              <li>Avec l’uranium 238 (\(t_{1/2} = 4{,}47\times 10^9\text{ ans}\)), la décroissance sur \(3\,600\text{ ans}\) serait totalement imperceptible (moins d’un millionième) et le bois ne contient pratiquement pas d’uranium.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="spc-wrap" style="margin-top:2rem">
+      <div class="spc-stage" id="spc-ch5-film">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Film récapitulatif · Chapitre 5</div>
+            <div class="spc-stage-title" id="ch5-f-title">Scène 1/4 — Vallée de stabilité (N, Z)</div>
+          </div>
+          <div class="spc-seg" id="ch5-f-dots"></div>
+        </div>
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch5-f-cv"></canvas>
+        </div>
+        <div class="spc-note highlight" id="ch5-f-text" style="margin-top:0.65rem"></div>
+        <div class="spc-controls">
+          <div class="spc-seg">
+            <button type="button" class="spc-btn" id="ch5-f-prev">◀ Précédent</button>
+            <button type="button" class="spc-btn" id="ch5-f-play">▶ Lecture auto</button>
+            <button type="button" class="spc-btn" id="ch5-f-next">Suivant ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="spc-wrap" id="spc-bilan-formules" style="margin-top:2rem">
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Formulaire complet &amp; Compétences · Chapitre 5</span>
+            <h3>Toutes les formules de la radioactivité</h3>
+          </div>
+          <p class="spc-sheet-sub">Noyau, lois de Soddy, décroissance exponentielle, activité et datation</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Noyau \({}^A_Z\text{X}\) &amp; Lois de Soddy</div>
+            <div class="spc-formula-big">\[A = Z + N \quad;\quad \sum A_{\text{av}} = \sum A_{\text{ap}} \quad;\quad \sum Z_{\text{av}} = \sum Z_{\text{ap}}\]</div>
+            <div class="spc-formula-units">\(\alpha\) : \({}^4_2\text{He}\) · \(\beta^-\) : \({}^0_{-1}e + \bar{\nu}_e\) · \(\beta^+\) : \({}^0_{+1}e + \nu_e\) · \(\gamma\) : photon (désexcitation).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Équation différentielle &amp; Décroissance</div>
+            <div class="spc-formula-big">\[\frac{\mathrm{d}N}{\mathrm{d}t} = -\lambda\,N(t) \quad\Longrightarrow\quad N(t) = N_0\,e^{-\lambda t}\]</div>
+            <div class="spc-formula-units">Aussi valable pour la masse \(m(t) = m_0\,e^{-\lambda t}\) · \(\ln(N/N_0) = -\lambda t\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Demi-vie \(t_{1/2}\) &amp; Constante de temps \(\tau\)</div>
+            <div class="spc-formula-big">\[t_{1/2} = \frac{\ln 2}{\lambda} = \tau\ln 2 \quad;\quad \tau = \frac{1}{\lambda}\]</div>
+            <div class="spc-formula-units">À \(t = k\,t_{1/2}\), \(N = N_0/2^k\) · À \(t = \tau\), la tangente coupe l’axe et \(N = N_0/e \approx 37\%\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Activité \(A(t)\) &amp; Datation</div>
+            <div class="spc-formula-big">\[A(t) = \lambda\,N(t) = A_0\,e^{-\lambda t} \quad;\quad t = -\frac{t_{1/2}}{\ln 2}\ln\!\left(\frac{A(t)}{A_0}\right)\]</div>
+            <div class="spc-formula-units">\(A\) en <b>becquerels (\(\text{Bq} = \text{s}^{-1}\))</b> ⇒ convertir \(\lambda\) en \(\text{s}^{-1}\) !</div>
+          </div>
+        </div>
+        <div class="spc-skills">
+          <h4>Compétences attendues au Baccalauréat</h4>
+          <ul>
+            <li>Identifier un isotope, situer un noyau dans la vallée de stabilité \((N, Z)\) et prévoir le type de radioactivité (\(\alpha, \beta^-, \beta^+\)).</li>
+            <li>Écrire une équation nucléaire complète en appliquant les lois de conservation de Soddy (\(A\) et \(Z\)).</li>
+            <li>Établir la loi \(N(t) = N_0 e^{-\lambda t}\) depuis l’équation différentielle, déterminer graphiquement \(t_{1/2}\) ou \(\tau\), et calculer une activité en \(\text{Bq}\).</li>
+            <li>Dater un échantillon ancien (carbone 14 ou couple géologique) et justifier les mesures de radioprotection.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="spc-wrap" style="margin-top:1.5rem">
+      <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-3 bg-[var(--nb-gold-soft)] p-4 rounded-xl border border-[var(--nb-border)]">
+        <div>
+          <h3 class="text-lg font-bold text-[var(--nb-gold)] flex items-center gap-2 m-0"><i class="fas fa-brain"></i> Carte Mentale Interactive · Chapitre 5</h3>
+          <p class="text-xs text-[var(--nb-text-muted)] mt-0.5 mb-0">Glissez pour déplacer · Molette ou +/- pour zoomer · Cliquez sur un axe</p>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--nb-bg-card)] p-1.5 rounded-lg border border-[var(--nb-border)] shadow-sm shrink-0">
+          <button id="mm-zoom-in" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-plus"></i></button>
+          <button id="mm-zoom-out" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-search-minus"></i></button>
+          <button id="mm-reset" type="button" class="px-2.5 py-1 text-xs font-bold rounded hover:bg-[var(--nb-gold-soft)] text-[var(--nb-gold)] cursor-pointer"><i class="fas fa-compress-arrows-alt"></i></button>
+          <div class="w-[1px] h-4 bg-[var(--nb-border)] mx-1"></div>
+          <button id="mm-toggle-all" type="button" class="px-3 py-1 text-xs font-semibold rounded bg-[var(--nb-gold)] text-white cursor-pointer"><i class="fas fa-layer-group mr-1"></i> Unfold All</button>
+        </div>
+      </div>
+
+      <div id="mm-viewport" class="relative w-full h-[600px] sm:h-[650px] overflow-hidden rounded-2xl border-2 border-[var(--nb-border)] bg-[var(--nb-bg-card)] cursor-grab active:cursor-grabbing select-none shadow-inner touch-none overscroll-none">
+        <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(var(--nb-gold) 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div id="mm-canvas" class="absolute left-1/2 top-1/2 w-[1240px] h-[820px] origin-center will-change-transform" style="transform: translate3d(-50%, -50%, 0) scale(0.9);">
+          <svg id="mm-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+          <div id="mm-node-center" class="absolute left-[480px] top-[330px] z-20 cursor-pointer">
+            <div class="px-6 py-5 rounded-3xl shadow-2xl border-4 border-[var(--nb-bg-card)] text-center w-[280px]" style="background-color:#047857;background-image:linear-gradient(135deg,#10b981 0%,#047857 100%);color:#ffffff;">
+              <div class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#d1fae5;">Chapitre 5 · Physique</div>
+              <h3 class="text-xl font-black m-0" style="color:#ffffff;">RADIOACTIVITÉ</h3>
+              <p class="text-[11px] mt-1 mb-0" style="color:#ecfdf5;">Soddy, Décroissance, Activité &amp; Datation</p>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[70px] z-10 w-[355px]" data-node="1">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-emerald-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(1)">
+                <div><span class="text-[10px] font-bold text-emerald-500 uppercase">Axe 1 · Noyau &amp; Stabilité</span><h4 class="font-bold text-sm m-0">Noyau ᴬ_Z X &amp; Diagramme (N, Z)</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-1"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(A = Z + N\) · Isotopes = même \(Z\), \(N\) différents.</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• \(Z \le 20\) : \(N \approx Z\) · \(Z &gt; 20\) : \(N &gt; Z\) (répulsion entre protons).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[70px] z-10 w-[355px]" data-node="2">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-blue-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(2)">
+                <div><span class="text-[10px] font-bold text-blue-500 uppercase">Axe 2 · Lois de Soddy</span><h4 class="font-bold text-sm m-0">Conservation de A et Z</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-2"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(\alpha\) (\({}^4_2\text{He}\)) · \(\beta^-\) (\({}^0_{-1}e\)) · \(\beta^+\) (\({}^0_{+1}e\)) · \(\gamma\) (photon).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Phénomène spontané, aléatoire, indépendant de \(T\) et \(P\).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[35px] top-[510px] z-10 w-[355px]" data-node="3">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-amber-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(3)">
+                <div><span class="text-[10px] font-bold text-amber-500 uppercase">Axe 3 · Décroissance</span><h4 class="font-bold text-sm m-0">N(t) = N₀ e^(-λt) &amp; A = λN</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-3"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(t_{1/2} = \frac{\ln 2}{\lambda}\) · \(\tau = \frac{1}{\lambda}\) · \(A\) en Becquerels (\(\text{s}^{-1}\)).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Tangente à l’origine coupe l’axe en \(t = \tau\) (37 % restants).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mm-branch absolute left-[850px] top-[510px] z-10 w-[355px]" data-node="4">
+            <div class="bg-[var(--nb-bg-card)] border-2 border-rose-500/45 rounded-2xl p-3.5 shadow-lg">
+              <div class="mm-branch-header flex items-center justify-between cursor-pointer" onclick="toggleBranch(4)">
+                <div><span class="text-[10px] font-bold text-rose-500 uppercase">Axe 4 · Datation &amp; Sûreté</span><h4 class="font-bold text-sm m-0">Carbone 14 &amp; Radioprotection</h4></div>
+                <i class="fas fa-chevron-down text-xs mm-icon-4"></i>
+              </div>
+              <p class="text-[11px] text-[var(--nb-text-muted)] mt-1 mb-0">\(t = -\frac{t_{1/2}}{\ln 2}\ln(A/A_0)\) (&lt; 50 000 ans pour ¹⁴C).</p>
+              <div class="mm-branch-body hidden mt-2 pt-2 border-t border-[var(--nb-border)] text-[11px] space-y-1">
+                <p class="m-0">• Radioprotection : temps minimal, distance maximale, écran adapté.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var cRoot = document.getElementById('spc-ch5-c14');
+  if (cRoot && !cRoot.dataset.on) {
+    cRoot.dataset.on = '1';
+    var pctEl = document.getElementById('ch5-c14-pct'), cCv = document.getElementById('ch5-c14-cv');
+    var TH = 5730;
+
+    function syncC14() {
+      var p = +pctEl.value;
+      var k = -Math.log(p / 100) / Math.LN2;
+      var age = Math.round(k * TH);
+      document.getElementById('ch5-c14-pctv').textContent = p + ' %';
+      document.getElementById('ch5-c14-age').textContent = age.toLocaleString('fr-FR') + ' ans';
+      document.getElementById('ch5-c14-k').textContent = k.toFixed(2).replace('.', ',') + ' t₁/₂';
+      document.getElementById('ch5-c14-ok').textContent = age < 30000 ? 'Optimale (< 50 000 ans)' : 'Limite de détection proche';
+    }
+
+    var ctrlC = window.NB_SPC.loop(cRoot, function () {
+      var S = window.NB_SPC.setupCanvas(cCv, 260), g = S.g, w = S.w, h = S.h;
+      var C = window.NB_SPC.col(cRoot);
+      g.clearRect(0, 0, w, h);
+
+      var padL = 52, padR = 24, padT = 26, padB = 38;
+      var pw = w - padL - padR, ph = h - padT - padB;
+      var maxT = 32500;
+      function tx(age) { return padL + (age / maxT) * pw; }
+      function ty(frac) { return padT + ph - frac * ph; }
+
+      g.strokeStyle = C.grid; g.lineWidth = 1;
+      g.beginPath();
+      [5730, 11460, 17190, 22920, 28650].forEach(function (a) { g.moveTo(tx(a), padT); g.lineTo(tx(a), padT + ph); });
+      [0.5, 0.25].forEach(function (f) { g.moveTo(padL, ty(f)); g.lineTo(padL + pw, ty(f)); });
+      g.stroke();
+
+      g.strokeStyle = C.axis; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(padL, padT); g.lineTo(padL, padT + ph); g.lineTo(padL + pw, padT + ph); g.stroke();
+
+      g.strokeStyle = C.amber; g.lineWidth = 3;
+      g.beginPath();
+      for (var i = 0; i <= 100; i++) {
+        var age = (i / 100) * maxT;
+        var f = Math.pow(0.5, age / TH);
+        if (i === 0) g.moveTo(tx(age), ty(f)); else g.lineTo(tx(age), ty(f));
+      }
+      g.stroke();
+
+      var p = +pctEl.value, curF = p / 100;
+      var curAge = (-Math.log(curF) / Math.LN2) * TH;
+      var cx = tx(Math.min(maxT, curAge)), cy = ty(curF);
+
+      g.strokeStyle = C.emerald; g.lineWidth = 1.5; g.setLineDash([4, 4]);
+      g.beginPath(); g.moveTo(padL, cy); g.lineTo(cx, cy); g.lineTo(cx, padT + ph); g.stroke();
+      g.setLineDash([]);
+
+      g.fillStyle = C.emerald; g.beginPath(); g.arc(cx, cy, 6.5, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = C.card; g.lineWidth = 2; g.stroke();
+
+      g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'left';
+      g.fillText('t ≈ ' + Math.round(curAge).toLocaleString('fr-FR') + ' ans', Math.min(w - 115, cx + 10), Math.max(padT + 14, cy - 10));
+
+      g.fillStyle = C.mu; g.font = '600 10px ui-monospace, monospace'; g.textAlign = 'right';
+      g.fillText('100%', padL - 6, ty(1) + 4);
+      g.fillText('50%', padL - 6, ty(0.5) + 4);
+      g.fillText('25%', padL - 6, ty(0.25) + 4);
+      g.textAlign = 'center';
+      [0, 10000, 20000, 30000].forEach(function (a) { g.fillText((a / 1000) + 'k ans', tx(a), padT + ph + 16); });
+    });
+
+    pctEl.addEventListener('input', function () { syncC14(); ctrlC.redraw(); });
+    window.NB_SPC.linkNotes(cRoot);
+    syncC14();
+  }
+
+  var fRoot = document.getElementById('spc-ch5-film');
+  if (fRoot && !fRoot.dataset.on) {
+    fRoot.dataset.on = '1';
+    var SC = [
+      {
+        t: 'Vallée de stabilité (N, Z) : équilibre protons / neutrons',
+        x: 'Pour Z ≤ 20, les noyaux stables suivent N ≈ Z. Au-delà, il faut plus de neutrons (N > Z) pour compenser la répulsion électrique entre protons.',
+        d: function (g, w, h, t, C) {
+          var ox = w * 0.25, oy = h - 32, pw = w * 0.52, ph = h - 62;
+          g.strokeStyle = C.axis; g.lineWidth = 1.6;
+          g.beginPath(); g.moveTo(ox, oy - ph); g.lineTo(ox, oy); g.lineTo(ox + pw, oy); g.stroke();
+          g.strokeStyle = C.emerald; g.lineWidth = 5;
+          g.beginPath();
+          for (var i = 0; i <= 40; i++) {
+            var u = i / 40, x = ox + u * pw, y = oy - Math.pow(u, 1.28) * ph * 0.88;
+            if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+          }
+          g.stroke();
+          var dotU = 0.55 + 0.1 * Math.sin(t * 2);
+          g.fillStyle = C.blue; g.beginPath(); g.arc(ox + dotU * pw, oy - ph * 0.72, 6, 0, Math.PI * 2); g.fill();
+          g.fillStyle = C.rose; g.beginPath(); g.arc(ox + dotU * pw, oy - ph * 0.28, 6, 0, Math.PI * 2); g.fill();
+          g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+          g.fillText('β⁻ au-dessus · Vallée verte · β⁺ en dessous · α si Z > 82', w * 0.5, 22);
+        }
+      },
+      {
+        t: 'Lois de Soddy : conservation absolue de A et Z',
+        x: 'Dans toute réaction nucléaire (α, β⁻, β⁺, γ), le nombre total de nucléons A et la charge totale Z sont strictement conservés.',
+        d: function (g, w, h, t, C) {
+          var prog = (t % 3) / 3;
+          var cx = w * 0.36, cy = h * 0.56;
+          g.fillStyle = C.emerald; g.beginPath(); g.arc(cx - prog * 28, cy, 24, 0, Math.PI * 2); g.fill();
+          g.fillStyle = C.amber; g.beginPath(); g.arc(cx + prog * 180, cy - prog * 18, 10, 0, Math.PI * 2); g.fill();
+          window.NB_SPC.arrow(g, cx + 28, cy, cx + 150, cy - 14, C.amber, 2, 'α / β± / γ', { at: 'mid', dx: -24, dy: -16 });
+          g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+          g.fillText('A_avant = A_après   et   Z_avant = Z_après', w * 0.5, 24);
+        }
+      },
+      {
+        t: 'Loi exponentielle N(t) = N₀ e^(-λt) et demi-vie t₁/₂',
+        x: 'La dérivée vaut dN/dt = -λN(t). La moitié des noyaux disparaît chaque t₁/₂ = ln(2)/λ, tandis que la tangente à l’origine coupe l’axe en τ = 1/λ.',
+        d: function (g, w, h, t, C) {
+          var ox = 56, oy = h - 34, pw = w - 112, ph = h - 66;
+          g.strokeStyle = C.axis; g.lineWidth = 1.6;
+          g.beginPath(); g.moveTo(ox, oy - ph); g.lineTo(ox, oy); g.lineTo(ox + pw, oy); g.stroke();
+          g.strokeStyle = C.emerald; g.lineWidth = 3;
+          g.beginPath();
+          for (var i = 0; i <= 60; i++) {
+            var u = (i / 60) * 4, x = ox + (u / 4) * pw, y = oy - Math.pow(0.5, u) * ph;
+            if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+          }
+          g.stroke();
+          g.strokeStyle = C.amber; g.setLineDash([4, 4]);
+          g.beginPath(); g.moveTo(ox, oy - ph); g.lineTo(ox + (1 / (4 * Math.LN2)) * pw, oy); g.stroke();
+          g.setLineDash([]);
+          var r = (t * 0.5) % 4;
+          g.fillStyle = C.blue; g.beginPath(); g.arc(ox + (r / 4) * pw, oy - Math.pow(0.5, r) * ph, 6, 0, Math.PI * 2); g.fill();
+          g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+          g.fillText('N(t) = N₀ e^(-λt)  ·  A(t) = λ N(t) en Bq', w * 0.5, 22);
+        }
+      },
+      {
+        t: 'Datation au ¹⁴C & Radioprotection',
+        x: 'En mesurant le rapport A(t)/A₀, on remonte à l’âge t = -(t₁/₂ / ln 2) ln(A/A₀). En radioprotection : limiter le temps, s’éloigner et utiliser un écran adapté.',
+        d: function (g, w, h, _, C) {
+          var shields = [
+            { x: w * 0.22, lbl: 'α → Papier', col: C.emerald, thick: 4 },
+            { x: w * 0.5, lbl: 'β± → Aluminium', col: C.blue, thick: 12 },
+            { x: w * 0.78, lbl: 'γ → Plomb / Béton', col: C.amber, thick: 24 }
+          ];
+          shields.forEach(function (s) {
+            g.fillStyle = s.col; g.fillRect(s.x - s.thick * 0.5, 58, s.thick, h - 108);
+            g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+            g.fillText(s.lbl, s.x, h - 22);
+          });
+          g.fillStyle = C.tx; g.font = '800 12px system-ui'; g.textAlign = 'center';
+          g.fillText('Blindages adaptés à chaque rayonnement', w * 0.5, 24);
+        }
+      }
+    ];
+
+    var sc = 0, ts = 0, auto = false, fCv = document.getElementById('ch5-f-cv');
+    function show(i) {
+      sc = Math.max(0, Math.min(SC.length - 1, i)); ts = 0;
+      document.getElementById('ch5-f-title').textContent = 'Scène ' + (sc + 1) + '/' + SC.length + ' — ' + SC[sc].t;
+      document.getElementById('ch5-f-text').innerHTML = SC[sc].x;
+      document.querySelectorAll('#ch5-f-dots button').forEach(function (b, k) { b.classList.toggle('on', k === sc); });
+    }
+    document.getElementById('ch5-f-dots').innerHTML = SC.map(function (_, i) {
+      return '<button type="button" class="spc-btn" data-i="' + i + '">' + (i + 1) + '</button>';
+    }).join('');
+    document.getElementById('ch5-f-dots').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i);
+    });
+    document.getElementById('ch5-f-prev').addEventListener('click', function () { show(sc - 1); });
+    document.getElementById('ch5-f-next').addEventListener('click', function () { show(sc + 1); });
+    document.getElementById('ch5-f-play').addEventListener('click', function () {
+      auto = !auto; this.classList.toggle('on', auto); this.textContent = auto ? '❚❚ Pause' : '▶ Lecture auto';
+    });
+    window.NB_SPC.loop(fRoot, function (_, dt) {
+      ts += dt;
+      var S = window.NB_SPC.setupCanvas(fCv, 235), g = S.g, w = S.w, h = S.h;
+      var C = window.NB_SPC.col(fRoot);
+      g.clearRect(0, 0, w, h);
+      SC[sc].d(g, w, h, ts, C);
+      if (auto && ts > 8) show((sc + 1) % SC.length);
+    });
+    show(0);
+  }
+})();
+</script>

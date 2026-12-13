@@ -1,0 +1,314 @@
+<div class="spc-chapter">
+  <div class="spc-theme-nucleaire">
+    <section class="section-hero hero-emerald">
+      <div class="nb-shader-bg" data-preset="cells" data-palette="emerald" data-intensity="0.38"></div>
+      <div class="hero-head">
+        <div class="icon-hero"><i class="fas fa-radiation"></i></div>
+        <div style="flex:1 1 260px;min-width:0">
+          <span class="hero-eyebrow">Terminale Spé PC · Physique · Thème 1 : Constitution et transformations de la matière</span>
+          <h2>Chapitre 5 — Radioactivité &amp; Transformations nucléaires</h2>
+        </div>
+      </div>
+      <p class="subtitle">Quand un noyau atomique possède un déséquilibre entre ses protons et ses neutrons ou un excès d’énergie, il se transforme <b>spontanément</b> en un autre noyau en émettant un rayonnement (\(\alpha\), \(\beta^-\), \(\beta^+\) ou \(\gamma\)) selon une loi exponentielle universelle qui permet jusqu’à la <b>datation archéologique</b>.</p>
+    </section>
+
+    <div class="spc-wrap">
+      <div class="spc-grid-3">
+        <div class="spc-col accent">
+          <h4><i class="fas fa-atom c-emerald"></i> 1. Noyau \({}^A_Z\text{X}\) &amp; Isotopes</h4>
+          <p>Un noyau compte \(Z\) <b>protons</b> et \(N = A - Z\) <b>neutrons</b>. Les isotopes partagent le même \(Z\) (même élément) mais diffèrent par \(A\) : certains tombent hors de la <b>vallée de stabilité</b>.</p>
+        </div>
+        <div class="spc-col accent2">
+          <h4><i class="fas fa-burst c-amber"></i> 2. Lois de Soddy (\(\alpha\), \(\beta^\pm\), \(\gamma\))</h4>
+          <p>Dans toute équation nucléaire, le nombre de masse \(A\) et le numéro atomique \(Z\) (charge) se <b>conservent strictement</b> entre le noyau père et les produits.</p>
+        </div>
+        <div class="spc-col">
+          <h4><i class="fas fa-hourglass-half c-blue"></i> 3. Décroissance &amp; Datation</h4>
+          <p>À l’échelle macroscopique, le nombre de noyaux suit \(N(t) = N_0\,e^{-\lambda t}\). Chaque isotope possède un <b>temps de demi-vie \(t_{1/2}\)</b> caractéristique.</p>
+        </div>
+      </div>
+
+      <div class="spc-sheet is-cours">
+        <div class="spc-sheet-head">
+          <div>
+            <span class="spc-sheet-kicker">Compétences attendues &amp; Formules clés · Chapitre 5</span>
+            <h3>L’essentiel de la radioactivité en 3 relations</h3>
+          </div>
+          <p class="spc-sheet-sub">Conservation de Soddy, loi de décroissance et activité nucléaire</p>
+        </div>
+        <div class="spc-formula-grid">
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Lois de conservation de Soddy</div>
+            <div class="spc-formula-big">\[{}^A_Z\text{X} \longrightarrow {}^{A'}_{Z'}\text{Y} + {}^{a}_{z}\text{p} \quad\Longrightarrow\quad \begin{cases} A = A' + a \\ Z = Z' + z \end{cases}\]</div>
+            <div class="spc-formula-units">\(A\) : nombre de nucléons · \(Z\) : numéro atomique (charge en unités de \(e\)).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Loi de décroissance &amp; Demi-vie</div>
+            <div class="spc-formula-big">\[N(t) = N_0\,e^{-\lambda t} \quad;\quad t_{1/2} = \frac{\ln 2}{\lambda} = \tau\ln 2\]</div>
+            <div class="spc-formula-units">\(\lambda\) en \(\text{s}^{-1}\) · Constante de temps \(\tau = 1/\lambda\) en \(\text{s}\) · Au bout de \(k\,t_{1/2}\), \(N = N_0 / 2^k\).</div>
+          </div>
+          <div class="spc-formula-card">
+            <div class="spc-formula-card-title">Activité radioactive \(A(t)\)</div>
+            <div class="spc-formula-big">\[A(t) = -\frac{\mathrm{d}N}{\mathrm{d}t} = \lambda\,N(t) = A_0\,e^{-\lambda t}\]</div>
+            <div class="spc-formula-units">Unité SI : le <b>becquerel (\(\text{Bq}\))</b> avec \(1\text{ Bq} = 1\text{ désintégration}\cdot\text{s}^{-1}\).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-split is-sticky" id="spc-ch5-nz">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Carte interactive des nucléides · Diagramme \((N, Z)\)</div>
+            <div class="spc-stage-title" id="ch5-nz-title">Vallée de stabilité : explorez les zones \(\beta^-\), \(\beta^+\) et \(\alpha\)</div>
+          </div>
+          <span class="spc-stage-hint">Choisissez un isotope célèbre ou ajustez \(Z\) et \(N\)</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch5-nz-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch5-nz-presets">
+            <button type="button" class="spc-btn" data-z="6" data-n="6">¹²C (Stable)</button>
+            <button type="button" class="spc-btn on" data-z="6" data-n="8">¹⁴C (β⁻)</button>
+            <button type="button" class="spc-btn" data-z="6" data-n="5">¹¹C (β⁺)</button>
+            <button type="button" class="spc-btn" data-z="53" data-n="78">¹³¹I (β⁻)</button>
+            <button type="button" class="spc-btn" data-z="92" data-n="146">²³⁸U (α)</button>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch5-nz-z">Protons \(Z\)</label>
+            <input type="range" id="ch5-nz-z" min="1" max="92" step="1" value="6">
+            <span class="spc-val" id="ch5-nz-zv">6</span>
+          </div>
+          <div class="spc-slider-row">
+            <label for="ch5-nz-n">Neutrons \(N\)</label>
+            <input type="range" id="ch5-nz-n" min="0" max="150" step="1" value="8">
+            <span class="spc-val" id="ch5-nz-nv">8</span>
+          </div>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Notation \({}^A_Z\text{X}\)</span><b id="ch5-nz-sym">¹⁴₆C</b></div>
+          <div class="spc-metric"><span>Rapport \(N/Z\)</span><b id="ch5-nz-ratio">1,33</b></div>
+          <div class="spc-metric"><span>Comportement</span><b id="ch5-nz-mode">Radioactif β⁻</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight" data-link="notation">
+          <h4>1. Écriture symbolique du noyau &amp; Isotopes</h4>
+          <p>Un noyau atomique est représenté par la notation conventionnelle :</p>
+          <div class="spc-formula">
+            \[{}^A_Z\text{X} \qquad\text{avec}\qquad A = Z + N\]
+          </div>
+          <ul>
+            <li><b>\(Z\) (numéro atomique) :</b> nombre de <b>protons</b> (charge totale du noyau \(+Z\,e\)). Il identifie l’élément chimique \(\text{X}\).</li>
+            <li><b>\(A\) (nombre de masse) :</b> nombre total de <b>nucléons</b> (protons + neutrons).</li>
+            <li><b>\(N = A - Z\) :</b> nombre de <b>neutrons</b>.</li>
+            <li><b>Isotopes :</b> deux noyaux ayant le <b>même \(Z\)</b> mais des nombres de neutrons \(N\) (donc des \(A\)) différents. Exemple : \({}^{12}_{6}\text{C}\) (stable), \({}^{13}_{6}\text{C}\) (stable) et \({}^{14}_{6}\text{C}\) (radioactif \(\beta^-\)).</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-cours" data-link="vallee">
+          <h4>2. Lire le diagramme \((N, Z)\) et la vallée de stabilité</h4>
+          <p>En plaçant tous les noyaux connus dans le plan \((Z, N)\) (diagramme de Segrè), les noyaux stables forment une bande étroite appelée <b>vallée de stabilité</b> :</p>
+          <ul>
+            <li>Pour les noyaux légers (\(Z \le 20\)), les noyaux stables vérifient <b>\(N \approx Z\)</b> (ils suivent la première bissectrice).</li>
+            <li>Pour les noyaux plus lourds (\(Z &gt; 20\)), il faut de plus en plus de neutrons pour compenser la répulsion électrostatique entre protons : la vallée s’incurve vers <b>\(N &gt; Z\)</b> (jusqu’à \(N/Z \approx 1{,}54\) pour \({}^{208}_{82}\text{Pb}\)).</li>
+            <li>Au-dessus de la vallée (excès de neutrons) : domaine <b>\(\beta^-\)</b>. En dessous (excès de protons) : domaine <b>\(\beta^+\)</b>. Au-delà de \(Z = 82\) : noyaux trop lourds, domaine <b>\(\alpha\)</b>.</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Pourquoi les noyaux lourds ont-ils besoin d’un excès de neutrons ?</h4>
+          <p>Dans le noyau, deux interactions s’affrontent : l’<b>interaction forte</b> (attractive à très courte portée entre tous les nucléons) et l’<b>interaction électrostatique</b> (répulsive à longue portée entre protons positifs). Ajouter des neutrons augmente la cohésion nucléaire forte sans rajouter de répulsion électrique — mais au-delà de \(Z = 82\) (plomb), même les neutrons ne suffisent plus à stabiliser l’édifice, qui se fragmente par émission \(\alpha\).</p>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Piège classique : \(A\) n’est pas le nombre de neutrons !</div>
+          Dans \({}^{14}_{6}\text{C}\), \(14\) est le nombre total de <b>nucléons</b> (\(A\)), pas le nombre de neutrons ! Le nombre de neutrons vaut \(N = A - Z = 14 - 6 = 8\). Retenez bien la règle : en haut \(A\) (total), en bas \(Z\) (protons), donc \(N = \text{haut} - \text{bas}\).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch5-nz');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var zEl = document.getElementById('ch5-nz-z');
+  var nEl = document.getElementById('ch5-nz-n');
+  var cv = document.getElementById('ch5-nz-cv');
+
+  var SYM = [
+    '', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne',
+    'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca',
+    'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn',
+    'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr', 'Rb', 'Sr', 'Y', 'Zr',
+    'Nb', 'Mo', 'Tc', 'Ru', 'Rh', 'Pd', 'Ag', 'Cd', 'In', 'Sn',
+    'Sb', 'Te', 'I', 'Xe', 'Cs', 'Ba', 'La', 'Ce', 'Pr', 'Nd',
+    'Pm', 'Sm', 'Eu', 'Gd', 'Tb', 'Dy', 'Ho', 'Er', 'Tm', 'Yb',
+    'Lu', 'Hf', 'Ta', 'W', 'Re', 'Os', 'Ir', 'Pt', 'Au', 'Hg',
+    'Tl', 'Pb', 'Bi', 'Po', 'At', 'Rn', 'Fr', 'Ra', 'Ac', 'Th',
+    'Pa', 'U'
+  ];
+
+  function nStab(z) {
+    if (z <= 20) return z;
+    return 0.98 * z + 0.0067 * z * z;
+  }
+
+  function classify(z, n) {
+    if (z > 82) return { code: 'alpha', label: 'Radioactif α (noyau lourd)', desc: 'Z > 82 : émission d’un noyau ⁴₂He' };
+    var ns = nStab(z);
+    var tol = Math.max(1.1, 0.06 * z + 0.8);
+    if (n > ns + tol) return { code: 'bminus', label: 'Radioactif β⁻', desc: 'Excès de neutrons : n → p + e⁻' };
+    if (n < ns - tol) return { code: 'bplus', label: 'Radioactif β⁺', desc: 'Excès de protons : p → n + e⁺' };
+    return { code: 'stable', label: 'Vallée de stabilité', desc: 'Noyau stable (ou très proche de la stabilité)' };
+  }
+
+  function sync() {
+    var z = +zEl.value, n = +nEl.value, a = z + n;
+    var sym = SYM[z] || 'X';
+    var cl = classify(z, n);
+    document.getElementById('ch5-nz-zv').textContent = z;
+    document.getElementById('ch5-nz-nv').textContent = n;
+    document.getElementById('ch5-nz-sym').textContent = a + ' / ' + z + ' ' + sym;
+    document.getElementById('ch5-nz-ratio').textContent = z > 0 ? (n / z).toFixed(2).replace('.', ',') : '—';
+    document.getElementById('ch5-nz-mode').textContent = cl.label;
+    document.getElementById('ch5-nz-title').textContent = sym + '-' + a + ' (Z=' + z + ', N=' + n + ') · ' + cl.desc;
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function () {
+    var S = window.NB_SPC.setupCanvas(cv, 320), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var padL = 52, padR = 24, padT = 26, padB = 42;
+    var pw = w - padL - padR, ph = h - padT - padB;
+    function px(z) { return padL + (z / 96) * pw; }
+    function py(n) { return padT + ph - (n / 155) * ph; }
+
+    // Grille douce
+    g.strokeStyle = C.grid; g.lineWidth = 1;
+    g.beginPath();
+    for (var gz = 20; gz <= 90; gz += 20) {
+      g.moveTo(px(gz), padT); g.lineTo(px(gz), padT + ph);
+    }
+    for (var gn = 25; gn <= 150; gn += 25) {
+      g.moveTo(padL, py(gn)); g.lineTo(padL + pw, py(gn));
+    }
+    g.stroke();
+
+    // Zones β-, β+, α stylisées
+    // Bissectrice N = Z
+    g.strokeStyle = C.mu; g.lineWidth = 1.4; g.setLineDash([5, 5]);
+    g.beginPath(); g.moveTo(px(0), py(0)); g.lineTo(px(95), py(95)); g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = C.mu; g.font = '600 11px system-ui';
+    g.fillText('N = Z', px(82), py(86));
+
+    // Bande β⁻ (au-dessus) et β⁺ (en dessous) autour de la vallée jusqu'à Z=82
+    g.fillStyle = C.dark ? 'rgba(96,165,250,0.16)' : 'rgba(37,99,235,0.12)';
+    g.beginPath();
+    g.moveTo(px(1), py(nStab(1) + 2));
+    for (var z1 = 2; z1 <= 82; z1 += 2) g.lineTo(px(z1), py(nStab(z1) + Math.max(1.5, 0.06 * z1 + 1.5)));
+    for (var z2 = 82; z2 >= 2; z2 -= 2) g.lineTo(px(z2), py(Math.min(150, nStab(z2) + 18 + 0.14 * z2)));
+    g.closePath(); g.fill();
+
+    g.fillStyle = C.dark ? 'rgba(251,113,133,0.16)' : 'rgba(225,29,72,0.11)';
+    g.beginPath();
+    g.moveTo(px(1), py(Math.max(0, nStab(1) - 2)));
+    for (var z3 = 2; z3 <= 82; z3 += 2) g.lineTo(px(z3), py(Math.max(0, nStab(z3) - Math.max(1.5, 0.06 * z3 + 1.5))));
+    for (var z4 = 82; z4 >= 2; z4 -= 2) g.lineTo(px(z4), py(Math.max(0, nStab(z4) - 14 - 0.15 * z4)));
+    g.closePath(); g.fill();
+
+    // Zone α (Z > 82)
+    g.fillStyle = C.dark ? 'rgba(251,191,36,0.18)' : 'rgba(217,119,6,0.14)';
+    g.fillRect(px(82), py(152), px(95) - px(82), py(108) - py(152));
+
+    // Vallée de stabilité
+    g.strokeStyle = C.emerald; g.lineWidth = 6; g.lineCap = 'round';
+    g.beginPath();
+    for (var zs = 1; zs <= 82; zs++) {
+      if (zs === 1) g.moveTo(px(zs), py(nStab(zs)));
+      else g.lineTo(px(zs), py(nStab(zs)));
+    }
+    g.stroke();
+
+    // Légendes des zones
+    g.font = '800 12px system-ui';
+    g.textAlign = 'left';
+    g.fillStyle = C.blue; g.fillText('β⁻ (excès de neutrons)', px(22), py(78));
+    g.fillStyle = C.rose; g.fillText('β⁺ (excès de protons)', px(44), py(24));
+    g.fillStyle = C.amber; g.textAlign = 'center'; g.fillText('α (Z > 82)', px(88.5), py(118));
+    g.fillStyle = C.emerald; g.textAlign = 'left'; g.fillText('Vallée de stabilité', px(25), py(11));
+
+    // Axes principaux
+    g.strokeStyle = C.axis; g.lineWidth = 1.6;
+    g.beginPath();
+    g.moveTo(padL, padT); g.lineTo(padL, padT + ph); g.lineTo(padL + pw, padT + ph);
+    g.stroke();
+
+    g.fillStyle = C.tx; g.font = '700 11px system-ui'; g.textAlign = 'center';
+    g.fillText('Numéro atomique Z (protons)', padL + pw * 0.5, h - 10);
+    g.save();
+    g.translate(16, padT + ph * 0.5);
+    g.rotate(-Math.PI / 2);
+    g.fillText('Neutrons N = A - Z', 0, 0);
+    g.restore();
+
+    // Repères numériques
+    g.fillStyle = C.mu; g.font = '600 10px ui-monospace, monospace';
+    [20, 40, 60, 82].forEach(function (zv) { g.fillText(String(zv), px(zv), padT + ph + 15); });
+    g.textAlign = 'right';
+    [50, 100, 150].forEach(function (nv) { g.fillText(String(nv), padL - 7, py(nv) + 4); });
+
+    // Point du noyau sélectionné
+    var curZ = +zEl.value, curN = +nEl.value;
+    var cl = classify(curZ, curN);
+    var ptCol = cl.code === 'stable' ? C.emerald : cl.code === 'bminus' ? C.blue : cl.code === 'bplus' ? C.rose : C.amber;
+    var cx = px(curZ), cy = py(curN);
+
+    g.strokeStyle = ptCol; g.lineWidth = 1.4; g.setLineDash([3, 3]);
+    g.beginPath(); g.moveTo(cx, padT + ph); g.lineTo(cx, cy); g.lineTo(padL, cy); g.stroke();
+    g.setLineDash([]);
+
+    g.fillStyle = ptCol; g.beginPath(); g.arc(cx, cy, 7.5, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = C.card; g.lineWidth = 2; g.stroke();
+
+    var tag = (curZ + curN) + (SYM[curZ] || 'X');
+    g.fillStyle = C.tx; g.font = '800 12px system-ui';
+    if (curZ > 76) {
+      g.textAlign = 'right';
+      g.fillText(tag, cx - 12, Math.max(padT + 14, cy - 6));
+    } else {
+      g.textAlign = 'left';
+      g.fillText(tag, cx + 11, Math.max(padT + 14, cy - 8));
+    }
+  });
+
+  root.querySelector('#ch5-nz-presets').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn'); if (!b) return;
+    zEl.value = b.dataset.z;
+    nEl.value = b.dataset.n;
+    root.querySelectorAll('#ch5-nz-presets .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  function onInput() {
+    root.querySelectorAll('#ch5-nz-presets .spc-btn').forEach(function (x) {
+      x.classList.toggle('on', x.dataset.z === zEl.value && x.dataset.n === nEl.value);
+    });
+    sync(); ctrl.redraw();
+  }
+  zEl.addEventListener('input', onInput);
+  nEl.addEventListener('input', onInput);
+  window.NB_SPC.linkNotes(root);
+  sync();
+})();
+</script>

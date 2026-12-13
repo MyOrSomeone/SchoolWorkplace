@@ -1,0 +1,294 @@
+<div class="spc-chapter">
+  <div class="spc-theme-nucleaire">
+    <header class="spc-part-header">
+      <div>
+        <span class="spc-kicker"><i class="fas fa-balance-scale"></i> Partie I · Transformations nucléaires</span>
+        <h2>I. Radioactivité \(\alpha\), \(\beta^-\), \(\beta^+\), \(\gamma\) et lois de conservation de Soddy</h2>
+      </div>
+      <p>Chaque transformation nucléaire obéit à deux règles de comptabilité absolues : la conservation des nucléons \(A\) et celle de la charge électrique \(Z\). Visualisez les quatre mécanismes en direct.</p>
+    </header>
+
+    <div class="spc-split is-sticky" id="spc-ch5-soddy">
+      <div class="spc-stage">
+        <div class="spc-stage-head">
+          <div>
+            <div class="spc-stage-kicker">Simulateur nucléaire · Lois de Soddy en direct</div>
+            <div class="spc-stage-title" id="ch5-sd-title">Radioactivité α : émission d’un noyau d’hélium ⁴₂He</div>
+          </div>
+          <span class="spc-stage-hint">Sélectionnez le type de désintégration et observez la conservation de A et Z</span>
+        </div>
+
+        <div class="spc-canvas-host">
+          <canvas class="spc-canvas" id="ch5-sd-cv"></canvas>
+        </div>
+
+        <div class="spc-controls">
+          <div class="spc-seg" id="ch5-sd-mode">
+            <button type="button" class="spc-btn on" data-m="alpha">α (²³⁸U → ²³⁴Th + ⁴He)</button>
+            <button type="button" class="spc-btn" data-m="bminus">β⁻ (¹⁴C → ¹⁴N + e⁻)</button>
+            <button type="button" class="spc-btn" data-m="bplus">β⁺ (¹⁸F → ¹⁸O + e⁺)</button>
+            <button type="button" class="spc-btn" data-m="gamma">γ (⁹⁹ᵐTc* → ⁹⁹Tc + γ)</button>
+          </div>
+          <button type="button" class="spc-btn" id="ch5-sd-replay">↺ Rejouer</button>
+        </div>
+
+        <div class="spc-readout">
+          <div class="spc-metric"><span>Bilan des nucléons A</span><b id="ch5-sd-a">238 = 234 + 4 (ΔA = 0)</b></div>
+          <div class="spc-metric"><span>Bilan des charges Z</span><b id="ch5-sd-z">92 = 90 + 2 (ΔZ = 0)</b></div>
+          <div class="spc-metric"><span>Mécanisme</span><b id="ch5-sd-mech">Éjection de 2 p + 2 n</b></div>
+        </div>
+      </div>
+
+      <div class="spc-notes">
+        <div class="spc-note is-cours highlight" data-link="soddy">
+          <h4>1. Caractères de la radioactivité &amp; Lois de Soddy</h4>
+          <p>Une désintégration radioactive est un phénomène <b>spontané</b> (sans intervention extérieure), <b>aléatoire</b> (imprévisible pour un noyau isolé) et <b>inéluctable</b> (indépendant de la température, de la pression ou des liaisons chimiques).</p>
+          <div class="spc-formula">
+            \[\text{Lois de Soddy :}\quad \sum A_{\text{avant}} = \sum A_{\text{après}} \quad\text{et}\quad \sum Z_{\text{avant}} = \sum Z_{\text{après}}\]
+          </div>
+          <p>Il n’y a ni conservation du nombre de protons seuls ni conservation du nombre de neutrons seuls (en \(\beta^-\) et \(\beta^+\), un nucléon se transforme en l’autre !), mais le total \(A = Z + N\) et la charge \(Z\) restent strictement inchangés.</p>
+        </div>
+
+        <div class="spc-note is-cours" data-link="alpha">
+          <h4>2. Les quatre types d’émissions radioactives</h4>
+          <ul>
+            <li><b>Radioactivité \(\alpha\) (noyaux lourds) :</b> émission d’un noyau d’hélium \({}^{4}_{2}\text{He}\) :
+              \[{}^{A}_{Z}\text{X} \longrightarrow {}^{A-4}_{Z-2}\text{Y} + {}^{4}_{2}\text{He}\]</li>
+            <li><b>Radioactivité \(\beta^-\) (excès de neutrons) :</b> émission d’un électron \({}^{0}_{-1}e\) et d’un antineutrino électronique \(\bar{\nu}_e\) :
+              \[{}^{A}_{Z}\text{X} \longrightarrow {}^{A}_{Z+1}\text{Y} + {}^{0}_{-1}e + \bar{\nu}_e\]</li>
+            <li><b>Radioactivité \(\beta^+\) (excès de protons) :</b> émission d’un <b>positon</b> \({}^{0}_{+1}e\) et d’un neutrino électronique \(\nu_e\) :
+              \[{}^{A}_{Z}\text{X} \longrightarrow {}^{A}_{Z-1}\text{Y} + {}^{0}_{+1}e + \nu_e\]</li>
+            <li><b>Désexcitation \(\gamma\) :</b> le noyau fils \({}^{A}_{Z}\text{Y}^*\) formé dans un état excité libère son surplus d’énergie en émettant un <b>photon \(\gamma\)</b> très énergétique sans changer \(A\) ni \(Z\) :
+              \[{}^{A}_{Z}\text{Y}^* \longrightarrow {}^{A}_{Z}\text{Y} + \gamma\]</li>
+          </ul>
+        </div>
+
+        <div class="spc-note is-explication">
+          <h4>Comment un noyau peut-il émettre un électron ou un positon s’il n’en contient pas ?</h4>
+          <p>Les électrons et positons créés lors des désintégrations \(\beta^\pm\) n’existaient pas à l’avance dans le noyau : ils sont produits au moment même où un nucléon change d’identité via l’<b>interaction nucléaire faible</b> :<br>
+          • En \(\beta^-\), un neutron devient proton : \({}^{1}_{0}n \longrightarrow {}^{1}_{1}p + {}^{0}_{-1}e + \bar{\nu}_e\).<br>
+          • En \(\beta^+\), un proton devient neutron : \({}^{1}_{1}p \longrightarrow {}^{1}_{0}n + {}^{0}_{+1}e + \nu_e\).</p>
+        </div>
+
+        <div class="spc-note is-cours">
+          <h4>3. Comparatif du pouvoir pénétrant &amp; blindage</h4>
+          <div class="spc-table-wrap">
+            <table class="spc-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Particule émise</th>
+                  <th>\(\Delta A\) / \(\Delta Z\) (fils)</th>
+                  <th>Arrêtée par…</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>\(\alpha\)</b></td>
+                  <td>Noyau \({}^{4}_{2}\text{He}\)</td>
+                  <td>\(A - 4\) / \(Z - 2\)</td>
+                  <td>Une simple feuille de papier</td>
+                </tr>
+                <tr>
+                  <td><b>\(\beta^-\)</b></td>
+                  <td>Électron \({}^{0}_{-1}e\)</td>
+                  <td>\(A\) / \(Z + 1\)</td>
+                  <td>Quelques mm d’aluminium ou de verre</td>
+                </tr>
+                <tr>
+                  <td><b>\(\beta^+\)</b></td>
+                  <td>Positon \({}^{0}_{+1}e\)</td>
+                  <td>\(A\) / \(Z - 1\)</td>
+                  <td>Quelques mm d’aluminium (puis annihilation)</td>
+                </tr>
+                <tr>
+                  <td><b>\(\gamma\)</b></td>
+                  <td>Photon \({}^{0}_{0}\gamma\)</td>
+                  <td>\(A\) / \(Z\)</td>
+                  <td>Forte épaisseur de plomb ou de béton</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="spc-trap">
+          <div class="spc-trap-title"><i class="fas fa-triangle-exclamation"></i> Le piège fatal du signe moins en \(\beta^-\) !</div>
+          Quand \({}^{14}_{6}\text{C}\) émet un électron \({}^{0}_{-1}e\), la conservation de la charge s’écrit \(6 = Z_{\text{fils}} + (-1)\), donc <b>\(Z_{\text{fils}} = 6 + 1 = 7\)</b> (l’azote \({}^{14}_{7}\text{N}\)), et non \(5\) ! Vérifiez toujours en additionnant à droite : \(7 + (-1) = 6\).
+        </div>
+      </div>
+    </div>
+
+    <div class="spc-wrap">
+      <div class="spc-exo">
+        <div class="spc-exo-head">
+          <span class="spc-exo-kicker"><i class="fas fa-pen"></i> Exercice 1 · Écrire et identifier des équations nucléaires</span>
+          <span class="spc-exo-lvl">Niveau : Classique Bac</span>
+        </div>
+        <h4>Appliquer les lois de conservation de Soddy</h4>
+        <p>Compléter les équations nucléaires suivantes et préciser à chaque fois le type de radioactivité (ou désexcitation) :<br>
+        1) Polonium 210 : \({}^{210}_{84}\text{Po} \longrightarrow {}^{206}_{82}\text{Pb} + \dots\)<br>
+        2) Iode 131 (médecine nucléaire) : \({}^{131}_{53}\text{I} \longrightarrow {}^{131}_{54}\text{Xe}^* + \dots\), suivi de \({}^{131}_{54}\text{Xe}^* \longrightarrow {}^{131}_{54}\text{Xe} + \dots\)<br>
+        3) Carbone 11 (imagerie TEP) : \({}^{11}_{6}\text{C} \longrightarrow {}^{11}_{5}\text{B} + \dots\)</p>
+        <details>
+          <summary><i class="fas fa-eye"></i> Voir la correction détaillée</summary>
+          <div class="spc-exo-sol">
+            <ol>
+              <li>Par conservation de Soddy : \(a = 210 - 206 = 4\) et \(z = 84 - 82 = 2\). La particule est un noyau d’hélium \({}^{4}_{2}\text{He}\) : il s’agit d’une <b>radioactivité \(\alpha\)</b>.<br>
+              \[{}^{210}_{84}\text{Po} \longrightarrow {}^{206}_{82}\text{Pb} + {}^{4}_{2}\text{He}\]</li>
+              <li>Dans la première équation, \(a = 131 - 131 = 0\) et \(z = 53 - 54 = -1\) : c’est un électron \({}^{0}_{-1}e\) (<b>radioactivité \(\beta^-\)</b>, accompagnée de \(\bar{\nu}_e\)). Dans la seconde équation, \(A\) et \(Z\) ne varient pas : le noyau fils excité \({}^{131}_{54}\text{Xe}^*\) se désexcite en émettant un <b>rayonnement \(\gamma\)</b>.<br>
+              \[{}^{131}_{53}\text{I} \longrightarrow {}^{131}_{54}\text{Xe}^* + {}^{0}_{-1}e + \bar{\nu}_e \qquad\text{puis}\qquad {}^{131}_{54}\text{Xe}^* \longrightarrow {}^{131}_{54}\text{Xe} + \gamma\]</li>
+              <li>Ici \(a = 11 - 11 = 0\) et \(z = 6 - 5 = +1\) : c’est un positon \({}^{0}_{+1}e\) (<b>radioactivité \(\beta^+\)</b>, accompagnée de \(\nu_e\)).<br>
+              \[{}^{11}_{6}\text{C} \longrightarrow {}^{11}_{5}\text{B} + {}^{0}_{+1}e + \nu_e\]</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('spc-ch5-soddy');
+  if (!root || root.dataset.on) return;
+  root.dataset.on = '1';
+
+  var mode = 'alpha', t = 0, cv = document.getElementById('ch5-sd-cv');
+
+  var MODES = {
+    alpha: {
+      title: 'Radioactivité α : émission d’un noyau d’hélium ⁴₂He',
+      aText: '238 = 234 + 4 (ΔA = 0)',
+      zText: '92 = 90 + 2 (ΔZ = 0)',
+      mech: 'Éjection de 2 protons + 2 neutrons',
+      parent: '²³⁸₉₂U', daughter: '²³⁴₉₀Th', emit: '⁴₂He (α)',
+      pCount: 24, nCount: 30
+    },
+    bminus: {
+      title: 'Radioactivité β⁻ : conversion n → p + e⁻ + ν̄ₑ',
+      aText: '14 = 14 + 0 (ΔA = 0)',
+      zText: '6 = 7 + (-1) (ΔZ = 0)',
+      mech: 'Un neutron devient proton',
+      parent: '¹⁴₆C', daughter: '¹⁴₇N', emit: '⁰₋₁e (β⁻)',
+      pCount: 6, nCount: 8
+    },
+    bplus: {
+      title: 'Radioactivité β⁺ : conversion p → n + e⁺ + νₑ',
+      aText: '18 = 18 + 0 (ΔA = 0)',
+      zText: '9 = 8 + (+1) (ΔZ = 0)',
+      mech: 'Un proton devient neutron',
+      parent: '¹⁸₉F', daughter: '¹⁸₈O', emit: '⁰₊₁e (β⁺)',
+      pCount: 9, nCount: 9
+    },
+    gamma: {
+      title: 'Désexcitation γ : retour à l’état fondamental sans changer A ni Z',
+      aText: '99 = 99 + 0 (ΔA = 0)',
+      zText: '43 = 43 + 0 (ΔZ = 0)',
+      mech: 'Émission d’un photon γ très énergétique',
+      parent: '⁹⁹ᵐ₄₃Tc*', daughter: '⁹⁹₄₃Tc', emit: 'Photon γ',
+      pCount: 16, nCount: 20
+    }
+  };
+
+  function sync() {
+    var m = MODES[mode];
+    document.getElementById('ch5-sd-title').textContent = m.title;
+    document.getElementById('ch5-sd-a').textContent = m.aText;
+    document.getElementById('ch5-sd-z').textContent = m.zText;
+    document.getElementById('ch5-sd-mech').textContent = m.mech;
+  }
+
+  function drawNucleus(g, cx, cy, count, r, C, excited) {
+    for (var i = 0; i < count; i++) {
+      var ang = i * 2.39996;
+      var rad = r * 0.42 * Math.sqrt(i + 0.5);
+      var x = cx + rad * Math.cos(ang);
+      var y = cy + rad * Math.sin(ang);
+      g.fillStyle = (i % 2 === 0) ? C.rose : C.blue;
+      g.beginPath(); g.arc(x, y, r * 0.34, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = C.card; g.lineWidth = 1; g.stroke();
+    }
+    if (excited) {
+      g.strokeStyle = C.amber; g.lineWidth = 2; g.setLineDash([4, 4]);
+      g.beginPath(); g.arc(cx, cy, r * 2.1, 0, Math.PI * 2); g.stroke();
+      g.setLineDash([]);
+    }
+  }
+
+  var ctrl = window.NB_SPC.loop(root, function (_, dt) {
+    t = (t + dt) % 4.0;
+    var S = window.NB_SPC.setupCanvas(cv, 285), g = S.g, w = S.w, h = S.h;
+    var C = window.NB_SPC.col(root);
+    g.clearRect(0, 0, w, h);
+
+    var m = MODES[mode];
+    var cy = h * 0.54;
+    var splitT = 1.1;
+
+    if (t < splitT) {
+      // Noyau père instable qui vibre avant désintégration
+      var jit = Math.sin(t * 28) * (t / splitT) * 3.5;
+      var px = w * 0.36 + jit;
+      drawNucleus(g, px, cy, Math.min(28, m.pCount + m.nCount), 12, C, mode === 'gamma');
+      g.fillStyle = C.tx; g.font = '800 15px system-ui'; g.textAlign = 'center';
+      g.fillText(m.parent + '  (noyau père instable)', w * 0.5, 34);
+      g.fillStyle = C.mu; g.font = '700 12px system-ui';
+      g.fillText('Événement spontané imminent…', w * 0.5, h - 22);
+    } else {
+      var u = Math.min(1, (t - splitT) / 2.2);
+      var dx = w * 0.34 - u * 36;
+      var ex = w * 0.38 + u * (w * 0.44);
+      var ey = cy - Math.sin(u * 0.4) * 18;
+
+      // Recul du noyau fils
+      drawNucleus(g, dx, cy, Math.max(8, m.pCount + m.nCount - (mode === 'alpha' ? 4 : 0)), 11.5, C, false);
+      g.fillStyle = C.emerald; g.font = '800 13px system-ui'; g.textAlign = 'center';
+      g.fillText(m.daughter, dx, cy + 56);
+
+      // Vecteur vitesse de recul
+      window.NB_SPC.arrow(g, dx - 28, cy - 42, dx - 68, cy - 42, C.emerald, 2, 'recul', { dx: -16, dy: -8 });
+
+      // Particule émise (α, β⁻, β⁺, ou onde γ)
+      if (mode === 'alpha') {
+        var offs = [[-5, -5], [5, -5], [-5, 5], [5, 5]];
+        offs.forEach(function (o, idx) {
+          g.fillStyle = idx < 2 ? C.rose : C.blue;
+          g.beginPath(); g.arc(ex + o[0], ey + o[1], 6, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = C.card; g.lineWidth = 1.2; g.stroke();
+        });
+      } else if (mode === 'gamma') {
+        g.strokeStyle = C.amber; g.lineWidth = 2.8;
+        g.beginPath();
+        for (var k = 0; k <= 36; k++) {
+          var sx = ex - 44 + (k / 36) * 56;
+          var sy = ey + 10 * Math.sin(k * 0.7 - t * 14);
+          if (k === 0) g.moveTo(sx, sy); else g.lineTo(sx, sy);
+        }
+        g.stroke();
+      } else {
+        g.fillStyle = mode === 'bminus' ? C.blue : C.rose;
+        g.beginPath(); g.arc(ex, ey, 8, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#ffffff'; g.font = '800 11px system-ui'; g.textAlign = 'center';
+        g.fillText(mode === 'bminus' ? '−' : '+', ex, ey + 4);
+      }
+
+      window.NB_SPC.arrow(g, w * 0.44, ey, Math.max(w * 0.48, ex - 22), ey, C.amber, 2, m.emit, { dx: 10, dy: -12 });
+
+      g.fillStyle = C.tx; g.font = '800 14px system-ui'; g.textAlign = 'center';
+      g.fillText(m.parent + '  ⟶  ' + m.daughter + '  +  ' + m.emit, w * 0.5, 34);
+      g.fillStyle = C.mu; g.font = '700 12px system-ui';
+      g.fillText('Conservation stricte : ' + m.aText + '   ·   ' + m.zText, w * 0.5, h - 22);
+    }
+  });
+
+  root.querySelector('#ch5-sd-mode').addEventListener('click', function (e) {
+    var b = e.target.closest('.spc-btn'); if (!b) return;
+    mode = b.dataset.m; t = 0;
+    root.querySelectorAll('#ch5-sd-mode .spc-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
+    sync(); ctrl.redraw();
+  });
+  document.getElementById('ch5-sd-replay').addEventListener('click', function () { t = 0; ctrl.redraw(); });
+  window.NB_SPC.linkNotes(root);
+  sync();
+})();
+</script>
