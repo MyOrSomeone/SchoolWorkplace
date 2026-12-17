@@ -1,0 +1,19 @@
+{
+  "notes": [
+    {
+      "id": "nbh01a",
+      "text": "Refonte complète de 03-le-bonheur (« Le Bonheur ») sur la direction artistique éditoriale de 04-l-inconscience : scènes 3D Three.js (paradoxe contemporain, 4 bulles-notions, téléologie d'Aristote, temple des 3 vies, tonneau de Calliclès, pendule de Schopenhauer, chambre de Pascal, strate d'Épicure, cage du moi chez Russell) et animations 2D synchronisées.",
+      "by": "ia",
+      "chapter": "03-le-bonheur",
+      "at": "2026-12-06T14:20:00"
+    },
+    {
+      "id": "nbh02b",
+      "text": "Suppression du calculateur épicurien et du widget générique d'effet secondaire, remplacement des schémas statiques en fin de page par des visuels intégrés au cœur de chaque sous-partie, et ajout de la carte mentale interactive p15.",
+      "by": "ia",
+      "chapter": "03-le-bonheur",
+      "at": "2026-12-06T14:20:00"
+    }
+  ],
+  "todo": []
+}

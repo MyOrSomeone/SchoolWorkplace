@@ -7,9 +7,7 @@
     "03-le-bonheur",
     "04-l-inconscience"
   ],
-  "widgets": [
-    "methode-explication-texte"
-  ],
+  "widgets": [],
   "settings": {
     "creativity": 2,
     "film": false,

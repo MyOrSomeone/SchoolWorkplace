@@ -1,0 +1,14 @@
+{
+  "resume_position": "Chapitre 3 « Le Bonheur » refondu (parties I à IV + carte mentale de synthèse p15) avec intégration éditoriale ouverte, scènes 3D Three.js, animations 2D synchronisées au cours et suppression des widgets redondants ou déconnectés.",
+  "regles_specifiques": [
+    "Chaque scène 3D ou animation 2D est directement adjacente et reliée au paragraphe correspondant par survol, clic et défilement.",
+    "Conserver les 4 notions (plaisir, joie, bonheur, béatitude), tous les auteurs (Kant, Aristote, Calliclès/Platon, Rousseau, Schopenhauer, Pascal, Épicure, Stoïcisme, Russell, Diderot) et les définitions (.def-term).",
+    "Inclure la carte mentale interactive pan/zoom en fin de chapitre (p15-carte-mentale-bonheur)."
+  ],
+  "points_importants": [
+    "Suppression du calculateur épicurien jugé inutile et des anciens schémas SVG encadrés statiques.",
+    "Titres des bulles 3D positionnés au-dessus des sphères afin de ne jamais masquer la sculpture interne."
+  ],
+  "definitions": {},
+  "updated_at": "2026-12-06T14:20:00"
+}

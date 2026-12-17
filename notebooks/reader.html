@@ -6,11 +6,27 @@
 <title>Cours</title>
 <link rel="stylesheet" href="notebooks.css" />
 <script>
-  try {
-    if (window.parent && window.parent !== window && window.parent.document.documentElement.classList.contains('dark')) {
-      document.documentElement.classList.add('dark');
+  (function () {
+    function applyTheme() {
+      var dark = false;
+      try {
+        if (window.parent && window.parent !== window) {
+          dark = window.parent.document.documentElement.classList.contains('dark');
+        }
+      } catch (e) {}
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') dark = true;
+        else if (saved === 'light') dark = false;
+        else if (!dark && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) dark = true;
+      } catch (e) {}
+      document.documentElement.classList.toggle('dark', !!dark);
     }
-  } catch (e) {}
+    applyTheme();
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'theme') applyTheme();
+    });
+  })();
   window.__nbTailwindCfg = {
     darkMode: 'class',
     theme: {
@@ -40,7 +56,7 @@
 </script>
 <script src="notebooks.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
-</head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body class="notebook-body">
 <div id="nb-app"><p class="nbr-state">Chargement du cours…</p></div>
 <script>

@@ -584,6 +584,7 @@ NB.register("reader", function () {
         var i = chap ? tree.chapters.indexOf(chap) : -1, prev = i > 0 ? tree.chapters[i - 1] : null, next = i >= 0 && i < tree.chapters.length - 1 ? tree.chapters[i + 1] : null;
         return '<div class="nbn-bar"><a href="' + esc(D.readerUrl("")) + '" title="Sommaire"><i class="fa-solid fa-house"></i></a>' +
             '<button id="nbm-btn" class="nbn-menu" aria-label="Menu du cours"><i class="fa-solid fa-compass"></i><span>Menu</span></button>' +
+            '<button id="nb-ai-btn" class="nbn-ai" type="button" aria-label="Assistant IA du cours" aria-expanded="false" aria-controls="nb-ai-drawer"><i class="fa-solid fa-wand-magic-sparkles"></i><span>IA</span></button>' +
             '<div class="nbn-ttl"><small>' + crumbs.join(" › ") + "</small><b>" + esc(chap ? chap.title : M) + "</b></div>" +
             (prev ? '<a href="' + esc(D.readerUrl(prev.slug)) + '" title="Précédent"><i class="fa-solid fa-chevron-left"></i></a>' : "") +
             (next ? '<a href="' + esc(D.readerUrl(next.slug)) + '" title="Suivant"><i class="fa-solid fa-chevron-right"></i></a>' : "") + "</div>";
@@ -672,8 +673,11 @@ NB.register("reader", function () {
             var chap = C ? tree.by[C] : null;
             if (C && !chap) return state("Chapitre introuvable : <b>" + esc(C) + '</b>. <a href="' + esc(D.readerUrl("")) + '">Retour au sommaire</a>');
             if (!chap) {                                              // sommaire de la matière
-                app.innerHTML = bar(tree, null) + "</div>" + menu(tree, ws) + '<main class="notebook-content"><div class="nbn-tree">' + (cards(tree.chapters.filter(function (c) { return !c.parent; }), tree, 0, D.avancement) || "<p>Aucun chapitre.</p>") +
-                    '</div><details class="nb-details nbn-gloss"><summary><b>Glossaire <span id="nbr-gcount"></span></b></summary><dl id="nbr-gloss"><p>Chargement…</p></dl></details></main>';
+                app.innerHTML = bar(tree, null) + menu(tree, ws) +
+                    '<div class="nbr-shell" id="nbr-shell"><div class="nbr-main">' +
+                    '<main class="notebook-content"><div class="nbn-tree">' + (cards(tree.chapters.filter(function (c) { return !c.parent; }), tree, 0, D.avancement) || "<p>Aucun chapitre.</p>") +
+                    '</div><details class="nb-details nbn-gloss"><summary><b>Glossaire <span id="nbr-gcount"></span></b></summary><dl id="nbr-gloss"><p>Chargement…</p></dl></details></main>' +
+                    '</div><aside id="nb-ai-drawer" class="nb-ai-drawer" aria-label="Assistant IA du cours" aria-hidden="true"></aside></div>';
                 document.addEventListener("nb:glossary", function () {
                     document.getElementById("nbr-gcount").textContent = "(" + NB.glossary.list.length + ")";
                     document.getElementById("nbr-gloss").innerHTML = NB.glossary.list.map(function (g) { return "<dt><b>" + esc(g.l) + "</b></dt><dd>" + esc(g.d) + "</dd>"; }).join("") || "<p>Aucune notion définie.</p>";
@@ -691,7 +695,10 @@ NB.register("reader", function () {
                 var i = tree.chapters.indexOf(chap), prev = i > 0 ? tree.chapters[i - 1] : null, next = i < tree.chapters.length - 1 ? tree.chapters[i + 1] : null;
                 var pager = '<nav class="nbn-pager">' + (prev ? '<a href="' + esc(D.readerUrl(prev.slug)) + '"><i class="fa-solid fa-arrow-left"></i> ' + esc(prev.title) + "</a>" : "<span></span>") +
                     (next ? '<a style="text-align:right" href="' + esc(D.readerUrl(next.slug)) + '">' + esc(next.title) + ' <i class="fa-solid fa-arrow-right"></i></a>' : "") + "</nav>";
-                app.innerHTML = bar(tree, chap) + "</div>" + menu(tree, ws) + '<main id="notebook-content" class="notebook-content">\n<h1 class="nb-chapter-title">' + esc(chap.title) + "</h1>\n" + sections + "\n</main>" + pager;
+                app.innerHTML = bar(tree, chap) + menu(tree, ws) +
+                    '<div class="nbr-shell" id="nbr-shell"><div class="nbr-main">' +
+                    '<main id="notebook-content" class="notebook-content">\n<h1 class="nb-chapter-title">' + esc(chap.title) + "</h1>\n" + sections + "\n</main>" + pager +
+                    '</div><aside id="nb-ai-drawer" class="nb-ai-drawer" aria-label="Assistant IA du cours" aria-hidden="true"></aside></div>';
                 finish(chap);
             });
         });
@@ -751,77 +758,6 @@ NB.register("widgetpage", function () {
 // @endblock nb-widgetpage
 
 
-// @block nb-themeguard
-/* Garde-fou de lisibilité clair/sombre : vérifie le contraste RÉEL (texte vs fond effectif) de chaque bloc de texte du cours
-   et corrige automatiquement ce qui est illisible (texte blanc sur fond clair, bloc blanc en thème sombre, classes Tailwind
-   inventées, etc.). Rejoué à chaque changement de thème. Ne touche jamais au contenu, seulement à color / background-color. */
-NB.register("themeguard", function () {
-    var root = document.querySelector(".notebook-content, .nbw-main");
-    if (!root || NB._tg) return;
-    var tg = NB._tg = { undo: [], timer: null };
-
-    function parse(s) {
-        var m = /rgba?\(([^)]+)\)/.exec(s);
-        if (m) { var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p[3] === undefined ? 1 : p[3]]; }
-        m = /color\(srgb ([^)]+)\)/.exec(s);
-        if (m) { var q = m[1].split(/[ \/]+/).filter(Boolean).map(Number); return [q[0] * 255, q[1] * 255, q[2] * 255, q[3] === undefined ? 1 : q[3]]; }
-        return [0, 0, 0, 0];
-    }
-    function blend(t, b) { var a = t[3]; return [t[0] * a + b[0] * (1 - a), t[1] * a + b[1] * (1 - a), t[2] * a + b[2] * (1 - a), 1]; }
-    function lum(c) { var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
-    function ratio(a, b) { var l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
-    function mix(a, b, t) { return [a[0] * (1 - t) + b[0] * t, a[1] * (1 - t) + b[1] * t, a[2] * (1 - t) + b[2] * t, a[3]]; }
-    function css(c) { return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + (c[3] === undefined ? 1 : c[3]) + ")"; }
-    function set(el, prop, val) {
-        tg.undo.push([el, prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]);
-        el.style.setProperty(prop, val, "important");
-    }
-    function reset() { (tg.marked || []).forEach(function (m) { delete m.dataset.nbGuarded; }); tg.marked = []; while (tg.undo.length) { var u = tg.undo.pop(); if (u[2]) el_restore(u); else u[0].style.removeProperty(u[1]); } }
-    function el_restore(u) { u[0].style.setProperty(u[1], u[2], u[3]); }
-
-    var LIGHT_INK = [248, 243, 234, 1], DARK_INK = [28, 24, 20, 1], DARK_CARD = [28, 26, 23, 1];
-    function pass() {
-        reset();
-        var dark = document.documentElement.classList.contains("dark"), cacheBg = new Map();
-        function bgOf(el) {
-            if (cacheBg.has(el)) return cacheBg.get(el);
-            var base = el.parentElement && el !== document.body ? bgOf(el.parentElement) : [255, 255, 255, 1];
-            var c = parse(getComputedStyle(el).backgroundColor);
-            var out = c[3] > 0 ? blend(c, base) : base;
-            cacheBg.set(el, out); return out;
-        }
-        var seen = new Set(), walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-        while (walker.nextNode()) {
-            var n = walker.currentNode, el = n.parentElement;
-            if (!el || seen.has(el) || n.textContent.trim().length < 2 || el.closest("svg, script, style, .mp, canvas, .pm-stage, [data-nb-no-tg]")) continue;
-            seen.add(el);
-            var cs = getComputedStyle(el);
-            if (cs.display === "none" || cs.visibility === "hidden") continue;
-            var bg = bgOf(el), fg = blend(parse(cs.color), bg);
-            if (ratio(fg, bg) >= 3.2) continue;
-            // 1) bloc clair en thème sombre : on assombrit TOUS les fonds clairs au-dessus du texte (en gardant leur teinte et leur transparence)
-            if (dark && lum(bg) > 0.45) {
-                for (var a = el; a && a !== root.parentElement; a = a.parentElement) {
-                    var own = parse(getComputedStyle(a).backgroundColor);
-                    if (own[3] > 0.15 && lum(own) > 0.45 && !a.dataset.nbGuarded) { set(a, "background-color", css(mix(own, DARK_CARD, 0.88))); a.dataset.nbGuarded = "1"; tg.marked = tg.marked || []; tg.marked.push(a); }
-                }
-                cacheBg.clear(); bg = bgOf(el); fg = blend(parse(getComputedStyle(el).color), bg);
-                if (ratio(fg, bg) >= 3.2) continue;
-            }
-            // 2) sinon on corrige le texte : on pousse sa couleur (en gardant la teinte) vers le noir ou le blanc jusqu'à un contraste >= 4.5
-            var target = ratio(DARK_INK, bg) >= ratio(LIGHT_INK, bg) ? DARK_INK : LIGHT_INK, c0 = parse(cs.color), best = null;
-            for (var t = 0.2; t <= 1.001; t += 0.1) { var cand = mix(c0, target, t); cand[3] = 1; if (ratio(cand, bg) >= 4.5) { best = cand; break; } }
-            set(el, "color", css(best || target));
-        }
-    }
-    function schedule(ms) { clearTimeout(tg.timer); tg.timer = setTimeout(pass, ms || 120); }
-    tg.run = schedule;
-    // Tailwind (CDN) génère ses styles après coup : on repasse un peu plus tard
-    schedule(500); setTimeout(function () { schedule(0); }, 1800);
-    new MutationObserver(function () { schedule(150); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("load", function () { schedule(300); });
-}, { perDom: true });
-// @endblock nb-themeguard
 
 // @block nb-boot
 /* Démarrage : lance tous les modules (les blocs ajoutés plus tard par l'IA s'exécutent aussitôt). Doit rester le DERNIER bloc d'origine. */
@@ -1598,7 +1534,6 @@ vec3 nb_scene(vec2 p, vec2 m) {
             sp.classList.toggle("spc-split-empty", empty);
         });
 
-        if (window.NB && NB._tg && NB._tg.run) NB._tg.run(80);
     }
 
     function initSpcPage() {
@@ -2066,7 +2001,6 @@ vec3 nb_scene(vec2 p, vec2 m) {
             b.classList.toggle("on", on);
             b.setAttribute("aria-pressed", on ? "true" : "false");
         });
-        if (window.NB && NB._tg && NB._tg.run) NB._tg.run(80);
     }
 
     function initPmPage() {
@@ -2152,4 +2086,422 @@ vec3 nb_scene(vec2 p, vec2 m) {
     NB.register("pm", initPmPage, { perDom: true });
 })();
 // @endblock nb-pm
+
+// @block nb-ai-drawer
+/* Panneau latéral coulissant de l'IA pédagogique dans le lecteur de cours (#nb-ai-btn / #nb-ai-drawer).
+   Permet de poser des questions sur le chapitre ouvert, générer des exercices d'entraînement ou chercher
+   dans les autres chapitres du cahier (via /api/notebooks/reader-ai/* du serveur local). */
+NB.register("aiDrawer", function () {
+    var shell = document.getElementById("nbr-shell");
+    var drawer = document.getElementById("nb-ai-drawer");
+    var btn = document.getElementById("nb-ai-btn");
+    if (!shell || !drawer || !btn || drawer.dataset.ready) return;
+    drawer.dataset.ready = "1";
+
+    var D = NB.data || {};
+    var esc = NB.esc;
+    var history = [];
+    var busy = false;
+    var backendAvailable = true;
+    var activeRunEl = null;
+
+    var backdrop = document.getElementById("nb-ai-backdrop");
+    if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.id = "nb-ai-backdrop";
+        backdrop.className = "nb-ai-backdrop";
+        backdrop.hidden = true;
+        shell.appendChild(backdrop);
+    }
+
+    var chapLabel = document.querySelector(".nb-chapter-title") ? document.querySelector(".nb-chapter-title").textContent.trim() : "";
+    var contextText = D.M ? (D.M + (chapLabel ? " · " + chapLabel : D.C ? " · " + D.C : " · Sommaire")) : "Cours";
+
+    drawer.innerHTML =
+        '<div class="nb-ai-head">' +
+            '<div class="nb-ai-title-wrap">' +
+                '<div class="nb-ai-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></div>' +
+                '<div class="nb-ai-titles">' +
+                    '<strong>Assistant du cours</strong>' +
+                    '<small title="' + esc(contextText) + '">' + esc(contextText) + '</small>' +
+                '</div>' +
+            '</div>' +
+            '<div class="nb-ai-head-actions">' +
+                '<select id="nb-ai-model" class="nb-ai-select" aria-label="Modèle IA">' +
+                    '<option value="flash-lite">Flash Lite (défaut)</option>' +
+                    '<option value="hydrogen">Hydrogen</option>' +
+                '</select>' +
+                '<button type="button" id="nb-ai-clear" class="nb-ai-icon-btn" title="Nouvelle discussion" aria-label="Nouvelle discussion"><i class="fa-solid fa-rotate-right"></i></button>' +
+                '<button type="button" id="nb-ai-close" class="nb-ai-icon-btn" title="Fermer" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>' +
+            '</div>' +
+        '</div>' +
+        '<div id="nb-ai-banner" class="nb-ai-banner" hidden></div>' +
+        '<div class="nb-ai-quick">' +
+            '<button type="button" class="nb-ai-chip" data-prompt="Explique clairement les points essentiels et les définitions clés de ce chapitre avec des exemples."><i class="fa-solid fa-lightbulb"></i> Expliquer ce chapitre</button>' +
+            '<button type="button" class="nb-ai-chip" data-prompt="Propose-moi un exercice d\'entraînement progressif sur ce chapitre avec une correction détaillée cachée."><i class="fa-solid fa-pen-to-square"></i> Exercice d\'entraînement</button>' +
+            '<button type="button" class="nb-ai-chip" data-prompt="Quels liens y a-t-il entre ce chapitre et les autres chapitres de la matière ?"><i class="fa-solid fa-diagram-project"></i> Autres chapitres</button>' +
+        '</div>' +
+        '<div id="nb-ai-msgs" class="nb-ai-msgs" role="log" aria-live="polite"></div>' +
+        '<form id="nb-ai-form" class="nb-ai-form">' +
+            '<textarea id="nb-ai-input" rows="2" placeholder="Pose une question sur ce cours ou un autre chapitre…" aria-label="Question à l\'assistant du cours"></textarea>' +
+            '<button type="submit" id="nb-ai-send" class="nb-ai-send" aria-label="Envoyer"><i class="fa-solid fa-paper-plane"></i></button>' +
+        '</form>';
+
+    var msgsEl = document.getElementById("nb-ai-msgs");
+    var modelSel = document.getElementById("nb-ai-model");
+    var bannerEl = document.getElementById("nb-ai-banner");
+    var inputEl = document.getElementById("nb-ai-input");
+    var sendBtn = document.getElementById("nb-ai-send");
+    var formEl = document.getElementById("nb-ai-form");
+
+    function apiUrl(path) {
+        if (location.protocol === "about:") return path;
+        return path;
+    }
+
+    function addWelcome() {
+        msgsEl.innerHTML =
+            '<div class="nb-ai-msg is-bot">' +
+                '<div class="nb-ai-bubble">' +
+                    '<p>Bonjour ! Je peux t’aider sur <strong>' + esc(contextText) + '</strong>, te créer un exercice d’entraînement ou aller chercher une notion dans un autre chapitre.</p>' +
+                '</div>' +
+            '</div>';
+    }
+    addWelcome();
+
+    function renderMarkdown(raw) {
+        var text = String(raw || "");
+        var mathStash = [];
+        text = text.replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g, function (m) {
+            var token = "@@NBMATH" + mathStash.length + "@@";
+            mathStash.push(m);
+            return token;
+        });
+
+        // Préserve <details><summary>...</summary>...</details> générés pour les corrections d'exercices
+        var detailsStash = [];
+        text = text.replace(/<details\b[^>]*>([\s\S]*?)<\/details>/gi, function (_, inner) {
+            var sm = inner.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i);
+            var sumTxt = sm ? esc(sm[1].replace(/<[^>]+>/g, "").trim() || "Correction") : "Correction";
+            var bodyTxt = sm ? inner.replace(sm[0], "").trim() : inner.trim();
+            var token = "@@NBDETAILS" + detailsStash.length + "@@";
+            detailsStash.push('<details class="nb-details nb-ai-details"><summary>' + sumTxt + '</summary><div class="nb-details-content">' + formatPlainMd(bodyTxt) + '</div></details>');
+            return token;
+        });
+
+        var html = formatPlainMd(text);
+        html = html.replace(/@@NBDETAILS(\d+)@@/g, function (_, idx) { return detailsStash[+idx] || ""; });
+        html = html.replace(/@@NBMATH(\d+)@@/g, function (_, idx) { return esc(mathStash[+idx] || ""); });
+        return html;
+    }
+
+    function formatInlineMd(s) {
+        var out = esc(s);
+        out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, url) {
+            var safe = url.indexOf("reader.html") === 0 || url.indexOf("https://") === 0 || url.indexOf("http://") === 0 || url.indexOf("#") === 0 ? url : "#";
+            return '<a class="nb-ai-link" href="' + esc(safe) + '">' + label + '</a>';
+        });
+        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+        return out;
+    }
+
+    function formatPlainMd(txt) {
+        var lines = String(txt || "").replace(/\r\n/g, "\n").split("\n");
+        var out = [], inList = false, inCode = false, codeBuf = [];
+        function closeList() { if (inList) { out.push("</ul>"); inList = false; } }
+        lines.forEach(function (ln) {
+            if (/^\s*```/.test(ln)) {
+                closeList();
+                if (!inCode) { inCode = true; codeBuf = []; }
+                else { inCode = false; out.push("<pre><code>" + esc(codeBuf.join("\n")) + "</code></pre>"); }
+                return;
+            }
+            if (inCode) { codeBuf.push(ln); return; }
+            if (!ln.trim()) { closeList(); return; }
+            if (/^\s*@@NBDETAILS\d+@@\s*$/.test(ln.trim())) { closeList(); out.push(ln.trim()); return; }
+            var hm = ln.match(/^\s*(#{1,4})\s+(.*)$/);
+            if (hm) {
+                closeList();
+                var lvl = Math.min(4, hm[1].length + 2);
+                out.push("<h" + lvl + ">" + formatInlineMd(hm[2]) + "</h" + lvl + ">");
+                return;
+            }
+            var lm = ln.match(/^\s*(?:[-*+]|\d+\.)\s+(.*)$/);
+            if (lm) {
+                if (!inList) { out.push("<ul>"); inList = true; }
+                out.push("<li>" + formatInlineMd(lm[1]) + "</li>");
+                return;
+            }
+            closeList();
+            out.push("<p>" + formatInlineMd(ln) + "</p>");
+        });
+        if (inCode) out.push("<pre><code>" + esc(codeBuf.join("\n")) + "</code></pre>");
+        closeList();
+        return out.join("");
+    }
+
+    function typesetEl(el) {
+        if (el && window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise([el]).catch(function () {});
+        }
+    }
+
+    function scrollBottom() {
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+
+    function setOpen(open) {
+        shell.classList.toggle("ai-open", !!open);
+        drawer.classList.toggle("open", !!open);
+        drawer.setAttribute("aria-hidden", open ? "false" : "true");
+        btn.classList.toggle("is-open", !!open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        backdrop.hidden = !(open && window.innerWidth < 900);
+        try { localStorage.setItem("nb-ai-open", open ? "1" : "0"); } catch (e) { /* ignore */ }
+        if (open) {
+            loadStatus();
+            setTimeout(function () { if (inputEl && window.innerWidth >= 520) inputEl.focus(); }, 180);
+        }
+    }
+
+    function loadStatus() {
+        if (drawer.dataset.statusLoaded) return;
+        drawer.dataset.statusLoaded = "1";
+        fetch(apiUrl("/api/notebooks/reader-ai/status"), { cache: "no-store" })
+            .then(function (r) {
+                var ct = (r.headers.get("content-type") || "").toLowerCase();
+                if (!r.ok || ct.indexOf("application/json") === -1) throw new Error("offline");
+                return r.json();
+            })
+            .then(function (data) {
+                if (!data || !data.success) throw new Error("offline");
+                backendAvailable = true;
+                bannerEl.hidden = true;
+                var prevVal = modelSel.value || data.default_model || "flash-lite";
+                var opts = [];
+                (data.models || []).forEach(function (m) {
+                    opts.push('<option value="' + esc(m.id) + '">' + esc(m.label) + (m.available === false ? " (indisponible)" : "") + "</option>");
+                });
+                if (!opts.length) {
+                    opts.push('<option value="flash-lite">Flash Lite (défaut)</option>');
+                    opts.push('<option value="hydrogen">Hydrogen</option>');
+                }
+                var locals = Array.isArray(data.local_models) ? data.local_models.slice() : [];
+                if (data.local_model && locals.indexOf(data.local_model) === -1) locals.unshift(data.local_model);
+                locals.forEach(function (lm) {
+                    opts.push('<option value="' + esc("local:" + lm) + '">IA locale : ' + esc(lm) + "</option>");
+                });
+                modelSel.innerHTML = opts.join("");
+                var savedModel = "";
+                try { savedModel = localStorage.getItem("nb-ai-model") || ""; } catch (e) { /* ignore */ }
+                var pick = savedModel || prevVal;
+                if (modelSel.querySelector('option[value="' + CSS.escape(pick) + '"]')) modelSel.value = pick;
+            })
+            .catch(function () {
+                backendAvailable = false;
+                bannerEl.hidden = false;
+                bannerEl.innerHTML = '<i class="fa-solid fa-circle-info"></i> <span>Mode hors ligne (GitHub Pages ou serveur local arrêté) : l’assistant IA du cours nécessite le serveur local SchoolWorkspace pour protéger les clés API.</span>';
+            });
+    }
+
+    function ensureProgressBox(botMsg) {
+        var box = botMsg.querySelector(".nb-ai-steps");
+        if (!box) {
+            box = document.createElement("div");
+            box.className = "nb-ai-steps";
+            botMsg.insertBefore(box, botMsg.firstChild);
+        }
+        return box;
+    }
+
+    function sendQuestion(question) {
+        var q = String(question || "").trim();
+        if (!q || busy) return;
+
+        var uMsg = document.createElement("div");
+        uMsg.className = "nb-ai-msg is-user";
+        uMsg.innerHTML = '<div class="nb-ai-bubble"><p>' + esc(q) + "</p></div>";
+        msgsEl.appendChild(uMsg);
+        scrollBottom();
+
+        if (!backendAvailable) {
+            var offMsg = document.createElement("div");
+            offMsg.className = "nb-ai-msg is-bot";
+            offMsg.innerHTML = '<div class="nb-ai-bubble"><p>Serveur local SchoolWorkspace non détecté : lance l’application Python en local pour discuter avec l’assistant IA du cours.</p></div>';
+            msgsEl.appendChild(offMsg);
+            scrollBottom();
+            return;
+        }
+
+        busy = true;
+        sendBtn.disabled = true;
+
+        var botMsg = document.createElement("div");
+        botMsg.className = "nb-ai-msg is-bot";
+        botMsg.innerHTML = '<div class="nb-ai-bubble"><div class="nb-ai-thinking"><i class="fa-solid fa-circle-notch fa-spin"></i> Réflexion…</div></div>';
+        msgsEl.appendChild(botMsg);
+        scrollBottom();
+
+        var bubble = botMsg.querySelector(".nb-ai-bubble");
+        var model = modelSel.value || "flash-lite";
+        var finalReply = "";
+        var gotDone = false;
+
+        fetch(apiUrl("/api/notebooks/reader-ai/stream"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                message: q,
+                matiere: D.M || "",
+                chapter: D.C || "",
+                model: model,
+                history: history.slice(-8)
+            })
+        }).then(function (res) {
+            if (!res.ok || !res.body) throw new Error("Serveur indisponible (" + res.status + ")");
+            var reader = res.body.getReader();
+            var decoder = new TextDecoder();
+            var buf = "";
+
+            function handleEvent(ev) {
+                if (!ev || typeof ev !== "object") return;
+                if (ev.type === "status") {
+                    var th = bubble.querySelector(".nb-ai-thinking");
+                    if (th) th.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> ' + esc(ev.label || "Analyse…");
+                } else if (ev.type === "tool_call") {
+                    var steps = ensureProgressBox(bubble);
+                    var row = document.createElement("div");
+                    row.className = "nb-ai-step";
+                    row.dataset.callId = ev.call_id || "";
+                    row.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>' + esc(ev.label || ev.tool) + "</span>";
+                    steps.appendChild(row);
+                    scrollBottom();
+                } else if (ev.type === "tool_result") {
+                    var stepsBox = ensureProgressBox(bubble);
+                    var rowEl = ev.call_id ? stepsBox.querySelector('.nb-ai-step[data-call-id="' + CSS.escape(ev.call_id) + '"]') : stepsBox.lastElementChild;
+                    if (rowEl) {
+                        rowEl.classList.add(ev.ok === false ? "is-err" : "is-ok");
+                        var ico = rowEl.querySelector("i");
+                        if (ico) ico.className = ev.ok === false ? "fa-solid fa-triangle-exclamation" : "fa-solid fa-check";
+                        if (ev.summary) rowEl.querySelector("span").textContent += " · " + ev.summary;
+                    }
+                } else if (ev.type === "done") {
+                    gotDone = true;
+                    finalReply = ev.reply || "";
+                    var stepsHtml = bubble.querySelector(".nb-ai-steps") ? bubble.querySelector(".nb-ai-steps").outerHTML : "";
+                    var metaHtml = ev.model ? '<div class="nb-ai-meta">' + esc(ev.model) + "</div>" : "";
+                    bubble.innerHTML = stepsHtml + '<div class="nb-ai-md">' + renderMarkdown(finalReply) + "</div>" + metaHtml;
+                    typesetEl(bubble);
+                    history.push({ role: "user", content: q });
+                    history.push({ role: "assistant", content: finalReply });
+                    scrollBottom();
+                } else if (ev.type === "error") {
+                    throw new Error(ev.error || "Erreur IA");
+                }
+            }
+
+            function pump() {
+                return reader.read().then(function (chunk) {
+                    if (chunk.done) {
+                        if (buf.trim()) {
+                            try { handleEvent(JSON.parse(buf)); } catch (e) { /* ignore */ }
+                        }
+                        if (!gotDone) {
+                            var th = bubble.querySelector(".nb-ai-thinking");
+                            if (th) th.textContent = "Réponse incomplète.";
+                        }
+                        return;
+                    }
+                    buf += decoder.decode(chunk.value, { stream: true });
+                    var lines = buf.split("\n");
+                    buf = lines.pop() || "";
+                    lines.forEach(function (ln) {
+                        if (!ln.trim()) return;
+                        try { handleEvent(JSON.parse(ln)); } catch (e) { /* ignore */ }
+                    });
+                    return pump();
+                });
+            }
+            return pump();
+        }).catch(function (err) {
+            var th = bubble.querySelector(".nb-ai-thinking");
+            if (th) th.remove();
+            var errEl = document.createElement("p");
+            errEl.className = "nb-ai-err";
+            errEl.textContent = "Impossible d'obtenir une réponse : " + (err && err.message ? err.message : "erreur réseau");
+            bubble.appendChild(errEl);
+            scrollBottom();
+        }).finally(function () {
+            busy = false;
+            sendBtn.disabled = false;
+        });
+    }
+
+    btn.addEventListener("click", function () { setOpen(!shell.classList.contains("ai-open")); });
+    document.getElementById("nb-ai-close").addEventListener("click", function () { setOpen(false); });
+    backdrop.addEventListener("click", function () { setOpen(false); });
+    document.getElementById("nb-ai-clear").addEventListener("click", function () {
+        history = [];
+        addWelcome();
+    });
+    modelSel.addEventListener("change", function () {
+        try { localStorage.setItem("nb-ai-model", modelSel.value); } catch (e) { /* ignore */ }
+    });
+    drawer.querySelectorAll(".nb-ai-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+            var p = chip.getAttribute("data-prompt") || "";
+            if (p) sendQuestion(p);
+        });
+    });
+    formEl.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = inputEl.value.trim();
+        if (!v || busy) return;
+        inputEl.value = "";
+        sendQuestion(v);
+    });
+    inputEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            formEl.dispatchEvent(new Event("submit", { cancelable: true }));
+        }
+    });
+    drawer.addEventListener("click", function (e) {
+        var a = e.target.closest("a.nb-ai-link");
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("reader.html") !== 0) return;
+        try {
+            var parsed = new URL(href, "https://local.nb/");
+            var targetM = parsed.searchParams.get("m") || D.M || "";
+            var targetC = parsed.searchParams.get("c") || "";
+            var targetHash = (parsed.hash || "").replace(/^#/, "");
+            if (targetM === (D.M || "") && targetC === (D.C || "") && targetHash) {
+                e.preventDefault();
+                var targetEl = document.getElementById(decodeURIComponent(targetHash));
+                if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                if (window.innerWidth < 900) setOpen(false);
+                return;
+            }
+            if (D.preload && window.parent && window.parent !== window) {
+                e.preventDefault();
+                window.parent.postMessage({ type: "nb:navigate", matiere: targetM, chapter: targetC, partId: targetHash }, "*");
+            }
+        } catch (err) { /* ignore */ }
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && shell.classList.contains("ai-open")) setOpen(false);
+    });
+    window.addEventListener("resize", function () {
+        if (shell.classList.contains("ai-open")) backdrop.hidden = window.innerWidth >= 900;
+    });
+
+    try {
+        if (localStorage.getItem("nb-ai-open") === "1" && window.innerWidth >= 900) setOpen(true);
+    } catch (e) { /* ignore */ }
+}, { perDom: true });
+// @endblock nb-ai-drawer
+
 

@@ -1,0 +1,114 @@
+{
+  "bonheur-paradoxe-3d": {
+    "id": "bonheur-paradoxe-3d",
+    "chapter": "03-le-bonheur",
+    "part": "p09-introduction-le-bonheur",
+    "kind": "interactive-3d",
+    "title": "Animation 3D : Injonction marchande, paradoxe anxieux & sagesse antique",
+    "status": "done"
+  },
+  "bonheur-quatre-notions-orbs": {
+    "id": "bonheur-quatre-notions-orbs",
+    "chapter": "03-le-bonheur",
+    "part": "p09-introduction-le-bonheur",
+    "kind": "interactive-3d",
+    "title": "Bulles-mondes 3D : Plaisir, Joie, Bonheur & Béatitude",
+    "status": "done"
+  },
+  "kant-imagination-prisme": {
+    "id": "kant-imagination-prisme",
+    "chapter": "03-le-bonheur",
+    "part": "p09-introduction-le-bonheur",
+    "kind": "interactive",
+    "title": "Simulation 2D : Kant — Idéal de l'imagination vs certitude rationnelle",
+    "status": "done"
+  },
+  "aristote-teleologie-3d": {
+    "id": "aristote-teleologie-3d",
+    "chapter": "03-le-bonheur",
+    "part": "p09-introduction-le-bonheur",
+    "kind": "interactive-3d",
+    "title": "Animation 3D : Aristote — Souverain Bien, moyens vs fin et puissance vers acte",
+    "status": "done"
+  },
+  "aristote-hierarchie-vies-3d": {
+    "id": "aristote-hierarchie-vies-3d",
+    "chapter": "03-le-bonheur",
+    "part": "p10-i-c-la-hierarchie-des-fo",
+    "kind": "interactive-3d",
+    "title": "Ascension 3D : Les 3 formes de vie chez Aristote (Pratique, Phronesis, Théoria)",
+    "status": "done"
+  },
+  "callicles-tonneau-3d": {
+    "id": "callicles-tonneau-3d",
+    "chapter": "03-le-bonheur",
+    "part": "p11-ii-le-desir-est-il-un-ob",
+    "kind": "interactive-3d",
+    "title": "Animation 3D : L'hédonisme de Calliclès & la réplique du tonneau percé",
+    "status": "done"
+  },
+  "rousseau-mirage-imagination": {
+    "id": "rousseau-mirage-imagination",
+    "chapter": "03-le-bonheur",
+    "part": "p11-ii-le-desir-est-il-un-ob",
+    "kind": "interactive",
+    "title": "Atelier 2D : Rousseau — L'enchantement du désir avant la possession",
+    "status": "done"
+  },
+  "schopenhauer-pendule-3d": {
+    "id": "schopenhauer-pendule-3d",
+    "chapter": "03-le-bonheur",
+    "part": "p12-ii-c-d-le-desir-comme-po",
+    "kind": "interactive-3d",
+    "title": "Physique 3D : Le pendule de Schopenhauer (Souffrance ↔ Ennui)",
+    "status": "done"
+  },
+  "pascal-chambre-divertissement-3d": {
+    "id": "pascal-chambre-divertissement-3d",
+    "chapter": "03-le-bonheur",
+    "part": "p12-ii-c-d-le-desir-comme-po",
+    "kind": "interactive-3d",
+    "title": "Scène 3D : Pascal — Repos dans une chambre vs agitation du divertissement",
+    "status": "done"
+  },
+  "epicure-strates-desirs-3d": {
+    "id": "epicure-strates-desirs-3d",
+    "chapter": "03-le-bonheur",
+    "part": "p13-iii-la-typologie-des-des",
+    "kind": "interactive-3d",
+    "title": "Architecture 3D : Les 3 strates de désirs selon Épicure et l'ataraxie",
+    "status": "done"
+  },
+  "epicure-solitude-sociabilite-2d": {
+    "id": "epicure-solitude-sociabilite-2d",
+    "chapter": "03-le-bonheur",
+    "part": "p13-iii-la-typologie-des-des",
+    "kind": "interactive",
+    "title": "Canvas 2D : Le paradoxe du sage solitaire face à la sociabilité humaine",
+    "status": "done"
+  },
+  "russell-prison-moi-3d": {
+    "id": "russell-prison-moi-3d",
+    "chapter": "03-le-bonheur",
+    "part": "p14-iv-echapper-aux-passions",
+    "kind": "interactive-3d",
+    "title": "Animation 3D : Bertrand Russell — Sortir de la prison du Moi",
+    "status": "done"
+  },
+  "diderot-don-gratuit-2d": {
+    "id": "diderot-don-gratuit-2d",
+    "chapter": "03-le-bonheur",
+    "part": "p14-iv-echapper-aux-passions",
+    "kind": "interactive",
+    "title": "Flux 2D : Diderot — Calcul intéressé vs ouverture gratuite & effet secondaire",
+    "status": "done"
+  },
+  "bonheur-carte-mentale": {
+    "id": "bonheur-carte-mentale",
+    "chapter": "03-le-bonheur",
+    "part": "p15-carte-mentale-bonheur",
+    "kind": "interactive",
+    "title": "Carte mentale interactive : Tous les auteurs et concepts du Bonheur",
+    "status": "done"
+  }
+}

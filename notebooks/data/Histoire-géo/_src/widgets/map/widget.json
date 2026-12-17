@@ -2,9 +2,9 @@
   "id": "map",
   "kind": "map",
   "title": "Carte du monde",
-  "icon": "fa-puzzle-piece",
+  "icon": "fa-earth-americas",
   "description": "Planisphère et globe : pays, drapeaux, océans, lieux et routes du cours.",
   "wide": true,
   "order": 1,
-  "updated_at": "2026-10-15T19:53:31"
+  "updated_at": "2026-12-08T13:20:00"
 }

@@ -3,15 +3,74 @@
 (function () {
     "use strict";
     var DATA = window.NB_MAP_DATA || {};
-    var SCRIPT = (document.currentScript && document.currentScript.src) || "";
-    var WORLD_URLS = ["https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json", "https://unpkg.com/world-atlas@2.0.2/countries-110m.json"];
+    var SCRIPT = (document.currentScript && document.currentScript.src) ||
+                 (document.querySelector && (document.querySelector('script[src*="map.js"]') || {}).src) || "";
+    var WORLD_URLS = [rel("countries-110m.json"), "widgets/countries-110m.json", "/widgets/countries-110m.json", "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json", "https://unpkg.com/world-atlas@2.0.2/countries-110m.json"];
     var KM_PER_DEG = 111.195, TAU = Math.PI * 2;
 
-    function rel(f) { try { return new URL(f, SCRIPT).href; } catch (e) { return f; } }
+    function rel(f) { try { return SCRIPT ? new URL(f, SCRIPT).href : "widgets/" + f; } catch (e) { return "widgets/" + f; } }
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-    function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+    function getPreloadedJSON(file) {
+        var keys = ["widgets/" + file, file];
+        var w = window;
+        for (var depth = 0; depth < 4; depth++) {
+            try {
+                var maps = [w.__NB_FILES__, w.__NB_PRELOAD__ && w.__NB_PRELOAD__.files];
+                for (var m = 0; m < maps.length; m++) {
+                    var map = maps[m];
+                    if (!map) continue;
+                    for (var k = 0; k < keys.length; k++) {
+                        if (Object.prototype.hasOwnProperty.call(map, keys[k])) {
+                            return JSON.parse(map[keys[k]]);
+                        }
+                    }
+                }
+                if (!w.parent || w.parent === w) break;
+                w = w.parent;
+            } catch (e) {
+                break;
+            }
+        }
+        return null;
+    }
+    function dedupeUrls(urls) {
+        var seen = {}, list = [];
+        urls.forEach(function (u) {
+            if (!u) return;
+            var key = u;
+            try { key = new URL(u, location.href).href; } catch (e) { /* keep raw */ }
+            if (!seen[key]) { seen[key] = 1; list.push(u); }
+        });
+        return list;
+    }
+    function getJSON(u, ms) {
+        var limit = ms || 4000;
+        var ac = typeof AbortController === "function" ? new AbortController() : null;
+        return new Promise(function (resolve, reject) {
+            var settled = false;
+            var tid = setTimeout(function () {
+                if (settled) return;
+                settled = true;
+                if (ac) try { ac.abort(); } catch (e) { /* ignore */ }
+                reject(new Error("Timeout: " + u));
+            }, limit);
+            fetch(u, ac ? { signal: ac.signal } : undefined)
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(function (data) { if (!settled) { settled = true; clearTimeout(tid); resolve(data); } })
+                .catch(function (e) { if (!settled) { settled = true; clearTimeout(tid); reject(e); } });
+        });
+    }
+    function getLocalOrFallback(file, fallback) {
+        var preloaded = getPreloadedJSON(file);
+        if (preloaded !== null) return Promise.resolve(preloaded);
+        var list = dedupeUrls([rel(file), "widgets/" + file, "/widgets/" + file]);
+        return (function next(i) {
+            if (i >= list.length) return Promise.resolve(fallback);
+            return getJSON(list[i], 3500).catch(function () { return next(i + 1); });
+        })(0);
+    }
     function flagUrl(a2, w) { return "https://flagcdn.com/w" + (w || 40) + "/" + a2 + ".png"; }
 
     /* ---- décodeur TopoJSON minimal (évite une dépendance) ---- */
@@ -452,12 +511,28 @@
         applyProj(); draw();
         status("Chargement du fond de carte…");
         // tables (pays en français, mers) d'abord : le fond de carte a besoin des noms et des codes pour les drapeaux
-        Promise.all([getJSON(rel("countries-fr.json")).catch(function () { return CTAB; }), getJSON(rel("seas-fr.json")).catch(function () { return []; })]).then(function (r) {
-            CTAB = r[0]; SEAS = r[1]; buildSeas(); buildSearchIndex(); schedule();
+        Promise.all([getLocalOrFallback("countries-fr.json", CTAB), getLocalOrFallback("seas-fr.json", [])]).then(function (r) {
+            CTAB = r[0] || CTAB; SEAS = Array.isArray(r[1]) ? r[1] : []; buildSeas(); buildSearchIndex(); schedule();
+            var preWorld = getPreloadedJSON("countries-110m.json");
+            if (preWorld && preWorld.objects && preWorld.objects.countries) {
+                buildWorld(topoFeatures(preWorld, preWorld.objects.countries));
+                status("");
+                return;
+            }
+            var uniqWorld = dedupeUrls(WORLD_URLS);
             (function tryWorld(i) {
-                if (i >= WORLD_URLS.length) { status("Fond de carte indisponible hors connexion : les lieux du cours restent affichés."); setTimeout(function () { status(""); }, 6000); return; }
-                getJSON(WORLD_URLS[i]).then(function (topo) { buildWorld(topoFeatures(topo, topo.objects.countries)); status(""); }).catch(function () { tryWorld(i + 1); });
+                if (i >= uniqWorld.length) { status("Fond de carte indisponible hors connexion : les lieux du cours restent affichés."); setTimeout(function () { status(""); }, 6000); return; }
+                getJSON(uniqWorld[i], uniqWorld[i].indexOf("http") === 0 && uniqWorld[i].indexOf(location.origin) !== 0 ? 3500 : 5000)
+                    .then(function (topo) {
+                        if (!topo || !topo.objects || !topo.objects.countries) throw new Error("Invalid TopoJSON");
+                        buildWorld(topoFeatures(topo, topo.objects.countries));
+                        status("");
+                    })
+                    .catch(function () { tryWorld(i + 1); });
             })(0);
+        }).catch(function () {
+            status("Fond de carte indisponible : les lieux du cours restent affichés.");
+            setTimeout(function () { status(""); }, 6000);
         });
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

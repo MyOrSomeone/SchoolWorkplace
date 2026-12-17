@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>SchoolWorkspace</title>
 
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem("theme");
+                const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (saved === "dark" || (!saved && prefersDark)) {
+                    document.documentElement.classList.add("dark");
+                } else {
+                    document.documentElement.classList.remove("dark");
+                }
+            } catch (_) {}
+        })();
+    </script>
+
     <!-- 1. Config Tailwind inline (obligatoire AVANT le chargement du CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -239,17 +253,19 @@
             refreshNotebookTabs();
         }
 
-        function toggleTheme() {
+        function applyThemeState(isDark) {
             const html = document.documentElement;
             const icon = document.getElementById("theme-icon");
-            if (html.classList.contains("dark")) {
-                html.classList.remove("dark");
-                if (icon) icon.className = "fa-solid fa-moon text-xs";
-            } else {
-                html.classList.add("dark");
-                if (icon) icon.className = "fa-solid fa-sun text-xs text-amber-400";
+            html.classList.toggle("dark", !!isDark);
+            if (icon) {
+                icon.className = isDark ? "fa-solid fa-sun text-xs text-amber-400" : "fa-solid fa-moon text-xs";
             }
+            try { localStorage.setItem("theme", isDark ? "dark" : "light"); } catch (_) {}
             syncIframeTheme();
+        }
+
+        function toggleTheme() {
+            applyThemeState(!document.documentElement.classList.contains("dark"));
         }
 
         function syncIframeTheme() {
@@ -266,6 +282,7 @@
 
         // Événements et initialisation
         document.addEventListener("DOMContentLoaded", () => {
+            applyThemeState(document.documentElement.classList.contains("dark"));
             document.getElementById("theme-toggle-btn")?.addEventListener("click", toggleTheme);
             document.getElementById("notebook-back-btn")?.addEventListener("click", backToNotebookList);
 
@@ -273,6 +290,12 @@
             if (iframe) {
                 iframe.addEventListener("load", syncIframeTheme);
             }
+
+            window.addEventListener("storage", (ev) => {
+                if (ev.key === "theme") {
+                    applyThemeState(ev.newValue === "dark");
+                }
+            });
 
             refreshNotebookTabs();
         });
